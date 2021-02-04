@@ -5,5 +5,5 @@ _**TuyaDAEMON's goal is to integrate the entire Tuya ecosystem into node-red, an
 
 **Tuya ecosystem:**([_source Tuya_](https://developer.tuya.com/en/docs/iot/open-api/platform-overview/solution-overview))
 
-![](./../../blob/main/pics/network_architecture.png)
+![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/network_architecture.png)
 
