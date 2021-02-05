@@ -17,7 +17,7 @@ Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effor
 
 3. STEP: Test the device using the ad hoc page with *wired 'GET' and 'SET' commands for all defined dp*. Fill in the rigth values for the SET test. *Also you can do all tests automatically.*
 
-4. STEP: Refine your dp definitions (STEP1) and test the device again (STEP2): in ***'AUTO' mode all buttons should turn green.***
+4. STEP: Refine your dp definitions (STEP2) and test the device again (STEP3): in ***'AUTO' mode all buttons should turn green.***
 
 5. STEP: Time to update the `global.alldevices` structure in your ***tuyaDAMON CORE***. Copy and paste the JSON from the toolkit page to `alldevices` node in ***tuyadDAEMON CORE***. Update it with username and id.
 
