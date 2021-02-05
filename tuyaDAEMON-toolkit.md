@@ -38,8 +38,10 @@ Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effor
 
 ## Installation ##
 Toolkit is developped in 'php' and you need a WEB server. I use [*xampp*](https://www.apachefriends.org/it/index.htm), a quick install boundle with *Apache, php, MariaDB, phpmyadmin* ), but you can use any *web server* with *php*.
-Unzip the `tuyadaemon-toolkik.x.x.zip` file in `/htdocs` and import (using phpmyadmin) the `tuyadaemon-toolkik.x.x.sql` file to create the required DB `tuyathome`.
-You will found also some test data in db, after you can delete it.
+ - Unzip the `tuyadaemon-toolkik.x.x.zip` file in `/htdocs` 
+ - Import (using _phpmyadmin_) the `tuyadaemon-toolkik.x.x.sql` file to create the required DB `tuyathome`. You will found also some test data in db, after you can delete it.
+ - Change (using _phpmyadmin_) the default value for field `'copynotice'` (table `'deviceinfos'`) with actual year and your email.
+
  
 ----------------
 ***Toolkit*** uses [crudClass4.php](https://github.com/msillano/simple-CRUD) for the simple CRUD interface and [odtReportSQL.php](https://github.com/msillano/odtReportSQL) to create the OpenOffice document. It also uses the [PclZip library](https://www.phpconcept.net/) to create the final zip file.
