@@ -6,7 +6,7 @@ _**TuyaDAEMON's goal is not to control some Tuya devices but to integrate the en
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/network_architecture.png)
 
-**TuyaDAEMON** has a high-level interface for custom logic and applications: in reading, the data of all devices are available in an updated global RT object, with a _device:capability:value hierarchy_ and names were chosen by the user.
+**TuyaDAEMON** has a high-level interface for custom logic and applications node-red: in reading, the data of all devices are available in an updated global RT object, with a _device:capability:value_ hierarchy and names were chosen by the user.
 Example:
 ````
               tuyastatus: object
@@ -22,7 +22,25 @@ In writing, the state change requests for all devices take the form of a node-re
                     property: "spray"
                     value: "ON"
 ````
-All the details of the communication are resolved by **tuyaDAEMON**, using 3 bidirectional communication channels transparently to the user:
+### REST interfaces
+To make easier the interoperability with external applications, tuyaDEAMON offers also a _**fast REST**_ asynchronous interface with an immediate JSON response:
+_Examples:_
+  - _GET:_ `http://localhost:1984/tuyaDAEMON?device=tuya_bridge&property=switch`
+       answer:`{"device":"tuya_bridge","property":"switch","value":"OFF"}`
+ - _SET:_ `http://localhost:1984/tuyaDAEMON?device=tuya_bridge&property=switch&value=OFF`
+       answer: `{"status":"sended"}`
+ - _SCHEMA:_ `http://localhost:1984/tuyaDAEMON?device=tuya_bridge`.
+       answer: `{"_connected":true,"_t":1611594148,"reserved (trigger)":0,"switch":"OFF"}`
+ - _LIST devices:_ `http://localhost:1984/tuyaDAEMON`.
+       answer: `["Zigbee Gateway","Smart IR 1","HAL@home","BLE MESH（SIG）Gateway","tuya_bridge","Temperature living","Door sensor","USB siren","PIR sensor","external T"]`
+
+All devices accept 'GET' and 'SCHEMA' requests via _fast REST_. 
+
+A second _**debug REST**_ interface is synchronous and dedicated to development applications.
+See, as an example, tuyaDAEMON.toolkit, a PHP application to help devices management.
+ 
+
+_All the details of the communication are resolved by **tuyaDAEMON**, using 3 bidirectional communication channels transparently to the user:_
 
 ### LOW LEVEL MQTT (see tuya [DEAMON core](./tuyaDAEMON/README.md))
 
