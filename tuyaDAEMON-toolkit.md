@@ -9,6 +9,8 @@ This last point can be long: it is not easy to find all the `dp` of a new smart 
 
 Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effort of many tasks. It uses a MySQL database to store all information about the device, and creates some useful artifacts to help the user in the device installation process.
 
+![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/toolkit01.jpg)
+
 0. STEP The device MUST work in _smartLife_ app, and you MUST know the ***device ID*** and the ***device Key***. 
 
 1. STEP: Find a 300x300 jpeg image of your device. Name the file `<device-name>.jpg` and put it on `/pics` dir. ***Toolkit*** will use it.
