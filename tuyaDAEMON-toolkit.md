@@ -5,11 +5,11 @@ _Adding a *new smart device* to ***tuyaDAEMON*** is simple:_
 
 2. You need to update the `global.alldevice` structure (see the node `'Add a new smart device - 2'`) with the capabilities of the new device, to use it in production without problems.
 
-This last point can be long: it is not easy to find all the `dp` of a new smart device and doing a lot of tests using ad hoc nodes can be tedious. Editing the large `global.alldevices` JSON in a little window is also not easy.
+This last point can be very long: it is not easy to find all the `dp` of a new smart device and doing a lot of tests using ad hoc nodes can be tedious. Editing the large `global.alldevices` JSON in a little window is also not easy.
 
 Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effort of many tasks. It uses a MySQL database to store all information about the device, and creates some useful artifacts to help the user in the device installation process.
 
-![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/toolkit01.jpg)
+![test screen](https://github.com/msillano/tuyaDAEMON/blob/main/pics/toolkit01.jpg)
 
 0. STEP The device MUST work in _smartLife_ app, and you MUST know the ***device ID*** and the ***device Key***. 
 
@@ -17,7 +17,7 @@ Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effor
 
 2. STEP: Add `device data` and `dp descriptions` to the DB. Toolkit offers you a simple but functional CRUD interface.
 
-3. STEP: Test the device using the ad hoc page with *wired 'GET' and 'SET' commands for all defined dp*. Fill in the rigth values for the SET test. *Also you can do all tests automatically.*
+3. STEP: Test the device using the ad hoc page with *wired 'GET' and 'SET' commands for all defined dp*. Fill in the right values for the SET test. *Also you can do all tests automatically.*
 
 4. STEP: Refine your dp definitions (STEP2) and test the device again (STEP3): in ***'AUTO' mode all buttons should turn green.***
 
@@ -27,7 +27,10 @@ Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effor
 
 7. STEP: The last tool creates a zip file to store or share your device: it contains the information `pdf` file, a JSON `global.alldevices` fragment, a `sql` file to update the DB and the image file of the device.
 
-notes:
+### notes
+ - The test page (STEP3) is build using the Data Point capabilities defined in DB, but tuyaDEAMON uses the definitions found in `global.alldevices`. So if you do a 'GET' on a Data Point defined 'WO' in `global.alldevices`, you have a WARNING. For test purpose you can temporarily delete/rename all capabilities in  `global.alldevices`, defaults are 'ALL' (device) and 'RW' (data points).
+ - If you need a new decode/encode function for your data, add it to `format command` and `OUT data process` nodes, and remember to add the new `fieldtype` in the DB 'lookupdecode' table.
+
 
 ## Installation ##
 Toolkit is developped in 'php' and you need a WEB server. I use [*xampp*](https://www.apachefriends.org/it/index.htm), a quick install boundle with *Apache, php, MariaDB, phpmyadmin* ), but you can use any *web server* with *php*.
