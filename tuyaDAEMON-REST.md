@@ -1,0 +1,49 @@
+# tuyaDAEMON REST #
+To make **tuyaDEAMON** more useful an optional **REST** interface has been added, so it is even easier to develop WEB enabled projects (see tuyaDAEMO toolkit). The **tuyaDAEMOM REST** is implemented using two *interfaces*, for different purposes:
+
+1) **/tuyaDEAMON:** this is the ***production interface***:
+  
+-  Syntax: `http://<your-node-red-url>/tuyaDAEMON[?device=<name>[&property=<name>[&value=<a-value>]]]`
+-  Fast asyncronous processing, immediate response.
+-  Return JSON: data or status.
+-  GET, SCHEMA: solved by global `tuyastaus`, always returns data, so any device accepts GET and SCHEMA requests (*note: these requests are NOT saved in the the log*).
+-  SET, MULTIPLE: sent to _tuyaDEAMON CORE_, immediatly  returns 'status:sent' message (*note: these requests CAN be saved to the DB log*).
+
+_Examples:_
+
+ - _SET:_ `http://localhost:1984/tuyaDAEMON?device=tuya_bridge&property=switch&value=OFF`
+     - answer: `{"status":"sended"}`
+ - _GET:_ `http://localhost:1984/tuyaDAEMON?device=tuya_bridge&property=switch`
+     - answer:`"device":"tuya_bridge","property":"switch","value":"OFF"}`
+ - _SCHEMA:_ `http://localhost:1984/tuyaDAEMON?device=tuya_bridge` 
+     - answer: `{"_connected":true,"_t":1611594148,"reserved (trigger)":0,"switch":"OFF"}`
+
+
+2) **/tuyaDEAMONdebug:** this is the ***development interface***:
+
+ - Syntax: `http://<your-node-red-url>/tuyaDAEMONdebug[?device=<name|id>[&property=<name|dp>[&value=<a-value>]]]`
+ - Slow syncronous process, it waits always for device response or timeout (actual default 8s).
+ - All commands are sent to devices (beware of  capability limits in  `alldevices` for device or dp) using _tuyaDEAMON CORE_.
+ - Return JSON: data or status.
+ - All requests CAN be saved to the DB log
+
+_Examples:_
+
+ - _SET:_ `http://localhost:1984/tuyaDAEMON?device=tuya_bridge&property=switch&value=OFF`
+     - answer: `{"device":"tuya_bridge","property":"switch","value":"OFF"}` (i.e. this dp accepts SET )
+ - _GET:_ `http://localhost:1984/tuyaDAEMON?device=tuya_bridge&property=switch`
+     - answer:`{"device":"tuya_bridge","property":"switch","value":"OFF"}` (i.e. the dp accepts also GET: 'RW' )
+ - _SCHEMA:_ `http://localhost:1984/tuyaDAEMON?device=tuya_bridge`
+     - answer: `{"status":"request aborted for timeout"}` (i.e. this device does not accept SCHEMA request)
+ 
+**note**
+
+All interfaces, called without parameters, return a **JSON list** with the names of all devices (real, virtual, fake).
+_Example:_
+
+ - _call:_   `http://localhost:1984/tuyaDAEMON`
+     - answer: ` ["Zigbee Gateway","Smart IR 1","HAL@home","tuya_bridge",
+   "USB siren","Sensore porta"]`
+
+
+ 
