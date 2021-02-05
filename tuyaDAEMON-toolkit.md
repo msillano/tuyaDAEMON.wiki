@@ -1,6 +1,5 @@
-# tuyaDEAMON toolkit
 
-Adding a *new smart device* to ***tuyaDAEMON*** is simple:
+_Adding a *new smart device* to ***tuyaDAEMON*** is simple:_
 
 1. You need to add some nodes to ***tuyaDEAMON CORE*** (`'tuya-smart-device'`, `'spy status'` and `'connect'`) and update other nodes (`'real device selector'`, `'catch device and LAN errors'`) (see `'Add a new smart device - 1'` node documentation).
 
