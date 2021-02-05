@@ -27,7 +27,7 @@ Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effor
 
 ![test screen](https://github.com/msillano/tuyaDAEMON/blob/main/pics/toolkit03.jpg)
 
-6. STEP: *Everything works fine*! You can now build a *documentation page for your device*, for future reference. Open the `<device-name>.odt`  file in the `/devicedata` directory using [*OpenOffice4*](https://www.openoffice.org/download/), and export it as `<device-name>.pdf` in the same directory.
+6. STEP: *Everything works fine*! You can now build a *documentation page for your device*, for future reference. Open the `<device-name>.odt`  file in the `/devicedata` directory using [*OpenOffice4*](https://www.openoffice.org/download/), and export it as `<device-name>.pdf` in the same directory (see [example](https://github.com/msillano/tuyaDAEMON/blob/main/devices/LED_700ml_Humidifier/device_LED_700ml_Humidifier.pdf))
 
 7. STEP: The last tool creates a zip file to store or share your device: it contains the information `pdf` file, a JSON `global.alldevices` fragment, a `sql` file to update the DB and the image file of the device.
 
