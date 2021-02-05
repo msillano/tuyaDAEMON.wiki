@@ -25,6 +25,8 @@ Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effor
 
 5. STEP: Time to update the `global.alldevices` structure in your ***tuyaDAMON CORE***. Copy and paste the JSON from the toolkit page to `alldevices` node in ***tuyadDAEMON CORE***. Update it with username and id.
 
+![test screen](https://github.com/msillano/tuyaDAEMON/blob/main/pics/toolkit03.jpg)
+
 6. STEP: *Everything works fine*! You can now build a *documentation page for your device*, for future reference. Open the `<device-name>.odt`  file in the `/devicedata` directory using [*OpenOffice4*](https://www.openoffice.org/download/), and export it as `<device-name>.pdf` in the same directory.
 
 7. STEP: The last tool creates a zip file to store or share your device: it contains the information `pdf` file, a JSON `global.alldevices` fragment, a `sql` file to update the DB and the image file of the device.
