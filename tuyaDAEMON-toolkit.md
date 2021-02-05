@@ -9,7 +9,7 @@ This last point can be very long: it is not easy to find all the `dp` of a new s
 
 Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effort of many tasks. It uses a MySQL database to store all information about the device, and creates some useful artifacts to help the user in the device installation process.
 
-![test screen](https://github.com/msillano/tuyaDAEMON/blob/main/pics/toolkit01.jpg)
+![toolkit](https://github.com/msillano/tuyaDAEMON/blob/main/pics/toolkit02.jpg)
 
 0. STEP The device MUST work in _smartLife_ app, and you MUST know the ***device ID*** and the ***device Key***. 
 
@@ -18,6 +18,8 @@ Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effor
 2. STEP: Add `device data` and `dp descriptions` to the DB. Toolkit offers you a simple but functional CRUD interface.
 
 3. STEP: Test the device using the ad hoc page with *wired 'GET' and 'SET' commands for all defined dp*. Fill in the right values for the SET test. *Also you can do all tests automatically.*
+
+![test screen](https://github.com/msillano/tuyaDAEMON/blob/main/pics/toolkit01.jpg)
 
 4. STEP: Refine your dp definitions (STEP2) and test the device again (STEP3): in ***'AUTO' mode all buttons should turn green.***
 
