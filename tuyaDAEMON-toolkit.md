@@ -1,0 +1,40 @@
+# tuyaDEAMON toolkit
+
+Adding a *new smart device* to ***tuyaDAEMON*** is simple:
+
+1. You need to add some nodes to ***tuyaDEAMON CORE*** (`'tuya-smart-device'`, `'spy status'` and `'connect'`) and update other nodes (`'real device selector'`, `'catch device and LAN errors'`) (see `'Add a new smart device - 1'` node documentation).
+
+2. You need to update the `global.alldevice` structure (see the node `'Add a new smart device - 2'`) with the capabilities of the new device, to use it in production without problems.
+
+This last point can be long: it is not easy to find all the `dp` of a new smart device and doing a lot of tests using ad hoc nodes can be tedious. Editing the large `global.alldevices` JSON in a little window is also not easy.
+
+Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effort of many tasks. It uses a MySQL database to store all information about the device, and creates some useful artifacts to help the user in the device installation process.
+
+0. STEP The device MUST work in _smartLife_ app, and you MUST know the ***device ID*** and the ***device Key***. 
+
+1. STEP: Find a 300x300 jpeg image of your device. Name the file `<device-name>.jpg` and put it on `/pics` dir. ***Toolkit*** will use it.
+
+2. STEP: Add `device data` and `dp descriptions` to the DB. Toolkit offers you a simple but functional CRUD interface.
+
+3. STEP: Test the device using the ad hoc page with *wired 'GET' and 'SET' commands for all defined dp*. Fill in the rigth values for the SET test. *Also you can do all tests automatically.*
+
+4. STEP: Refine your dp definitions (STEP1) and test the device again (STEP2): in ***'AUTO' mode all buttons should turn green.***
+
+5. STEP: Time to update the `global.alldevices` structure in your ***tuyaDAMON CORE***. Copy and paste the JSON from the toolkit page to `alldevices` node in ***tuyadDAEMON CORE***. Update it with username and id.
+
+6. STEP: *Everything works fine*! You can now build a *documentation page for your device*, for future reference. Open the `<device-name>.odt`  file in the `/devicedata` directory using *OpenOffice4*, and export it as `<device-name>.pdf` in the same directory.
+
+7. STEP: The last tool creates a zip file to store or share your device: it contains the information `pdf` file, a JSON `global.alldevices` fragment, a `sql` file to update the DB and the image file of the device.
+
+notes:
+
+## Installation ##
+Toolkit is developped in 'php' and you need a WEB server. I use *xampp*, a quick install boundle with *Apache, php, MariaDB, phpmyadmin* ( [https://www.apachefriends.org/it/index.htm](https://www.apachefriends.org/it/index.htm) ), but you can use any *web server* with *php*.
+Unzip the `tuyadaemon-toolkik.x.x.zip` file in `/htdocs` and import (using phpmyadmin) the `tuyadaemon-toolkik.x.x.sql` file to create the required DB `tuyathome`.
+You will found also some test data in db, after you can delete it.
+ 
+----------------
+***Toolkit*** uses [odtReportSQL.php](https://github.com/msillano/odtReportSQL) to create the OpenOffice document, and [crudClass4.php](https://github.com/msillano/simple-CRUD) for the simple CRUD interface. It also uses the [PclZip library](https://www.phpconcept.net/) to create the final zip file.
+
+
+
