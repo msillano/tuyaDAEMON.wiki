@@ -11,7 +11,7 @@ Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effor
 
 ![toolkit](https://github.com/msillano/tuyaDAEMON/blob/main/pics/toolkit02.jpg)
 
-0. STEP The device MUST work in _smartLife_ app, and you MUST know the [***device ID*** and the ***device Key***](https://github.com/codetheweb/tuyapi/blob/master/docs/SETUP.md). 
+0. STEP The device MUST work in [_smartLife_ app](https://play.google.com/store/apps/details?id=com.tuya.smartlife), and you MUST know the [***device ID*** and the ***device Key***](https://github.com/codetheweb/tuyapi/blob/master/docs/SETUP.md). 
 
 1. STEP: Find a 300x300 jpeg image of your device. Name the file `<device-name>.jpg` and put it on `/pics` dir. ***Toolkit*** will use it.
 
