@@ -29,18 +29,20 @@ Number of homes invited          The maximum number of each App account that can
  more
 - [Number of Zigbee devices](https://support.tuya.com/en/help/_detail/K8xu0c86wlte1) : gateway theoretical limit is 128 wired, and 50 WiFi.
 
-The total number of automations is limited (100 + 100) but this limit is on a "home" basis. If we use the classification "home" as "scope" (such as 'safety', 'irrigation', 'climate' ...) this limit can be easily overcome and the interrelationships between 'homes' can be entrusted to tuyaDAEMON.
+The total number of automations is limited (100 + 100) but this limit is on a "home" basis. If we use the classification "home" as "scope" (such as 'safety', 'irrigation', 'climate' ...) this limit can be easily overcome and the interrelationships between 'homes' can be entrusted by tuyaDAEMON.
 
 ###  system:_trgPing
-An extension of `_system` fake device manages the property `_trgPing`: i.e. a measure of the time consumed by a complete _TRIGGER round trip_, to verify the real TRIGGER performances:
-  1) A `TRIGGER800` is sent by _node-red_, the _device_ sets its countdown to 800
-  2) A MQTT message informs _tuya-cloud_ that `tuya_bridge:countdown` is set to 800 
-  3) An automation is found and fired by _tuya-cloud_ "`if "tuya_bridge"countdown:800, "tuya_bridge"countdown:0`"
-  4) _Tuya-cloud_ sends an MQTT command to the _device_:  "`tuya_bridge":countdown:0`"
-  5) the _device_ sets its counter to 0, then sends an MQTT message: `tuya_bridge:countdown` is set to 0
-  6) `TRIGGER0` is caught by _node-red_ and decoded.
+An extension of `_system` fake device handles the `_trgPing` property: that is, a measure of the time taken by a complete _TRIGGER round trip_, to verify the real performance of TRIGGER:
+  1) A `TRIGGER800` command is executed by **tuyaDEAMON** and an MQTT message is sent to the _device_: _SET `tuya_bridge":countdown to 0`_
+  2) The _device_ receives the MQTT message, sets its counter to 800, then broadcasts an MQTT message: _`tuya_bridge:countdown` changed to 800_
+  3) (**tuyaDEAMON** receives and processes the message)
+  4) Also _tuya-cloud_ receives this MQTT message, looks for automation and executes: _`if "tuya_bridge"countdown:800, "tuya_bridge"countdown:0`_
+  5) _Tuya-cloud_ sends an MQTT command to the _device_:  _SET `tuya_bridge":countdown to 0`_
+  6) The _device_ receives the MQTT message, sets its counter to 0, then broadcasts an MQTT message: _`tuya_bridge:countdown` changed to 0_
+  7) This MQTT message is captured by **tuyaDEAMON** and decoded.
 
-On my PC at home, with an ADSL link, and using a switch [MOES QS-WIFI-S03](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smart_switch01/device_Smart_Switch01.pdf), I get the result (Rome/it, in ms) (see [Tuya access time](https://developer.tuya.com/en/docs/iot/introduction-of-tuya/tuya-smart-cloud-platform-overview?id=K914joiyhhf7r#title-9-Network%20acceleration)):
+
+On my PC at home, with 50Mbps ADSL Internet connection, and using a switch [MOES QS-WIFI-S03](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smart_switch01/device_Smart_Switch01.pdf), I get the following result (Rome/it, in ms) (see [Tuya access time](https://developer.tuya.com/en/docs/iot/introduction-of-tuya/tuya-smart-cloud-platform-overview?id=K914joiyhhf7r#title-9-Network%20acceleration)):
 ````
 _trgPing: object
     count: 5
