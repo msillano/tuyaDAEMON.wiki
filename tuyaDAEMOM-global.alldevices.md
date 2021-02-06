@@ -55,7 +55,7 @@ For virtual devices (minimal)
 For mirror devices (fake)
 //  handled by tuyaTRIGGER, never accessed by the user.  
            {
-        (1)    "id": "123710408caab5e79887",
+        (1)    "id": "_PIR_sensor#01",
         (2)    "name": "Sensore di movimento",
                "dps": [
                          {
