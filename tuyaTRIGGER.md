@@ -27,7 +27,7 @@ Number of users sharing devices  The maximum number of each device that can be s
 Number of homes invited          The maximum number of each App account that can be invited by other homes 20
  ````
  more
-- [Number of Zigbee devices](https://support.tuya.com/en/help/_detail/K8xu0c86wlte1) : gateway theoretical limit is 128 wired, and 50 WiFi.
+- [Number of Zigbee devices](https://support.tuya.com/en/help/_detail/K8xu0c86wlte1) : gateway theoretical limit is 128 wired and 50 WiFi.
 
 The total number of automations is limited (100 + 100) but this limit is on a "home" basis. If we use the classification "home" as "scope" (such as 'safety', 'irrigation', 'climate' ...) this limit can be easily overcome and the interrelationships between 'homes' can be entrusted by tuyaDAEMON.
 
@@ -92,3 +92,8 @@ _trgPing: object
    example in tuyaTRIGGER:
    - **EVNTRIGGER00A**: fired if temperature > 20 °C  (from a virtual device)
    - **EVNTRIGGER00B**: fired on PIR alarm (from a mirror device)
+
+###Applications
+
+- See [tuyaTRIGGER for tuyaDAEMON](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER)
+- See [tuyaTRIGGER for node-red users](https://github.com/msillano/tuyaDAEMON/tree/main/extra/tuyaTRIGGER%20for%20node-red%20users#tuyatrigger-for-node-red-app)
