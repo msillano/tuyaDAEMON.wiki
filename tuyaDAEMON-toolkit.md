@@ -24,7 +24,7 @@ Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effor
 
 4. STEP: Refine your dp definitions (STEP2) and test the device again (STEP3): in ***'AUTO' mode all buttons should turn green.***
 
-5. STEP: Time to update the `global.alldevices` structure in your ***tuyaDAMON CORE***. Copy and paste the JSON from the toolkit page to `alldevices` node in ***tuyadDAEMON CORE***. Update it with username and id.
+5. STEP: Time to update the [`global.alldevices` structure](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices) in your ***tuyaDAMON CORE***. Copy and paste the JSON from the toolkit page to `alldevices` node in ***tuyadDAEMON CORE***. Update it with username and id.
 
 ![test screen](https://github.com/msillano/tuyaDAEMON/blob/main/pics/toolkit03.jpg)
 
