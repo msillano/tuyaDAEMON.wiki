@@ -7,7 +7,7 @@ _Adding a *new smart device* to ***tuyaDAEMON*** is simple:_
 
 This last point can be very long: it is not easy to find all the `dp` of a new smart device and doing a lot of tests using ad hoc nodes can be tedious. Editing the large `global.alldevices` JSON in a little window is also not easy.
 
-Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effort of many tasks. It uses a MySQL database to store all information about the device, and creates some useful artifacts to help the user in the device installation process.
+Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effort of many tasks. It uses a MySQL database to store all information about the device and creates some useful artifacts to help the user in the device installation process.
 
 ![toolkit](https://github.com/msillano/tuyaDAEMON/blob/main/pics/toolkit02.jpg)
 
@@ -15,9 +15,9 @@ Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effor
 
 1. STEP: Find a 300x300 jpeg image of your device. Name the file `<device-name>.jpg` and put it on `/pics` dir. ***Toolkit*** will use it.
 
-2. STEP: Add `device data` and `dp descriptions` to the DB. Toolkit offers you a simple but functional CRUD interface.
+2. STEP: Add `device data` and `dp descriptions` to the DB. This **_Toolkit_** offers you a simple but functional CRUD interface.
 
-3. STEP: Test the device using the ad hoc page with *wired 'GET' and 'SET' commands for all defined dp*. Fill in the right values for the SET test. *Also you can do all tests automatically.*
+3. STEP: Test the device using the ad hoc page with *wired 'GET' and 'SET' commands for all defined dp*. Fill in the right values for the SET test (Usually, the GET value is ok).*Also you can do all tests automatically.*
 
 ![test screen](https://github.com/msillano/tuyaDAEMON/blob/main/pics/toolkit01.jpg)
 
@@ -29,18 +29,18 @@ Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effor
 
 6. STEP: *Everything works fine*! You can now build a *documentation page for your device*, for future reference. Open the `<device-name>.odt`  file in the `/devicedata` directory using [*OpenOffice4*](https://www.openoffice.org/download/), and export it as `<device-name>.pdf` in the same directory (see [example](https://github.com/msillano/tuyaDAEMON/blob/main/devices/LED_700ml_Humidifier/device_LED_700ml_Humidifier.pdf))
 
-7. STEP: The last tool creates a zip file to store or share your device: it contains the information `pdf` file, a JSON `global.alldevices` fragment, a `sql` file to update the DB and the image file of the device.
+7. STEP: The last tool creates a zip file to store or share your device: it contains the information `pdf` file, a JSON `global.alldevices` fragment, a `sql` file to update the DB, and the image file of the device.
 
 ### notes
- - The test page (STEP3) is build using the Data Point capabilities defined in DB, but tuyaDEAMON uses the definitions found in `global.alldevices`. So if you do a 'GET' on a Data Point defined 'WO' in `global.alldevices`, you have a WARNING. For test purpose you can temporarily delete/rename all capabilities in  `global.alldevices`, defaults are 'ALL' (device) and 'RW' (data points).
+ - The test page (STEP3) is build using the Data Point capabilities defined in DB, but tuyaDEAMON uses the definitions found in `global.alldevices`. So if you do a 'GET' on a Data Point defined 'WO' in `global.alldevices`, you have a WARNING. For test purposes you can temporarily delete/rename all device capabilities in  `global.alldevices`, defaults are 'ALL' (device) and 'RW' (data points).
  - If you need a new decode/encode function for your data, add it to `format command` and `OUT data process` nodes, and remember to add the new `fieldtype` in the DB 'lookupdecode' table.
 
 
 ## Installation ##
-Toolkit is developped in 'php' and you need a WEB server. I use [*xampp*](https://www.apachefriends.org/it/index.htm), a quick install boundle with *Apache, php, MariaDB, phpmyadmin* ), but you can use any *web server* with *php*.
+This **_Toolkit_** is developed in 'php' and you need a WEB server. I use [*xampp*](https://www.apachefriends.org/it/index.htm), a quick install bundle with *Apache, php, MariaDB, phpmyadmin* ), but you can use any *web server* with *php*.
  - Unzip the `tuyadaemon-toolkik.x.x.zip` file in `/htdocs` 
  - Import (using _phpmyadmin_) the `tuyadaemon-toolkik.x.x.sql` file to create the required DB `tuyathome`. You will found also some test data in db, after you can delete it.
- - Change (using _phpmyadmin_) the default value for field `'copynotice'` (table `'deviceinfos'`) with actual year and your email.
+ - Change (using _phpmyadmin_) the default value for field `'copynotice'` (table `'deviceinfos'`) with the actual year and your email.
 
  
 ----------------
