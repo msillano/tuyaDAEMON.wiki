@@ -33,10 +33,10 @@ The total number of automations is limited (100 + 100) but this limit is on a "h
 
 ###  system:_trgPing
 An extension of `_system` fake device handles the `_trgPing` property: that is, a measure of the time taken by a complete _TRIGGER round trip_, to verify the real performance of TRIGGER:
-  1) A `TRIGGER800` command is executed by **tuyaDEAMON** and an MQTT message is sent to the _device_: _SET `tuya_bridge":countdown to 0`_
+  1) A `TRIGGER800` command is executed by **tuyaDEAMON** and an MQTT message is sent to the _device_: _SET `tuya_bridge":countdown to 800`_
   2) The _device_ receives the MQTT message, sets its counter to 800, then broadcasts an MQTT message: _`tuya_bridge:countdown` changed to 800_
-  3) (**tuyaDEAMON** receives and processes the message)
-  4) Also _tuya-cloud_ receives this MQTT message, looks for automation and executes: _`if "tuya_bridge"countdown:800, "tuya_bridge"countdown:0`_
+  3) (_**tuyaDEAMON** receives and processes the message_)
+  4) Also _tuya-cloud_ receives this MQTT message, looks for automation, and executes: _`if "tuya_bridge"countdown:800, "tuya_bridge"countdown:0`_
   5) _Tuya-cloud_ sends an MQTT command to the _device_:  _SET `tuya_bridge":countdown to 0`_
   6) The _device_ receives the MQTT message, sets its counter to 0, then broadcasts an MQTT message: _`tuya_bridge:countdown` changed to 0_
   7) This MQTT message is captured by **tuyaDEAMON** and decoded.
