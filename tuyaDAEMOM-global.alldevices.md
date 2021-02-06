@@ -153,3 +153,6 @@ Rich optional structure (for core, system):
     - `'PUSH`' == only push from the device, i.e. SET and GET are not allowed.
 
 _note:_ This `alldevices` structure is expandible additive: if some custom extension requires info on device/dp basis, that information can be added to `alldevices`, provided that the pre-existing definitions are not changed.
+
+[**tuyaDAEMOM toolkit**](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) can help to create some useful artifacts for the device installation process.
+
