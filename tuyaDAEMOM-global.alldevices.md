@@ -1,0 +1,152 @@
+## 'global.alldevice': a DB implemented as JSON tree object for fast access.
+
+_The goal of `'global.alldevice'` structure is to store in a unique place all information required by tuyaDAEMON to get a full insulation layer from the tuya communication details and to have a safe preventive control on allowed operations._
+
+This data structure must be user-maintained, containing info on all connected tuya devices.
+
+_Some tuyaDAEMON definitions:_
+
+ - A `real device` is a _tuya device standard_, WiFi and AC-powered (i.e. permanently connected to WiFi), compatible with the `_smart-tuya-device_` node.
+ 
+ - A `virtual device` is a _tuya device accessible_ from a _smart-tuya-device_ node that connects not directly to the device, but _via a gateway_ (e.g.  `Zigbee Gateway`), shared by many virtual devices.
+ 
+ - A `fake device` is a real or artificial device, _not handled by  _smart-tuya-device_ nodes_, but maintained by some ad hoc **node-red** modules. Also, all fake devices use `global.tuyastatus` and the `DB 'message' table` to share values. 
+    Some fake devices:
+
+    -  `'mirror' devices`: are tuya devices existing in _smartlife_, but for some reason not found using the _smart-tuya-device_ node, e.g. a battery-powered WiFi sensor.  _These devices can send/receive status and events to/from _node-red_ using `TRIGGERS`, via automation in _tuya-cloud_. See [**tuyaTRIGGERS**](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER) flow, e.g. WiFi PIR motion sensor, IR TV remotes, etc. To keep the **tuyaDAEMON** light, we will implement this not in an extended manner, but only on real exigences basis._
+    
+    -  `'abstract' devices`, handled by  **tuyaDEAMON** extensions. Example: SYSTEM, that reports some parameters abut the tuyaDAEMON run.
+    
+    - `'custom' devices`, using any private protocol of communication, with dedicated node-red flows doing the required transformations.
+      
+
+---------------
+
+**JSON alldevices structure: device examples**
+
+````
+For real devices (minimal):
+           {
+        (1)    "id": "123301602cf4325eae00",  
+        (2)    "name": "tuya_bridge",
+               "dps": [
+                         {
+        (3)         "dp": "1",
+        (2)         "name": "switch",
+                         }
+                      ]
+           }
+           
+For virtual devices (minimal)    
+// accesed using gateway and cid:
+           {
+        (1)    "id": "123910468caab5e75887",
+        (4)    "cid": "1233acfffe526223",
+        (5)    "gateway": "123093b1b788b5992cro7p",
+        (2)    "name": "umidificatore",
+               "dps": [
+                         {
+        (3)         "dp": "1",
+        (2)         "name": "spray",
+                         }
+                      ]
+           }
+  
+For mirror devices (fake)
+//  handled by tuyaTRIGGER, never accessed by the user.  
+           {
+        (1)    "id": "123710408caab5e79887",
+        (2)    "name": "Sensore di movimento",
+               "dps": [
+                         {
+        (10)        "dp": "1010",
+                    "name": "Alarm",
+                         }
+                      ]
+            }
+  
+For system (fake)
+
+// handled by tuyaDEAMON extensions: some GET/SET can be defined using capabilities
+           {
+        (9)    "id": "_system",
+        (9)    "name": "HAL@home",
+               "dps": [
+                         {
+        (10)        "dp": "_laststart",
+        (10)        "name": "start"
+                         },
+                         {
+        (10)        "dp": "_ACpower"
+                         }
+                      ]
+           }
+````         
+           
+Rich optional structure (for core, system):
+           
+````
+           {
+        (1)    "id": "123301602cf4325eae00",  
+        (2)    "name": "umidificatore",
+        (7)    "capability": ["SET","SCHEMA"],
+        (11)   "power":"AC",
+               "dps": [
+                          {
+        (3)          "dp": "1",
+                     "name": "spray",
+        (12)         "typefield": "BOOLEANONOFF"
+                          },
+                          {
+                     "dp": "6",
+                     "name": "led mode",
+        (13)         "capability": "WO",
+        (8)          "type":"string",
+        (6)          "comment": "values: 'coulour','colourful1' "
+                          }
+                      ]
+           }
+````
+**notes**
+
+1) the `deviceId`, as found using `tuya-cli wizard`, mandatory, used as an index by CORE.
+2) friendly names, user-defined, used by public `IN commands` and on `tuyastatus`. Optional but strongly recommended, used by CORE. Any language, utf8. If missed, `id` or `dp` are used instead.
+3) real `dp`: you can find it in `messages` from the device (e.g. capturing status change after a command by _smartlife_), string, mandatory, used by CORE.
+4) `cid` index: only for virtual devices, you can find it in `messages` from the device (e.g. status change after a command by _smartlife_), mandatory, used by CORE.
+5) `gateway` id, only for `virtual devices`, mandatory, used by CORE.
+6) `free comment`, allowed in any place, for private use. For multiline comments use 'comment01',  'comment02'.., optional.
+7) `device capability`, to filter the user commands. Array [ one or more of (`'SET'`,`'GET'`,`'SCHEMA'`,`'MULTIPLE'`) or `'NONE'` or `'ALL'`], optional (default ['ALL']), used by CORE.
+   - `'SET'`  == some dp have the SET capability.
+   - `'GET'`  == some dp  have the GET capability.
+   - `'SCHEMA'`  ==  the device honors SCHEMA command.
+   - `'MULTIPLE'`== the device accepts MULTIPLE command.
+   - `'NONE'`  ==  the device doesn't accept any command.
+   - `'ALL'`== the device accepts all commands.
+   - 'boolean'),('enum'),('int'),('string'),('binary'
+8) the `type` can have a value: `'boolean'` | `'enum'` | `'int'`| `'string'`| `'binary'`, optional. Used by CORE to force the sent `'set'` data type. Default rules are:
+    - null string ("") becomes `'NULL'` (used to replace `GET(x)` with `SET(x):null`, see capability `'WW'`).
+    - numbers (4) and string-numbers ("4") are converted to `'int'`.
+    - strings not string-number ("102") and not null (""): type  is `'string'`.
+    - if there is a  `'typefield'` it is the responsibility of the function to return the required type.
+9) a `fake device` can use any `id`. Conventions: 
+    - `'mirror' devices`: uses the id reported by using `tuya-cli wizard` (unique but useless).
+    - `'abstract' devices`: uses a string starting with an underscore ("_system")  defined in code.
+10) a `fake device` can use any `dp`. Conventions:
+    - `'mirror' devices`: equal to TUYATRG number (I chose 1000-1999),  used by **tuyaTRIGGERS** extension, defined in code so cannot be changed. 
+    - `'abstract' devices`: uses a string starting with an underscore ("_mode"),  defined in code, the user can't change it.
+11) classifies `real devices` using the type of power supply, values `'BAT'` | `'AC'` | `'UPS'`, optional (default 'BAT'), used by SYSTEM.
+    - `'BAT'` == Battery powered.
+    - `'AC'`  == AC grid powererd.
+    - `'USP'` == Uninterruptible Power Source, e.g.  AC power with buffer battery or power bank.
+  
+    If the '`power`' is miss, the device is NOT used in connections statistics done by the `_system` device (see).
+12) identifies the `decode()` and `encode()` functions used to convert data from/to devices. Values are user defined in `'format command'` and `'OUT data process'` nodes (see), optional (default 'no convertion'), used by CORE.
+13) single `dp` capability, to filter the user commands, one of `'RO'|'WO'|'WW'|'RW'|'TRG'|'PUSH'`, optional (default 'RW'), used by _CORE_ and by _tuyaTRIGGERS_ flow
+    - `'RO`'   == read-only, i.e. only GET for this dps.
+    - `'WO`'   == write-only, i.e. only SET for this dps.
+    - `'WW`'   == SET is ok, `GET(dp)` is implemented as `SET(dp):null` (this can works when `GET(dp)` gives an error). 
+    - `'RW`'   == read write, i.e.  SET and GET are ok.
+    - `'TRG`'  == only triggers, i.e. SET and GET are not allowed (e.g. in some `'mirror devices'`).
+    - `'PUSH`' == only push from the device, i.e. SET and GET are not allowed.
+
+_note:_ This `alldevices` structure is expandible additive: if some custom extension requires info on device/dp basis, that information can be added to `alldevices`, provided that the pre-existing definitions are not changed.
