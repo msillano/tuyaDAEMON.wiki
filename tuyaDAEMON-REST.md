@@ -38,7 +38,7 @@ _Examples:_
  
 **note**
 
-All interfaces, called without parameters, return a **JSON list** with the names of all devices (real, virtual, fake).
+All interfaces, called without parameters, return a **JSON list** with the names of all devices (real, virtual, mirror, fake).
 _Example:_
 
  - _call:_   `http://localhost:1984/tuyaDAEMON`
