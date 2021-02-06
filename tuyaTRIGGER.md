@@ -1,0 +1,92 @@
+# tuyaTRIGGER 
+
+The triggers do not connect to individual devices, but create a direct and bidirectional connection with Tuya-cloud events and 'automation', allowing complete control of both the smartlife logic and the devices not handled by the LOW-LEVEL MQTT channel. This strategy produces a fast and reliable HI-LEVEL communication channel, stable over time because it is not affected by the evolution of Tuya software. 
+
+[TuyaSmart App and SmartLife App limits (2021-01-07)](https://support.tuya.com/en/help/_detail/K9q79msw3accz)
+
+````
+  Item                             Description                                                               Limit
+Device Schedule quantity         The maximum number of timers that can be added to a single device         30
+Number of household devices      Maximum number of devices that can be added in a single home              120
+Number of scenes                 The maximum number of Tap-to-Run that a single home can create            100
+Number of automations            Maximum number of Automations that can be created in a single home        100
+Number of scene actions          The maximum number of tasks that can be added in a Tap-to-Run             150
+Number of automation actions     The maximum number of tasks that can be added in an Automation            150
+Number of automation conditions  The maximum number of conditions that can be added in an Automation       10
+Number of multi-terminal logins  The maximum number of mobile devices that 
+                                                can simultaneously log in to an account                    200
+Number of homes                  The maximum number of Homes that can be created by a single App account   20
+Number of home members           The maximum number of home members that can be added in a single home     20
+Number of rooms                  The maximum number of rooms that a single home can create                 20
+Number of room equipment         The maximum number of devices that can be added in a single room          50
+Number of equipment groups       The maximum number of devices that can be added in a single device group  100
+Number of home equipment groups  The maximum number of device groups that a single home can create         20
+Number of users                  The maximum number of each device group that
+     shared by device group                     can be shared with other users                             20
+Number of users sharing devices  The maximum number of each device that can be shared with other users     20
+Number of homes invited          The maximum number of each App account that can be invited by other homes 20
+ ````
+ more
+- [Number of Zigbee devices](https://support.tuya.com/en/help/_detail/K8xu0c86wlte1) : gateway theoretical limit is 128 wired, and 50 WiFi.
+
+The total number of automations is limited (100 + 100) but this limit is on a "home" basis. If we use the classification "home" as "scope" (such as 'safety', 'irrigation', 'climate' ...) this limit can be easily overcome and the interrelationships between 'homes' can be entrusted to tuyaDAEMON.
+
+###  system:_trgPing
+An extension of `_system` fake device manages the property `_trgPing`: i.e. a measure of the time consumed by a complete _TRIGGER round trip_, to verify the real TRIGGER performances:
+  1) A `TRIGGER800` is sent by _node-red_, the _device_ sets its countdown to 800
+  2) A MQTT message informs _tuya-cloud_ that `tuya_bridge:countdown` is set to 800 
+  3) An automation is found and fired by _tuya-cloud_ "`if "tuya_bridge"countdown:800, "tuya_bridge"countdown:0`"
+  4) _Tuya-cloud_ sends an MQTT command to the _device_:  "`tuya_bridge":countdown:0`"
+  5) the _device_ sets its counter to 0, then sends an MQTT message: `tuya_bridge:countdown` is set to 0
+  6) `TRIGGER0` is caught by _node-red_ and decoded.
+
+On my PC at home, with an ADSL link, and using a switch [MOES QS-WIFI-S03](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smart_switch01/device_Smart_Switch01.pdf), I get the result (Rome/it, in ms) (see [Tuya access time](https://developer.tuya.com/en/docs/iot/introduction-of-tuya/tuya-smart-cloud-platform-overview?id=K914joiyhhf7r#title-9-Network%20acceleration)):
+````
+_trgPing: object
+    count: 5
+      avg: 209
+      max: 312
+      min: 145
+````
+
+### Actual (example) triggers map in **tuyaTRIGGER** flow:
+
+1) _TUYATRGs (1000-1990) are used to handle 'mirror' devices._
+
+   - the device changes status
+   - an automation is fired by this event and it sends a TUYATRG to _node-red_.
+   - on receiving the TUYATRG, _node-red_ remaps the trigger as a usual device message, to log them,  using a fake dps         (convention: same as the trigger value). The mirror device and dps must be defined in `global.alldevice.fake` branch.
+   - _node-red_ sends an ACK (reset the 'counter' to 0)
+   
+    example in tuyaTRIGGER: 
+
+    the WiFi '_Motion Detector_' device is battery powered. But a trigger is send at any status change by _tuya-cloud_ to _tuyaDAEMON_:
+
+    - **TUYATRG1010**: is mapped as `Motion Detector [123410408caab8e79837]:alarm[dps:1010]:OFF`
+
+      In Tuya Automation we need: _`If sensore di movimento:normale, tuya-bridge:countdown:1010`_ 
+
+    - **TUYATRG1020**: is mapped as `Motion Detector [123410408caab8e79837]:alarm[dps:1010]:ON`
+
+      In Tuya Automation we need: _`If "sensore di movimento:Allarme", tuya-bridge:countdown:1020`_ 
+
+    See also ["siren mirror"](./../extra) extra flow.
+
+2) _TUYATRGs (1000-1990) are also used fired by_ smartlife _to signal some user/device/weather/geolocation action_ 
+
+    example in tuyaTRIGGER:
+
+   - **TUYATRG1030**: free
+   - **TUYATRG1040**: free
+
+3) _REDTRG (2000-2990) can be fired by_ node-red, _to activate_ smartlife _automations:_  
+
+    example in tuyaTRIGGER:
+   - **REDTRG2010**: free
+   - **REDTRG2020**: free
+
+4) _more TRIGGERs, with conditions defined by the user, can fire node-red flows asynchronously, without `global.alldevices` polling, or implement conditions not allowed by_ smartlife _automatitions._
+
+   example in tuyaTRIGGER:
+   - **EVNTRIGGER00A**: fired if temperature > 20 °C  (from a virtual device)
+   - **EVNTRIGGER00B**: fired on PIR alarm (from a mirror device)
