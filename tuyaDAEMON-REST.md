@@ -1,13 +1,13 @@
 # tuyaDAEMON REST #
-To make **tuyaDEAMON** more useful an optional **REST** interface has been added, so it is even easier to develop WEB enabled projects (see tuyaDAEMO toolkit). The **tuyaDAEMOM REST** is implemented using two *interfaces*, for different purposes:
+To make **tuyaDEAMON** more useful an optional **REST** interface has been added, so it is even easier to develop WEB-enabled projects (see tuyaDAEMO toolkit). The **tuyaDAEMOM REST** is implemented using two *interfaces*, for different purposes:
 
 1) **/tuyaDEAMON:** this is the ***production interface***:
   
 -  Syntax: `http://<your-node-red-url>/tuyaDAEMON[?device=<name>[&property=<name>[&value=<a-value>]]]`
--  Fast asyncronous processing, immediate response.
+-  Fast asynchronous processing, immediate response.
 -  Return JSON: data or status.
--  GET, SCHEMA: solved by global `tuyastaus`, always returns data, so any device accepts GET and SCHEMA requests (*note: these requests are NOT saved in the the log*).
--  SET, MULTIPLE: sent to _tuyaDEAMON CORE_, immediatly  returns 'status:sent' message (*note: these requests CAN be saved to the DB log*).
+-  GET, SCHEMA: solved by global `tuyastaus`, always returns data, so any device accepts GET and SCHEMA requests (*note: these requests are NOT saved in the log*).
+-  SET, MULTIPLE: sended to _tuyaDEAMON CORE_, immediately returns 'status:sent message' (*note: these requests CAN be saved to the DB log*).
 
 _Examples:_
 
@@ -32,7 +32,7 @@ _Examples:_
  - _SET:_ `http://localhost:1984/tuyaDAEMON?device=tuya_bridge&property=switch&value=OFF`
      - answer: `{"device":"tuya_bridge","property":"switch","value":"OFF"}` (i.e. this dp accepts SET )
  - _GET:_ `http://localhost:1984/tuyaDAEMON?device=tuya_bridge&property=switch`
-     - answer:`{"device":"tuya_bridge","property":"switch","value":"OFF"}` (i.e. the dp accepts also GET: 'RW' )
+     - answer:`{"device":"tuya_bridge","property":"switch","value":"OFF"}` (i.e. the dp accepts also GET: it is 'RW' )
  - _SCHEMA:_ `http://localhost:1984/tuyaDAEMON?device=tuya_bridge`
      - answer: `{"status":"request aborted for timeout"}` (i.e. this device does not accept SCHEMA request)
  
