@@ -130,10 +130,11 @@ It offers **_users_** free use of a very efficient cloud, with 5 centers: [China
 
 _Naturally Tuya have created free apps ([Tuya smart](https://play.google.com/store/apps/details?id=com.tuya.smart) and [SmartLife](https://play.google.com/store/apps/details?id=com.tuya.smartlife), the latter preferred by me
 because it is enabled for Google Home) which integrate all Tuya compatible devices into a single control application._ 
-For a complete pdf reference manual [see also here](https://thermosilesia.pl/assets/default/system_object_files/e027d043706e2497a126ca5043a72e25.pdf).
-Other apps are also developed by other companies (e.g. see [Homey](https://homey.app/it-it/app/com.tuya.cloud/Tuya-cloud/)).   
+ - For an official reference [see here](https://developer.tuya.com/en/docs/iot/app-development/tuya-smart-smart-life/user-manual-for-tuya-smart-v3177). 
+ - See also a good pdf [user manual](https://thermosilesia.pl/assets/default/system_object_files/e027d043706e2497a126ca5043a72e25.pdf).
+ - Other apps are also developed by other companies (e.g. see [Homey](https://homey.app/it-it/app/com.tuya.cloud/Tuya-cloud/)).   
 
-A _win-win_ solution, which is deservedly very successful: even established products, such as the simple _Sonoff-basic WiFi switch_, now have Tuya versions: no single manufacturer can compete...
+A _win-win_ solution, which is deservedly very successful: even established products, such as the simple _Sonoff-basic WiFi switch_, now have Tuya versions: no single manufacturer can compete... 
 
 Security in these systems is essential, both for end-users and, above all, for manufacturing companies, which exert their influence in this sector to defend their investments: a good chance for users, who normally have little voice in this sector with big players (see [whitepaper](https://images.tuyacn.com/doc/security/tuyasmart-whitepaper-en.pdf)).
 
