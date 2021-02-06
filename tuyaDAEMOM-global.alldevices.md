@@ -1,6 +1,6 @@
-## 'global.alldevice': a DB implemented as JSON tree object for fast access.
+## 'global.alldevices': a DB implemented as JSON tree object for fast access.
 
-_The goal of `'global.alldevice'` structure is to store in a unique place all information required by tuyaDAEMON to get a full insulation layer from the tuya communication details and to have a safe preventive control on allowed operations._
+_The goal of `'global.alldevices'` structure is to store in a unique place all information required by tuyaDAEMON to get a full insulation layer from the tuya communication details and to have a safe preventive control on allowed operations._
 
 This data structure must be user-maintained, containing info on all connected tuya devices.
 
@@ -15,7 +15,7 @@ _Some tuyaDAEMON definitions:_
 
     -  `'mirror' devices`: are tuya devices existing in _smartlife_, but for some reason not found using the _smart-tuya-device_ node, e.g. a battery-powered WiFi sensor.  _These devices can send/receive status and events to/from _node-red_ using `TRIGGERS`, via automation in _tuya-cloud_. See [**tuyaTRIGGERS**](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER) flow, e.g. WiFi PIR motion sensor, IR TV remotes, etc. To keep the **tuyaDAEMON** light, we will implement this not in an extended manner, but only on real exigences basis._
     
-    -  `'abstract' devices`, handled by  **tuyaDEAMON** extensions. Example: SYSTEM, that reports some parameters abut the tuyaDAEMON run.
+    -  `'abstract' devices`, handled by  **tuyaDEAMON** extensions. Example: `'_system'`, that reports some parameters about the tuyaDAEMON run.
     
     - `'custom' devices`, using any private protocol of communication, with dedicated node-red flows doing the required transformations.
       
@@ -150,9 +150,9 @@ Rich optional structure (for core, system):
     - `'WW`'   == SET is ok, `GET(dp)` is implemented as `SET(dp):null` (this can works when `GET(dp)` gives an error). 
     - `'RW`'   == read write, i.e.  SET and GET are ok.
     - `'TRG`'  == only triggers, i.e. SET and GET are not allowed (e.g. in some `'mirror devices'`).
-    - `'PUSH`' == only push from the device, i.e. SET and GET are not allowed.
+    - `'PUSH`' == only push from the device, i.e. SET and GET is not allowed.
 
-_note:_ This `alldevices` structure is expandible additive: if some custom extension requires info on device/dp basis, that information can be added to `alldevices`, provided that the pre-existing definitions are not changed.
+_note:_ This `alldevices` structure is expandible additive: if some custom extension requires info on a device/dp basis, that information can be added to `alldevices`, provided that the pre-existing definitions are not changed.
 
 [**tuyaDAEMOM toolkit**](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) can help to create some useful artifacts for the device installation process.
 
