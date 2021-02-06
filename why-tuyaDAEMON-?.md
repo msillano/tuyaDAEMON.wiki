@@ -64,13 +64,10 @@ methods that allow, where required, a freer definition of the scenes._
 
 > In some cases, moreover, it may be necessary to use devices not provided for in the chosen home
 automation system: this is another aspect of the extensibility of a home automation system.
-For example, I might want to insert my actual timer to water the terrace in the home automation
-system: so I could condition the watering with weather information, obtaining savings in the use of
-water, while there would remain the possibility of autonomous operation in case of failure in the
-main system.
 
-Further example: I have a small [PM10 meter module](https://www.banggood.com/search/pm2.5-pm10-detector-module-dust-sensor-2.8-inch-lcd.html), useful for assessing air pollution. It is a device with a USB serial output and I would like to insert it into the home automation system, as an
-alarm for the need for more ventilation.
+_For example, I might want to insert my actual timer to water the terrace in the home automation system: so I could condition the watering with weather information, obtaining savings in the use of water, while there would remain the possibility of autonomous operation in case of failure in the main system_.
+
+_Further example: I have a small [PM10 meter module](https://www.banggood.com/search/pm2.5-pm10-detector-module-dust-sensor-2.8-inch-lcd.html), useful for assessing air pollution. It is a device with a USB serial output and I would like to insert it into the home automation system, as an alarm for the need for more ventilation._
 
 Another important aspect of extensibility is the possibility of accessing all the data to have the
 possibility to process or record those of interest automatically and in the preferred format, whether
