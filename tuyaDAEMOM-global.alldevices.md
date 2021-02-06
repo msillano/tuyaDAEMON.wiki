@@ -108,11 +108,11 @@ Rich optional structure (for core, system):
 ````
 **notes**
 
-1) the `deviceId`, as found using `tuya-cli wizard`, mandatory, used as an index by CORE. If code-defined stats with'_'.
+1) the Tuya `deviceId`, as found using `tuya-cli wizard`, mandatory, used as an index by CORE. 
 2) friendly names, user-defined, used by CORE in public `IN commands` and on `tuyastatus`. Optional but strongly recommended. Any language, utf8. If missed, `id` or `dp` are used instead.
-3) real `dp`: you can find it in `messages` from the device (e.g. capturing status change after a command by _smartlife_), string, mandatory, used by CORE. If code-defined starts with '_'. 
+3) real `dp`: you can find it in `messages` from the device (e.g. capturing status change after a command by _smartlife_), string, mandatory, used by CORE. 
 4) `cid` index: only for virtual devices, you can find it in `messages` from the device (e.g. capturing status change after a command by _smartlife_), mandatory, used by CORE.
-5) `gateway` id, only for `virtual devices`, mandatory, used by CORE.
+5) `gateway` id of the associated gateway device, only for `virtual devices`, mandatory, used by CORE.
 6) `free comment`, allowed in any place, for private use. For multiline comments use 'comment01',  'comment02'.., optional.
 7) `device capability`, to filter the user commands. Array [ one or more of (`'SET'`,`'GET'`,`'SCHEMA'`,`'MULTIPLE'`) or `'NONE'` or `'ALL'`], optional (default ['ALL']), used by CORE.
    - `'SET'`  == some dp have the SET capability.
@@ -123,14 +123,17 @@ Rich optional structure (for core, system):
    - `'ALL'`== the device accepts all commands.
    - 'boolean'),('enum'),('int'),('string'),('binary'
 8) the `type` can have a value: `'boolean'` | `'enum'` | `'int'`| `'string'`| `'binary'`, optional. Used by CORE to force the sent `'set'` data type. Default rules are:
-    - null string ("") becomes `'NULL'` (used to replace `GET(x)` with `SET(x):null`, see capability `'WW'`).
+    - the null ("") string and the "NULL" string becomes `NULL` (used to replace `GET(x)` with `SET(x):null`, see capability `'WW'`).
     - numbers (4) and string-numbers ("4") are converted to `'int'`.
-    - strings not string-number ("102") and not null (""): type  is `'string'`.
-    - if there is a  `'typefield'` it is the responsibility of the function to return the required type, so `type` is useless.
+    - strings not string-number ("102") and not null ("","NULL"): type  is `'string'`.
+    - `'binary'` data are usually handled by dedicated `decode()` and `encode()` functions (see `'typefield'`).
+
+      _note: if there is a  `'typefield'` it is the responsibility of the encode() function to return the required type, so `type` is useless._
 9) a `fake device` can use any `id`. Conventions: 
-    - `'abstract' devices`: uses a string starting with an underscore ("_system")  defined in code.
-    - `'mirror' devices`: uses a string starting with an underscore ("_system")  defined in code. 
-   _note: for test purposes, a device can exist as a `'real'` (or `'virtual'`) device (id from tuya) and as a `'mirror'` device (id from code) in production._
+    - `'abstract' devices`: uses a string starting with an underscore ("_system"),  defined in code.
+    - `'mirror' devices`: uses a string starting with an underscore ("_siren"),  defined in code. 
+
+       _note: the same device can exist as a `'real'` (or `'virtual'`) device (id from Tuya) for test purposes,  and as a `'mirror'` device (id from code) in production._
 10) a `fake device` can use any `dp`. Conventions:
     - `'mirror' devices`: equal to TUYATRG number (I chose 1000-1999),  used by **tuyaTRIGGERS** extension, defined in code so cannot be changed. 
     - `'abstract' devices`: uses a string starting with an underscore ("_mode"),  defined in code, the user can't change it.
@@ -139,7 +142,7 @@ Rich optional structure (for core, system):
     - `'AC'`  == AC grid powererd.
     - `'USP'` == Uninterruptible Power Source, e.g.  AC power with buffer battery or power bank.
   
-    If the '`power`' is miss, the device is NOT used in connections statistics done by the `_system` device (see).
+      _note: if the '`power`' is miss, the device is NOT used in connections statistics done by the `_system` device (see)._
 12) identifies the `decode()` and `encode()` functions used to convert data from/to devices. Values are user defined in `'format command'` and `'OUT data process'` nodes (see), optional (default 'no convertion'), used by CORE.
 13) single `dp` capability, to filter the user commands, one of `'RO'|'WO'|'WW'|'RW'|'TRG'|'PUSH'`, optional (default 'RW'), used by _CORE_ and by _tuyaTRIGGERS_ flow
     - `'RO`'   == read-only, i.e. only GET for this dps.
