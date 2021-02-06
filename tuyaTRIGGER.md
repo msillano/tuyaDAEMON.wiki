@@ -1,4 +1,3 @@
-# tuyaTRIGGER 
 
 The TRIGGERs do not connect to individual devices, but create a direct and bidirectional connection with Tuya-cloud events and 'automation', allowing complete control of both the _smartlife logic_ and the devices not _handled by the LOW-LEVEL MQTT_ channel. This technique produces a fast and reliable HI-LEVEL communication channel, stable over time because it is not very affected by the evolution of Tuya ecosystem. 
 
