@@ -1,6 +1,6 @@
 # tuyaTRIGGER 
 
-The triggers do not connect to individual devices, but create a direct and bidirectional connection with Tuya-cloud events and 'automation', allowing complete control of both the smartlife logic and the devices not handled by the LOW-LEVEL MQTT channel. This strategy produces a fast and reliable HI-LEVEL communication channel, stable over time because it is not affected by the evolution of Tuya software. 
+The TRIGGERs do not connect to individual devices, but create a direct and bidirectional connection with Tuya-cloud events and 'automation', allowing complete control of both the _smartlife logic_ and the devices not _handled by the LOW-LEVEL MQTT_ channel. This technique produces a fast and reliable HI-LEVEL communication channel, stable over time because it is not very affected by the evolution of Tuya ecosystem. 
 
 [TuyaSmart App and SmartLife App limits (2021-01-07)](https://support.tuya.com/en/help/_detail/K9q79msw3accz)
 
@@ -42,7 +42,7 @@ An extension of `_system` fake device handles the `_trgPing` property: that is, 
   7) This MQTT message is captured by **tuyaDEAMON** and decoded.
 
 
-On my PC at home, with 50Mbps ADSL Internet connection, and using a switch [MOES QS-WIFI-S03](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smart_switch01/device_Smart_Switch01.pdf), I get the following result (Rome/it, in ms) (see [Tuya access time](https://developer.tuya.com/en/docs/iot/introduction-of-tuya/tuya-smart-cloud-platform-overview?id=K914joiyhhf7r#title-9-Network%20acceleration)):
+On my PC at home, with 50Mbps ADSL Internet connection, and using a switch [MOES QS-WIFI-S03](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smart_switch01/device_Smart_Switch01.pdf), I get the following result (Rome/it, in ms) (see also [Tuya access time](https://developer.tuya.com/en/docs/iot/introduction-of-tuya/tuya-smart-cloud-platform-overview)):
 ````
 _trgPing: object
     count: 5
