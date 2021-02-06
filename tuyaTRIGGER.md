@@ -30,7 +30,7 @@ Number of homes invited          The maximum number of each App account that can
 
 The total number of automations is limited (100 + 100) but this limit is on a "home" basis. If we use the classification "home" as "scope" (such as 'safety', 'irrigation', 'climate' ...) this limit can be easily overcome and the interrelationships between 'homes' can be entrusted by tuyaDAEMON.
 
-###  system:_trgPing
+###  tuyaDAEMON:_system:_trgPing
 An extension of `_system` fake device handles the `_trgPing` property: that is, a measure of the time taken by a complete _TRIGGER round trip_, to verify the real performance of TRIGGER:
   1) A `TRIGGER800` command is executed by **tuyaDEAMON** and an MQTT message is sent to the _device_: _SET `tuya_bridge":countdown to 800`_
   2) The _device_ receives the MQTT message, sets its counter to 800, then broadcasts an MQTT message: _`tuya_bridge:countdown` changed to 800_
@@ -92,7 +92,7 @@ _trgPing: object
    - **EVNTRIGGER00A**: fired if temperature > 20 °C  (from a virtual device)
    - **EVNTRIGGER00B**: fired on PIR alarm (from a mirror device)
 
-###Applications
+### Applications
 
 - See [tuyaTRIGGER for tuyaDAEMON](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER)
 - See [tuyaTRIGGER for node-red users](https://github.com/msillano/tuyaDAEMON/tree/main/extra/tuyaTRIGGER%20for%20node-red%20users#tuyatrigger-for-node-red-app)
