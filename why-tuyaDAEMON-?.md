@@ -8,10 +8,10 @@ while I was 100 km from home, the need to have remote control was also highlight
 
 The second reason was the control of the *room temperature*. I have a centralized system, with
 radiators equipped with heat meters, and we don't like the cold. Therefore, the optimization of the
-management of the heating system aims both to improve comfort, to reduce costs and, more
-generally, to achieve a greener management, without unnecessary waste.
+management of the heating system aims both to improve comfort, to reduce costs, and, more
+generally, to achieve greener management, without unnecessary waste.
 
-Third reason is *security*. I'm not particularly anxious about it, but a little bit of control over fires, gas
+The third reason is *security*. I'm not particularly anxious about it, but a little bit of control over fires, gas
 leaks and intrusions I think is valid insurance.
 
 A point often mentioned but which does not constitute a valid motivation for me (at least now) is
@@ -25,7 +25,7 @@ integrated.
 
 # 2. What is meant by 'integrated'?
 
-For example, when you leave the house you generally set the burglar alarm on: at the same time it
+For example, when you leave the house you generally set the burglar alarm on, at the same time it
 would be useful to lower the temperature of the radiators. The radiators must not be closed
 completely, because when you return they would take too long to restore the optimal temperature,
 but it is useless for them to go to their maximum when there is no one at home.
@@ -51,7 +51,7 @@ The above can be represented with 4 scenes_ :
  A ***home automation system***, therefore, must give the user the ability to define _their own scenes
 according to their specific needs_. This obviously can be done in various ways, and precisely the
 balance between the flexibility offered and the complexity of **_defining the scenes_** is an important
-evaluation factor of a home automation system..
+evaluation factor of a home automation system...
 
 > For example, the definition of the scenes in IFTTT is simpler (and therefore more limited) than that
 offered by Tuya, which in turn has the limit of not allowing numerical calculations.
@@ -69,14 +69,13 @@ system: so I could condition the watering with weather information, obtaining sa
 water, while there would remain the possibility of autonomous operation in case of failure in the
 main system.
 
-Further example: I have a small [PM10 meter module](https://www.banggood.com/search/pm2.5-pm10-detector-module-dust-sensor-2.8-inch-lcd.html), useful for assessing air pollution. It is a
-device with a USB serial output and I would like to insert it in the home automation system, as an
+Further example: I have a small [PM10 meter module](https://www.banggood.com/search/pm2.5-pm10-detector-module-dust-sensor-2.8-inch-lcd.html), useful for assessing air pollution. It is a device with a USB serial output and I would like to insert it into the home automation system, as an
 alarm for the need for more ventilation.
 
 Another important aspect of extensibility is the possibility of accessing all the data to have the
 possibility to process or record those of interest automatically and in the preferred format, whether
 they are ambient temperature and humidity, electricity consumption, etc. This function is generally
-not foreseen in commercial products, but it can be useful in many cases, for example to evaluate
+not foreseen in commercial products, but it can be useful in many cases, for example, to evaluate
 different solutions, for the comparison between successive periods, for the certification of
 maintenance within the limits of a given environment (I am thinking of greenhouses), for cost
 evaluation etc..
@@ -92,9 +91,9 @@ There are an infinite number of systems for domestic homes on the market, they a
 distinction can be made between two large groups:
 
 - With devices connected to a control unit via a cable (‘wired’, with a BUS).
-- With devices connected to the control unit via radio (various protocols: Bluetooth, Zigbee, WiFi etc.).
+- With devices connected to the control unit via radio (various protocols: Bluetooth, Zigbee, WiFi, etc.).
 
-The first group includes generally proprietary solutions that cannot be integrated easily, developed by manufacturers of electrical appliances for domestic use, for example: [BTicino, Gewiss](https://www.ces.tech/About-CES.aspx) etc.
+The first group includes generally proprietary solutions that cannot be integrated easily, developed by manufacturers of electrical appliances for domestic use, for example [BTicino, Gewiss](https://www.ces.tech/About-CES.aspx), etc.
 The advantage is reliable and highly secure communication.
 The disadvantages derive from the need to wire the BUS to all devices and from the fact that not everything can be wired (think of the alarm switches on doors and windows).
 In addition, a limited choice of devices (typically mono-brand) at high costs are available.
@@ -119,7 +118,7 @@ does NOT produce its own devices, but offers 2 services, one dedicated to hardwa
 manufacturers, the other to users._**
 
 Tuya offers **_manufacturers_** ready-made firmware, built using predefined modules (similar to how [ESPHome](https://esphome.io/) does for ESP8266/ESP32 based DIY projects). This solution cuts costs and time for new products. Tuya states that 5000+ devices use their platform (see [https://expo.tuya.com](https://expo.tuya.com)).
-The Tuya firmware offers an infinite number of options: connection using various channels: WiFi, ZigBee and others, OTA (on the air) update, user interface design, integration with Alexa and Google Home, etc... All continuously updated.
+The Tuya firmware offers an infinite number of options: connection using various channels: WiFi, ZigBee, and others, OTA (on the air) update, user interface design, integration with Alexa and Google Home, etc... All continuously updated.
 
 It offers **_users_** free use of a very efficient cloud, with 5 centers: [China, East US, West US, Europe, and India](https://developer.tuya.com/en/docs/iot/introduction-of-tuya/tuya-smart-cloud-platform-overview):
 
@@ -130,17 +129,19 @@ It offers **_users_** free use of a very efficient cloud, with 5 centers: [China
 - Milan (Italy) 10.143 ms.  
 
 _Naturally Tuya have created free apps ([Tuya smart](https://play.google.com/store/apps/details?id=com.tuya.smart) and [SmartLife](https://play.google.com/store/apps/details?id=com.tuya.smartlife), the latter preferred by me
-because it is enabled for Google Home) which integrate all Tuya compatible devices into a single control application._ Other apps are also developed by other companies (e.g. see [Homey](https://homey.app/it-it/app/com.tuya.cloud/Tuya-cloud/)).   
+because it is enabled for Google Home) which integrate all Tuya compatible devices into a single control application._ 
+For a complete pdf reference manual [see also here](https://thermosilesia.pl/assets/default/system_object_files/e027d043706e2497a126ca5043a72e25.pdf).
+Other apps are also developed by other companies (e.g. see [Homey](https://homey.app/it-it/app/com.tuya.cloud/Tuya-cloud/)).   
 
-A _win-win_ solution, which is deservedly very successful: even established products, such as the simple _Sonoff-basic WiFi switch_ , now have Tuya versions: no single manufacturer can compete...
+A _win-win_ solution, which is deservedly very successful: even established products, such as the simple _Sonoff-basic WiFi switch_, now have Tuya versions: no single manufacturer can compete...
 
-Security in these systems is essential, both for end users and, above all, for manufacturing companies, which exert their influence in this sector to defend their investments: a good chance for users, who normally have little voice in this sector with big players (see [whitepaper](https://images.tuyacn.com/doc/security/tuyasmart-whitepaper-en.pdf)).
+Security in these systems is essential, both for end-users and, above all, for manufacturing companies, which exert their influence in this sector to defend their investments: a good chance for users, who normally have little voice in this sector with big players (see [whitepaper](https://images.tuyacn.com/doc/security/tuyasmart-whitepaper-en.pdf)).
 
-Some critical studies on the reliability of the solutions used can be [found online](https://www.researchgate.net/publication/342804736_Shattered_Chain_of_Trust_Understanding_Security_Risks_in_Cross-Cloud_IoT_Access_Delegation), generally referring to obsolete versions of the Tuya protocols, now at version 3.3. In fact, the ability to OTA update the firmware of the devices with more recent versions is a guarantee for both the manufacturer and the end user.
+Some critical studies on the reliability of the solutions used can be [found online](https://www.researchgate.net/publication/342804736_Shattered_Chain_of_Trust_Understanding_Security_Risks_in_Cross-Cloud_IoT_Access_Delegation), generally referring to obsolete versions of the Tuya protocols, now at version 3.3. In fact, the ability to OTA update the firmware of the devices with more recent versions is a guarantee for both the manufacturer and the end-user.
 
 A highly subjective question of principle remains open: my data externally? Do they contribute to BIG DATA? Sold on the dark web? In my opinion, in this specific case, it is a marginal problem: it is neither personal data nor confidential information. Nothing comparable to ‘e-mails’. Usage statistics? Sure. Email address? I
 use one created only for Tuya, and besides, mine is public.
-But above all I trust in the bargaining power of the various producers, Tuya's real customers, who are also in competition with each other.
+But above all, I trust in the bargaining power of the various producers, Tuya's real customers, who are also in competition with each other.
 
 
 # 5. Integrations and customizations
@@ -149,21 +150,21 @@ _All right then with_ **_Tuya_**_? Yes of course, but also no._
 
 _**All good** if our needs are met with the performance that Tuya devices and apps offer._ These are the highest performances currently available on the market, inimitable in terms of performances and ease of installation and use, economic both in terms of cost and activation time, with a very complete range of devices,
 produced by many companies also in competition with each other, all upgradeable: an ecosystem with a long time horizon ahead.
-The individual devices can be easily integrated with each other with the automation tools provided by the apps: *scenes and automations*. It is trivial with Tuya to connect the temperature control with the alarm system and create scenes such as 'leaving home' and 'beginning of vacation'. With the geolocation (available with _smartlife_ ) you can even have a fully automatic operation.
+The individual devices can be easily integrated with each other with the automation tools provided by the apps: *scenes and automation*. It is trivial with Tuya to connect the temperature control with the alarm system and create scenes such as 'leaving home' and 'beginning of vacation'. With the geolocation (available with _smartlife_ ) you can even have a fully automatic operation.
 _Why reinvent hot water_?
 
 However, we may have more advanced but legitimate needs, which require additions to overcome the **limits** of a home automation system built using **_devices + tuya cloud + app_**.
 
 *Some examples based on my personal needs:*
 
-1. I might want to make better use of the available data: for example, in the climate field, _smartLife_ offers daily, monthly and yearly temperature graphs, for each probe or radiator, but not the possibility to export this data for further analysis, even just for calculate an average.
-2. The automation mechanisms, defined as ‘scenes’ (also ‘Tap-to-Run’) or ‘automations’, depending on whether they are activated: by the user or by events from the various devices, are among the most powerful available in home automation applications. However they are simple if... then..., no calculation is possible. I would like to try more sophisticated algorithms, AI etc ..
+1. I might want to make better use of the available data: for example, in the climate field, _smartLife_ offers daily, monthly, and yearly temperature graphs, for each probe or radiator, but not the possibility to export this data for further analysis, even just for calculating an average.
+2. The automation mechanisms, defined as ‘scenes’ (also ‘Tap-to-Run’) or ‘automation’, depending on whether they are activated: by the user or by events from the various devices, are among the most powerful available in home automation applications. However they are simple if... then..., no calculation is possible. I would like to try more sophisticated algorithms, AI, etc...
 3. A burglar alarm made with Tuya ceases to work if connections with the cloud are lost: it seems important to me to be able to increase the reliability of any alarm system so that they work even in the event of isolation.
-4. Tuya cloud only controls Tuya devices, because only for these it receives royalties from manufacturers, but we may be interested in including information provided by other equipment, not (yet) present in the Tuya ecosystem, or already in ours, into our system possession, or simply, use information obtained from the internet (e.g. weather forecast: it can be a waste to water the plants if it rains tomorrow).
+4. Tuya-cloud only controls Tuya devices, because only for these it receives royalties from manufacturers, but we may be interested in including information provided by other equipment, not (yet) present in the Tuya ecosystem, or already in ours, into our system possession, or simply, use information obtained from the internet (e.g. weather forecast: it can be a waste to water the plants if it rains tomorrow).
 5. Other times I design and build new devices myself (DIY) either because they are new and not commercially available, or because I have a better solution in mind than the existing ones. Tuya offers the possibility of prototype development, but it is expensive and requires the use of their modules, at least for the communications part
-6. Tuya apps ( _smartLife and tuyasmart_ ) are nice and easy to use. But what if you wanted a different UI? For example, a graphic map of the environment with information on where the various devices are located? With status information and clickable icons? On smartphone or on PC?
+6. Tuya apps ( _smartLife and tuyasmart_ ) are nice and easy to use. But what if you wanted a different UI? For example, a graphic map of the environment with information on where the various devices are located? With status information and clickable icons? On a smartphone or on a PC?
 7. With the cloud, Tuya devices can be controlled by apps from all over the world. Beautiful! But can I extend this feature to _my non-Tuya_ devices too?
-8. The extension to _Google home_ and therefore having a _voice interface_ is very simple with _smartLife_ , so I can give voice commands to my home automation system. The predefined commands are quite elementary (often only ON/OFF), but all the scenes defined in _smartlife_ can be activated vocally: the commands not present on Google are therefore achievable in this way (example: `"Hi Google, run 'tune tv on Raitre'"`). Even more beautiful! But can I extend this feature to my non-Tuya devices too?
+8. The extension to _Google home_ and therefore having a _voice interface_ is very simple with _smartLife_, so I can give voice commands to my home automation system. The predefined commands are quite elementary (often only ON/OFF), but all the scenes defined in _smartlife_ can be activated vocally: the commands not present on Google are therefore achievable in this way (example: `"Hi Google, run 'tune tv on Raitre'"`). Even more beautiful! But can I extend this feature to my non-Tuya devices too?
 
 These (and others: find yours...) are the reasons that can push a user to look for a methodology of integration between _Tuya_ ecosystem and the _outside world_. It is a problem made not easy to solve precisely because of the protocols with which Tuya protects the security of its devices and its cloud.
 
@@ -172,14 +173,14 @@ These (and others: find yours...) are the reasons that can push a user to look f
 _Integration, okay, but with which outside world?_
 
 For me the answer is really simple: I don't want another cloud (certainly worse than Tuya, eg. IFTTT, not free from 2020/10/08) or another home automation application, even if Open Source, nor do I want to change the firmware of Tuya devices, so as not to use the Tuya-cloud.
-At the dawn of home automation it might have made sense to build your own system from scratch, but now? The Tuya system works really well as it is, while the effort to change the firmware of the devices, for example to use [_Tasmota_](https://tasmota.github.io/docs/) and _MQTT_ , is certainly limited in the simplest cases, for example switches, but let's consider my radiator thermostats with 28 parameters (data points) and with Zigbee communications, or the firmware of a washing machine: the commitment can be truly remarkable. _Is worth_?
+At the dawn of home automation it might have made sense to build your own system from scratch, but now? The Tuya system works really well as it is, while the effort to change the firmware of the devices, for example, to use [_Tasmota_](https://tasmota.github.io/docs/) and _MQTT_, is certainly limited in the simplest cases, like switches, but let's consider my radiator thermostats with 28 parameters (data points) and with Zigbee communications or the firmware of a washing machine: the commitment can be truly remarkable. _Is worth_?
 
 From my point of view, DIY is only worthwhile if it is something that is not achievable with the devices on the market, usually really convenient: my energy and my time have a cost. _Inventing again the well? No thanks!_
 
 > All the problems that the use of Tuya can present can be solved, in my opinion, by
-integrating Tuya ecosystem as is, with an open environment , which simplifies the integration with third-party devices and solves the problems of the various communication protocols, which allows easy access to the information resources on the Internet and which enable the implementation of recovery strategies in the event of malfunction.
+integrating Tuya ecosystem as is, with an open environment, which simplifies the integration with third-party devices and solves the problems of the various communication protocols, which allows easy access to the information resources on the Internet and which enable the implementation of recovery strategies in the event of a malfunction.
 
-Furthermore, this environment must offer a simple use of DB and HTML interfaces (it is the universal solution) and of course it must be programmable, to adapt to any scenario, but with minimal effort: _I have no time to waste_.
+Furthermore, this environment must offer a simple use of DB and HTML interfaces (it is the universal solution), and of course, it must be programmable, to adapt to any scenario, but with minimal effort: _I have no time to waste_.
 
 **_[node-red](https://nodered.org/)_** is the [ideal candidate](https://developer.ibm.com/components/node-red/blogs/top-5-reasons-to-use-node-red-right-now), it offers rapid graphical programming, with an impressive set of ready-made blocks (custom-nodes) but at the same time remains programmable at low level, where necessary, using js. **_Node-red_** is now an Open source project, born in IBM, with a large and lively community, truly perfect for these custom applications, with a low learning time.
 
