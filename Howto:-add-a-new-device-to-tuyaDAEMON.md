@@ -1,6 +1,6 @@
 # Howto: add a new device to tuyaDAEMON
 
-### _ Step-by-step guide._
+### _Step-by-step guide._
 
 1. _Preconditions:_
    - Your new device MUST work in [_smartLife_](https://play.google.com/store/apps/details?id=com.tuya.smartlife) app.
@@ -22,11 +22,12 @@
  
     _note: All the nodes having an asterisk on the name (e.g. *real device selector) CAN/MUST be modified by the user to add devices or for fine-tune **tuyaDEAMON**._
 
-3. _Discovering device capabilitiees_
+3. _Connecting the device_
 
-     - if you are lucky and your device is on the list of known devices, nothing to do goto step 4.
-     - Else you will use tuyaDAEMON and  [_smartLife_](https://play.google.com/store/apps/details?id=com.tuya.smartlife) app to get all useful data point of your new device. 
-         - tuyaDAEMON is running, all '_info_' and '_trace_ debug' nodes are enabled. 
+     - If you are lucky and your device is on the list of [known devices](https://github.com/msillano/tuyaDAEMON/tree/main/devices), nothing to do: goto step 4.
+     - Else you will use the **tuyaDAEMON ** messages, and  [_smartLife_](https://play.google.com/store/apps/details?id=com.tuya.smartlife) app to get all useful data point of your new device. 
+         - **tuyaDAEMON** is running, all '_info_' and '_trace_ debug' nodes are enabled. 
+         - Your new device looks 'connected' on the flow.
          - Clear the debug pad.
          - Using _smartlife_ send a simple command to the new device.
          - In the debug pad you must see:
@@ -34,48 +35,52 @@
     26/12/2020, 20:09:39node: updates global.tuyastatus, formats SQL'`
       function : (warn)`
         "ADD to alldevices the real deviceid: 12345678987654321abc"`
-````
-or: 
-````
+    or: 
         "ADD to alldevices the virtual device cid: 1234567321abc [gateway:12345678987654321abc]  `
 ````
-        - Edit the node _'Config'_ and open `alldevice`.
-             Don't delete the actual data.
-             For real devices add to  `alldevice` some like this, using the rigth values, in the 'real' branch:
+
+4.  _Good, now you must add your device to `global.alldevices` to advance furter:_ 
+
+     - Edit the node _'Config'_ and open `alldevices`.
+         - Don't delete the actual data.
+         - For real devices you must add your device in the 'real' branch.
+         - For virtual devices (i.e. using a gateway: the 'gateway' itself must be present in the real section), you must add them in the 'virtual' branch.
+              -    `'Id'` is the _device id_ you get doing "`tuya-cli wizard`".
+              -    `'name'` is your name to identify the device.                    
+              -    `'cid'` is the _id_ used by the gateway. (only for 'virtual devices) 
+              -    `'gateway'` is the id of the associate _gateway real device_. (only for virtual devics)
+ 
  ````
+Example for 'real' device in the 'real' branch:
     {
         "id": "12345678987654321abc",
         "name": "<new-device-name>"
     },
-````
-             For virtual devices (i.e. using a gateway: the 'gateway' itself must be present in the real section), add in the 'virtual' branch:
-```` 
+
+Example for 'virtual' device in the 'virtual' branch:
     {
-        "id": "12345678987654321abc"
-        "cid": "bcdef9876543"
+        "id": "12345678987654321abc",
+        "name": "<new-device-name>",
+        "cid": "bcdef9876543",
         "gateway": "987654321012346789ab"
-        "name": "<new-device-name>"
     },
 ````
-             Where: 
-              -    `'gateway'` is the id of the associate _gateway real device_. 
-              -    `'cid'` is the _id_ used by the gateway.  
-              -    `'Id'` is the _device id_ you get doing "`tuya-cli wizard`".
+  
  
- 
- - That is minimal, but enough for now.
-   Make attention to commas, use [format ISON] to check your data. 
- - Save. Deploy.
+5. _That is minimal, but enough for now. Writing 'alldevices' you must make attention to commas, use [format ISON] to check your data. Save and Deploy._ 
 
-2.2
-
- - Resend a command using _smartlife_, in the debug pad you will see:
- ````
+     - Resend a command using _smartlife_, in the debug pad you will see:
+````
  "In alldevices missed the '<new-device-name>':dps[<dp-x>] definition."`
 ```` 
-  - Now you know a  `dps` (<dp-x> = 1, or 2, or 101... ), associated to the command sended via _smartlife_.
-  -  You must edit again the node 'Config' and open `alldevice`: edit the list, you must add some like this:
+
+6.  _Now you know a  `dps` (<dp-x> = 1, or 2, or 101... ), associated to the command sended via _smartlife_.
+     - You must edit again the node 'Config' and open `alldevicec`: edit the list, you must add the new 'dp-x' data point (`dp`).
+     - For 'new-x-value-name' it is better to use same name used in _smartlife_, if it exist. Use `'unknow'` for data point on study phase. 
+     - Save, deploy.
+ 
   ````
+Example for 'real' device with two data points:
     { 
         "id": "12345678987654321abc",
         "name": "<new-device-name>"
@@ -91,25 +96,55 @@ or:
         ]
     },
   ````
- - For 'new-x-value-name' it is better to use same name used in _smartlife_, if it exist. Use `'unknow'` for data point on study phase. 
- - Save, deploy.
- - Resend same command using _smartlife_, in the debug pad you will see some like:
+7. Resend same command using _smartlife_, in the debug pad you will see the is the standard info from **tuyaDAEMON**:
+
  ````  
     27/12/2020, 13:02:09node: updates global.tuyastatus, formats SQL
        function : (warn)
         "STATUS: '<new-device-name>'/'<new-value-name>' = 7"
  ````
-This is the standard info from **tuyaDAEMON**. Done.
 
-2.3
-- You can explore further, doing the same with all _smartlife_ commands for your device.
-   You must keep calm: I found some _thermostatic radiator valves_ with 28 data points... Keep running **tuyaDAEMON** 24h then collect all the records with 'undefined' or 'unknow' from DB: you can find new hidden data points.
+8. First data point is found. Well: now you must repeat steps 5, 6, 7 for all commands and config options you fund in _smartlife_.
+     - You must keep calm: I found a _TRV_Thermostatic_radiator_valve_ with 28 data points... 
+     - You can also keep running **tuyaDAEMON** 24h, then you can expore the DB for all the records with 'undefined' or 'unknow' 'dp': you can find new push only data point.
+     - The value you get can be more complicated than '7' or 'colour': maybe it is _coded_. Don't care it for now.
+-----------------------------
+9. Now you have a collection of 'dp' and 'dp_nomes' for your device. Time to go further on exploration, with some helps to better profle data points capabilities.
+     - You can do thats by hand, but I make [tuyaDAEMON toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) as helper for this phase. You must use it.
+     - Do STEP 1 and STEP 2 using all data on device and data points collected joust now.
+     - Explore data point capabilities with STEP 3.
 
- - The value you get can be more complicated than '7' or 'colour': maybe it is _coded_.
-    - Some decode functions are in "_updates global.tuyastatus, formats SQL_" node.
-    - Or you can write your `decode()` and `encode()` functions for a new `typefield`, and place it on top of "_updates global.tuyastatus, formats SQL_" and "_format command_" function nodes.
+     - [test SET] ansver: no code
+         - simplest case: a number '7' or a string 'colour'. ok.
+     - [test SET] ansver:  code64
+         - A string like 'BAAAAKABpADIA94A0gTsAKU=' maybe is coded. Some tests are required to re-engeenering the codification used.
+         - Copy the string and use the small flow flow 'TEST UNKNOW RESPONSES' in `'TEST DEVICE'`: you can test if data are binary and coded using _'code64'_. 
+         - Every coding type is defined by a 'typefield' and by two functions: encode() and decode().
+         - The decode() functions are in the  "OUT data process" node and dual encode() functions are in 'format command' node.
+         - You can write your own `decode()` and `encode()` functions for a new `typefield`, and place it on the function nodes.
+         - Add the new `typefield` also in the DB 'lookupdecode' table.
+
+```` 
+Example of binary data coded 'code64': the 'temperature day planning' (typefield: 'STRUCTARGETTEMP' ) from 'TRV_Thermostatic_radiator_valve':
+
+    data: BAAAAKABpADIA94A0gTsAKU=   [base64(Uint8Array[17])]
+    
+    decoded, JSON: 
+            {
+               "count":4,
+               "changes":[
+                    {"time":"00:00","temp":16},
+                    {"time":"07:00","temp":20},
+                    {"time":"16:30","temp":21},
+                    {"time":"21:00","temp":16.5}
+                ]
+            }
+````
+
+ 
+
     -  Share your new functions... :)
-    - Some tests are required to re-engeenering the codification used: useful is the little flow 'TEST UNKNOW RESPONSES' in `'TEST DEVICE'`: you can test if data are binary and coded using _'code64'_.
+    - Some tests are required to re-engeenering the codification used: useful is the little 
     - Example of binary data coded _'code64'_, the _temperature day planning_ (typefield: `STRUCTARGETTEMP` )
 ```` 
     data: BAAAAKABpADIA94A0gTsAKU=   [base64(Uint8Array[17])]
