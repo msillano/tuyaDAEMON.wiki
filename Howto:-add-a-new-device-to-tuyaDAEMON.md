@@ -18,13 +18,13 @@
     - Select and duplicate the couple of nodes: `'spy status'` and `'connect'` (`connect` is a subflow, you can also find it in _palette:subflows_):
        - Config the `'spy status'` property:: _'Report status from'_ choosing on the list only the new `tuya-smart-device` node.
        - Config the `'connect'` property: _'deviceId'_ using the new device `'id'`.
-       - Connect the output of the `'connect'` node with the input of _'filter and upadate'_ function node.
+       - Connect the output of the `'connect'` node with the input of _'filter and update'_ function node.
  
     _note: All the nodes having an asterisk on the name (e.g. *real device selector) CAN/MUST be modified by the user to add devices or for fine-tune **tuyaDEAMON**._
 
 3. _Connecting the device_
 
-     - If you are lucky and your device is on the list of [known devices](https://github.com/msillano/tuyaDAEMON/tree/main/devices), nothing to do: goto step 4.
+     - If you are lucky and your device is on the list of [known devices](https://github.com/msillano/tuyaDAEMON/tree/main/devices), nothing to do: goto step 17.
      - Else you will use the **tuyaDAEMON ** messages, and  [_smartLife_](https://play.google.com/store/apps/details?id=com.tuya.smartlife) app to get all useful data point of your new device. 
          - **tuyaDAEMON** is running, all '_info_' and '_trace_ debug' nodes are enabled. 
          - Your new device looks 'connected' on the flow.
@@ -39,16 +39,16 @@
         "ADD to alldevices the virtual device cid: 1234567321abc [gateway:12345678987654321abc]  `
 ````
 
-4.  _Good, now you must add your device to `global.alldevices` to advance furter:_ 
+4.  _Good, now you must add your device to `global.alldevices` to advance further:_ 
 
      - Edit the node _'Config'_ and open `alldevices`.
          - Don't delete the actual data.
-         - For real devices you must add your device in the 'real' branch.
+         - For real devices, you must add your device in the 'real' branch.
          - For virtual devices (i.e. using a gateway: the 'gateway' itself must be present in the real section), you must add them in the 'virtual' branch.
               -    `'Id'` is the _device id_ you get doing "`tuya-cli wizard`".
               -    `'name'` is your name to identify the device.                    
               -    `'cid'` is the _id_ used by the gateway. (only for 'virtual devices) 
-              -    `'gateway'` is the id of the associate _gateway real device_. (only for virtual devics)
+              -    `'gateway'` is the id of the associate _gateway real device_. (only for virtual devices)
  
  ````
 Example for 'real' device in the 'real' branch:
@@ -76,7 +76,7 @@ Example for 'virtual' device in the 'virtual' branch:
 
 6.  _Now you know a  `dps` (<dp-x> = 1, or 2, or 101... ), associated to the command sended via _smartlife_.
      - You must edit again the node 'Config' and open `alldevicec`: edit the list, you must add the new 'dp-x' data point (`dp`).
-     - For 'new-x-value-name' it is better to use same name used in _smartlife_, if it exist. Use `'unknow'` for data point on study phase. 
+     - For 'new-x-value-name' it is better to use the same name used in _smartlife_, if it exists. Use `'unknow'` for data point on study phase. 
      - Save, deploy.
  
   ````
@@ -96,7 +96,7 @@ Example for 'real' device with two data points:
         ]
     },
   ````
-7. Resend same command using _smartlife_, in the debug pad you will see the is the standard info from **tuyaDAEMON**:
+7. Resend same command using _smartlife_, in the debug pad you will see the standard info from **tuyaDAEMON**:
 
  ````  
     27/12/2020, 13:02:09node: updates global.tuyastatus, formats SQL
@@ -106,18 +106,19 @@ Example for 'real' device with two data points:
 
 8. First data point is found. Well: now you must repeat steps 5, 6, 7 for all commands and config options you fund in _smartlife_.
      - You must keep calm: I found a _TRV_Thermostatic_radiator_valve_ with 28 data points... 
-     - You can also keep running **tuyaDAEMON** 24h, then you can expore the DB for all the records with 'undefined' or 'unknow' 'dp': you can find new push only data point.
-     - The value you get can be more complicated than '7' or 'colour': maybe it is _coded_. Don't care it for now.
+     - You can also keep running **tuyaDAEMON** 24h, then you can explore the DB for all the records with 'undefined' or 'unknown' 'dp': you can find the new push only data points.
+     - The value you get can be more complicated than '7' or 'colour': maybe it is _coded_. Don't care about it for now.
+
 -----------------------------
-9. Now you have a collection of 'dp' and 'dp_nomes' for your device. Time to go further on exploration, with some helps to better profle data points capabilities.
-     - You can do thats by hand, but I make [tuyaDAEMON toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) as helper for this phase. You must use it.
+9. Now you have a collection of 'dp' and 'dp_nomes' for your device. Time to go further on exploration, with some helps to better profile data points capabilities.
+     - You can do this by hand, but I make [tuyaDAEMON toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) as a helper for this phase. You must use it.
      - Do STEP 1 and STEP 2 using all data on device and data points collected joust now.
      - Explore data point capabilities with STEP 3.
 
      - [test SET] ansver: no code
          - simplest case: a number '7' or a string 'colour'. ok.
      - [test SET] ansver:  code64
-         - A string like 'BAAAAKABpADIA94A0gTsAKU=' maybe is coded. Some tests are required to re-engeenering the codification used.
+         - A string like 'BAAAAKABpADIA94A0gTsAKU=' maybe is coded. Some tests are required to re-engineering the codification used.
          - Copy the string and use the small flow flow 'TEST UNKNOW RESPONSES' in `'TEST DEVICE'`: you can test if data are binary and coded using _'code64'_. 
          - Every coding type is defined by a 'typefield' and by two functions: encode() and decode().
          - The decode() functions are in the  "OUT data process" node and dual encode() functions are in 'format command' node.
@@ -125,7 +126,8 @@ Example for 'real' device with two data points:
          - Add the new `typefield` also in the DB 'lookupdecode' table.
 
 ```` 
-Example of binary data coded 'code64': the 'temperature day planning' (typefield: 'STRUCTARGETTEMP' ) from 'TRV_Thermostatic_radiator_valve':
+Example of binary data coded 'code64': (typefield: 'STRUCTARGETTEMP') 
+from 'temperature day planning' of 'TRV_Thermostatic_radiator_valve':
 
     data: BAAAAKABpADIA94A0gTsAKU=   [base64(Uint8Array[17])]
     
@@ -141,74 +143,57 @@ Example of binary data coded 'code64': the 'temperature day planning' (typefield
             }
 ````
 
+10. Bad responses 1: 'data hex' 
+     - That minds an internal problem: _tuyapi_ library as failed the data decoding to a JSON standard structure. 
+       You can not Read or Write on this device. Signal the problem in github [_'tuyapi'_](https://github.com/codetheweb/tuyapi), and wait for a new release.
+     - you can anyway use this device with tuyaDEAMON, using TRIGGERs and a 'mirror' device: see siren study case.
  
-
-    -  Share your new functions... :)
-    - Some tests are required to re-engeenering the codification used: useful is the little 
-    - Example of binary data coded _'code64'_, the _temperature day planning_ (typefield: `STRUCTARGETTEMP` )
 ```` 
-    data: BAAAAKABpADIA94A0gTsAKU=   [base64(Uint8Array[17])]
-    
-    decoded, JSON: 
-            {
-               "count":4,
-               "changes":[
-                    {"time":"00:00","temp":16},
-                    {"time":"07:00","temp":20},
-                    {"time":"16:30","temp":21},
-                    {"time":"21:00","temp":16.5}
-                ]
-            }
-````
-
- - Found the correct decode function, you can update 'alldevice' like so:
-````    
-        {
-            "dp": 103,
-            "name": "target Temperature",
-            "typefield": BYTESMALLFLOAT"  
-        }
-````
-   `BYTESMALLFLOAT` transforms a byte like `8FH = 143` to a _decimal temperature_ value: `"14.3"`  
-
-
-- Else, if you unlucky, you can get some like this:
-````  
+Example from 'Alarm_siren' device:
+ 
     function : (warn)`
-        "ERROR from <new device name>: data hex:332e330019001efbfb  (3.3��)"
+        "ERROR from <new device name>: data hex:332e330019001efbfb...  (3.3��...)"
 ````      
- That minds an internal problem: _tuyapi_ library as failed the data decoding to a JSON standard structure. 
- You can not Read or Write this device. Signal the problem in github [_'tuyapi'_](https://github.com/codetheweb/tuyapi), and wait for a new release.
-      
-_Conclusions:_
+11. Bad responses 2:  'json obj data unvalid'...
+     - You must eval it as 'command not implemented' by the device.     
+     - usually is about 'GET' and 'SCHEMA' commands, and a **tuyaDEAMON** user doesn't need really it: the `global.tuyastatus` structure stores all last information from devices.
+     - If it is caused by a 'GET', try a 'SET' with 'NULL' data. Sometimes it works. (if it is ok, use 'WW' as the capability of the dp)
 
- Testing the device commands with _smartlife_ you can get:
+12. Bad responses 3: Null response, or error timeout from the device or the gateway.
+      - same as _11. Bad responses 2_.
 
- * a) a 'standard' JSON structure: unique problem can be the _data decoding_.
+----------------------------------
  
- * b) an ERROR: "`.. not JSON data but 'json obj data unvalid'...`": rare using _smartlife_, but common testing with _node-red_. It minds "operation not allowed" on dps basis.
- 
- * c) an ERROR "`...not JSON data but HEX:...`" on device basis.
- 
-_Strategies:_
-   - The case (b) usually is about 'GET' and 'SCHEMA' commands, and a **tuyaDEAMON** user don't need really it: the `global.tuyastatus` structure stores all last infomations from devices.
-   - Case (c) you can't use (at the moment) the _smart_tuya_device_ with tis device. But you can use **any device in tuyaDAEMON**, getting/setting all relevant events using the **tuyaTRIGGER** mirrowing (see **tuyaTIGGER** flow). 
-      
-2.4 more **capabilities**
- 
-- On a **device**, to filter only the allowed requests, can be added the _"capability"_ value: Array [ one or more of `('SET','GET','SCHEMA'.'MULTIPLE')|'NONE'|'ALL'`] (default `ALL`)
-- You can classify **real devices** using the type of power supply, values `'BAT'` | `'AC'` | `'UPS'`.
-    That is optional (default 'BAT') and used by `system` device.
-- On single **dps**, you can also add a _"capability"_: String, one of: `'RO' |'WO' |'RW' |'PUSH'|'TRG'` (default `RW`)
-     (`PUSH:` the value is send autonomously by the device. `TRG:` the value is read/write only using TRIGGERS, not directly.
+13. _Notes on other fields for devices (see also [global.alldevices info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices):_
+      - On a **device**, to filter only the allowed requests, can be added the _"capabilities"_ value:
+           - Array [ one or more of `('SET','GET','SCHEMA'.'MULTIPLE')|'NONE'|'ALL'`] (default `ALL`)
+      - You can classify **real devices** using the type of power supply:
+           - values: `'AC'|'BAT'|'USB'|'USB+BAT'|'AC+BAT'|'UPS'` (default 'BAT').
+           - note: if missed 'power' the device is skipped from '_system' test.
+      - URLs will be encoded: in case of multiple URL use as separator only ',' and no spaces.
+    
+14. _Notes on other fields for data points (see also [global.alldevices info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices):_
+      - On the single **dp**, you define a _"capability"_ that filters the user access:
+            - values: `'RO' |'WO' |'RW' |'WW' |'PUSH'|'TRG'` (default `RW`)
+            - note `WW`: any 'GET' is replaced by 'SET:null'.
+            - note `PUSH`: the value is sent autonomously by the device, the user cant do 'GET'/'SET'
+            - note `TRG:` the value is reserved to TRIGGERS, user cant do 'GET'/'SET'
 
-2.5 notes
- - We can also add to `alldevice` some `commentxx` values, to remember important things about a device or single dps: limits, meanning etc... For private use.
+---------------------
+15. You finish when all 'dp' are tested and doing a [auto ALL TESTS] you get all green buttons.
+            - Maybe you like to set some field to 'production' value (e.g. 'WW' in place of 'RW').
+            - Create your final 'global.alldevices'  json fragment (STEP 3) and copy-paste it to do the final update of **tuyaDAEMON**.
+            - Do 'SAVE' in **tuyaDAEMON** to get a backup copy of your compèlete 'global,alldevices' structure.
 
-- Usually, when a value is changed by _smartlife_ or _node-red_, the new status is send back by the device. Becose the global structure `tuyastatus` keeps trace of all last values, we don't need really the GET operation.
-
-  
- - The `SAVE` input node triggers the creation of the file `'alldevices.json'` in the working directory of the Node-RED process.
- You can use it as beckup. You can edit it using _Notepad++_ and the _'JSON Viewer'_ plugin.
+16 share your results:
+            - Do STEP 4, then load the xxxx.odt file in OpenOffice4, and export it as xxxx.pdf file.
+            - Do STEP 5, then send to me the zipped file. I will add it asap.
+            - Enjoy your device in **tuyaDAEMON**.
+ 
+----------------------   
+ 17 You are lucky, your device is known, all you must do is very simple:
+            - Download the <your-device>.zip file
+            - Unzip it and use the ready <your-device>.json file you update your 'global.alldevices' in **tuyaDAEMON**.
+            - If you like, use the <your-device>.sql file to update the dB and to use [tuyaDAEMON toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) on your new device.
  
  
