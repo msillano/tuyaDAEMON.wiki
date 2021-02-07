@@ -86,11 +86,11 @@ Example for 'real' device with two data points:
         "name": "<new-device-name>"
         "dps": [
             {`
-                "dp": <dp-x>,
+                "do": "<dp-x>",
                 "name": "<new-x-value-name>"
             },
             {`
-                "dp": <dp-y>,
+                "do": "<dp-y>",
                 "name": "<new-y-value-name>"
             }
         ]
