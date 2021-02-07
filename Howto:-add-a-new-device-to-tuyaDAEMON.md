@@ -19,6 +19,7 @@
        - Config the `'spy status'` property:: _'Report status from'_ choosing on the list only the new `tuya-smart-device` node.
        - Config the `'connect'` property: _'deviceId'_ using the new device `'id'`.
        - Connect the output of the `'connect'` node with the input of _'filter and update'_ function node.
+    - Add the new `tuya-smart-device` node from the list in 'catch device and LAN errors', so all useless and not caught messages from devices  (see [tuyaDAEMON CORE](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#implementation)) will not go to debug pad.
  
     _note: All the nodes having an asterisk on the name (e.g. *real device selector) CAN/MUST be modified by the user to add devices or for fine-tune **tuyaDEAMON**._
 
