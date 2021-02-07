@@ -110,14 +110,14 @@ Example for 'real' device with two data points:
      - The value you get can be more complicated than '7' or 'colour': maybe it is _coded_. Don't care about it for now.
 
 -----------------------------
-9. Now you have a collection of 'dp' and 'dp_nomes' for your device. Time to go further on exploration, with some helps to better profile data points capabilities.
-     - You can do this by hand, but I make [tuyaDAEMON toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) as a helper for this phase. You must use it.
-     - Do STEP 1 and STEP 2 using all data on device and data points collected joust now.
-     - Explore data point capabilities with STEP 3.
+9. Now you have a collection of 'dp' and 'dp_nomes' for your device. Time to go further on exploration, with some helps to better profile data points capabilities. Any Tuya device is different, they are built by different constructors, so you must expect any strange behavior. The unique way is the test and reverse-engineering:
+     - You can do this by hand, but I make [**tuyaDAEMON toolkit**](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) as a helper for this phase. You must use it.
+     - Using the **toolkit**, do STEP 1 and STEP 2 using all info the new device and data points collected joust now.
+     - Explore the data point capabilities with STEP 3. You can get many different answers:
 
-     - [test SET] ansver: no code
+     - [test GET/SET] good answer: plain number or string
          - simplest case: a number '7' or a string 'colour'. ok.
-     - [test SET] ansver:  code64
+     - [test GET/SET] good ansver:  code64 (this is the more common, but you can found also different codes)
          - A string like 'BAAAAKABpADIA94A0gTsAKU=' maybe is coded. Some tests are required to re-engineering the codification used.
          - Copy the string and use the small flow flow 'TEST UNKNOW RESPONSES' in `'TEST DEVICE'`: you can test if data are binary and coded using _'code64'_. 
          - Every coding type is defined by a 'typefield' and by two functions: encode() and decode().
@@ -143,7 +143,7 @@ from 'temperature day planning' of 'TRV_Thermostatic_radiator_valve':
             }
 ````
 
-10. Bad responses 1: 'data hex' 
+10. [test GET/SET] Bad response 1: 'data hex' 
      - That minds an internal problem: _tuyapi_ library as failed the data decoding to a JSON standard structure. 
        You can not Read or Write on this device. Signal the problem in github [_'tuyapi'_](https://github.com/codetheweb/tuyapi), and wait for a new release.
      - you can anyway use this device with tuyaDEAMON, using TRIGGERs and a 'mirror' device: see siren study case.
@@ -154,17 +154,17 @@ Example from 'Alarm_siren' device:
     function : (warn)`
         "ERROR from <new device name>: data hex:332e330019001efbfb...  (3.3��...)"
 ````      
-11. Bad responses 2:  'json obj data unvalid'...
+11. [test GET/SET] Bad response 2:  'json obj data unvalid'...
      - You must eval it as 'command not implemented' by the device.     
-     - usually is about 'GET' and 'SCHEMA' commands, and a **tuyaDEAMON** user doesn't need really it: the `global.tuyastatus` structure stores all last information from devices.
-     - If it is caused by a 'GET', try a 'SET' with 'NULL' data. Sometimes it works. (if it is ok, use 'WW' as the capability of the dp)
+     - usually is about 'GET' and 'SCHEMA' commands, and a **tuyaDEAMON** user doesn't need really them: the `global.tuyastatus` structure stores all last information from devices.
+     - If this response is caused by a 'GET', try a 'SET' with 'NULL' data. Sometimes it works. If it is ok, you can use 'WW' as the capability for this 'dp': _tuyaDEAMOM_ will replace all 'GET' with 'SET:null').
 
-12. Bad responses 3: Null response, or error timeout from the device or the gateway.
+12. [test GET/SET] Bad response 3: Null response, or error timeout from the device or the gateway.
       - same as _11. Bad responses 2_.
 
 ----------------------------------
  
-13. _Notes on other fields for devices (see also [global.alldevices info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices):_
+13. _Notes on other fields for devices (see also [global.alldevices info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)):_
       - On a **device**, to filter only the allowed requests, can be added the _"capabilities"_ value:
            - Array [ one or more of `('SET','GET','SCHEMA'.'MULTIPLE')|'NONE'|'ALL'`] (default `ALL`)
       - You can classify **real devices** using the type of power supply:
@@ -172,26 +172,26 @@ Example from 'Alarm_siren' device:
            - note: if missed 'power' the device is skipped from '_system' test.
       - URLs will be encoded: in case of multiple URL use as separator only ',' and no spaces.
     
-14. _Notes on other fields for data points (see also [global.alldevices info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices):_
+14. _Notes on other fields for data points (see also [global.alldevices info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)):_
       - On the single **dp**, you define a _"capability"_ that filters the user access:
-            - values: `'RO' |'WO' |'RW' |'WW' |'PUSH'|'TRG'` (default `RW`)
-            - note `WW`: any 'GET' is replaced by 'SET:null'.
-            - note `PUSH`: the value is sent autonomously by the device, the user cant do 'GET'/'SET'
-            - note `TRG:` the value is reserved to TRIGGERS, user cant do 'GET'/'SET'
+           - values: `'RO' |'WO' |'RW' |'WW' |'PUSH'|'TRG'` (default `RW`)
+           - note `WW`: any 'GET' is replaced by 'SET:null'.
+           - note `PUSH`: the value is sent autonomously by the device, the user cant do 'GET'/'SET'
+           - note `TRG:` the value is reserved to TRIGGERS, user cant do 'GET'/'SET'
 
 ---------------------
 15. You finish when all 'dp' are tested and doing a [auto ALL TESTS] you get all green buttons.
-            - Maybe you like to set some field to 'production' value (e.g. 'WW' in place of 'RW').
-            - Create your final 'global.alldevices'  json fragment (STEP 3) and copy-paste it to do the final update of **tuyaDAEMON**.
-            - Do 'SAVE' in **tuyaDAEMON** to get a backup copy of your compèlete 'global,alldevices' structure.
+     - Maybe you like to set some field to 'production' value (e.g. 'WW' in place of 'RW').
+     - Create your final 'global.alldevices'  json fragment (STEP 3) and copy-paste it to do the final update of **tuyaDAEMON**.
+     - Do 'SAVE' in **tuyaDAEMON** to get a backup copy of your compèlete 'global,alldevices' structure.
 
-16 share your results:
+16. Share your results:
             - Do STEP 4, then load the xxxx.odt file in OpenOffice4, and export it as xxxx.pdf file.
             - Do STEP 5, then send to me the zipped file. I will add it asap.
             - Enjoy your device in **tuyaDAEMON**.
  
 ----------------------   
- 17 You are lucky, your device is known, all you must do is very simple:
+ 17. You are lucky, your device is known, all you must do is very simple:
             - Download the <your-device>.zip file
             - Unzip it and use the ready <your-device>.json file you update your 'global.alldevices' in **tuyaDAEMON**.
             - If you like, use the <your-device>.sql file to update the dB and to use [tuyaDAEMON toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) on your new device.
