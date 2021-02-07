@@ -140,7 +140,7 @@ Rich optional structure (for core, system):
 11) classifies `real devices` using the type of power supply, values `'BAT'` | `'AC'` | `'UPS'`, optional (default 'BAT'), used by SYSTEM.
     - `'BAT'` == Battery powered.
     - `'AC'`  == AC grid powererd.
-    - `'USP'` == Uninterruptible Power Source, e.g.  AC power with buffer battery or power bank.
+    - `'UPS'` == Uninterruptible Power Source, e.g.  AC power with buffer battery or power bank.
   
       _note: if the '`power`' is miss, the device is NOT used in connections statistics done by the `_system` device (see)._
 12) identifies the `decode()` and `encode()` functions used to convert data from/to devices. Values are user defined in `'format command'` and `'OUT data process'` nodes (see), optional (default 'no convertion'), used by CORE.
