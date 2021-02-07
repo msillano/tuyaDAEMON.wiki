@@ -19,7 +19,7 @@
        - Config the `'spy status'` property:: _'Report status from'_ choosing on the list only the new `tuya-smart-device` node.
        - Config the `'connect'` property: _'deviceId'_ using the new device `'id'`.
        - Connect the output of the `'connect'` node with the input of _'filter and update'_ function node.
-    - Add the new `tuya-smart-device` node from the list in 'catch device and LAN errors', so all useless and not caught messages from devices  (see [tuyaDAEMON CORE](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#implementation)) will not go to debug pad.
+    - Add the new `tuya-smart-device` node from the list in 'catch device and LAN errors' node, so all useless and not caught messages from devices  (see [tuyaDAEMON CORE](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#implementation)) will not go to debug pad.
  
     _note: All the nodes having an asterisk on the name (e.g. *real device selector) CAN/MUST be modified by the user to add devices or for fine-tune **tuyaDEAMON**._
 
@@ -76,7 +76,7 @@ Example for 'virtual' device in the 'virtual' branch:
 ```` 
 
 6.  _Now you know a  `dps` (<dp-x> = 1, or 2, or 101... ), associated to the command sended via _smartlife_.
-     - You must edit again the node 'Config' and open `alldevicec`: edit the list, you must add the new 'dp-x' data point (`dp`).
+     - You must edit again the node 'Config' and open `alldevices`: edit the list, you must add the new 'dp-x' data point (`dp`).
      - For 'new-x-value-name' it is better to use the same name used in _smartlife_, if it exists. Use `'unknow'` for data point on study phase. 
      - Save, deploy.
  
@@ -97,7 +97,7 @@ Example for 'real' device with two data points:
         ]
     },
   ````
-7. Resend same command using _smartlife_, in the debug pad you will see the standard info from **tuyaDAEMON**:
+7. Resend same command using _smartlife_, in the debug pad you can see the standard info from **tuyaDAEMON**:
 
  ````  
     27/12/2020, 13:02:09node: updates global.tuyastatus, formats SQL
@@ -105,16 +105,21 @@ Example for 'real' device with two data points:
         "STATUS: '<new-device-name>'/'<new-value-name>' = 7"
  ````
 
-8. First data point is found. Well: now you must repeat steps 5, 6, 7 for all commands and config options you fund in _smartlife_.
-     - You must keep calm: I found a _TRV_Thermostatic_radiator_valve_ with 28 data points... 
+8. _First data point is found and added_. 
+     - Well: now you must repeat steps 5, 6, 7 for all commands and config options you fund in _smartlife_.
+     - Because the device works, it is not necessary to update any time `alldevices`, you can only write them with the dp_nomes on a piece of paper (see next step 9). 
+     - You must keep calm: I found a _TRV_Thermostatic_radiator_valve_ with 28 data points!
      - You can also keep running **tuyaDAEMON** 24h, then you can explore the DB for all the records with 'undefined' or 'unknown' 'dp': you can find the new push only data points.
      - The value you get can be more complicated than '7' or 'colour': maybe it is _coded_. Don't care about it for now.
 
 -----------------------------
 9. Now you have a collection of 'dp' and 'dp_nomes' for your device. Time to go further on exploration, with some helps to better profile data points capabilities. Any Tuya device is different, they are built by different constructors, so you must expect any strange behavior. The unique way is the test and reverse-engineering:
-     - You can do this by hand, but I make [**tuyaDAEMON toolkit**](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) as a helper for this phase. You must use it.
-     - Using the **toolkit**, do STEP 1 and STEP 2 using all info the new device and data points collected joust now.
-     - Explore the data point capabilities with STEP 3. You can get many different answers:
+
+   You can do this by hand, but I make [**tuyaDAEMON toolkit**](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) as a helper for this phase. You can use it.
+     - Using the **toolkit**, do STEP 1 and create the records for the new device and all found `dp`, using all info collected just now. 
+     - Create your first 'alldevices' json fragment for your device (STEP 3): it must be minimal, with all 'dp' but with any 'capability' to default ('ALL' for device and 'RW' for all 'dp').
+     - Use this json fragment to update your 'alldevices' on tuyaDAEMON: so you can test the device without warning messages.
+     - Explore the data point capabilities with STEP 2. Looking also to tuyaDEAMON debug pad. You can get many different answers:
 
      - [test GET/SET] good answer: plain number or string
          - simplest case: a number '7' or a string 'colour'. ok.
