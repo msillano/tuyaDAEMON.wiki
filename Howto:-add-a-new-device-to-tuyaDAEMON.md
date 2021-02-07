@@ -127,7 +127,7 @@ Example for 'real' device with two data points:
          - A string like 'BAAAAKABpADIA94A0gTsAKU=' maybe is coded. Some tests are required to re-engineering the codification used.
          - Copy the string and use the small flow flow 'TEST UNKNOW RESPONSES' in `'TEST DEVICE'`: you can test if data are binary and coded using _'code64'_. 
          - Every coding type is defined by a 'typefield' and by two functions: encode() and decode().
-         - The decode() functions are in the  "OUT data process" node and dual encode() functions are in 'format command' node.
+         - The decode() function is in the  "OUT data process" node and dual encode() function is in 'format command' node.
          - You can write your own `decode()` and `encode()` functions for a new `typefield`, and place it on the function nodes.
          - Add the new `typefield` also in the DB 'lookupdecode' table.
 
@@ -161,9 +161,9 @@ Example from 'Alarm_siren' device:
         "ERROR from <new device name>: data hex:332e330019001efbfb...  (3.3��...)"
 ````      
 11. [test GET/SET] Bad response 2:  'json obj data unvalid'...
-     - You must eval it as 'command not implemented' by the device.     
-     - usually is about 'GET' and 'SCHEMA' commands, and a **tuyaDEAMON** user doesn't need really them: the `global.tuyastatus` structure stores all last information from devices.
-     - If this response is caused by a 'GET', try a 'SET' with 'NULL' data. Sometimes it works. If it is ok, you can use 'WW' as the capability for this 'dp': _tuyaDEAMOM_ will replace all 'GET' with 'SET:null').
+     - You must eval the message as 'command not implemented' by the device.     
+     - Usually, it is about 'GET' and 'SCHEMA' commands, and a **tuyaDEAMON** user doesn't need really them: the `global.tuyastatus` structure stores all last information from devices.
+     - If this response is caused by a 'GET', try a 'SET' with 'NULL' data. Sometimes it works. If it is ok, you can use 'WW' as the capability for this 'dp': _tuyaDEAMOM_ will replace all 'GET' with 'SET:null'.
 
 12. [test GET/SET] Bad response 3: Null response, or error timeout from the device or the gateway.
       - same as _11. Bad responses 2_.
@@ -171,35 +171,35 @@ Example from 'Alarm_siren' device:
 ----------------------------------
  
 13. _Notes on other fields for devices (see also [global.alldevices info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)):_
-      - On a **device**, to filter only the allowed requests, can be added the _"capabilities"_ value:
+      - On a **device** definition, to filter only the allowed requests, is used the _"capabilities"_ value:
            - Array [ one or more of `('SET','GET','SCHEMA'.'MULTIPLE')|'NONE'|'ALL'`] (default `ALL`)
-      - You can classify **real devices** using the type of power supply:
+      - You can classify the _real devices_ using the type of power supply:
            - values: `'AC'|'BAT'|'USB'|'USB+BAT'|'AC+BAT'|'UPS'` (default 'BAT').
-           - note: if missed 'power' the device is skipped from '_system' test.
-      - URLs will be encoded: in case of multiple URL use as separator only ',' and no spaces.
+           - note: if missed 'power' the device is skipped from '_system' tests.
+      - URLs will be encoded: in case of multiple URL use as separator only comma ',' and no spaces.
     
 14. _Notes on other fields for data points (see also [global.alldevices info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)):_
       - On the single **dp**, you define a _"capability"_ that filters the user access:
            - values: `'RO' |'WO' |'RW' |'WW' |'PUSH'|'TRG'` (default `RW`)
-           - note `WW`: any 'GET' is replaced by 'SET:null'.
+           - note `WW`: the 'GET' is replaced by 'SET:null'.
            - note `PUSH`: the value is sent autonomously by the device, the user cant do 'GET'/'SET'
-           - note `TRG:` the value is reserved to TRIGGERS, user cant do 'GET'/'SET'
+           - note `TRG:` the value is reserved to TRIGGER, user cant do 'GET'/'SET'
 
 ---------------------
 15. You finish when all 'dp' are tested and doing a [auto ALL TESTS] you get all green buttons.
-     - Maybe you like to set some field to 'production' value (e.g. 'WW' in place of 'RW').
+     - Maybe you like now to set some field to a different 'production' value (e.g. 'WW' in place of 'RW').
      - Create your final 'global.alldevices'  json fragment (STEP 3) and copy-paste it to do the final update of **tuyaDAEMON**.
-     - Do 'SAVE' in **tuyaDAEMON** to get a backup copy of your compèlete 'global,alldevices' structure.
+     - Do 'SAVE' in **tuyaDAEMON** to get a backup copy of your compèlete 'global.alldevices' structure.
 
 16. Share your results:
-            - Do STEP 4, then load the xxxx.odt file in OpenOffice4, and export it as xxxx.pdf file.
+            - Do STEP 4, then load the <new-device-name>.odt file in OpenOffice4, and export it as <new-device-name>.pdf file.
             - Do STEP 5, then send to me the zipped file. I will add it asap.
             - Enjoy your device in **tuyaDAEMON**.
  
 ----------------------   
  17. You are lucky, your device is known, all you must do is very simple:
             - Download the <your-device>.zip file
-            - Unzip it and use the ready <your-device>.json file you update your 'global.alldevices' in **tuyaDAEMON**.
+            - Unzip it and use the ready <your-device>.json file to update your 'global.alldevices' in **tuyaDAEMON**.
             - If you like, use the <your-device>.sql file to update the dB and to use [tuyaDAEMON toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) on your new device.
  
  
