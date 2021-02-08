@@ -152,5 +152,5 @@ Rich optional structure (used by CORE, _system):
 
 _note:_ This `alldevices` structure is expandible additive: if some custom extension requires info on a device/dp basis, that information can be added to `alldevices`, provided that the pre-existing definitions are not changed.
 
-[**tuyaDAEMOM toolkit**](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) can help to create some useful artifacts for the device installation process.
+[**tuyaDAEMOM toolkit**](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) can help users to manage the global.alldevices structure and to create some useful artifacts in the device [installation process](https://github.com/msillano/tuyaDAEMON/wiki/Howto:-add-a-new-device-to-tuyaDAEMON).
 
