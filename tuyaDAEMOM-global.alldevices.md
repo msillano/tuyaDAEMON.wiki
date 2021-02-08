@@ -1,6 +1,6 @@
-## 'global.alldevices': a DB implemented as JSON tree object for fast access.
+## 'global.alldevices': a dB implemented as JSON tree object for fast access.
 
-_The goal of `'global.alldevices'` structure is to store in a unique place all information required by tuyaDAEMON to get a full insulation layer from the tuya communication details and to have a safe preventive control on allowed operations._
+_The goal of `'global.alldevices'` JSON structure is to store in a unique place all information required by tuyaDAEMON to get a full insulation layer from the tuya communication details and to have a safe preventive control on allowed operations._
 
 This data structure must be user-maintained, containing info on all connected tuya devices.
 
