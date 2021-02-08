@@ -38,7 +38,7 @@ _Examples:_
  - _SCHEMA:_ `http://localhost:1984/tuyaDAEMON?device=tuya_bridge`
      - answer: `{"status":"request aborted for timeout"}` (i.e. this device does not accept SCHEMA request)
  - _MULTIPLE:_ `http://localhost:1984/tuyaDAEMON?device=tuya_bridge&property=MULTIPLE&value={"<dp1>":"<set1>","<dp2>":"<set2>"}`
-     - answer: `{"status":"request aborted for timeout"}` (i.e. this device does not accept SCHEMA request)
+     - answer: `{"status":"request aborted for timeout"}` (i.e. this device does not accept MULTIPLE request)
  
  ### 3) note
 
