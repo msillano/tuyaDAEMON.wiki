@@ -39,12 +39,11 @@ _Examples:_
  
  ### 3) note
 
-All interfaces, called without parameters, return a **JSON list** with the names of all devices (real, virtual, mirror, fake).
+a) All REST interfaces, called without parameters, return a **JSON list** with the names of all devices (real, virtual, mirror, fake).
 _Example:_
 
- - _call:_   `http://localhost:1984/tuyaDAEMON`
-     - answer: ` ["Zigbee Gateway","Smart IR 1","HAL@home","tuya_bridge",
+   - _call:_   `http://localhost:1984/tuyaDAEMON`
+       - answer: ` ["Zigbee Gateway","Smart IR 1","HAL@home","tuya_bridge",
    "USB siren","Sensore porta"]`
 
-
- 
+b) The base URL (for me: 'http://localhost:1984') is the **_node-red_** server URL.
