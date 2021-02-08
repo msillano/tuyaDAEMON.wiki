@@ -15,7 +15,7 @@
     - Edit the properties of the existing _switch node_ `'*real device selector'`: 
         - Add a new rule:  `msg.to == device id` for a new output.
         - Link the new output of the `switch node` to the input node of the new `tuya-smart-device` 
-    - Select and duplicate the couple of nodes: `'spy status'` and `'connect'` (`connect` is a subflow, you can also find it in _palette:subflows_):
+    - Select and duplicate a couple of nodes: `'spy status'` and `'connect'` (`connect` is a subflow, you can also find it in _palette:subflows_):
        - Config the `'spy status'` property:: _'Report status from'_ choosing on the list only the new `tuya-smart-device` node.
        - Config the `'connect'` property: _'deviceId'_ using the new device `'id'`.
        - Connect the output of the `'connect'` node with the input of _'filter and update'_ function node.
@@ -117,13 +117,13 @@ Example for 'real' device with two data points:
 
    You can do this by hand, but I make [**tuyaDAEMON toolkit**](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) as a helper for this phase. You can use it.
      - Using the **toolkit**, do STEP 1 and create the records for the new device and all found `dp`, using all info collected just now. 
-     - Create your first 'alldevices' json fragment for your device (STEP 3): it must be minimal, with all 'dp' but with any 'capability' to default ('ALL' for device and 'RW' for all 'dp').
-     - Use this json fragment to update your 'alldevices' on tuyaDAEMON: so you can test the device without warning messages.
+     - Create your first 'alldevices' JSON fragment for your device (STEP 3): it must be minimal, with all 'dp' but without any 'capability': for tests we will use the defaults ('ALL' for device and 'RW' for all 'dp').
+     - Use this JSON fragment to update your 'alldevices' on tuyaDAEMON: so you can test the device without warning messages.
      - Explore the data point capabilities with STEP 2. Looking also to tuyaDEAMON debug pad. You can get many different answers:
 
      - [test GET/SET] good answer: plain number or string
          - simplest case: a number '7' or a string 'colour'. ok.
-     - [test GET/SET] good ansver:  code64 (this is the more common, but you can found also different codes)
+     - [test GET/SET] good answer:  code64 (this is the more common, but you can found also different codes)
          - A string like 'BAAAAKABpADIA94A0gTsAKU=' maybe is coded. Some tests are required to re-engineering the codification used.
          - Copy the string and use the small flow flow 'TEST UNKNOW RESPONSES' in `'TEST DEVICE'`: you can test if data are binary and coded using _'code64'_. 
          - Every coding type is defined by a 'typefield' and by two functions: encode() and decode().
@@ -151,7 +151,7 @@ from 'temperature day planning' of 'TRV_Thermostatic_radiator_valve':
 
 10. [test GET/SET] Bad response 1: 'data hex' 
      - That minds an internal problem: _tuyapi_ library as failed the data decoding to a JSON standard structure. 
-       You can not Read or Write on this device. Signal the problem in github [_'tuyapi'_](https://github.com/codetheweb/tuyapi), and wait for a new release.
+       You can not Read or Write on this device. Signal the problem in GitHub [_'tuyapi'_](https://github.com/codetheweb/tuyapi), and wait for a new release.
      - you can anyway use this device with tuyaDEAMON, using TRIGGERs and a 'mirror' device: see siren study case.
  
 ```` 
