@@ -45,7 +45,7 @@ _commands node-red => device_ to change status:
 
 The total count is 7 automation on  `smartlife`, all called 'sirenXXXXY' for simplicity.
 
-### description in alldevice.fake 
+### description in global.alldevices.fake 
 ````
       {
 	 "id": "_USB_siren_mirror",
