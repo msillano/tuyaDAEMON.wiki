@@ -22,7 +22,7 @@
        - Connect the output of the `'connect'` node with the input of _'filter and update'_ function node.
     - Add the new `tuya-smart-device` node from the list in 'catch device and LAN errors' node, so all useless and not caught messages from devices  (see [tuyaDAEMON CORE](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#implementation)) will not go to debug pad.
  
-    _note: All the nodes having an asterisk on the name (e.g. *real device selector) CAN/MUST be modified by the user to add devices or for fine-tune **tuyaDEAMON**._
+    _note: All `tuyaDAEMON` nodes having an asterisk on the name (e.g. '*real device selector') CAN/MUST be modified by the user to add devices or for fine-tune **tuyaDEAMON**._
 
 3. _Connecting the device_
 
