@@ -1,6 +1,6 @@
 # Howto: add a new device to tuyaDAEMON
 
-### _Step-by-step guide for real and virtual devices.
+### _Step-by-step guide for real and virtual devices._
 
 1. _Preconditions:_
    - Your new device MUST work in [_smartLife_](https://play.google.com/store/apps/details?id=com.tuya.smartlife) app.
