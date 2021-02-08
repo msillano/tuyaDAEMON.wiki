@@ -7,7 +7,7 @@
    - You must know the **device ID** and the **device Key** of your new device:
         - See  ['Tuyapi'](https://github.com/codetheweb/tuyapi/blob/master/docs/SETUP.md) for a guide.
         - I suggest the download of  [_tuyapi_](https://github.com/codetheweb/tuyapi) and [_tuyapi-cli_ ](https://github.com/TuyaAPI/cli) and use them in _'wizard' mode_: you will get the complete list of `IDs` and `keys` of all your devices (but not the `cid`, see later).
-       - Your device must be a device with the MQTT always ON (usually WiFi devices with USB power: see [note](https://github.com/codetheweb/tuyapi#-notes=) or your device must use a gateway (e.g. ZigBee sensor). If not, you can't connect it LOW-LEVEL, you must create a 'mirror' device using [TRIGGERS](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER).
+    - Your device must be a device with the MQTT always ON (usually WiFi devices with USB power: see [note](https://github.com/codetheweb/tuyapi#-notes=) or your device must use a gateway (e.g. a ZigBee sensor). If not, you can't connect it LOW-LEVEL, but you can create a 'mirror' device using [TRIGGERS](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER). See as an example of 'mirror' device the [Alarm Siren case study](https://github.com/msillano/tuyaDAEMON/wiki/mirror-device-'Alarm_Siren':-case-study).
     - On **node-red**, install last version of [_'node-red-contrib-tuya-smart-device'_](https://github.com/vinodsr/node-red-contrib-tuya-smart-device) module, the simple way is using `'Menage palette'` on main **node-red** menu.
 
 2.  _tuyaDAEMON flow modifications_ 
@@ -78,7 +78,7 @@ Example for 'virtual' device in the 'virtual' branch:
 
 6.  _Now you know a  `dps` (<dp-x> = 1, or 2, or 101... ), associated to the command sended via _smartlife_.
      - You must edit again the node 'Config' and open `alldevices`: edit the list, you must add the new 'dp-x' data point (`dp`).
-     - For 'new-x-value-name' it is better to use the same name used in _smartlife_, if it exists. Use `'unknow'` for data point on study phase. 
+     - For 'new-x-value-name' it is better to use the same name used in _smartlife_ if it exists. Use `'unknow'` for data point on study phase. 
      - Save, deploy.
  
   ````
