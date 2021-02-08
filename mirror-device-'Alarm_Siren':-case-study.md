@@ -95,6 +95,6 @@ The flow "Siren device" implements that. _You CAN put all your 'mirror' devices 
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/tuyadaemon03.jpg)
 
-- You can use this _siren device_ as a template for _custom 'mirror' devices_: you obviously need to modify the nodes in the flow. The  `pick and execute`  node code needs to be updated as well.
+- PUSH: The 'triggers selector' switch node selects the incoming TUYATRG1800..TUATRG1820 TRIGGERs, then each 'mirror message' node converts it into the usual `device/property/value` format for the 'siren mirror' device. Lastly **_tuyaDAEMON_** processes then this message in a standard way (dB and 'global.tuyastatus' update).
 
-
+- SET/GET/SCHEMA/MULTIPLE: first **_tuyaDAEMON_** updates the dB, then extracts all the messages for the 'fake' devices. The 'pick and execute' function node for the 'siren mirror' device is just a selector but with an implementation a little complicated. It must detect only the SET requests for the 'siren mirror' device (GET/SCHEMA/MULTIPLE are not required), evaluating all possible user variations: name|id, property|dp, and all value variants. Then the selected 'red trigger' node builds the 'payload' for the corresponding REDTRG2800..REDTRG2820 TRIGGER and sent it directly to Tuya_bridge.
