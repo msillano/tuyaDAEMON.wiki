@@ -48,7 +48,7 @@ The total count is 7 automation on  `smartlife`, all called 'sirenXXXXY' for sim
 ### description in alldevice.fake 
 ````
       {
-	 "id": "_USB siren mirror",
+	 "id": "_USB_siren_mirror",
 	 "name": "USB siren",
          "power": "UPS",
          "capability": ["SET"],
