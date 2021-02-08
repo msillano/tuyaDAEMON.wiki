@@ -5,11 +5,11 @@ _The goal of `'global.alldevices'` JSON structure is to store in a unique place 
 This data structure must be user-maintained, containing info on all connected tuya devices.
 
 ### tuyaDAEMON devices
- - A `real device` is a _tuya device standard_, WiFi and AC-powered (i.e. permanently connected to WiFi), compatible with the `_smart-tuya-device_` node.
+ - A `real device` is a _tuya device standard_, WiFi and AC-powered (i.e. permanently connected to WiFi), compatible with the `_smart-tuya-device_` node. See [note](https://github.com/codetheweb/tuyapi#-notes). 
  
  - A `virtual device` is a _tuya device accessible_ from a _smart-tuya-device_ node that connects not directly to the device, but _via a gateway_ (e.g.  `Zigbee Gateway`), shared by many virtual devices.
  
- - A `fake device` is a real or artificial device, _not handled by  _smart-tuya-device_ nodes_, but maintained by some ad hoc **node-red** modules. Also, all fake devices use `global.tuyastatus` and the `DB 'message' table` to share values. 
+ - A `fake device` is a real or artificial device, _not handled by  _smart-tuya-device_ nodes_, but maintained by some ad hoc **node-red** modules. Also, all fake devices use `global.tuyastatus` and the `dB 'message' table` to share values. 
     Some fake devices:
 
     -  `'mirror' devices`: are tuya devices existing in _smartlife_, but for some reason not found using the _smart-tuya-device_ node, e.g. a battery-powered WiFi sensor.  _These devices can send/receive status and events to/from _node-red_ using `TRIGGERS`, via automation in _tuya-cloud_. See [**tuyaTRIGGERS**](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER) flow, e.g. WiFi PIR motion sensor, IR TV remotes, etc. To keep the **tuyaDAEMON** light, we will implement this not in an extended manner, but only on real exigences basis._
@@ -19,7 +19,7 @@ This data structure must be user-maintained, containing info on all connected tu
     -  `'custom' devices`, using any private protocol of communication, with dedicated node-red flows doing the required transformations.
       
 
-### devices definition: global.alldevices
+### devices definition: JSON 'global.alldevices'
 **JSON alldevices structure: device examples**
 
 ````
