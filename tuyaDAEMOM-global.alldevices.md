@@ -105,6 +105,7 @@ Rich optional structure (used by CORE, _system):
            }
 ````
 **notes**
+- The `global.alldvices` structure presents 3 branches at the first level: `'real'`, `'virtual'` and `'fake'`, to keep separate the devices.
 
 1) for real and virtual devices: the Tuya `deviceId`, as found using `tuya-cli wizard`, mandatory, used as an index by CORE. 
 2) friendly names, user-defined, used by CORE in public `IN commands` and on `tuyastatus`. Optional but strongly recommended. Any language, utf8. If missed, `id` or `dp` are used instead.
