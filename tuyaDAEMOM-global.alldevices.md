@@ -4,8 +4,7 @@ _The goal of `'global.alldevices'` structure is to store in a unique place all i
 
 This data structure must be user-maintained, containing info on all connected tuya devices.
 
-_Some tuyaDAEMON definitions:_
-
+### tuyaDAEMON devices
  - A `real device` is a _tuya device standard_, WiFi and AC-powered (i.e. permanently connected to WiFi), compatible with the `_smart-tuya-device_` node.
  
  - A `virtual device` is a _tuya device accessible_ from a _smart-tuya-device_ node that connects not directly to the device, but _via a gateway_ (e.g.  `Zigbee Gateway`), shared by many virtual devices.
@@ -17,15 +16,14 @@ _Some tuyaDAEMON definitions:_
     
     -  `'abstract' devices`, handled by  **tuyaDEAMON** extensions. Example: `'_system'`, that reports some parameters about the tuyaDAEMON run.
     
-    - `'custom' devices`, using any private protocol of communication, with dedicated node-red flows doing the required transformations.
+    -  `'custom' devices`, using any private protocol of communication, with dedicated node-red flows doing the required transformations.
       
 
----------------
-
+### devices definition: global.alldevices
 **JSON alldevices structure: device examples**
 
 ````
-For real devices (minimal):
+For 'real' devices (minimal):
            {
         (1)    "id": "123301602cf4325eae00",  
         (2)    "name": "tuya_bridge",
@@ -37,7 +35,7 @@ For real devices (minimal):
                       ]
            }
            
-For virtual devices (minimal)    
+For 'virtual' devices (minimal)    
 // accessed using gateway and cid:
            {
         (1)    "id": "123910468caab5e75887",
@@ -52,7 +50,7 @@ For virtual devices (minimal)
                       ]
            }
   
-For mirror devices (fake)
+For 'mirror' devices (fake)
 //  handled by tuyaTRIGGER, never accessed by the user.  
            {
         (1)    "id": "_PIR_sensor#01",
@@ -65,7 +63,7 @@ For mirror devices (fake)
                       ]
             }
   
-For `_system` (fake)
+For `_system` (abstract fake device)
 // handled by tuyaDEAMON extensions: some GET/SET can be defined using capabilities
            {
         (9)    "id": "_system",
@@ -82,7 +80,7 @@ For `_system` (fake)
            }
 ````         
            
-Rich optional structure (for core, system):
+Rich optional structure (used by CORE, _system):
            
 ````
            {
@@ -108,7 +106,7 @@ Rich optional structure (for core, system):
 ````
 **notes**
 
-1) the Tuya `deviceId`, as found using `tuya-cli wizard`, mandatory, used as an index by CORE. 
+1) for real and virtual devices: the Tuya `deviceId`, as found using `tuya-cli wizard`, mandatory, used as an index by CORE. 
 2) friendly names, user-defined, used by CORE in public `IN commands` and on `tuyastatus`. Optional but strongly recommended. Any language, utf8. If missed, `id` or `dp` are used instead.
 3) real `dp`: you can find it in `messages` from the device (e.g. capturing status change after a command by _smartlife_), string, mandatory, used by CORE. 
 4) `cid` index: only for virtual devices, you can find it in `messages` from the device (e.g. capturing status change after a command by _smartlife_), mandatory, used by CORE.
@@ -121,7 +119,7 @@ Rich optional structure (for core, system):
    - `'MULTIPLE'`== the device accepts MULTIPLE command.
    - `'NONE'`  ==  the device doesn't accept any command.
    - `'ALL'`== the device accepts all commands.
-   - 'boolean'),('enum'),('int'),('string'),('binary'
+ 
 8) the `type` can have a value: `'boolean'` | `'enum'` | `'int'`| `'string'`| `'binary'`, optional. Used by CORE to force the sent `'set'` data type. Default rules are:
     - the null ("") string and the "NULL" string becomes `NULL` (used to replace `GET(x)` with `SET(x):null`, see capability `'WW'`).
     - numbers (4) and string-numbers ("4") are converted to `'int'`.
@@ -129,7 +127,7 @@ Rich optional structure (for core, system):
     - `'binary'` data are usually handled by dedicated `decode()` and `encode()` functions (see `'typefield'`).
 
       _note: if there is a  `'typefield'` it is the responsibility of the encode() function to return the required type, so `type` is useless._
-9) a `fake device` can use any `id`. Conventions: 
+9) a `'fake' device` can use any unique `id`. Conventions: 
     - `'abstract' devices`: uses a string starting with an underscore ("_system"),  defined in code.
     - `'mirror' devices`: uses a string starting with an underscore ("_siren"),  defined in code. 
 
@@ -137,7 +135,7 @@ Rich optional structure (for core, system):
 10) a `fake device` can use any `dp`. Conventions:
     - `'mirror' devices`: equal to TUYATRG number (I chose 1000-1999),  used by **tuyaTRIGGERS** extension, defined in code so cannot be changed. 
     - `'abstract' devices`: uses a string starting with an underscore ("_mode"),  defined in code, the user can't change it.
-11) classifies `real devices` using the type of power supply, values `'BAT'` | `'AC'` | `'UPS'`, optional (default 'BAT'), used by SYSTEM.
+11) classifies the `real devices` using the type of power supply, values: `'BAT'` | `'AC'` | `'UPS'`, optional (default 'BAT'), used by SYSTEM.
     - `'BAT'` == Battery powered.
     - `'AC'`  == AC grid powererd.
     - `'UPS'` == Uninterruptible Power Source, e.g.  AC power with buffer battery or power bank.
