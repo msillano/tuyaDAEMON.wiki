@@ -7,7 +7,8 @@
    - You must know the **device ID** and the **device Key** of your new device:
         - See  ['Tuyapi'](https://github.com/codetheweb/tuyapi/blob/master/docs/SETUP.md) for a guide.
         - I suggest the download of  [_tuyapi_](https://github.com/codetheweb/tuyapi) and [_tuyapi-cli_ ](https://github.com/TuyaAPI/cli) and use them in _'wizard' mode_: you will get the complete list of `IDs` and `keys` of all your devices (but not the `cid`, see later).
-    - On **node-red**, install last version of _'node-red-contrib-tuya-smart-device'_ module, the simple way is using `'Menage palette'` on main **node-red** menu.
+  - Your device must be a device with the MQTT always ON (usually WiFi devices with USB power: see [note](https://github.com/codetheweb/tuyapi#-notes=) or your device must use a gateway (e.g. ZigBee sensor). If not, you can't connect it LOW-LEVEL, you must create a 'mirror' device using [TRIGGERS](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER).
+    - On **node-red**, install last version of [_'node-red-contrib-tuya-smart-device'_](https://github.com/vinodsr/node-red-contrib-tuya-smart-device) module, the simple way is using `'Menage palette'` on main **node-red** menu.
 
 2.  _tuyaDAEMON flow modifications_ 
     - Add (or copy) a new `tuya-smart-device` node.
