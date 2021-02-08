@@ -7,8 +7,8 @@ To make **tuyaDEAMON** more useful an optional **REST** interface has been added
 -  Syntax: `http://<your-node-red-url>/tuyaDAEMON[?device=<name>[&property=<name>[&value=<a-value>]]]`
 -  Fast asynchronous processing, immediate response.
 -  Return JSON: data or status.
--  GET, SCHEMA: solved by global `tuyastaus`, always returns data, so any device accepts GET and SCHEMA requests (*note: these requests are NOT saved in the log*).
--  SET, MULTIPLE: sended to _tuyaDEAMON CORE_, immediately returns 'status:sent message' (*note: these requests CAN be saved to the DB log*).
+-  GET, SCHEMA: solved by global `tuyastatus`, always returns data, so any device accepts GET and SCHEMA requests (*note: these requests are NOT saved in the log*).
+-  SET: sent to _tuyaDEAMON CORE_, immediately returns 'status:sent message' (*note: these requests CAN be saved to the DB log*).
 
 _Examples:_
 
@@ -22,10 +22,11 @@ _Examples:_
 
  ### 2) **/tuyaDEAMONdebug:** this is the ***development interface***:
 
- - Syntax: `http://<your-node-red-url>/tuyaDAEMONdebug[?device=<name|id>[&property=<name|dp>[&value=<a-value>]]]`
- - Slow syncronous process, it waits always for device response or timeout (actual default 8s).
- - All commands are sent to devices (beware of  capability limits in  `alldevices` for device or dp) using _tuyaDEAMON CORE_.
+ - Syntax: `http://<your-node-red-url>/tuyaDAEMONdebug[?device=<name|id>[&property=<name|dp|MULTIPLE>[&value=<a-value>|<couples-dp:set>]]]`
+ - Slow synchronous process, it waits always for device response or timeout (actual default 8s).
+ - All commands are sent to devices (beware of capability limits in  `alldevices` for device or dp) using _tuyaDEAMON CORE_.
  - Return JSON: data or status.
+ - The 'MULTIPLE' `value` is low-level: it is not processed but it is sent 'as is' to the `tuya-smart-device` node.
  - All requests CAN be saved to the DB log
 
 _Examples:_
@@ -35,6 +36,8 @@ _Examples:_
  - _GET:_ `http://localhost:1984/tuyaDAEMON?device=tuya_bridge&property=switch`
      - answer:`{"device":"tuya_bridge","property":"switch","value":"OFF"}` (i.e. the dp accepts also GET: it is 'RW' )
  - _SCHEMA:_ `http://localhost:1984/tuyaDAEMON?device=tuya_bridge`
+     - answer: `{"status":"request aborted for timeout"}` (i.e. this device does not accept SCHEMA request)
+ - _MULTIPLE:_ `http://localhost:1984/tuyaDAEMON?device=tuya_bridge&property=MULTIPLE&value={"<dp1>":"<set1>","<dp2>":"<set2>"}`
      - answer: `{"status":"request aborted for timeout"}` (i.e. this device does not accept SCHEMA request)
  
  ### 3) note
