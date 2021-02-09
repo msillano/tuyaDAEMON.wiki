@@ -15,7 +15,7 @@
         - Set new node _properties_:  `device id`, `device key` and `device name` (the name can be any, it is not used by tuyaDEAMON).
     - Edit the properties of the existing _switch node_ `'*real device selector'`: 
         - Add a new rule:  `msg.to == device id` for a new output.
-        - Link the new output of the `switch node` to the input node of the new `tuya-smart-device` 
+        - Link the new output of the `switch node` to the input node of the new `tuya-smart-device`. Connect also the   `tuya-smart-device` output.
     - Select and duplicate a couple of nodes: `'spy status'` and `'connect'` (`connect` is a subflow, you can also find it in _palette:subflows_):
        - Config the `'spy status'` property:: _'Report status from'_ choosing on the list only the new `tuya-smart-device` node.
        - Config the `'connect'` property: _'deviceId'_ using the new device `'id'`.
