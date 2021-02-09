@@ -126,15 +126,15 @@ Example for 'real' device with two data points:
          - simplest case: a number '7' or a string 'colour'. ok.
      - [test GET/SET] good answer:  code64 (this is the more common, but you can found also different codes)
          - A string like 'BAAAAKABpADIA94A0gTsAKU=' maybe is coded. Some tests are required to re-engineering the codification used.
-         - Copy the string and use the small flow flow 'TEST UNKNOW RESPONSES' in `'TEST DEVICE'`: you can test if data are binary and coded using _'code64'_. 
+         - Copy the string and use the small flow 'TEST UNKNOW RESPONSES' (in `'TEST DEVICE'` flow): you can test if data are binary and coded using _'code64'_. 
          - Every coding type is defined by a 'typefield' and by two functions: encode() and decode().
-         - The decode() function is in the  "OUT data process" node and dual encode() function is in 'format command' node.
+         - The decode() function is in the  "OUT data process" node and the dual encode() function is in 'format command' node.
          - You can write your own `decode()` and `encode()` functions for a new `typefield`, and place it on the function nodes.
          - Add the new `typefield` also in the DB 'lookupdecode' table.
 
 ```` 
 Example of binary data coded 'code64': (typefield: 'STRUCTARGETTEMP') 
-from 'temperature day planning' of 'TRV_Thermostatic_radiator_valve':
+from 'temperature day planning' do of 'TRV_Thermostatic_radiator_valve' device:
 
     data: BAAAAKABpADIA94A0gTsAKU=   [base64(Uint8Array[17])]
     
@@ -162,7 +162,7 @@ Example from 'Alarm_siren' device:
         "ERROR from <new device name>: data hex:332e330019001efbfb...  (3.3��...)"
 ````      
 11. [test GET/SET] Bad response 2:  'json obj data unvalid'...
-     - You must eval the message as 'command not implemented' by the device.     
+     - You must eval the message as 'command not implemented' by the device (see [issue338](https://github.com/codetheweb/tuyapi/issues/338#issuecomment-702932783)).  
      - Usually, it is about 'GET' and 'SCHEMA' commands, and a **tuyaDEAMON** user doesn't need really them: the `global.tuyastatus` structure stores all last information from devices.
      - If this response is caused by a 'GET', try a 'SET' with 'NULL' data. Sometimes it works. If it is ok, you can use 'WW' as the capability for this 'dp': _tuyaDEAMOM_ will replace all 'GET' with 'SET:null'.
 
