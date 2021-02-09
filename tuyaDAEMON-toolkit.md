@@ -34,7 +34,7 @@ Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effor
 
 ### notes
  - The test page (STEP3) is build using the Data Point capabilities defined in DB, but tuyaDEAMON uses the definitions found in `global.alldevices`. So if you do a 'GET' on a Data Point defined 'WO' in `global.alldevices`, you have a WARNING. For test purposes, you can temporarily delete/rename all device capabilities in  `global.alldevices`, because the defaults are 'ALL' (device) and 'RW' (data points).
- - The 'capability' of a `dp` controls the external access by SET, GET. This 'capability' can change also according to the objective: for example, the same 'dp' can be defined 'RW' for a test, 'WW' in production, and 'TRG' if it is used internally by tuyaDEAMON. 
+ - The 'capability' of a `dp` controls the external access by SET, GET. This 'capability' can change also according to your objectives: for example, the same 'dp' can be defined 'RW' for a test, 'WW' in production, and 'TRG' if it is used internally by tuyaDEAMON. 
  - If you need new decode/encode functions for your data, add them to `format command` and `OUT data process` nodes, and add the new `fieldtype` in the DB 'lookupdecode' table.
 
 
