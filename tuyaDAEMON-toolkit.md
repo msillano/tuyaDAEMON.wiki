@@ -2,9 +2,9 @@
 
 _Adding a *new smart device* to ***tuyaDAEMON*** is simple:_
 
-1. You need to add some nodes to ***tuyaDEAMON CORE*** (`'tuya-smart-device'`, `'spy status'` and `'connect'`) and update other nodes (`'real device selector'`, `'catch device and LAN errors'`) (see `'Add a new smart device - 1'` node documentation).
+1. You need to add some nodes to ***tuyaDEAMON CORE*** (`'tuya-smart-device'`, `'spy status'` and `'connect'`) and update other nodes (`'real device selector'`, `'catch device and LAN errors'`) (see [Add a new smart device](https://github.com/msillano/tuyaDAEMON/wiki/Howto:-add-a-new-device-to-tuyaDAEMON)).
 
-2. You need to update the `global.alldevice` structure (see the node `'Add a new smart device - 2'`) with the capabilities of the new device, to use it in production without problems.
+2. You need to update the `global.alldevice` structure (see [here for more](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)) with the capabilities of the new device, to use it in production without problems.
 
 This last point can be very long: it is not easy to find all the `dp` of a new smart device and doing a lot of tests using ad hoc nodes can be tedious. Editing the large `global.alldevices` JSON in a little window is also not easy.
 
