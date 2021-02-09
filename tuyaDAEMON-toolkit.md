@@ -18,7 +18,7 @@ Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effor
 
 2. STEP: Add `device data` and `dp descriptions` to the DB. This **_Toolkit_** offers you a simple but functional CRUD interface.
 
-3. STEP: Test the device using the ad hoc page with *wired 'GET' and 'SET' commands for all defined dp*. Fill in the right values for the SET test (Usually, the GET value is ok).*Also you can do all tests automatically.*
+3. STEP: Test the device using the ad hoc page with *wired 'GET', 'SET', 'MULTIPLE' and 'SCHEMA' commands for a device and all defined dp*. Fill in the right values for the SET test (Usually, to use the GET value is ok).*Also you can do all GET/SET tests automatically.*
 
 ![test screen](https://github.com/msillano/tuyaDAEMON/blob/main/pics/toolkit01.jpg)
 
