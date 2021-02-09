@@ -1,11 +1,11 @@
 # case study: **alarm siren**
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/siren01.jpg)
-_My ['USB alarm siren'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Alarm_siren/device_Alarm_siren.pdf) (WiFi, AC  + BATT, USD 18) don't works with `smart_tuya_devices` (2.0.0): all answers catch using `smartlife` are undecoded strings like this:_
+_My ['USB alarm siren'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Alarm_siren/device_Alarm_siren.pdf) (WiFi, USB  + BATT, USD 18) don't works with `smart_tuya_devices` (2.0.0): all answers catch using `smartlife` are undecoded strings like this:_
 ````
 ERROR from 'USB siren': not JSON data but HEX:332e3300000000000000efbfbd00000001efbfbdefbfbd6f300861efbfbd31efbfbd20efbfbdefbfbdefbfbd7e161610180671efbfbdefbfbdefbfbdefbfbd0451efbfbd530aefbfbdefbfbdefbfbdefbfbd08efbfbd01efbfbdefbfbddf8dc7a41eefbfbd0cefbfbd7defbfbd2ac8baefbfbd6314efbfbdefbfbdefbfbd0cefbfbd135b5f6c02efbfbd28efbfbdefbfbd2c32efbfbd0463efbfbd112f366d1d  ('3.3���o0a�1� ���~q����Q�S
 �������ߍǤ��}�*Ⱥ�c����[_l�(��,2�c�/6m')     
 ````
-i.e. total useless: you can't even find the dp number! _But while I'm waiting for `tuyapi` and `smart-tuya-device `  updates,  I need it. So I will use a 'mirror' device._
+i.e. total useless: you can't even find the dp number! _But while I'm waiting for `tuyapi` and `smart-tuya-device `  updates (see [issue#338](https://github.com/codetheweb/tuyapi/issues/389#issuecomment-744064261)),  I need it. So I will use a 'mirror' device._
 
 ### siren capabilities 
 From smartlife interface (using 'add automation: device changes: siren') i found following 'state changes' of the siren device (unknown data points): 
