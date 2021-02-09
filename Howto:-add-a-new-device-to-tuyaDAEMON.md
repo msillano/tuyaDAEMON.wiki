@@ -26,8 +26,8 @@
 
 3. _Connecting the device_
 
-     - If you are lucky and your device is on the list of [known devices](https://github.com/msillano/tuyaDAEMON/tree/main/devices), nothing to do: goto step 17.
-     - Else you will use the **tuyaDAEMON ** messages, and  [_smartLife_](https://play.google.com/store/apps/details?id=com.tuya.smartlife) app to get all useful data point of your new device. 
+     - If you are lucky and your device is on the list of [known devices](https://github.com/msillano/tuyaDAEMON/tree/main/devices), nothing to do: jump to step 18.
+     - Else you will use the **tuyaDAEMON** messages, and  [_smartLife_](https://play.google.com/store/apps/details?id=com.tuya.smartlife) app to get all useful data point of your new device. 
          - **tuyaDAEMON** is running, all '_info_' and '_trace_ debug' nodes are enabled. 
          - Your new device looks 'connected' on the flow.
          - Clear the debug pad.
@@ -169,9 +169,11 @@ Example from 'Alarm_siren' device:
 12. [test GET/SET] Bad response 3: Null response, or error timeout from the device or the gateway.
       - same as _11. Bad responses 2_.
 
+13. [test SCHEMA/MULTIPLE] good answer: green button. This is for completeness, you don't really need it using **_tuyaDAEMON_**.
+
 ----------------------------------
  
-13. _Notes on other fields for devices (see also [global.alldevices info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)):_
+14. _Notes on other fields for devices (see also [global.alldevices info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)):_
       - On a **device** definition, to filter only the allowed requests, is used the _"capabilities"_ value:
            - Array [ one or more of `('SET','GET','SCHEMA'.'MULTIPLE')|'NONE'|'ALL'`] (default `ALL`)
       - You can classify the _real devices_ using the type of power supply:
@@ -179,7 +181,7 @@ Example from 'Alarm_siren' device:
            - note: if missed 'power' the device is skipped from '_system' tests.
       - URLs will be encoded: in case of multiple URL use as separator only comma ',' and no spaces.
     
-14. _Notes on other fields for data points (see also [global.alldevices info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)):_
+15. _Notes on other fields for data points (see also [global.alldevices info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)):_
       - On the single **dp**, you define a _"capability"_ that filters the user access:
            - values: `'RO' |'WO' |'RW' |'WW' |'PUSH'|'TRG'` (default `RW`)
            - note `WW`: the 'GET' is replaced by 'SET:null'.
@@ -187,18 +189,18 @@ Example from 'Alarm_siren' device:
            - note `TRG:` the value is reserved to TRIGGER, user cant do 'GET'/'SET'
 
 ---------------------
-15. You finish when all 'dp' are tested and doing a [auto ALL TESTS] you get all green buttons.
+16. You finish when all 'dp' are tested and doing a [auto ALL TESTS] you get all green buttons.
      - Maybe you like now to set some field to a different 'production' value (e.g. 'WW' in place of 'RW').
      - Create your final 'global.alldevices'  json fragment (STEP 3) and copy-paste it to do the final update of **tuyaDAEMON**.
      - Do 'SAVE' in **tuyaDAEMON** to get a backup copy of your compèlete 'global.alldevices' structure.
 
-16. Share your results:
+17. Share your results:
             - Do STEP 4, then load the <new-device-name>.odt file in OpenOffice4, and export it as <new-device-name>.pdf file.
             - Do STEP 5, then send to me the zipped file. I will add it asap.
             - Enjoy your device in **tuyaDAEMON**.
  
 ----------------------   
- 17. You are lucky, your device is known, all you must do is very simple:
+ 18. You are lucky, your device is known, all you must do is very simple:
             - Download the <your-device>.zip file
             - Unzip it and use the ready <your-device>.json file to update your 'global.alldevices' in **tuyaDAEMON**.
             - If you like, use the <your-device>.sql file to update the dB and to use [tuyaDAEMON toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) on your new device.
