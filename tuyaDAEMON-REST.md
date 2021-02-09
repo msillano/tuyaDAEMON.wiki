@@ -36,9 +36,9 @@ _Examples:_
  - _GET:_ `http://localhost:1984/tuyaDAEMON?device=tuya_bridge&property=switch`
      - answer:`{"device":"tuya_bridge","property":"switch","value":"OFF"}` (i.e. the dp accepts also GET: it is 'RW' )
  - _SCHEMA:_ `http://localhost:1984/tuyaDAEMON?device=tuya_bridge`
-     - answer: `{"status":"request aborted for timeout"}` (i.e. this device does not accept SCHEMA request)
+     - answer: `{"status":"request aborted for timeout"}` (i.e. this device does not accept SCHEMA request - if ok returns the first property+value)
  - _MULTIPLE:_ `http://localhost:1984/tuyaDAEMON?device=tuya_bridge&property=MULTIPLE&value={"<dp1>":"<set1>","<dp2>":"<set2>"}`
-     - answer: `{"status":"request aborted for timeout"}` (i.e. this device does not accept MULTIPLE request)
+     - answer: `{"status":"request aborted for timeout"}` (i.e. this device does not accept MULTIPLE request - if ok returns the first property+value)
  
  ### 3) note
 
