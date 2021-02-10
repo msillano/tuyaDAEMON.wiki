@@ -26,7 +26,7 @@ _Examples:_
  - Slow synchronous process, it waits always for device response or timeout (actual default 8s).
  - All commands are sent to devices (beware of capability limits in  `alldevices` for device or dp) using _tuyaDEAMON CORE_.
  - Return JSON: data or status.
- - The 'MULTIPLE' `value` is low-level: it is not processed but it is sent 'as is' to the `tuya-smart-device` node.
+ - The 'MULTIPLE' `value` is low-level: it is not processed (if it is a JSON string it is parsed) but it is sent 'as is' to the `tuya-smart-device` node.
  - All requests CAN be saved to the DB log
 
 _Examples:_
