@@ -4,7 +4,7 @@ To make **tuyaDEAMON** more useful an optional **REST** interface has been added
 
  ### 1) **/tuyaDEAMON:** this is the ***production interface***:
   
--  Syntax: `http://<your-node-red-url>/tuyaDAEMON[?device=<name>[&property=<name|id>[&value=<a-value>]]]`
+-  Syntax: `http://<your-node-red-url>/tuyaDAEMON[?device=<name>[&property=<name|dp>[&value=<a-value>]]]`
 -  Fast asynchronous processing, immediate response.
 -  Return JSON: data or status.
 -  GET, SCHEMA: solved by global `tuyastatus`, always returns data, so any device accepts GET and SCHEMA requests (*note: these requests are NOT saved in the log*).
