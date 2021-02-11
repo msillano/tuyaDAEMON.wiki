@@ -12,6 +12,9 @@ This data structure must be user-maintained, containing info on all connected tu
  - A `fake device` is a real or artificial device, _not handled by  _smart-tuya-device_ nodes_, but maintained by some ad hoc **node-red** modules. Also, all fake devices use `global.tuyastatus` and the `dB 'message' table` to share values. 
     Some fake devices:
 
+### more on data processing
+
+
     -  `'mirror' devices`: are tuya devices existing in _smartlife_, but for some reason not found using the _smart-tuya-device_ node, e.g. a battery-powered WiFi sensor.  _These devices can send/receive status and events to/from _node-red_ using `TRIGGERS`, via automation in _tuya-cloud_. See [**tuyaTRIGGERS**](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER) flow, e.g. WiFi PIR motion sensor, IR TV remotes, etc. To keep the **tuyaDAEMON** light, we will implement this not in an extended manner, but only on real exigences basis._
     
     -  `'abstract' devices`, handled by  **tuyaDEAMON** extensions. Example: `'_system'`, that reports some parameters about the tuyaDAEMON run.
@@ -121,19 +124,30 @@ Rich optional structure (used by CORE, _system):
    - `'NONE'`  ==  the device doesn't accept any command.
    - `'ALL'`== the device accepts all commands.
  
-8) the `type` can have a value: `'boolean'` | `'enum'` | `'int'`| `'string'`| `'binary'`, optional. Used by CORE to force the sent `'set'` data type. Default rules are:
-    - the null ("") string and the "NULL" string becomes `NULL` (used to replace `GET(x)` with `SET(x):null`, see capability `'WW'`).
-    - numbers (4) and string-numbers ("4") are converted to `'int'`.
-    - strings not string-number ("102") and not null ("","NULL"): type  is `'string'`.
-    - `'binary'` data are usually handled by dedicated `decode()` and `encode()` functions (see `'typefield'`).
-
-      _note: if there is a  `'typefield'` it is the responsibility of the encode() function to return the required type, so `type` is useless._
-9) a `'fake' device` can use any unique `id`. Conventions: 
+8) the `type` can have a value: `'boolean'` | `'enum'` | `'int'`| `'string'`| `'binary'`, optional. Used by CORE to force the sent `'set'` data type. 
+   
+   Default rules are:
+   - the null ("") string and the "NULL" string becomes `NULL` (used to replace `GET(x)` with `SET(x):null`, see capability `'WW'`).
+   - only strings 'false' and 'true' becomes boolean values
+   - numbers (4) and number-strings ("4") are sent as `'int'`.
+   - not boolean-string ('true','false') , not number-string ("102") and not null ("","NULL"): data  is 'string'.
+    
+   With `'type'`, rules are:
+   - the null ("") string and the "NULL" string becomes `NULL`.
+   - _`'boolean'`_- are converted to 'false': false, "false", 0. Else 'true'.
+   - _`'enum'`_ -  number-strings ("4") are converted to `enum ('int')`.
+   - _`'int'`_ -  number-strings ("4") are converted to `'int'`.
+   - _`'string'`_ - numbers (6) are converted to strings: ("6").
+   - `'binary'` - data is usually a string code64, or data is handled by dedicated `decode()` and `encode()` functions (see `'typefield'`).
+  
+     _note: For 'MULTIPLE' it is the user's responsibility to give the right coded values, as an object or a JSON string. The 'type' is verified in some JSON conversions._
+      
+9) a `'fake' device` must use any unique `id`. Conventions: 
     - `'abstract' devices`: uses a string starting with an underscore ("_system"),  defined in code.
     - `'mirror' devices`: uses a string starting with an underscore ("_siren"),  defined in code. 
 
        _note: the same device can exist as a `'real'` (or `'virtual'`) device (id from Tuya) for test purposes,  and as a `'mirror'` device (id from code) in production._
-10) a `fake device` can use any `dp`. Conventions:
+10) a `fake device` must use any `dp`. Conventions:
     - `'mirror' devices`: equal to TUYATRG number (I chose 1000-1999),  used by **tuyaTRIGGERS** extension, defined in code so cannot be changed. 
     - `'abstract' devices`: uses a string starting with an underscore ("_mode"),  defined in code, the user can't change it.
 11) classifies the `real devices` using the type of power supply, values: `'BAT'` | `'AC'` | `'UPS'`, optional (default 'BAT'), used by SYSTEM.
@@ -141,9 +155,12 @@ Rich optional structure (used by CORE, _system):
     - `'AC'`  == AC grid powererd.
     - `'UPS'` == Uninterruptible Power Source, e.g.  AC power with buffer battery or power bank.
   
-      _note: if the '`power`' is miss, the device is NOT used in connections statistics done by the `_system` device (see)._
+      _note: If the '`power`' is miss, the device is NOT used in connections statistics done by the `_system` device (see)._
 12) identifies the `decode()` and `encode()` functions used to convert data from/to devices. Values are user defined in `'format command'` and `'OUT data process'` nodes (see), optional (default 'no convertion'), used by CORE.
-13) single `dp` capability, to filter the user commands, one of `'RO'|'WO'|'WW'|'RW'|'TRG'|'PUSH'`, optional (default 'RW'), used by _CORE_ and by _tuyaTRIGGERS_ flow
+
+       _note: If there is a  `'typefield'` it is the responsibility of the encode()/decode() functions to return the required type (case 'SET'/'GET')._
+
+13) single `dp` capability, to filter the user commands, one of `'RO'|'WO'|'WW'|'RW'|'TRG'|'PUSH'`, optional (default 'RW'), used by _CORE_ and by _tuyaTRIGGERS_ flows:
     - `'RO`'   == read-only, i.e. only GET for this dps.
     - `'WO`'   == write-only, i.e. only SET for this dps.
     - `'WW`'   == SET is ok, `GET(dp)` is implemented as `SET(dp):null` (this can works when `GET(dp)` gives an error). 
@@ -151,7 +168,9 @@ Rich optional structure (used by CORE, _system):
     - `'TRG`'  == only triggers, i.e. SET and GET are not allowed (e.g. in some `'mirror devices'`).
     - `'PUSH`' == only push from the device, i.e. SET and GET is not allowed.
 
-_note:_ This `alldevices` structure is expandible additive: if some custom extension requires info on a device/dp basis, that information can be added to `alldevices`, provided that the pre-existing definitions are not changed.
+-------------
+
+This `alldevices` structure is expandible additive: if some custom extension requires info on a `device/dp` basis, that information can be added to `alldevices`, provided that the pre-existing definitions are not changed.
 
 [**tuyaDAEMOM toolkit**](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) can help users to manage the global.alldevices structure and to create some useful artifacts in the device [installation process](https://github.com/msillano/tuyaDAEMON/wiki/Howto:-add-a-new-device-to-tuyaDAEMON).
 
