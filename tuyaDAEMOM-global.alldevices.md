@@ -12,9 +12,6 @@ This data structure must be user-maintained, containing info on all connected tu
  - A `fake device` is a real or artificial device, _not handled by  _smart-tuya-device_ nodes_, but maintained by some ad hoc **node-red** modules. Also, all fake devices use `global.tuyastatus` and the `dB 'message' table` to share values. 
     Some fake devices:
 
-### more on data processing
-
-
     -  `'mirror' devices`: are tuya devices existing in _smartlife_, but for some reason not found using the _smart-tuya-device_ node, e.g. a battery-powered WiFi sensor.  _These devices can send/receive status and events to/from _node-red_ using `TRIGGERS`, via automation in _tuya-cloud_. See [**tuyaTRIGGERS**](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER) flow, e.g. WiFi PIR motion sensor, IR TV remotes, etc. To keep the **tuyaDAEMON** light, we will implement this not in an extended manner, but only on real exigences basis._
     
     -  `'abstract' devices`, handled by  **tuyaDEAMON** extensions. Example: `'_system'`, that reports some parameters about the tuyaDAEMON run.
