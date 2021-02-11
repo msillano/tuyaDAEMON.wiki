@@ -131,13 +131,13 @@ Rich optional structure (used by CORE, _system):
     
    With `'type'`, rules are:
    - the null ("") string and the "NULL" string becomes `NULL`.
-   - _`'boolean'`_- are converted to 'false': false, "false", 0. Else 'true'.
+   - _`'boolean'`_- are converted to `false`: false, "false", "FALSE", 0. Else `true`.
    - _`'enum'`_ -  number-strings ("4") are converted to `enum ('int')`.
    - _`'int'`_ -  number-strings ("4") are converted to `'int'`.
    - _`'string'`_ - numbers (6) are converted to strings: ("6").
    - `'binary'` - data is usually a string code64, or data is handled by dedicated `decode()` and `encode()` functions (see `'typefield'`).
   
-     _note: For 'MULTIPLE' it is the user's responsibility to give the right coded values, as an object or a JSON string. The 'type' is verified in some JSON conversions._
+     _note: For 'MULTIPLE' it is the user's responsibility to give the right coded values, as an object or a JSON string. The 'type' is used in some  JSON conversions._
       
 9) a `'fake' device` must use any unique `id`. Conventions: 
     - `'abstract' devices`: uses a string starting with an underscore ("_system"),  defined in code.
