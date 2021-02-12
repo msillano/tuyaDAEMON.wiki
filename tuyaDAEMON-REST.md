@@ -42,7 +42,7 @@ _Examples:_
      - answer: `{"status":"request aborted for timeout"}` (i.e. this device does not accept SCHEMA request - if ok values from global `tuyastatus`)
  - _MULTIPLE:_ `http://localhost:1984/tuyaDEAMONdebug?device=tuya_bridge&property=MULTIPLE&value={"<dp1>":"<set1>","<dp2>":"<set2>"}`
      - answer: `{"status":"request aborted for timeout"}` (i.e. this device does not accept MULTIPLE request - if ok returns the first property+value)
- - _REDTG2010:_  http://localhost:1984/tuyaDEAMONdebug?device=HAL@home&property=_trigger&value=2010
+ - _REDTG2010:_  `http://localhost:1984/tuyaDEAMONdebug?device=HAL@home&property=_trigger&value=2010`
      - answer: `{"device":"HAL@home","property":"_trigger","value":2010}`
 
  ### 3) note
