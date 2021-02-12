@@ -19,7 +19,7 @@ _Examples:_
      - answer:`"device":"tuya_bridge","property":"switch","value":"OFF"}`
  - _SCHEMA:_ `http://localhost:1984/tuyaDAEMON?device=tuya_bridge` 
      - answer: `{"_connected":true,"_t":1611594148,"reserved (trigger)":0,"switch":"OFF"}`
- - _REDTG2010:_  http://localhost:1984/tuyaDAEMON?device=HAL@home&property=_trigger&value=2010
+ - _REDTG2010:_  `http://localhost:1984/tuyaDAEMON?device=HAL@home&property=_trigger&value=2010`
     - answer: `{"status":"sended"}`
 
 
