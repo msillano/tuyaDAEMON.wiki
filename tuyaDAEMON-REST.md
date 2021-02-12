@@ -9,7 +9,7 @@ To make **tuyaDEAMON** more useful an optional **REST** interface has been added
 -  Return JSON: data or status.
 -  GET, SCHEMA: solved by global `tuyastatus`, always returns data, so any device accepts GET and SCHEMA requests (*note: these requests are NOT saved in the log*).
 -  SET: sent to _tuyaDEAMON CORE_, immediately returns 'status:sent message' (*note: these requests CAN be saved to the DB log*).
-- REDTRG: to activate a REDTRG, send a SET to `_system`, property: `_trigger`, value: the trigger number.
+-  REDTRG: to activate a red trigger, send a SET to `_system`, property: `_trigger`, value: the trigger number.
 
 _Examples:_
 
@@ -19,7 +19,7 @@ _Examples:_
      - answer:`"device":"tuya_bridge","property":"switch","value":"OFF"}`
  - _SCHEMA:_ `http://localhost:1984/tuyaDAEMON?device=tuya_bridge` 
      - answer: `{"_connected":true,"_t":1611594148,"reserved (trigger)":0,"switch":"OFF"}`
- - _REDTG2010:_  `http://localhost:1984/tuyaDAEMON?device=HAL@home&property=_trigger&value=2010`
+ - _REDTRG2010:_  `http://localhost:1984/tuyaDAEMON?device=HAL@home&property=_trigger&value=2010`
     - answer: `{"status":"sended"}`
 
 
@@ -42,7 +42,7 @@ _Examples:_
      - answer: `{"status":"request aborted for timeout"}` (i.e. this device does not accept SCHEMA request - if ok values from global `tuyastatus`)
  - _MULTIPLE:_ `http://localhost:1984/tuyaDEAMONdebug?device=tuya_bridge&property=MULTIPLE&value={"<dp1>":"<set1>","<dp2>":"<set2>"}`
      - answer: `{"status":"request aborted for timeout"}` (i.e. this device does not accept MULTIPLE request - if ok returns the first property+value)
- - _REDTG2010:_  `http://localhost:1984/tuyaDEAMONdebug?device=HAL@home&property=_trigger&value=2010`
+ - _REDTRG2010:_  `http://localhost:1984/tuyaDEAMONdebug?device=HAL@home&property=_trigger&value=2010`
      - answer: `{"device":"HAL@home","property":"_trigger","value":2010}`
 
  ### 3) note
