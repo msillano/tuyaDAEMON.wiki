@@ -122,15 +122,15 @@ Example for 'real' device with two data points:
      - Use this JSON fragment to update your 'alldevices' on tuyaDAEMON: so you can test the device without warning messages.
      - Explore the data point capabilities with STEP 2. Looking also to tuyaDEAMON debug pad. You can get many different answers:
 
-     - [test GET/SET] good answer: plain number or string
-         - simplest case: a number '7' or a string 'colour'. ok.
+     - [test GET/SET] good answer: boolean, or plain number or string
+         - simplest case: `true`|`false` or a number '7' or a string 'colour'. ok.
      - [test GET/SET] good answer:  code64 (this is the more common, but you can found also different codes)
          - A string like 'BAAAAKABpADIA94A0gTsAKU=' maybe is coded. Some tests are required to re-engineering the codification used.
          - Copy the string and use the small flow 'TEST UNKNOW RESPONSES' (in `'TEST DEVICE'` flow): you can test if data are binary and coded using _'code64'_. 
          - Every coding type is defined by a 'typefield' and by two functions: encode() and decode().
          - The decode() function is in the  "OUT data process" node and the dual encode() function is in 'format command' node.
          - You can write your own `decode()` and `encode()` functions for a new `typefield`, and place it on the function nodes.
-         - Add the new `typefield` also in the DB 'lookupdecode' table.
+         - Add the new `typefield` also in the DB 'lookupdecode' table (see [tuyaDAEMON.toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit)).
 
 ```` 
 Example of binary data coded 'code64': (typefield: 'STRUCTARGETTEMP') 
