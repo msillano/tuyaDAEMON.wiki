@@ -168,6 +168,13 @@ Example from 'Alarm_siren' device:
 
 12. [test GET/SET] Bad response 3: Null response, or error timeout from the device or the gateway.
       - same as _11. Bad responses 2_.
+````
+Example:
+
+13/2/2021, 12:26:09node: 5a17a058.f17be
+msg : string[72]
+"Timeout waiting for status response from device id: 554301602cf4********"
+````
 
 13. [test SCHEMA/MULTIPLE] good answer: green button. This is for completeness, you don't really need it using **_tuyaDAEMON_**.
 
