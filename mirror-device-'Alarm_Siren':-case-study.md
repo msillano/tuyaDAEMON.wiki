@@ -77,8 +77,6 @@ The total count is 7 automation on  `smartlife`, all called 'sirenXXXXY' for sim
       }
 
 ````
-The flow "tuyaDAEMON.mirror" implements that. 
-
 ### automations required in _smartlife_
 
 - siren1800: ` if "siren"alarm:off, "tuya_bridge"countdown:1800`
@@ -91,9 +89,10 @@ The flow "tuyaDAEMON.mirror" implements that.
 - siren2820:   `if "tuya_bridge"countdown:2820, "siren"durata:20 + "siren"type:7 + "tuya_bridge"countdown:1830`
 
 ### implementation
+This flow in "tuyaDAEMON.mirror" implements the 'mirror' device: 
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/tuyadaemon03.jpg)
 
 - PUSH: The 'triggers selector' switch node selects the incoming TUYATRG1800..TUATRG1820 TRIGGERs, then each 'mirror message' node converts it into the usual `device/property/value` format for the 'siren mirror' device. Lastly **_tuyaDAEMON_** processes this message in a standard way (dB and 'global.tuyastatus' update).
 
-- SET/GET/SCHEMA/MULTIPLE: first **_tuyaDAEMON_** updates the dB, then extracts all the messages for the 'fake' devices. The 'pick and execute' function node for the 'siren mirror' device is just a selector but with an implementation a little complicated. It must detect only the SET requests for the 'siren mirror' device (GET/SCHEMA/MULTIPLE are not required), evaluating all possible user variations: name|id, property|dp, and all value variants. Then the selected 'red trigger' node builds the 'payload' for the corresponding REDTRG2800..REDTRG2820 TRIGGER and sent it directly to Tuya_bridge.
+- SET/GET/SCHEMA/MULTIPLE: first **_tuyaDAEMON_** updates the dB, then extracts all the messages for the 'fake' devices. The 'pick and execute' function node for the 'siren mirror' device is just a selector but with an implementation a little complicated. It must detect only the SET requests for the 'siren mirror' device (GET/SCHEMA/MULTIPLE are not required), evaluating all possible user variations: name|id, property|dp, and all value variants. Then the selected 'red trigger' node builds the 'payload' for the corresponding REDTRG2800...REDTRG2820 TRIGGER and sent it directly to the 'Tuya_bridge' device.
