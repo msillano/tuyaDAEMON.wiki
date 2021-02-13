@@ -40,8 +40,8 @@ _Examples:_
      - answer:`{"device":"tuya_bridge","property":"switch","value":"OFF"}` (i.e. the dp accepts also GET: it is 'RW' )
  - _SCHEMA:_ `http://localhost:1984/tuyaDEAMONdebug?device=tuya_bridge`
      - answer: `{"status":"request aborted for timeout"}` (i.e. this device does not accept SCHEMA request - if ok values from global `tuyastatus`)
- - _MULTIPLE:_ `http://localhost:1984/tuyaDEAMONdebug?device=tuya_bridge&property=MULTIPLE&value={"<dp1>":"<set1>","<dp2>":"<set2>"}`
-     - answer: `{"status":"request aborted for timeout"}` (i.e. this device does not accept MULTIPLE request - if ok returns the first property+value)
+ - _MULTIPLE:_ `http://localhost:1984/tuyaDAEMONdebug?device=umidificatore&property=MULTIPLE&value={"5":true,"6":"colour","8":"0080800000FFFF"}`
+     - answer: `{"device":"umidificatore","property":"led","value":"ON"}` (if ok returns the first property+value)
  - _REDTRG2010:_  `http://localhost:1984/tuyaDEAMONdebug?device=HAL@home&property=_trigger&value=2010`
      - answer: `{"device":"HAL@home","property":"_trigger","value":2010}`
 
