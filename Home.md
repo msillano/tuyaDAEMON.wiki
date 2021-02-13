@@ -1,9 +1,9 @@
 # Welcome to the tuyaDAEMON wiki!
 
-TuyaDAEMON is very experimental, the CORE module MUST be modified by the user for every new device. Any effort is made to make it modular, small, easy to modify, and fully documented. 
+_TuyaDAEMON is very experimental, the CORE module MUST be modified by the user for every new device. Any effort is made to make it modular, small, easy to modify, and fully documented._ 
 
 Some **_tuyaDAEMON_** presentation pages: 
-- [Why tuyaDEAMON ?](https://github.com/msillano/tuyaDAEMON/wiki/why-tuyaDAEMON-%3F), introduces to motivations of the tuyaDEAMON project. 
+- [Why tuyaDEAMON ?](https://github.com/msillano/tuyaDAEMON/wiki/why-tuyaDAEMON-%3F), introduces to motivations of the tuyaDEAMON project. Anche in italiano [perché-tuyaDEAMON](https://github.com/msillano/tuyaDAEMON/blob/main/perch%C3%A9-tuyaDEAMON.pdf).
 - [TuyaDAEMON project](https://github.com/msillano/tuyaDAEMON),  the project overview.
 
 In deep the **_tuyaDAEMON CORE_**: 
