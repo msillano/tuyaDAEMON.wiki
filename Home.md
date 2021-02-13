@@ -24,4 +24,4 @@ How to **_add a new device_**? step by step guides:
 An open collection of **_knows devices info_**: 
 - [Devices availables](https://github.com/msillano/tuyaDAEMON/tree/main/devices) see also the lateral menu.
 
-All contributions and criticisms are welcome. Thanks.
+_All contributions and criticisms are welcome._ Thanks.
