@@ -14,10 +14,12 @@ In deep the **_tuyaDAEMON CORE_**:
 The **_TRIGGER_** technique:
 - [tuyaTRIGGER](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER) implementation of the TRIGGER technique.
 - [tuyaTRIGGER info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER-info) notes on TRIGGERs performances and limits.
-- [case study: alarm siren]() An example of _'mirror' device_. This _case study_ can be used as a model for custom 'mirror' devices.
 
 How to **_add a new device_**? a help application step by step:
 - [tuyaDAEMON toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) uses a MySQL database to store all information about the devices and creates some useful artifacts.
+- [case study: alarm siren]() An example of _'mirror' device_. This _case study_ can be used as a model for custom 'mirror' devices.
 
  Know devices info, an open collection:
 - [Devices availables](https://github.com/msillano/tuyaDAEMON/tree/main/devices)
+
+All contributions and criticisms are welcome. Thanks.
