@@ -1,1 +1,23 @@
-Welcome to the tuyaDAEMON wiki!
+# Welcome to the tuyaDAEMON wiki!
+
+TuyaDAEMON is very experimental, the CORE module MUST be modified by the user for every new device. Any effort is made to make it modular, small, easy to modify, and fully documented. 
+
+Some **_tuyaDAEMON_** presentation pages: 
+- [Why tuyaDEAMON ?](https://github.com/msillano/tuyaDAEMON/wiki/why-tuyaDAEMON-%3F), introduces to motivations of the tuyaDEAMON project. 
+- [TuyaDAEMON project](https://github.com/msillano/tuyaDAEMON),  the project overview.
+
+In deep the **_tuyaDAEMON CORE_**: 
+- [TuyaDAEMON core](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON) details on the CORE implementation.
+- [tuyaDAEMOM global.alldevices](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices) definitions on the main data structure of tuyaDAEMON
+- [DAEMON-REST](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-REST), detail on two REST interfaces
+
+The **_TRIGGER_** technique:
+- [tuyaTRIGGER](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER) implementation of the TRIGGER technique.
+- [tuyaTRIGGER info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER-info) notes on TRIGGERs performances and limits.
+- [case study: alarm siren]() An example of _'mirror' device_. This _case study_ can be used as a model for custom 'mirror' devices.
+
+How to **_add a new device_**? a help application step by step:
+- [tuyaDAEMON toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) uses a MySQL database to store all information about the devices and creates some useful artifacts.
+
+ Know devices info, an open collection:
+- [Devices availables](https://github.com/msillano/tuyaDAEMON/tree/main/devices)
