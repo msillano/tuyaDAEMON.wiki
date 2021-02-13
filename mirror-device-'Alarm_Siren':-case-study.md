@@ -8,7 +8,7 @@ ERROR from 'USB siren': not JSON data but HEX:332e3300000000000000efbfbd00000001
 i.e. total useless: you can't even find the dp number! _But while I'm waiting for `tuyapi` and `smart-tuya-device `  updates (see [issue#338](https://github.com/codetheweb/tuyapi/issues/389#issuecomment-744064261)),  I need it. So I will use a 'mirror' device._
 
 ### siren capabilities 
-From smartlife interface (using 'add automation: device changes: siren') i found following 'state changes' of the siren device (unknown data points): 
+From the _smartlife_ interface (using menu 'add automation: device changes: siren') i found the following 'state changes' of the siren device (unknown data points): 
 - `alarm`: BOOL, ON/OFF (RW)
 - `duration` of the alarm: INT, [1..60]s  (RW)
 - `battery` level: ENUM (USB|FULL|GOOD|MEDIUM|LOW|DOWN) (RO)
@@ -77,8 +77,7 @@ The total count is 7 automation on  `smartlife`, all called 'sirenXXXXY' for sim
       }
 
 ````
-The flow "Siren device" implements that. _You CAN put all your 'mirror' devices on **"tuyaTRIGGER"** flow, but I keep this flow separate to make it a simpler example_.
-
+The flow "tuyaDAEMON.mirror" implements that. 
 
 ### automations required in _smartlife_
 
