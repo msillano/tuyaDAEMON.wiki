@@ -1,5 +1,7 @@
 # Welcome to the tuyaDAEMON wiki!
 
+![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/tuyadaemon08.jpg)
+
 _TuyaDAEMON is very experimental, the CORE module MUST be modified by the user for every new device. Any effort is made to make it modular, small, easy to modify, and fully documented._ 
 
 Some **_tuyaDAEMON_** presentation pages: 
@@ -15,11 +17,11 @@ The **_TRIGGER_** technique:
 - [tuyaTRIGGER](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER) implementation of the TRIGGER technique.
 - [tuyaTRIGGER info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER-info) notes on TRIGGERs performances and limits.
 
-How to **_add a new device_**? a help application step by step:
+How to **_add a new device_**? step by step guides:
 - [tuyaDAEMON toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) uses a MySQL database to store all information about the devices and creates some useful artifacts.
 - [case study: alarm siren]() An example of _'mirror' device_. This _case study_ can be used as a model for custom 'mirror' devices.
 
- Know devices info, an open collection:
+An open collection of **_knows devices info_**, see also lateral menu: 
 - [Devices availables](https://github.com/msillano/tuyaDAEMON/tree/main/devices)
 
 All contributions and criticisms are welcome. Thanks.
