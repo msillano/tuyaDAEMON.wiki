@@ -16,13 +16,13 @@ Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effor
 
 1. STEP: Find a 300x300 jpeg image of your device. Name the file `<device-name>.jpg` and put it on `/pics` dir. ***Toolkit*** will use it.
 
-2. STEP: Add `device data` and `dp descriptions` to the DB. This **_Toolkit_** offers you a simple but functional CRUD interface.
+2. STEP: Add `device data` and `dp descriptions` to the DB. This **_Toolkit_** offers you a simple but functional CRUD interface. You can use this starter device definition with default values to create a generic first snippet for `alldevices` (see step 5). 
 
 3. STEP: Test the device using the ad hoc page with *wired 'GET', 'SET', 'MULTIPLE' and 'SCHEMA' commands for a device and all defined dp*. Fill in the right values for the SET test (Usually, to use the GET value is ok).*Also you can do all GET/SET tests automatically.*
 
 ![test screen](https://github.com/msillano/tuyaDAEMON/blob/main/pics/toolkit01.jpg)
 
-4. STEP: Refine your dp definitions (STEP2) and test the device again (STEP3): in ***'AUTO' mode all buttons should turn green.***
+4. STEP: Refine your `device` and  `dp` capability definitions (STEP2) and test the device again (STEP3): in ***'AUTO' mode all buttons should turn green.***
 
 5. STEP: Time to update the [`global.alldevices` structure](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices) in your ***tuyaDAMON CORE***. Copy and paste the JSON from the toolkit page to `alldevices` node in ***tuyadDAEMON CORE***. Update it with username and id.
 
