@@ -37,13 +37,6 @@ Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effor
  - The 'capability' of a `dp` controls the external access by SET, GET. This 'capability' can change also according to your objectives: for example, the same 'dp' can be defined 'RW' for a test, 'WW' in production, and 'TRG' if it is used internally by tuyaDEAMON. 
  - If you need new decode/encode functions for your data, add them to `format command` and `OUT data process` nodes, and add the new `fieldtype` in the DB 'lookupdecode' table, using _phpmyadmin_.
 
-
-## Installation ##
-This **_Toolkit_** is developed in 'php' and you need a WEB server. I use [*xampp*](https://www.apachefriends.org/it/index.htm), a quick install bundle with *Apache, php, MariaDB, phpmyadmin* ), but you can use any *web server* with *php*.
- - Unzip the `tuyadaemon-toolkik.x.x.zip` file in `/htdocs` 
- - Import (using _phpmyadmin_) the `tuyadaemon-toolkik.x.x.sql` file to create the required DB `tuyathome`. You will found also some test data in db, after you can delete it.
- - Change (using _phpmyadmin_) the default value for field `'copynotice'` (table `'deviceinfos'`) with the actual year and your email.
-
  
 ----------------
 ***Toolkit*** uses [crudClass4.php](https://github.com/msillano/simple-CRUD) for the simple CRUD interface and [odtReportSQL.php](https://github.com/msillano/odtReportSQL) to create the OpenOffice document. It also uses the [PclZip library](https://www.phpconcept.net/) to create the final zip file.
