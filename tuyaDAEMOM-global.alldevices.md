@@ -157,13 +157,14 @@ Rich optional structure (used by CORE, _system):
 
        _note: If there is a  `'typefield'` it is the responsibility of the encode()/decode() functions to return the required type (case 'SET'/'GET')._
 
-13) single `dp` capability, to filter the user commands, one of `'RO'|'WO'|'WW'|'RW'|'TRG'|'PUSH'`, optional (default 'RW'), used by _CORE_ and by _tuyaTRIGGERS_ flows:
-    - `'RO`'   == read-only, i.e. only GET for this dps.
-    - `'WO`'   == write-only, i.e. only SET for this dps.
-    - `'WW`'   == SET is ok, `GET(dp)` is implemented as `SET(dp):null` (this can works when `GET(dp)` gives an error). 
+13) single `dp` capability, to filter or change the user commands, one of `'RO'|'WO'|'WW'|'GW'|'RW'|'TRG'|'PUSH'`, optional (default 'RW'), used by _CORE_ and by _tuyaTRIGGERS_ flows:
     - `'RW`'   == read write, i.e.  SET and GET are ok.
+    - `'WW`'   == SET is ok, `GET(dp)` is implemented as `SET(dp):null` (this can works when `GET(dp)` has not standard behavior). SET and GET are ok.
+    - `'RO`'   == read-only, i.e. only GET for this dps.
+    - `'GW`'   == `GET(dp)` is implemented as `SET(dp):null`. Other SET are not allowed, i.e. only GET is ok.
+    - `'WO`'   == write-only, i.e. only SET for this dps.
     - `'TRG`'  == only triggers, i.e. SET and GET are not allowed (e.g. in some `'mirror devices'`).
-    - `'PUSH`' == only push from the device, i.e. SET and GET is not allowed.
+    - `'PUSH`' == only push from the device, i.e. SET and GET are not allowed.
 
 -------------
 
