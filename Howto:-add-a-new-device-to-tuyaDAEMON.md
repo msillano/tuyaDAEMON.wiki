@@ -41,7 +41,7 @@
         "ADD to alldevices the virtual device cid: 1234567321abc [gateway:12345678987654321abc]  `
 ````
 
-4.  _Good, now you must add your device to `global.alldevices` to advance further:_ 
+4.  _Good, now you must add your device to [`global.alldevices`](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices) to advance further:_ 
 
      - Edit the node _'Config'_ and open `alldevices`.
          - Don't delete the actual data.
