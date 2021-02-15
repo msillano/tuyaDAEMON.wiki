@@ -124,7 +124,7 @@ Rich optional structure (used by CORE, _system):
 8) the `type` can have a value: `'boolean'` | `'enum'` | `'int'`| `'string'`| `'binary'`, optional. Used by CORE to force the sent `'set'` data type. 
    
    Default rules are:
-   - the null ("") string and the "NULL" string becomes `NULL` (used to replace `GET(x)` with `SET(x):null`, see capability `'WW'`).
+   - the null ("") string and the "NULL" string becomes `NULL` (used to replace `GET(x)` with `SET(x):null`, see capability `'WW'`, `'GW'`).
    - only strings 'false' and 'true' becomes boolean values
    - numbers (4) and number-strings ("4") are sent as `'int'`.
    - not boolean-string ('true','false') , not number-string ("102") and not null ("","NULL"): data  is 'string'.
@@ -132,12 +132,12 @@ Rich optional structure (used by CORE, _system):
    With `'type'`, rules are:
    - the null ("") string and the "NULL" string becomes `NULL`.
    - _`'boolean'`_- are converted to `false`: false, "false", "FALSE", 0. Else `true`.
-   - _`'enum'`_ -  number-strings ("4") are converted to `enum ('int')`.
+   - _`'enum'`_ -  number-strings ("4") are converted to `enum ('int')`. Note: take care of cases where is required a string, e.g. "4", for tuyayDAEMON the type is 'string'.
    - _`'int'`_ -  number-strings ("4") are converted to `'int'`.
-   - _`'string'`_ - numbers (6) are converted to strings: ("6").
-   - `'binary'` - data is usually a string code64, or data is handled by dedicated `decode()` and `encode()` functions (see `'typefield'`).
+   - _`'string'`_ - numbers (6) are converted to strings: ("6"). Note: sometimes you can see defined as 'enum' a limited choice of strings: e.g. "slow"|"fast". For tuyaDEAMEN this is a 'string' type.
+   - _`'binary'`_ - data is usually a string code64, or data is handled by dedicated `decode()` and `encode()` functions (see `'typefield'`).
   
-     _note: For 'MULTIPLE' it is the user's responsibility to give the right coded values, as an object or a JSON string. The 'type' is used in some  JSON conversions._
+     _note: For the 'MULTIPLE' command it is the user's responsibility to give the right coded values, as an object or a JSON string.
       
 9) a `'fake' device` must use any unique `id`. Conventions: 
     - `'abstract' devices`: uses a string starting with an underscore ("_system"),  defined in code.
