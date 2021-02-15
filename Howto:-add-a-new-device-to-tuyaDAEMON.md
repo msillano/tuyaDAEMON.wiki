@@ -109,6 +109,7 @@ Example for 'real' device with two data points:
 8. _First data point is found and added_. 
      - Well: now you must repeat steps 5, 6, 7 for all commands and config options you fund in _smartlife_.
      - Because the device works, it is not necessary to update any time `alldevices`, you can only write them with the dp_nomes on a piece of paper (see next step 9). 
+     - _"There is no way to autodetect dpId's and their functions"_ (says [Tasmota](https://tasmota.github.io/docs/TuyaMCU/#dpid-function-tables)).
      - You must keep calm: I found a _TRV_Thermostatic_radiator_valve_ with 28 data points!
      - You can also keep running **tuyaDAEMON** 24h, then you can explore the DB for all the records with 'undefined' or 'unknown' 'dp': you can find the new push only data points.
      - The value you get can be more complicated than '7' or 'colour': maybe it is _coded_. Don't care about it for now.
@@ -116,15 +117,15 @@ Example for 'real' device with two data points:
 -----------------------------
 9. Now you have a collection of 'dp' and 'dp_nomes' for your device. Time to go further on exploration, with some helps to better profile data points capabilities. Any Tuya device is different, they are built by different constructors, so you must expect any strange behavior. The unique way is the test and reverse-engineering:
 
-   You can do this by hand, but I make [**tuyaDAEMON toolkit**](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) as a helper for this phase. You can use it.
+   You can do this by hand, but I make [**tuyaDAEMON toolkit**](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) as a helper for this phase of function discovery and reverse engineering. You can use it.
      - Using the **toolkit**, do STEP 1 and create the records for the new device and all found `dp`, using all info collected just now. 
-     - Create your first 'alldevices' JSON fragment for your device (STEP 3): it must be minimal, with all 'dp' but without any 'capability': for tests we will use the defaults ('ALL' for device and 'RW' for all 'dp').
+     - Create your first 'alldevices' JSON fragment for your device (STEP 3): it must be minimal, with all 'dp' but without any 'capability': for tests, we will use the defaults ('ALL' for device and 'RW' for all 'dp').
      - Use this JSON fragment to update your 'alldevices' on tuyaDAEMON: so you can test the device without warning messages.
      - Explore the data point capabilities with STEP 2. Looking also to tuyaDEAMON debug pad. You can get many different answers:
 
-     - [test GET/SET] good answer: boolean, or plain number or string
+     - [test GET/SET] good answer: _boolean, or plain number or string_
          - simplest case: `true`|`false` or a number '7' or a string 'colour'. ok.
-     - [test GET/SET] good answer:  code64 (this is the more common, but you can found also different codes)
+     - [test GET/SET] good answer:  _code64 string_ (this is the more common, but you can found also different codes)
          - A string like 'BAAAAKABpADIA94A0gTsAKU=' maybe is coded. Some tests are required to re-engineering the codification used.
          - Copy the string and use the small flow 'TEST UNKNOW RESPONSES' (in `'TEST DEVICE'` flow): you can test if data are binary and coded using _'code64'_. 
          - Every coding type is defined by a 'typefield' and by two functions: encode() and decode().
@@ -164,7 +165,7 @@ Example from 'Alarm_siren' device:
 11. [test GET/SET] Bad response 2:  'json obj data unvalid'...
      - You must eval the message as 'command not implemented' by the device (see [issue338](https://github.com/codetheweb/tuyapi/issues/338#issuecomment-702932783)).  
      - Usually, it is about 'GET' and 'SCHEMA' commands, and a **tuyaDEAMON** user doesn't need really them: the `global.tuyastatus` structure stores all last information from devices.
-     - If this response is caused by a 'GET', try a 'SET' with 'NULL' data. Sometimes it works. If it is ok, you can use 'WW' as the capability for this 'dp': _tuyaDEAMOM_ will replace all 'GET' with 'SET:null'.
+     - If this response is caused by a 'GET', try a 'SET' with 'NULL' data. Sometimes it works. If it is ok, you can use 'WW' or 'GW' as the capability for this 'dp': _tuyaDEAMOM_ will replace all 'GET' with 'SET:null'.
 
 12. [test GET/SET] Bad response 3: Null response, or error timeout from the device or the gateway.
       - same as _11. Bad responses 2_.
