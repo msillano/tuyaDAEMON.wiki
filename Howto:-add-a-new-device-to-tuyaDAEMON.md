@@ -109,13 +109,13 @@ Example for 'real' device with two data points:
 8. _First data point is found and added_. 
      - Well: now you must repeat steps 5, 6, 7 for all commands and config options you fund in _smartlife_.
      - Because the device works, it is not necessary to update any time `alldevices`, you can only write them with the dp_nomes on a piece of paper (see next step 9). 
-     - _"There is no way to autodetect dpId's and their functions"_ (says [Tasmota](https://tasmota.github.io/docs/TuyaMCU/#dpid-function-tables)).
+     - _"There is no way to autodetect dpId's and their functions"_ (says [Tasmota](https://tasmota.github.io/docs/TuyaMCU/#dpid-function-tables) about TuyaMCU).
      - You must keep calm: I found a _TRV_Thermostatic_radiator_valve_ with 28 data points!
      - You can also keep running **tuyaDAEMON** 24h, then you can explore the DB for all the records with 'undefined' or 'unknown' 'dp': you can find the new push only data points.
      - The value you get can be more complicated than '7' or 'colour': maybe it is _coded_. Don't care about it for now.
 
 -----------------------------
-9. Now you have a collection of 'dp' and 'dp_nomes' for your device. Time to go further on exploration, with some helps to better profile data points capabilities. Any Tuya device is different, they are built by different constructors, so you must expect any strange behavior. The unique way is the test and reverse-engineering:
+9. Now you have a collection of 'dp' and 'dp_nomes' for your device. Time to go further on exploration, with some helps to better profile data points capabilities. Any Tuya device is different, they are built by different constructors, so you must expect any strange behavior.  The unique way is the test and reverse-engineering:
 
    You can do this by hand, but I make [**tuyaDAEMON toolkit**](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) as a helper for this phase of function discovery and reverse engineering. You can use it.
      - Using the **toolkit**, do STEP 1 and create the records for the new device and all found `dp`, using all info collected just now. 
@@ -153,12 +153,10 @@ from 'temperature day planning' do of 'TRV_Thermostatic_radiator_valve' device:
 
 10. [test GET/SET] Bad response 1: 'data hex' 
      - That minds an internal problem: _tuyapi_ library as failed the data decoding to a JSON standard structure. 
-       You can not Read or Write on this device. Signal the problem in GitHub [_'tuyapi'_](https://github.com/codetheweb/tuyapi), and wait for a new release.
-     - you can anyway use this device with tuyaDEAMON, using TRIGGERs and a 'mirror' device: see siren study case.
- 
+     - In all cases that have happened to me, the cause was an incorrect key. This happens also when you disconnect and reconnect a device. Redo  "`tuya-cli wizard`" and update the key in `tuya-smart-device` node.
+     
 ```` 
-Example from 'Alarm_siren' device:
- 
+ Example:
     function : (warn)`
         "ERROR from <new device name>: data hex:332e330019001efbfb...  (3.3��...)"
 ````      
@@ -191,8 +189,9 @@ msg : string[72]
     
 15. _Notes on other fields for data points (see also [global.alldevices info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)):_
       - On the single **dp**, you define a _"capability"_ that filters the user access:
-           - values: `'RO' |'WO' |'RW' |'WW' |'PUSH'|'TRG'` (default `RW`)
-           - note `WW`: the 'GET' is replaced by 'SET:null'.
+           - values: `'RO' |'WO' | 'GW' |'RW' |'WW' |'PUSH'|'TRG'` (default `RW`)
+           - note `WW`: the 'GET' is replaced by 'SET:null'. SET allowed (same as 'RW').
+           - note `GW`: the 'GET' is replaced by 'SET:null'. Other SET not allowed (same as 'RO').
            - note `PUSH`: the value is sent autonomously by the device, the user cant do 'GET'/'SET'
            - note `TRG:` the value is reserved to TRIGGER, user cant do 'GET'/'SET'
 
