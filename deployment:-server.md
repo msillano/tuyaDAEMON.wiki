@@ -16,5 +16,5 @@ The required SW:
     _The instruction to install node-red on Android can be found in the [node-red site](https://nodered.org/docs/getting-started/android)._
 - I like also the [File Explorer WiFi](https://play.google.com/store/apps/details?id=com.dooblou.WiFiFileExplorer) to get good access to the server.
 
-Of course, I use my main PC as the development environment. Updating the remote is easy: I open 2 node-red windows on the screen and export the flows to the clipboard from the PC then import them from the clipboard on the server.
+Of course, I use my main PC as a development environment. Updating the remote is easy: I open 2 node-red windows on the screen and export the flows to the clipboard from the PC then import them from the clipboard on the server.
 
