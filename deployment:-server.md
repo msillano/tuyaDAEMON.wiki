@@ -18,3 +18,23 @@ The required SW:
 
 Of course, I use my main PC as a development environment. Updating the remote is easy: I open 2 node-red windows on the screen and export the flows to the clipboard from the PC then import them from the clipboard on the server.
 
+### autostart
+It is very usefull to have this function in a stand alone server.
+
+  **Termux**
+
+- Download [Termux-boot](https://f-droid.org/en/packages/com.termux.boot/) from same repository as Termux, to avoid version problems. You must create the file `~/.termux/boot/start_red` ([see here](https://github.com/termux/termux-boot/issues/47)):
+
+````
+    #!/data/data/com.termux/files/usr/bin/sh
+    termux-wake-lock
+    node /data/data/com.termux/files/usr/bin/node-red  -u /sdcard/hal2021
+````
+   - Using the `-u` parameter you can set the `node-red` working dir in a place accessible by you from remote.
+   - Using the `-u  <dir01>` and `-p  <port01>` parameters you can have multiple instances of node-red running in same server.
+   - Use also chmod to make it executable (`chmod 777 start_red`).
+
+  **servers**
+
+
+ 
