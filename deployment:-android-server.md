@@ -1,0 +1,22 @@
+# deployment: android server
+
+The tuyaDEAMON must run in a dedicated HW server 24/7. 
+
+You can choose between many options. I like, for my dedicated servers that work 24/7, to use a Tv Box. Why? They are small, ready to use, with a good case, and require little power (5V, 2A) easily upgradable to UPS. I used the rooted model **H96 MAX 3318** (_Android 10.0 Smart TV Box Rockchip RK3318 4GB RAM 32GB ROM BT4.0 USB3.0 2.4G 5G Dual WIFI 3D 4K HDR Media Player_).
+For less than USD 35, you get the [model 4GB/32GB](https://it.aliexpress.com/item/33017414051.html), what more? Maybe you wanna use a [Raspberry](https://it.aliexpress.com/item/4000054868537.html)? You can, we live in a free world.
+
+![H96-MAX](https://github.com/msillano/tuyaDAEMON/blob/main/pics/H96_MAX.jpg)
+
+In setup, I use a  mouse and keyboard via USB dongle, then I control it from my main PC.
+
+The required SW:
+- [Termux](https://termux.com/), linux 4.4 for node-red (a free version on [F-Droid](https://f-droid.org/en/packages/com.termux/)).
+    _The instruction to install node-red on Android can be found in the [node-red site](https://nodered.org/docs/getting-started/android)._
+- [Daily Update Server 2.4.2](https://android-apk.org/com.andi.serverweb/17942751-bit-web-server): LIGHTTPD as Web Server, PHP, MYSQL, PhpMyAdmin, MSMTP. 
+- For the file management we have two options:
+   - [File Explorer WiFi](https://play.google.com/store/apps/details?id=com.dooblou.WiFiFileExplorer) using a browser as client.
+   - [Tiny FTP server](https://m.apkpure.com/it/tiny-ftp-server-free/ar.com.lrusso.tinyftpserver.free) using as client or Windows 'File Explorer', or WinSPC.
+
+Of course, I use my main PC as a development environment. Updating the remote is easy: I open 2 node-red windows on the screen (local and remote) and  export the flows to the clipboard from the PC then import them on the server.
+
+ 
