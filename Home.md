@@ -13,7 +13,7 @@ Some **_tuyaDAEMON_** presentation pages:
 In deep the **_tuyaDAEMON CORE_**: 
 - [TuyaDAEMON core](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON) details on the CORE implementation.
 - [tuyaDAEMOM global.alldevices](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices) definitions on the main data structure of tuyaDAEMON
-- [DAEMON-REST](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-REST), detail on two REST interfaces
+- [DAEMON-REST](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-REST), details on two REST interfaces
 
 The **_TRIGGER_** technique:
 - [tuyaTRIGGER](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER) implementation of the TRIGGER technique.
