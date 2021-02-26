@@ -15,7 +15,7 @@ The required SW:
 - [Daily Update Server 2.4.2](https://android-apk.org/com.andi.serverweb/17942751-bit-web-server): LIGHTTPD as Web Server, PHP, MYSQL, PhpMyAdmin, MSMTP. 
 - For the file management we have two options:
    - [File Explorer WiFi](https://play.google.com/store/apps/details?id=com.dooblou.WiFiFileExplorer) using a browser as client.
-   - [Tiny FTP server](https://m.apkpure.com/it/tiny-ftp-server-free/ar.com.lrusso.tinyftpserver.free) using as client or Windows 'File Explorer', or WinSPC.
+   - [Tiny FTP server](https://m.apkpure.com/it/tiny-ftp-server-free/ar.com.lrusso.tinyftpserver.free) using as client or Windows 'File Explorer', or [WinSPC](https://winscp.net/eng/download.php).
 
 Of course, I use my main PC as a development environment. Updating the remote is easy: I open 2 node-red windows on the screen (local and remote) and  export the flows to the clipboard from the PC then import them on the server.
 
