@@ -23,7 +23,7 @@ How to **_add a new device_**? step by step guides:
 - [tuyaDAEMON toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) uses a MySQL database to store all information about the devices and creates some useful artifacts.
 - [case study: alarm siren](https://github.com/msillano/tuyaDAEMON/wiki/mirror-device-'Alarm_Siren':-case-study) An example of _'mirror' device_. This _case study_ can be used as a model for custom 'mirror' devices.
 
-Notes on tuyaDAEMON installation and use:
+Notes on **tuyaDAEMON installation and use**:
  - [Deployement on Android server](https://github.com/msillano/tuyaDAEMON/wiki/deployment:-android-server)
 
 An open collection of **_known devices info_**: 
