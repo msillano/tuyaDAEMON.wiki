@@ -14,7 +14,7 @@ In setup, I use a  mouse and keyboard via USB dongle, then I control it from my 
 The required SW:
 - [Termux](https://termux.com/), linux 4.4 for node-red (a free version on [F-Droid](https://f-droid.org/en/packages/com.termux/)).
     _The instruction to install node-red on Android can be found in the [node-red site](https://nodered.org/docs/getting-started/android)._
-- [Daily Update Server 2.4.2](https://android-apk.org/com.andi.serverweb/17942751-bit-web-server): LIGHTTPD as Web Server, PHP, MYSQL, PhpMyAdmin, MSMTP. 
+- [Daily Update Server 2.4.2](https://android-apk.org/com.andi.serverweb/17942751-bit-web-server), a 'AAMP': LIGHTTPD as Web Server, PHP, MYSQL, PhpMyAdmin, MSMTP. 
 - For the file management we have two options:
    - [File Explorer WiFi](https://play.google.com/store/apps/details?id=com.dooblou.WiFiFileExplorer) using a browser as client.
    - [Tiny FTP server](https://m.apkpure.com/it/tiny-ftp-server-free/ar.com.lrusso.tinyftpserver.free) using as client or Windows 'File Explorer', or [WinSPC](https://winscp.net/eng/download.php).
