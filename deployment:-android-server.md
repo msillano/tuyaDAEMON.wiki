@@ -19,6 +19,6 @@ The required SW:
    - [File Explorer WiFi](https://play.google.com/store/apps/details?id=com.dooblou.WiFiFileExplorer) using a browser as client.
    - [Tiny FTP server](https://m.apkpure.com/it/tiny-ftp-server-free/ar.com.lrusso.tinyftpserver.free) using as client or [Windows 'File Explorer'](https://www.howtogeek.com/272176/how-to-connect-to-ftp-servers-in-windows-without-extra-software/#:~:text=To%20connect%20to%20an%20FTP,“Add%20a%20network%20location”.&text=Go%20through%20the%20wizard%20that,Choose%20a%20custom%20network%20location”.), or [WinSPC](https://winscp.net/eng/download.php).
 
-Of course, I use my main PC as a development environment. Updating the remote is easy: I open 2 node-red windows on the screen (local and remote) and  export the flows to the clipboard from the PC then import them on the server.
+Of course, I use my main Windows PC as a development environment. Updating the remote is easy: I open 2 node-red windows on the screen (local and remote) and  export the flows to the clipboard from the PC then import them on the server.
 
 Enjoy.
