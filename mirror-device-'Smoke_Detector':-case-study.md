@@ -30,8 +30,8 @@ _status update_ from device events:
   ````     
 _commands node-red => device_ to change status:
  ````
-   - SET silence:OFF                  trigger 5800
-   - SET silence:ON                   trigger 5810
+   - SET silence:ON                   trigger 5800
+   - SET silence:OFF                  trigger 5810
  ````
 
 The total count is 9 automation on  `smartlife`, all called 'smokeXXXXY' for simplicity.
