@@ -4,14 +4,15 @@ _My ['Smoke detector'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/
 **tuyaDAEMON** can nevertheless exchange information via TRIGGER, i.e using a 'mirror' device._
 
 ### Smoke Alarm capabilities 
-From the _smartlife_ interface (using menu 'add automation: device changes: smoke alarm') I found the following 'state changes' of the  smoke alarm device (unknown data points): 
+From the _smartlife_ interface (using menu 'add automation: device changes: smoke alarm') I found the following _state changes_ of the  smoke alarm device (unknown data points): 
 - `alarm`: BOOL, ON/OFF (RO)
 - `smoke` level: string, [0.0..10.0] ppm  (RO)
 - `battery` level1: ENUM (GOOD|MEDIUM|LOW) (RO)
 - `battery` level2: int 0..100 % (RO)
 - Alarm `silence`: BOOL, ON/OFF (RW)
 
-
+From the _smartlife_ interface (using menu 'add automation: tape to run: device actions: smoke alarm') I found the following _actions_ for the  'smoke alarm' device (unknown data points): 
+- Alarm `silence`: BOOL, ON/OFF (RW)
 
 ### 'mirror' device capabilities
    _To reduce complexity I chose to implement in the 'mirror' device only an optimized subset of 'smoke alarm' capabilities: my interest is only on dynamic options and security issues: alarm ON/OFF,  the battery status._ 
@@ -88,4 +89,4 @@ This flow in "tuyaDAEMON.mirror" implements the 'mirror' device:
 
 - PUSH: The 'triggers selector' switch node selects the incoming TUYATRG1800..TUATRG1850 TRIGGERs, then each 'mirror message' node converts it into the usual `device/property/value` format for the 'smoke mirror' device. Lastly **_tuyaDAEMON_** processes this message in a standard way (dB and 'global.tuyastatus' update).
 
-- SET/GET/SCHEMA/MULTIPLE: first **_tuyaDAEMON_** updates the dB, then extracts all the messages for the 'fake' devices. The 'pick and execute' function node for the 'smoke mirror' device is just a selector but with an implementation a little complicated. It must detect only the SET requests for the 'smoke mirror' device (GET/SCHEMA/MULTIPLE are not required), evaluating all possible user variations: name|id, property|dp, and all value variants. Then the selected 'red trigger' node builds the 'payload' for the corresponding REDTRG2800...REDTRG2820 TRIGGER and sent it directly to the 'Tuya_bridge' device.
+- SET/GET/SCHEMA/MULTIPLE: first **_tuyaDAEMON_** updates the dB, then extracts all the messages for the 'fake' devices. The 'pick and execute' function node for the 'smoke mirror' device is just a selector but with an implementation a little complicated. It must detect only the SET requests for the 'smoke mirror' device (GET/SCHEMA/MULTIPLE are not required), evaluating all possible user variations: name|id, property|dp, and all value variants. Then the selected 'red trigger' node builds the 'payload' for the corresponding REDTRG5800...REDTRG5810 TRIGGER and sent it directly to the 'Tuya_bridge' device.
