@@ -24,7 +24,8 @@ How to **_add a new device_**? step by step guides:
 - [case study: smoke alarm](https://github.com/msillano/tuyaDAEMON/wiki/mirror-device-'Smoke alarm':-case-study) An example of _'mirror' device_. This _case study_ can be used as a model for custom 'mirror' devices.
 
 Notes on **tuyaDAEMON installation and use**:
- - [Deployement on Android server](https://github.com/msillano/tuyaDAEMON/wiki/deployment:-android-server): an economical solution.
+ - [Standard installation](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#installation).
+ - [Deployement on an Android server](https://github.com/msillano/tuyaDAEMON/wiki/deployment:-android-server): an economical 24/7 solution.
 
 An open collection of **_known devices info_**: 
 - [Devices availables](https://github.com/msillano/tuyaDAEMON/tree/main/devices) see also the lateral menu.
