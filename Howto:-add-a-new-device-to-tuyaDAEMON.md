@@ -13,6 +13,7 @@
 2.  _tuyaDAEMON flow modifications_ 
     - Add (or copy) a new `tuya-smart-device` node.
         - Set new node _properties_:  `device id`, `device key` and `device name` (the name can be any, it is not used by tuyaDEAMON).
+        - Set 'interval for retry' and 'interval to find' to big enough unique prime number, until a device can be frozen, this solution reduces the load for devices that are temporarily not connected.
     - Edit the properties of the existing _switch node_ `'*real device selector'`: 
         - Add a new rule:  `msg.to == device id` for a new output.
         - Link the new output of the `switch node` to the input node of the new `tuya-smart-device`. Connect also the   `tuya-smart-device` output.
