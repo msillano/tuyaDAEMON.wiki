@@ -83,7 +83,7 @@ The total count is 9 automation on  `smartlife`, all called 'smokeXXXXY' for sim
 - smoke5810:   `if "tuya_bridge"countdown:5810, "tuya_bridge"countdown:0 + 'smoke'silence:off` 
 
 ### implementation
-This flow in "tuyaDAEMON.mirror" implements the 'mirror' device (in `tuyaDAEMON.mirror.devices` flow): 
+This flow in "tuyaDAEMON.mirror.devices" implements the 'mirror' device: 
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/tuyadaemon03.jpg)
 
