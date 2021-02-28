@@ -41,7 +41,7 @@ The total count is 9 automation on  `smartlife`, all called 'smokeXXXXY' for sim
 ````
   {
          "name": "smoke detector",
-         "id": "_smoke_mirror",
+         "id": "12345678987654321",
          "power": "BAT",
          "dps": [
             {
