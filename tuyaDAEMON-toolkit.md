@@ -8,7 +8,7 @@ _Adding a *new smart device* to ***tuyaDAEMON*** is simple:_
 
 This last point can be very long: it is not easy to find all the `dp` of a new smart device and doing a lot of tests using ad hoc nodes can be tedious. Editing the large `global.alldevices` JSON in a little window is also not easy.
 
-Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effort of many tasks. It uses a MySQL database to store all information about the device and creates some useful artifacts to help the user in the device installation process.
+Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effort of many tasks. It uses a MySQL database to store all information about the device and creates some useful artifacts to help the user in the device [installation process](https://github.com/msillano/tuyaDAEMON/wiki/Howto:-add-a-new-device-to-tuyaDAEMON).
 
 ![toolkit](https://github.com/msillano/tuyaDAEMON/blob/main/pics/toolkit02.jpg)
 
@@ -17,6 +17,9 @@ Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effor
 1. STEP: Find a 300x300 jpeg image of your device. Name the file `<device-name>.jpg` and put it on `/pics` dir. ***Toolkit*** will use it.
 
 2. STEP: Add `device data` and `dp descriptions` to the DB. This **_Toolkit_** offers you a simple but functional CRUD interface. You can use this starter device definition with default values to create a generic first snippet for `alldevices` (see step 5). 
+  notes:
+      - Do not use the '"' (double quotation mark) char. In some fields, unallowed chars are replaced automatically.
+      - For multiple URLs, use ',' (comma) as separator, without spaces.
 
 3. STEP: Test the device using the ad hoc page with *wired 'GET', 'SET', 'MULTIPLE' and 'SCHEMA' commands for a device and all defined dp*. Fill in the right values for the SET test (Usually, to use the GET value is ok).*Also you can do all GET/SET tests automatically.*
 
