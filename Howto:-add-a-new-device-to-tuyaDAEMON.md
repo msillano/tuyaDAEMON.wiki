@@ -162,12 +162,12 @@ from 'temperature day planning' do of 'TRV_Thermostatic_radiator_valve' device:
         "ERROR from <new device name>: data hex:332e330019001efbfb...  (3.3��...)"
 ````      
 11. [test GET/SET] Bad response 2:  'json obj data unvalid'...
-     - You must eval the message as 'command not implemented' by the device (see [issue338](https://github.com/codetheweb/tuyapi/issues/338#issuecomment-702932783)).  
+     - You must eval the message as _'command not implemented'_ by the device (see [issue338](https://github.com/codetheweb/tuyapi/issues/338#issuecomment-702932783)).  
      - Usually, it is about 'GET' and 'SCHEMA' commands, and a **tuyaDEAMON** user doesn't need really them: the `global.tuyastatus` structure stores all last information from devices.
      - If this response is caused by a 'GET', try a 'SET' with 'NULL' data. Sometimes it works. If it is ok, you can use 'WW' or 'GW' as the capability for this 'dp': _tuyaDEAMOM_ will replace all 'GET' with 'SET:null'.
 
 12. [test GET/SET] Bad response 3: Null response, or error timeout from the device or the gateway.
-      - same as _11. Bad responses 2_.
+      - Also consider this as _'command not implemented'_, See 11.
 ````
 Example:
 
