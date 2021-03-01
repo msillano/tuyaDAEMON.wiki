@@ -14,7 +14,7 @@ Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effor
 
 0. STEP A _'real'_ or _'virtual'_ device MUST work in [_smartLife_ app](https://play.google.com/store/apps/details?id=com.tuya.smartlife), and you MUST know the [***device ID*** and the ***device Key***](https://github.com/codetheweb/tuyapi/blob/master/docs/SETUP.md). A _'mirror'_ or _'fake'_ device is user-defined. 
 
-0. STEP: Find a 300x300 jpeg image of your device. Name the file `<device-name>.jpg` and put it on `/pics` dir. ***Toolkit*** will use it.
+    - Find a 300x300 jpeg image of your device. Name the file `<device-name>.jpg` and put it on `/pics` dir. ***Toolkit*** will use it.
 
 1. STEP: Add `device data` and `dp descriptions` to the DB. This **_Toolkit_** offers you a simple but functional CRUD interface. You can use this starter device definition with default values to create a generic first snippet for `alldevices` (see step 5). 
   notes:
@@ -25,7 +25,7 @@ Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effor
 
 ![test screen](https://github.com/msillano/tuyaDAEMON/blob/main/pics/toolkit01.jpg)
 
-3. STEP: Refine your `device` and  `dp` capability definitions (STEP2) and test the device again (STEP3): in ***'AUTO' mode all buttons should turn green.***
+      - Refine your `device` and  `dp` capability definitions (STEP1) and test the device again (STEP2): in ***'AUTO' mode all buttons should turn green.***
 
 4. STEP: Time to update the [`global.alldevices` structure](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices) in your ***tuyaDAMON CORE***. Copy and paste the JSON from the toolkit page to `alldevices` node in ***tuyadDAEMON CORE***. Update it with username and id.
 
