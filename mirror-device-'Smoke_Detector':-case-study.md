@@ -1,10 +1,11 @@
 # case study: **Smoke detector 'mirror' device**
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/Smoke_Detector.jpg)
-_My ['Smoke detector'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smoke_Detector/device_Smoke_Detector.pdf) (WiFi, BATT) is a WiFi device connected only in case of events: so the smoke detector cannot be caught at low level by tuyapi (see [notes](https://github.com/codetheweb/tuyapi#-notes)).
+_My ['Smoke detector'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smoke_Detector/device_Smoke_Detector.pdf) (WiFi, BATT) is a WiFi device connected only in case of events: so the smoke detector cannot be caught at low level by _tuyapi_ (see [notes](https://github.com/codetheweb/tuyapi#-notes)).
+
 **tuyaDAEMON** can nevertheless exchange information via TRIGGER, i.e using a 'mirror' device._
 
 ### Smoke Alarm capabilities 
-From the _smartlife_ interface (using menu 'add automation: device changes: smoke alarm') I found the following _state changes_ of the  smoke alarm device (unknown data points): 
+From the _smartlife_ interface (using the menu 'add automation: device changes: smoke alarm') I found the following _state changes_ of the  'smoke alarm' device (unknown data points): 
 - `alarm`: BOOL, ON/OFF (RO)
 - `smoke` level: string, [0.0..10.0] ppm  (RO)
 - `battery` level1: ENUM (GOOD|MEDIUM|LOW) (RO)
