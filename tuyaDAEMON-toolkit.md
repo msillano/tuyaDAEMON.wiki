@@ -14,26 +14,26 @@ Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effor
 
 0. STEP A _'real'_ or _'virtual'_ device MUST work in [_smartLife_ app](https://play.google.com/store/apps/details?id=com.tuya.smartlife), and you MUST know the [***device ID*** and the ***device Key***](https://github.com/codetheweb/tuyapi/blob/master/docs/SETUP.md). A _'mirror'_ or _'fake'_ device is user-defined. 
 
-1. STEP: Find a 300x300 jpeg image of your device. Name the file `<device-name>.jpg` and put it on `/pics` dir. ***Toolkit*** will use it.
+0. STEP: Find a 300x300 jpeg image of your device. Name the file `<device-name>.jpg` and put it on `/pics` dir. ***Toolkit*** will use it.
 
-2. STEP: Add `device data` and `dp descriptions` to the DB. This **_Toolkit_** offers you a simple but functional CRUD interface. You can use this starter device definition with default values to create a generic first snippet for `alldevices` (see step 5). 
+1. STEP: Add `device data` and `dp descriptions` to the DB. This **_Toolkit_** offers you a simple but functional CRUD interface. You can use this starter device definition with default values to create a generic first snippet for `alldevices` (see step 5). 
   notes:
       - Do not use the '"' (double quotation mark) char. In some fields, unallowed chars are replaced automatically.
       - For multiple URLs, use ',' (comma) as separator, without spaces.
 
-3. STEP: Test the device using the ad hoc page with *wired 'GET', 'SET', 'MULTIPLE' and 'SCHEMA' commands for a device and all defined dp*. Fill in the right values for the SET test (Usually, to use the GET value is ok).*Also you can do all GET/SET tests automatically.*
+2. STEP: Test the device using the ad hoc page with *wired 'GET', 'SET', 'MULTIPLE' and 'SCHEMA' commands for a device and all defined dp*. Fill in the right values for the SET test (Usually, to use the GET value is ok).*Also you can do all GET/SET tests automatically.*
 
 ![test screen](https://github.com/msillano/tuyaDAEMON/blob/main/pics/toolkit01.jpg)
 
-4. STEP: Refine your `device` and  `dp` capability definitions (STEP2) and test the device again (STEP3): in ***'AUTO' mode all buttons should turn green.***
+3. STEP: Refine your `device` and  `dp` capability definitions (STEP2) and test the device again (STEP3): in ***'AUTO' mode all buttons should turn green.***
 
-5. STEP: Time to update the [`global.alldevices` structure](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices) in your ***tuyaDAMON CORE***. Copy and paste the JSON from the toolkit page to `alldevices` node in ***tuyadDAEMON CORE***. Update it with username and id.
+4. STEP: Time to update the [`global.alldevices` structure](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices) in your ***tuyaDAMON CORE***. Copy and paste the JSON from the toolkit page to `alldevices` node in ***tuyadDAEMON CORE***. Update it with username and id.
 
 ![test screen](https://github.com/msillano/tuyaDAEMON/blob/main/pics/toolkit03.jpg)
 
-6. STEP: *Everything works fine*! You can now build a *documentation page for your device*, for future reference. Open the `<device-name>.odt`  file in the `/devicedata` directory using [*OpenOffice4*](https://www.openoffice.org/download/), and export it as `<device-name>.pdf` in the same directory (see [devices](https://github.com/msillano/tuyaDAEMON/tree/main/devices) dir).
+5. STEP: *Everything works fine*! You can now build a *documentation page for your device*, for future reference. Open the `<device-name>.odt`  file in the `/devicedata` directory using [*OpenOffice4*](https://www.openoffice.org/download/), and export it as `<device-name>.pdf` in the same directory (see [devices](https://github.com/msillano/tuyaDAEMON/tree/main/devices) dir).
 
-7. STEP: The last tool creates a zip file to store or share your device: it contains the information `pdf` file, a JSON `global.alldevices` fragment, a `sql` file to update the DB, and the image file of the device.
+6. STEP: The last tool creates a zip file to store or share your device: it contains the information `pdf` file, a JSON `global.alldevices` fragment, a `sql` file to update the DB, and the image file of the device.
 
 ### notes
  - The test page (STEP3) is build using the Data Point capabilities defined in DB, but tuyaDEAMON uses the definitions found in `global.alldevices`. So if you do a 'GET' on a Data Point defined 'WO' in `global.alldevices`, you have a WARNING. For test purposes, you can temporarily delete/rename all device capabilities in  `global.alldevices`, because the defaults are 'ALL' (device) and 'RW' (data points).
