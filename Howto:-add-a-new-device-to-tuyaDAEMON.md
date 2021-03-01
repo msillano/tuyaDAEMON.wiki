@@ -154,7 +154,7 @@ from 'temperature day planning' do of 'TRV_Thermostatic_radiator_valve' device:
 
 10. [test GET/SET] Bad response 1: 'data hex' 
      - That minds an internal problem: _tuyapi_ library as failed the data decoding to a JSON standard structure. 
-     - In all cases that have happened to me, the cause was an incorrect key. This happens also when you disconnect and reconnect a device. Redo  "`tuya-cli wizard`" and update the key in `tuya-smart-device` node.
+     - In all cases that have happened to me, the cause was an incorrect key. This happens also when you disconnect and reconnect a [device to tuya](https://github.com/codetheweb/tuyapi#-notes). Redo  "`tuya-cli wizard`" and update the key in `tuya-smart-device` node.
      
 ```` 
  Example:
