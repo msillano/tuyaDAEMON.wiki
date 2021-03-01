@@ -202,15 +202,16 @@ msg : string[72]
      - Create your final 'global.alldevices'  json fragment (STEP 3) and copy-paste it to do the final update of **tuyaDAEMON**.
      - Do 'SAVE' in **tuyaDAEMON** to get a backup copy of your compèlete 'global.alldevices' structure.
 
-17. Share your results:
-            - Do STEP 4, then load the <new-device-name>.odt file in OpenOffice4, and export it as <new-device-name>.pdf file.
-            - Do STEP 5, then send to me the zipped file. I will add it asap.
-            - Enjoy your device in **tuyaDAEMON**.
+17. Share your results, on [**tuyaDAEMON toolkit**](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit):
+     - Do STEP 3, to create the &lt;new-device-name>.json file
+     - Do STEP 4, then load the  &lt;new-device-name>.odt file in OpenOffice4, and export it as &lt;new-device-name>.pdf file.
+     - Do STEP 5, then send to me the zipped file. I will add it asap.
+     - Enjoy your device in **tuyaDAEMON**.
  
 ----------------------   
  18. You are lucky, your device is known, all you must do is very simple:
-            - Download the <your-device>.zip file
-            - Unzip it and use the ready <your-device>.json file to update your 'global.alldevices' in **tuyaDAEMON**.
-            - If you like, use the <your-device>.sql file to update the dB and to use [tuyaDAEMON toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) on your new device.
+    - Download the &lt;your-device>.zip file
+    - Unzip it and use the ready &lt;your-device>.json file to update your 'global.alldevices' in **tuyaDAEMON**.
+    - If you like, use the &lt;your-device>.sql file to update the dB and to use [tuyaDAEMON toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) on your new device.
  
  
