@@ -17,7 +17,7 @@ The required SW:
 - [Daily Update Server 2.4.2](https://android-apk.org/com.andi.serverweb/17942751-bit-web-server), a 'AAMP': LIGHTTPD as Web Server, PHP, MYSQL, PhpMyAdmin, MSMTP. 
 - For remote file management we have two options:
    - [File Explorer WiFi](https://play.google.com/store/apps/details?id=com.dooblou.WiFiFileExplorer) using a browser as client.
-   - [Tiny FTP server](https://m.apkpure.com/it/tiny-ftp-server-free/ar.com.lrusso.tinyftpserver.free) using as client or [Windows 'File Explorer'](https://www.howtogeek.com/272176/how-to-connect-to-ftp-servers-in-windows-without-extra-software/#:~:text=To%20connect%20to%20an%20FTP,“Add%20a%20network%20location”.&text=Go%20through%20the%20wizard%20that,Choose%20a%20custom%20network%20location”.), or [WinSPC](https://winscp.net/eng/download.php).
+   - [Tiny FTP server](https://m.apkpure.com/it/tiny-ftp-server-free/ar.com.lrusso.tinyftpserver.free) using as client or [Windows 'File Explorer'](https://www.howtogeek.com/272176/how-to-connect-to-ftp-servers-in-windows-without-extra-software/#:~:text=To%20connect%20to%20an%20FTP,“Add%20a%20network%20location”.&text=Go%20through%20the%20wizard%20that,Choose%20a%20custom%20network%20location”.) (slow), or [WinSPC](https://winscp.net/eng/download.php) (better).
 
 Continue the installation as [usual.](https://github.com/msillano/tuyaDAEMON/blob/main/tuyaDAEMON/README.md#installation).
 
