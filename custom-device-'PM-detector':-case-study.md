@@ -5,6 +5,8 @@
 This device measures PM1.0, PM2.5, PM10 (μg/m³), T (°C), RH (%), AQI (0..500) and n@0.3, n@0.5, n@1.0, n@2.5, n@5.0, n@10 (number of particles). 
 About *atmospheric particulate matter* see [Wikipedia](https://en.wikipedia.org/wiki/Particulates) for info and limits and [aqicn](https://aqicn.org/) or [sensor.community](https://sensor.community/en/) for actual values.
 
+![aqi](https://github.com/msillano/tuyaDAEMON/blob/main/pics/PM_detector03.png)
+
 This device has a double-colored screen and can exchange data via USB. It shows, sends, and also stores the measurements. 
 
 The protocol is USB-serial, 115200:8N1. 
