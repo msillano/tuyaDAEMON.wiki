@@ -1,5 +1,7 @@
 # custom device 'PM detector' 
 
+![PM detector](https://github.com/msillano/tuyaDAEMON/blob/main/pics/PM_detector.jpg) ![display](https://github.com/msillano/tuyaDAEMON/blob/main/pics/PM_detector02.jpg)
+
 This device measures PM1.0, PM2.5, PM10 (μg/m³), T (°C), RH (%), AQI (0..500) and n@0.3, n@0.5, n@1.0, n@2.5, n@5.0, n@10 (number of particles). 
 About *atmospheric particulate matter* see [Wikipedia](https://en.wikipedia.org/wiki/Particulates) for info and limits and [aqicn](https://aqicn.org/) or [sensor.community](https://sensor.community/en/) for actual values.
 
@@ -31,18 +33,18 @@ Using the basic application 'pm2.5' and 'SerialMon', (by [DuNovo] (https://www.d
      send to device				receive from device
 
      {"fun":"01","sendtime":"002"}}             {"res":"1"}
-     {"fun":"02","storetime":"004"}}	        {"res":"2"}  
-     {"fun":"03","clock":"21-03-05 20:57:24"}}	{"res":"3"}                     (YY-MM-DD hh-mm-ss)
-     {"fun":"04"}}				{"res":"10","total":"004354"}   (start dump historical data)
+     {"fun":"02","storetime":"004"}}            {"res":"2"}  
+     {"fun":"03","clock":"21-03-05 20:57:24"}}  {"res":"3"}                     (YY-MM-DD hh-mm-ss)
+     {"fun":"04"}}                              {"res":"10","total":"004354"}   (start dump historical data)
         (push RT/dump historical data)          {"res":"4","y":"2021","m":"03","d":"05","h":"11","min":"53","sec":"03", 
-             				"cpm2.5":"0033","cpm1.0":"0022","cpm10":"0037",   (cpm: Condensable Particulate Matter)
- 					"apm2.5":"0036","apm1.0":"0023","apm10":"0037",   (apm: Ambient Particulate Matter)
-    					"aqi":"033","t":"19.6","r":"45"}  ...             (aqi: Air Quality Index)                                                      
+                                        "cpm2.5":"0033","cpm1.0":"0022","cpm10":"0037",   (cpm: Condensable Particulate Matter)
+                                        "apm2.5":"0036","apm1.0":"0023","apm10":"0037",   (apm: Ambient Particulate Matter)
+                                        "aqi":"033","t":"19.6","r":"45"}  ...             (aqi: Air Quality Index) 
                                                 {"res":"0"}                     (end historical data)
      {"fun":"05","flag":"1"}}                   {"res":"5"}                     (start(1)/stop(0) push RT data)
      {"fun":"06"}}                              {"res":"6"}                     (clear internal memory)
-     {"fun":"80"}}                           	{"res":"80","SendInteralTime":"000002","StoreInteralTime":"000005", 
-	                                 "WritePoint":"000046","ReadPoint":"000000","SendInteralFlag":"000000",}
+     {"fun":"80"}}                              {"res":"80","SendInteralTime":"000002","StoreInteralTime":"000005", 
+                                         "WritePoint":"000046","ReadPoint":"000000","SendInteralFlag":"000000",}
                                                 {"res":"-4"}                    (error condition, e.g. no data)
 
    
@@ -62,6 +64,7 @@ notes
 - The complete definition of all 27 DPs is on the [device documentation]().
 
 ## implementation
+![node-red](https://github.com/msillano/tuyaDAEMON/blob/main/pics/PM_detector05.png)
 
 **pick and execute**
  - Format standard input commands from tuyaDAEMON  `device/capability/value` to required serial command. 
