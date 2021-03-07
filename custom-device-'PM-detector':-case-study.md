@@ -63,7 +63,7 @@ notes
 - This custom device, like all tuya devices, will use atomic data points.
 - Any SET will echo the update data, the response messages `{"res":"xx"}` are used as ack.
 - Internal memory can be used in many ways. I have chosen to produce daily stats every hour, as well as [TVR Thermostatic Valve](https://github.com/msillano/tuyaDAEMON/blob/main/devices/TRV_Thermostatic_Radiator_Valve/device_TRV_Thermostatic_Radiator_Valve.pdf), so I can use the same interface.
-- The complete definition of all 27 DPs is on the [device documentation]().
+- The complete definition of all 27 DPs is on the [device documentation](https://github.com/msillano/tuyaDAEMON/blob/main/devices/PM_detector/device_PM_detector.pdf).
 
 ## implementation
 ![node-red](https://github.com/msillano/tuyaDAEMON/blob/main/pics/PM_detector05.png)
