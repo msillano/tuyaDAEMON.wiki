@@ -60,17 +60,19 @@ notes
 
 ## custom device definitions
 
-- This custom device, like all tuya devices, will use atomic data points.
+In a custom device, we can choose the DPs as we want. I used the following criteria:
+- This custom device, like many tuya devices, will use atomic data points.
 - Any SET will echo the update data, the response messages `{"res":"xx"}` are used as ack.
 - Internal memory can be used in many ways. I have chosen to produce daily stats every hour, as well as [TVR Thermostatic Valve](https://github.com/msillano/tuyaDAEMON/blob/main/devices/TRV_Thermostatic_Radiator_Valve/device_TRV_Thermostatic_Radiator_Valve.pdf), so I can use the same interface.
 - The complete definition of all 27 DPs is on the [standard documentation](https://github.com/msillano/tuyaDAEMON/blob/main/devices/PM_detector/device_PM_detector.pdf).
 
 ## implementation
+See [extra/custom PM detector](https://github.com/msillano/tuyaDAEMON/tree/main/extra/custom%20PM%20detector).
 ![node-red](https://github.com/msillano/tuyaDAEMON/blob/main/pics/PM_detector05.png)
 
 **pick and execute**
  - Format standard input commands from tuyaDAEMON  `device/capability/value` to required serial command. 
-      note: _'fake' commands have 2 extra fields: `msg.to:<deviceId>` and `msg.payload.dp:<dp>` added by CORE to speedup the process._
+      note: _The input 'fake' commands have 2 extra fields: `msg.to:<deviceId>` and `msg.payload.dp:<dp>` added by CORE to speedup the process._
  - Setup: inizialize `'tuyastatus'` structure.
  
 **RT data processing**
