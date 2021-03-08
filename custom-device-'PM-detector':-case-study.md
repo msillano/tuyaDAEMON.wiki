@@ -29,7 +29,7 @@ On Windows is required a [driver for CH340](https://www.driverscape.com/download
 
 ## protocol reverse engeenering
 
-Using the basic application 'pm2.5' and 'SerialMon', (by [DuNovo](https://www.dunovo.com/)) I captured the following 'functions': 
+Using the basic application 'PM2.5' and 'SerialMon', (by [DuNovo](https://www.dunovo.com/)) I captured the following 'functions': 
 
      
      send to device				receive from device
