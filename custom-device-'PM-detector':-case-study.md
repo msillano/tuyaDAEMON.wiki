@@ -36,7 +36,7 @@ Using the basic application 'pm2.5' and 'SerialMon', (by [DuNovo](https://www.du
 
      {"fun":"01","sendtime":"002"}}             {"res":"1"}
      {"fun":"02","storetime":"004"}}            {"res":"2"}  
-     {"fun":"03","clock":"21-03-05 20:57:24"}}  {"res":"3"}                     (YY-MM-DD hh-mm-ss)
+     {"fun":"03","clock":"21-03-05 20:57:24"}}  {"res":"3"}                     (YY-MM-DD hh:mm:ss)
      {"fun":"04"}}                              {"res":"10","total":"004354"}   (start dump historical data)
         (push RT/dump historical data)          {"res":"4","y":"2021","m":"03","d":"05","h":"11","min":"53","sec":"03", 
                                         "cpm2.5":"0033","cpm1.0":"0022","cpm10":"0037",   (cpm: Condensable Particulate Matter)
