@@ -13,7 +13,7 @@ The protocol is USB-serial, 115200:8N1.
 
 ## installation notes (Windows)
 
-The basic application is ['pm2.5'](https://myosuploads3.banggood.com/products/20191218/20191218210409MR-pm2.5.rar).
+The basic application is ['PM2.5'](https://myosuploads3.banggood.com/products/20191218/20191218210409MR-pm2.5.rar).
 On Windows is required a [driver for CH340](https://www.driverscape.com/download/usb-serial-ch340). 
 
 1) Download the 'PM2.5' software   
