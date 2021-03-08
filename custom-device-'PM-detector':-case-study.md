@@ -91,7 +91,7 @@ See [extra/custom PM detector](https://github.com/msillano/tuyaDAEMON/tree/main/
       - restarts RT
  
 **timers**
- - At 00:00: clear data in memory
+ - At 00:00: clear data in device memory
  - Every hour: create historical data
 
 **startup** (init)
