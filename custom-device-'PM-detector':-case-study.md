@@ -77,7 +77,7 @@ See [extra/custom PM detector](https://github.com/msillano/tuyaDAEMON/tree/main/
  
 **RT data processing**
  - Convert serial responses to standard tuya answer object with multiple DPs.
- - The answer {"res":"10"...} enter the 'skipdata' mode (historical processing), stop RT
+ - The answer {"res":"10"...} enter the 'skipdata' mode (historical processing) and stop RT
   
 **start dump**
  - Inizialize required data structures
@@ -88,7 +88,7 @@ See [extra/custom PM detector](https://github.com/msillano/tuyaDAEMON/tree/main/
  - The answer {"res":"0"} (end data):
       - produces the output
       - terminates the 'skipdata' mode
-      - restarts RT
+      - restarts RT mode
  
 **timers**
  - At 00:00: clear data in device memory
