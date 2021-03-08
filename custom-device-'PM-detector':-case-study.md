@@ -24,7 +24,7 @@ On Windows is required a [driver for CH340](https://www.driverscape.com/download
 7) Check the Port assignment after updating the driver - COM port number 
 8) Launch PM2.5.EXE from the download
 9) Click the last option in the top menu to change language (English)
-10) Click the Equipment/Config menu and set the COM Port from that in the device manager and the baud rate to 115200 
+10) Click the Equipment > Config menu and set the COM Port from that in the device manager and the baud rate to 115200 
 11) SAVE.
 
 ## protocol reverse engeenering
