@@ -134,7 +134,7 @@ Rich optional structure (used by CORE, _system):
    - _`'boolean'`_- are converted to `false`: false, "false", "FALSE", 0. Else `true`.
    - _`'enum'`_ -  number-strings ("4") are converted to `enum ('int')`. Note: take care of cases where is required a string, e.g. "4", for tuyayDAEMON the type is 'string'.
    - _`'int'`_ -  number-strings ("4") are converted to `'int'`.
-   - _`'string'`_ - numbers (6) are converted to strings: ("6"). Note: sometimes you can see defined as 'enum' a limited choice of strings: e.g. "slow"|"fast". For tuyaDEAMEN this is a 'string' type.
+   - _`'string'`_ - numbers (6) are converted to strings: ("6"). Note: sometimes you can see defined as 'enum' a limited choice of strings: e.g. "slow"|"fast". For tuyaDEAMON this is a 'string' type.
    - _`'binary'`_ - data is usually a string code64, or data is handled by dedicated `decode()` and `encode()` functions (see `'typefield'`).
   
      _note: For the 'MULTIPLE' command it is the user's responsibility to give the right coded values, as an object or a JSON string.
@@ -166,11 +166,52 @@ Rich optional structure (used by CORE, _system):
     - `'TRG`'  == only triggers, i.e. SET and GET are not allowed (e.g. in some `'mirror devices'`).
     - `'PUSH`' == only push from the device, i.e. SET and GET are not allowed.
 
--------------
-## AUTO actions (since v. 
--------------
 
 This `alldevices` structure is expandible additive: if some custom extension requires info on a `device/dp` basis, that information can be added to `alldevices`, provided that the pre-existing definitions are not changed.
 
 [**tuyaDAEMOM toolkit**](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) can help users to manage the global.alldevices structure and to create some useful artifacts in the device [installation process](https://github.com/msillano/tuyaDAEMON/wiki/Howto:-add-a-new-device-to-tuyaDAEMON).
+
+-------------
+## AUTO actions (since v. 1.4)
+
+_Version 1.4_ introduces the device structuration and the **AUTO actions**, a fast mechanism of interaction between devices, analog to Tuya's 'automations'. This way we can define 'custom' devices that specialize tuya general-purpose devices for special tasks.
+
+Any event can fire one or many tuyaDAEMON commands, and the commands can have one or more conditions to be tested before execute them.
+This mechanism is more flexible than Tuya's 'automations' because it can use 'eval()' on commands and conditions.
+
+In any DP can be defined an 'auto' array like:
+
+````
+                    "auto": [{
+                            "test": [
+                                "tuyastatus[\"HAL@home\"][\"_ACpower\"] == true",
+                                "msg.info.value === \"ON\""
+                            ],
+                            "action": [
+                                {
+                                    "device": "_system",
+                                    "property": "_trigger",
+                                    "value": "5000"
+                                },
+                                "cmd.payload[\"device\"] = \"_system\"; cmd.payload[\"property\"] = \"_trigger\"; cmd.payload[\"value\"] = 4000+1000;"
+                            ]
+                        }, ... more...
+                    ]
+
+````
+**notes**
+
+1.  "action" is a mandatory array of 1...n tuyaDAEMON commands, defines using 2 formats:
+       - 'static', as an object 
+       - 'dynamic', as a string processed by `eval()` to update the pre-defined variable `cmd`.
+       - _All commands in the array are executed, but only if the `test` is `true`._
+
+2. optional "test" is an array of expressions that can verify some conditions to fire the commands:
+      - testing any value in `tuyastatus` using `eval()`
+      - testing the 'value' of the incoming message.
+      - _'test' is optional, the default is `true`. In the case of more than one test, tests are valued in `AND` (i.e. all must be `true` to execute the commands)._
+
+3. "auto" (optional) defines one or more commands to be sent when an event occurs.  It is an array of {[test,] action} objects.
+
+-------------
 
