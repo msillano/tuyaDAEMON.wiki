@@ -206,7 +206,7 @@ In any DP can be defined an 'auto' array like:
        - 'dynamic', as a string processed by `eval()` to update the pre-defined variable `cmd`.
        - _All commands in the array are executed, but only if the `test` is `true`._
 
-2. optional "test" is an array of expressions that can verify some conditions to fire the commands:
+2. optional "test" is an array of expressions that can verify some conditions required to fire the commands:
       - testing any value in `tuyastatus` using `eval()`
       - testing the 'value' of the incoming message.
       - _'test' is optional, the default is `true`. In the case of more than one test, tests are valued in `AND` (i.e. all must be `true` to execute the commands)._
