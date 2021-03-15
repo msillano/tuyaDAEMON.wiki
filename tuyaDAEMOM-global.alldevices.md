@@ -172,20 +172,40 @@ This `alldevices` structure is expandible additive: if some custom extension req
 [**tuyaDAEMOM toolkit**](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) can help users to manage the global.alldevices structure and to create some useful artifacts in the device [installation process](https://github.com/msillano/tuyaDAEMON/wiki/Howto:-add-a-new-device-to-tuyaDAEMON).
 
 -------------
-## AUTO actions (since v. 1.4)
+## devices structuration (since v. 1.4)
 
-_Version 1.4_ introduces the device structuration and the **AUTO actions**, a fast mechanism of interaction between devices, analog to Tuya's 'automations'. This way we can define 'custom' devices that specialize tuya general-purpose devices for special tasks.
+_Version 1.4 introduces the **device structuration** concept, implemented by a **fast IN** entry point and **SHARE actions**, a powerful and fast mechanism of interaction between devices.  This way is easier to define 'custom' devices (level 2), that specialize tuya general-purpose devices at level 1, for special tasks._
 
-Any event can fire one or many tuyaDAEMON commands, and the commands can have one or more conditions to be tested before execute them.
-This mechanism is more flexible than Tuya's 'automations' because it can use 'eval()' on commands and conditions.
+**fast IN entry point**
 
-In any DP can be defined an 'auto' array like:
+A new entry point "fast IN" for fast command processing. The rules are the same as the standard _"IN commands"_ entry point, the difference is that "fast IN" commands are not checked against `device` and `dp` capabilities.
+ 
+ _PROS:_
+ - faster process
+ - commands are directly sent to devices, also for devices with 'capabilities' = 'none', so a level 1 device can be protected from direct access, still receiving 'share' commands.
+ 
+ _CONS:_
+ - the control absence makes the use limited to tested and safe operations.
+ - duplication of `dataencode` function() array in 'Fastformat' and 'Format commands' nodes.
+
+**SHARE actions**
+
+Any event (dp) can fire one or many tuyaDAEMON commands, and the commands can have one or more conditions to be tested before executing them.
+This mechanism is more flexible than Tuya's 'automations' because the use of 'eval()' allows dynamic commands and extended conditions.
+
+
+The advantages of this mechanism are:
+ - powerful distributed logic, can solve many problems without custom code.
+ - fast implementation: commands are directly sent via 'fast IN'.
+
+In any DP can be defined a 'share' array like this:
 
 ````
-                    "auto": [{
+                    "share": [{
                             "test": [
                                 "tuyastatus[\"HAL@home\"][\"_ACpower\"] == true",
-                                "msg.info.value === \"ON\""
+                                "msg.info.value === \"ON\"",
+                                "var now = new Date(); (now.getHours() < 10)"
                             ],
                             "action": [
                                 {
@@ -193,25 +213,26 @@ In any DP can be defined an 'auto' array like:
                                     "property": "_trigger",
                                     "value": "5000"
                                 },
-                                "cmd.payload[\"device\"] = \"_system\"; cmd.payload[\"property\"] = \"_trigger\"; cmd.payload[\"value\"] = 4000+1000;"
+                                "_cmd.payload[\"device\"] = \"_system\"; _cmd.payload[\"property\"] = \"_trigger\"; _cmd.payload[\"value\"] = 4000+1000;"
                             ]
-                        }, ... more...
+                        }, ... more {(test,) action} ...
                     ]
 
 ````
 **notes**
 
 1.  "action" is a mandatory array of 1...n tuyaDAEMON commands, defines using 2 formats:
-       - 'static', as an object 
-       - 'dynamic', as a string processed by `eval()` to update the pre-defined variable `cmd`.
-       - _All commands in the array are executed, but only if the `test` is `true`._
+       - 'static', as a standard tuyaDAEMON command object 
+       - 'dynamic', as a string processed by `eval()`. The code must update the pre-defined variable `_cmd.payload`.
+       - _All commands in the array are executed, but only if the related `test` is `true`._
 
-2. optional "test" is an array of expressions that can verify some conditions required to fire the commands:
-      - testing any value in `tuyastatus` using `eval()`
+2. optional "test" is an array of expressions that can verify some conditions required to fire all commands in the array. The expression MUST `eval()` to `true|false`, examples:
       - testing the 'value' of the incoming message.
+      - testing any value in `tuyastatus`
+      - accepts also multiline code, ending with condition
       - _'test' is optional, the default is `true`. In the case of more than one test, tests are valued in `AND` (i.e. all must be `true` to execute the commands)._
 
-3. "auto" (optional) defines one or more commands to be sent when an event occurs.  It is an array of {[test,] action} objects.
+3. "share" (optional) defines one or more commands to be sent when an event occurs.  It is an array of {(test,) action} objects.
 
 -------------
 
