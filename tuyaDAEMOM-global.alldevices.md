@@ -121,13 +121,16 @@ Rich optional structure (used by CORE, _system):
    - `'NONE'`  ==  the device doesn't accept any command.
    - `'ALL'`== the device accepts all commands.
  
-8) the `type` can have a value: `'boolean'` | `'enum'` | `'int'`| `'string'`| `'binary'`, optional. Used by CORE to force the sent `'set'` data type. 
+8) the `type` can have a value: `'boolean'` | `'enum'` | `'int'`| `'string'`| `'binary'`, optional. Used by CORE to force the sent `'set'` data type.
+
+    _Since ver. 1.4:_ added "numeric"|"see note" 
    
    Default rules are:
    - the null ("") string and the "NULL" string becomes `NULL` (used to replace `GET(x)` with `SET(x):null`, see capability `'WW'`, `'GW'`).
-   - only strings 'false' and 'true' becomes boolean values
-   - numbers (4) and number-strings ("4") are sent as `'int'`.
+   - only the strings 'false' and 'true'  and boolean becomes boolean values
+   - integer (4) and number-strings ("4") are sent as `'int'`.
    - not boolean-string ('true','false') , not number-string ("102") and not null ("","NULL"): data  is 'string'.
+   
     
    With `'type'`, rules are:
    - the null ("") string and the "NULL" string becomes `NULL`.
@@ -136,7 +139,8 @@ Rich optional structure (used by CORE, _system):
    - _`'int'`_ -  number-strings ("4") are converted to `'int'`.
    - _`'string'`_ - numbers (6) are converted to strings: ("6"). Note: sometimes you can see defined as 'enum' a limited choice of strings: e.g. "slow"|"fast". For tuyaDEAMON this is a 'string' type.
    - _`'binary'`_ - data is usually a string code64, or data is handled by dedicated `decode()` and `encode()` functions (see `'typefield'`).
-  
+   - _`'numeric'`_ like 'string'. Note: not a Tuya type, added for completeness.
+
      _note: For the 'MULTIPLE' command it is the user's responsibility to give the right coded values, as an object or a JSON string.
       
 9) a `'fake' device` must use any unique `id`. Conventions: 
@@ -163,8 +167,9 @@ Rich optional structure (used by CORE, _system):
     - `'RO`'   == read-only, i.e. only GET for this dps.
     - `'GW`'   == `GET(dp)` is implemented as `SET(dp):null`. Other SET are not allowed, i.e. only GET is ok.
     - `'WO`'   == write-only, i.e. only SET for this dps.
-    - `'TRG`'  == only triggers, i.e. SET and GET are not allowed (e.g. in some `'mirror devices'`).
-    - `'PUSH`' == only push from the device, i.e. SET and GET are not allowed.
+    - `'TRG`'  == only TRIGGERS, i.e. SET and GET are not allowed (e.g. in some `'mirror devices'`).
+    - `'PUSH`' == only data pushed from the device, i.e. SET and GET are not allowed.
+    - `'SKIP'` ==  SETs are not sended to device, but transformed as answer and sended directly 'to logging'. To process extra status info, not accepded by the device (e.g. '_connected'). Unique value checked by 'Fast commands'.
 
 
 This `alldevices` structure is expandible additive: if some custom extension requires info on a `device/dp` basis, that information can be added to `alldevices`, provided that the pre-existing definitions are not changed.
