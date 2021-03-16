@@ -128,8 +128,8 @@ Rich optional structure (used by CORE, _system):
    Default rules are:
    - the null ("") string and the "NULL" string becomes `NULL` (used to replace `GET(x)` with `SET(x):null`, see capability `'WW'`, `'GW'`).
    - only the strings 'false' and 'true'  and boolean becomes boolean values
-   - integer (4) and number-strings ("4") are sent as `'int'`.
-   - not boolean-string ('true','false') , not number-string ("102") and not null ("","NULL"): data  is 'string'.
+   - integer (4) and int-strings ("4") are sent as `'int'`.
+   - not boolean-string ('true','false') , not int-string ("102") and not null ("","NULL"): data  is 'string'.
    
     
    With `'type'`, rules are:
@@ -139,7 +139,7 @@ Rich optional structure (used by CORE, _system):
    - _`'int'`_ -  number-strings ("4") are converted to `'int'`.
    - _`'string'`_ - numbers (6) are converted to strings: ("6"). Note: sometimes you can see defined as 'enum' a limited choice of strings: e.g. "slow"|"fast". For tuyaDEAMON this is a 'string' type.
    - _`'binary'`_ - data is usually a string code64, or data is handled by dedicated `decode()` and `encode()` functions (see `'typefield'`).
-   - _`'numeric'`_ like 'string'. Note: not a Tuya type, added for completeness.
+   - _`'numeric'`_ like 'string'. Note: not a Tuya type, added for better handle decimals in any locale.
 
      _note: For the 'MULTIPLE' command it is the user's responsibility to give the right coded values, as an object or a JSON string.
       
@@ -148,18 +148,20 @@ Rich optional structure (used by CORE, _system):
     - `'mirror' devices`: uses a string starting with an underscore ("_siren"),  defined in code. 
 
        _note: the same device can exist as a `'real'` (or `'virtual'`) device (id from Tuya) for test purposes,  and as a `'mirror'` device (id from code) in production._
-10) a `fake device` must use any `dp`. Conventions:
+
+10) a `fake device` can use any `dp`. Conventions:
     - `'mirror' devices`: equal to TUYATRG number (I chose 1000-1999),  used by **tuyaTRIGGERS** extension, defined in code so cannot be changed. 
-    - `'abstract' devices`: uses a string starting with an underscore ("_mode"),  defined in code, the user can't change it.
+    - `'abstract' and 'custom' devices`: uses numbers or a string starting with an underscore ("_mode"),  defined in code, the user can't change it.
 11) classifies the `real devices` using the type of power supply, values: `'BAT'` | `'AC'` | `'UPS'`, optional (default 'BAT'), used by SYSTEM.
     - `'BAT'` == Battery powered.
     - `'AC'`  == AC grid powererd.
     - `'UPS'` == Uninterruptible Power Source, e.g.  AC power with buffer battery or power bank.
   
       _note: If the '`power`' is miss, the device is NOT used in connections statistics done by the `_system` device (see)._
+
 12) identifies the `decode()` and `encode()` functions used to convert data from/to devices. Values are user defined in `'format command'` and `'OUT data process'` nodes (see), optional (default 'no convertion'), used by CORE.
 
-       _note: If there is a  `'typefield'` it is the responsibility of the encode()/decode() functions to return the required type (case 'SET'/'GET')._
+       _note: If there is a  `'typefield'` it is the responsibility of the encode()/decode() functions to return the required type (case 'SET'/'GET').  The value of 'type', if it exists, is ignored. _
 
 13) single `dp` capability, to filter or change the user commands, one of `'RO'|'WO'|'WW'|'GW'|'RW'|'TRG'|'PUSH'`, optional (default 'RW'), used by _CORE_ and by _tuyaTRIGGERS_ flows:
     - `'RW`'   == read write, i.e.  SET and GET are ok.
@@ -169,15 +171,19 @@ Rich optional structure (used by CORE, _system):
     - `'WO`'   == write-only, i.e. only SET for this dps.
     - `'TRG`'  == only TRIGGERS, i.e. SET and GET are not allowed (e.g. in some `'mirror devices'`).
     - `'PUSH`' == only data pushed from the device, i.e. SET and GET are not allowed.
+
+ _Since ver. 1.4:_ 
     - `'SKIP'` ==  SETs are not sended to device, but transformed as answer and sended directly 'to logging'. To process extra status info, not accepded by the device (e.g. '_connected'). Unique value checked by 'Fast commands'.
 
 
 This `alldevices` structure is expandible additive: if some custom extension requires info on a `device/dp` basis, that information can be added to `alldevices`, provided that the pre-existing definitions are not changed.
 
+
 [**tuyaDAEMOM toolkit**](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) can help users to manage the global.alldevices structure and to create some useful artifacts in the device [installation process](https://github.com/msillano/tuyaDAEMON/wiki/Howto:-add-a-new-device-to-tuyaDAEMON).
 
 -------------
-## devices structuration (since v. 1.4)
+## devices structuration ##
+ _Since ver. 1.4_ 
 
 _Version 1.4 introduces the **device structuration** concept, implemented by a **fast IN** entry point and **SHARE actions**, a powerful and fast mechanism of interaction between devices.  This way is easier to define 'custom' devices (level 2), that specialize tuya general-purpose devices at level 1, for special tasks._
 
@@ -206,38 +212,38 @@ The advantages of this mechanism are:
 In any DP can be defined a 'share' array like this:
 
 ````
-                    "share": [{
-                            "test": [
-                                "tuyastatus[\"HAL@home\"][\"_ACpower\"] == true",
-                                "msg.info.value === \"ON\"",
-                                "var now = new Date(); (now.getHours() < 10)"
-                            ],
-                            "action": [
-                                {
-                                    "device": "_system",
-                                    "property": "_trigger",
-                                    "value": "5000"
-                                },
-                                "_cmd.payload[\"device\"] = \"_system\"; _cmd.payload[\"property\"] = \"_trigger\"; _cmd.payload[\"value\"] = 4000+1000;"
-                            ]
-                        }, ... more {(test,) action} ...
-                    ]
+         "share": [{
+              "test": [
+                   "tuyastatus[\"HAL@home\"][\"_ACpower\"] == true",
+                   "msg.info.value === \"ON\"",
+                   "var now = new Date(); (now.getHours() < 10)"
+                 ],
+              "action": [
+                    {
+                   "device": "_system",
+                   "property": "_trigger",
+                   "value": "5000"
+                    },
+                   "_cmd.payload[\"device\"] = \"_system\"; _cmd.payload[\"property\"] = \"_trigger\"; _cmd.payload[\"value\"] = 4000+1000;"
+                 ]
+             }, ... more {(test,) action} ...
+         ]
 
 ````
 **notes**
 
-1.  "action" is a mandatory array of 1...n tuyaDAEMON commands, defines using 2 formats:
+1.  "action[]" is a mandatory array of 1...n tuyaDAEMON commands, defines using 2 formats:
        - 'static', as a standard tuyaDAEMON command object 
        - 'dynamic', as a string processed by `eval()`. The code must update the pre-defined variable `_cmd.payload`.
        - _All commands in the array are executed, but only if the related `test` is `true`._
 
-2. optional "test" is an array of expressions that can verify some conditions required to fire all commands in the array. The expression MUST `eval()` to `true|false`, examples:
+2. optional "test[]" is an array of expressions that can verify some conditions required to fire all commands in the array. The expression MUST `eval()` to `true|false`, examples:
       - testing the 'value' of the incoming message.
       - testing any value in `tuyastatus`
       - accepts also multiline code, ending with condition
       - _'test' is optional, the default is `true`. In the case of more than one test, tests are valued in `AND` (i.e. all must be `true` to execute the commands)._
 
-3. "share" (optional) defines one or more commands to be sent when an event occurs.  It is an array of {(test,) action} objects.
+3. "share" (optional) defines one or more commands to be sent when an event occurs.  share[] is an array of {(test[],) action[]} objects.
 
 -------------
 
