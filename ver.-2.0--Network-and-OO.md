@@ -2,7 +2,7 @@ With version 2.0 tuyaDAEMON reaches 2 important goals: the possibility of using 
 The OO approach has many advantages, including:
  - A robust and accepted general model, a common language.
  - Ability to use UML tools, with the prospect of automating certain tasks.
- - Easily obtainable documentation and artifacts, from the earliest stages of the project, which help development.
+ - Easily obtainable documentation and artifacts, from the earliest stages of the project, which help the development.
 
 As an example, we use the `class diagram` of the 'watering system', a _node-red_ app implemented as a second-level **tuyaDAEMON** device.
 
