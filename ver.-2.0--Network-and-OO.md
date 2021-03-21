@@ -9,7 +9,7 @@ As an example, we use the `class diagram` of the 'watering system', a _node-red_
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/watering_sys_02a.png)
 
 Let's start with some terminology, trying to unify OO, tuyaDAEMON, and Tuya-cloud.
-1. A new second-level device (e.g. 'watering_sys' can use one or more existing devices, exclusively (`composition`) or partially (`aggregation`) or shared (`use`).  
+1. A new second-level device (e.g. 'watering_sys' can use one or more existing devices, exclusively (`composition` ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/comp.png)) or partially (`aggregation` ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/agg.png)) or shared (`use` ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/use.png)).  
 
 A flow can use the dashboard or other user interfaces: public UIs (+) to set values (dp, property or field) or to trigger actions (button. Method, SET, GET).
 
