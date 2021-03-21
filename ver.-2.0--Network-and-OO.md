@@ -11,7 +11,7 @@ As an example, we use the `class diagram` of the 'watering system', a _node-red_
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/watering_sys_02a.png)
 
 Let's start with some terminology, trying to relate the three contexts: **OO**, **tuyaDAEMON**, and **Tuya-cloud**.
-1. A new second-level device (e.g. 'watering_sys' can use one or more existing devices, exclusively (`composition` ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/comp.png)) or partially (`aggregation` ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/agg.png)) or shared (`use` ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/use.png)).  _In fact the 'Smart: Switch01' device has the 'countdown' resource which can still be used as '[tuya_bridge](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER#implementation)' by tuyaTRIGGER_.
+1. A new second-level device (e.g. 'watering_sys') can use one or more existing devices, exclusively (`composition` ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/comp.png)) or partially (`aggregation` ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/agg.png)) or shared (`use` ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/use.png)).  _In fact the 'Smart: Switch01' device has the 'countdown' resource which can still be used as '[tuya_bridge](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER#implementation)' by tuyaTRIGGER_.
 
       For a device with a `component` role, this leads to an immediate consequence: the device can be `hidden` in tuyaDAEMON, i.e. not reachable via SET, GET, and without any log in DB.
   
