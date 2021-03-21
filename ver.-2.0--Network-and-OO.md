@@ -9,8 +9,11 @@ As an example, we use the `class diagram` of the 'watering system', a _node-red_
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/watering_sys_02a.png)
 
 Let's start with some terminology, trying to unify OO, tuyaDAEMON, and Tuya-cloud.
-1. A new second-level device (e.g. 'watering_sys' can use one or more existing devices, exclusively (`composition` ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/comp.png)) or partially (`aggregation` ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/agg.png)) or shared (`use` ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/use.png)).  
+1. A new second-level device (e.g. 'watering_sys' can use one or more existing devices, exclusively (`composition` ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/comp.png)) or partially (`aggregation` ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/agg.png)) or shared (`use` ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/use.png)).  _In fact the 'Smart: Switch01' device has the 'countdown' resource which can still be used as '[tuya_bridge](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER#implementation)' by tuyaTRIGGER_.
 
-A flow can use the dashboard or other user interfaces: public UIs (+) to set values (dp, property or field) or to trigger actions (button. Method, SET, GET).
+      For a device with a `component` role, this leads to an immediate consequence: the device can be `hidden` in tuyaDAEMON, i.e. not reachable via SET, GET, and without any log in DB.
+  
 
-A device can have some values (#dp, #property) accessible with standard GET () and SET (), or inaccessible directly (-dp, -property) but communicated through #push ().
+2. A device can use the node-red dashboard or other user interfaces: they are public UI (`+`) to set an 'attribute' (dp, property, or field) or to do actions using a `method` (SET, GET, trigger).
+
+3. A device can have some values ('attribute') accessible with standard GET() and SET() (`#`dp, `#`property), or inaccessible directly (`-`dp, `-`property) but communicated through `#`push() on the initiative of the device (timed or in case of changes).
