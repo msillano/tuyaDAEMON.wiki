@@ -2,6 +2,7 @@ With version 2.0 tuyaDAEMON reaches 2 important goals: the possibility of using 
 ## personation OO of tuyaDAEMON devices
 The OO approach has many advantages, including:
  - A robust and accepted general model, a common language.
+ - Some OO concepts, like _inheritance_ and _data hiding_, are powerful and very useful in simplifying the projects.
  - Ability to use UML tools, with the prospect of automating certain tasks.
  - Easily obtainable documentation and artifacts, from the earliest stages of the project, which help the development.
 
@@ -17,4 +18,6 @@ Let's start with some terminology, trying to relate the three contexts: **OO**, 
 
 2. A device can use the node-red dashboard or other user interfaces: they are UI to set a publicly accessible (`+`) `attribute` (dp, property, or field), listed in UML at the top of the `class`, or to do actions using a public `method` (SET, GET, trigger, command, function), presented at the bottom.
 
-3. A device can have some values ('attribute') accessible with standard GET() and SET() (`#`dp, `#`property), or inaccessible directly (`-`dp, `-`property) but communicated through `#`push() on the initiative of the device (timed or in case of changes).
+3. A device can have some `attributes` (values, data points) accessible with standard GET() and SET() (`#`dp, `#`property), or inaccessible directly (`-`dp, `-`property) but communicated through `#`push() on the initiative of the device (timed or in case of changes).
+
+This `class diagram` contains many pieces of information about the new device: the  _inheritance_ defines some specifications, 
