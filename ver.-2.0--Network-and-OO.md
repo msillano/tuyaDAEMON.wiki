@@ -16,8 +16,8 @@ Let's start with some terminology, trying to relate the three contexts: **OO**, 
       For a device with a `component` role, this leads to an immediate consequence: the device can be `hidden` in tuyaDAEMON, i.e. not reachable via SET, GET, and without any log in DB.
   
 
-2. A device can use the node-red dashboard or other user interfaces: they are UI to set a publicly accessible (`+`) `attribute` (dp, property, or field), listed in UML at the top of the `class`, or to do actions using a public `method` (SET, GET, trigger, command, function), presented at the bottom.
+2. A device can use the node-red dashboard or other user interfaces: they are UI to set a `publicly accessible` (`+`) `attribute` (dp, property, or field), listed in UML at the top of the `class`, or to do actions using a `public method`(`+`) (SET, GET, trigger, command, function), presented at the bottom.
 
-3. A device can have some `attributes` (values, data points) accessible with standard GET() and SET() (`#`dp, `#`property), or inaccessible directly (`-`dp, `-`property) but communicated through `#`push() on the initiative of the device (timed or in case of changes).
+3. A device can have some `attributes` (values, data points) `accessible` with standard GET() and SET() (`#`dp, `#`property), or `inaccessible` directly (`-`dp, `-`property) but communicated through `#`push() `method` on the initiative of the device (timed or in case of changes).
 
-This `class diagram` contains many pieces of information about the new device: the  _inheritance_ defines some specifications, 
+So this `class diagram` contains many pieces of information about the new device: the  _inheritance_ defines some specifications, 
