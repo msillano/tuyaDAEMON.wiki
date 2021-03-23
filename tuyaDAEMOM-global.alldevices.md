@@ -172,8 +172,8 @@ Rich optional structure (used by CORE, _system):
     - `'TRG`'  == only TRIGGERS, i.e. SET and GET are not allowed (e.g. in some `'mirror devices'`).
     - `'PUSH`' == only data pushed from the device, i.e. SET and GET are not allowed.
 
- _Since ver. 1.4:_ 
-    - `'SKIP'` ==  SETs are not sended to device, but transformed as answer and sended directly 'to logging'. To process extra status info, not accepded by the device (e.g. '_connected'). Unique value checked by 'Fast commands'.
+ _Since ver. 2.0:_ 
+    - `'SKIP'` ==  SETs are not sent to the device, but transformed as an answer and send directly 'to logging'. To process extra status info, not accepted by the device (e.g. '_connected'). This is the unique capability value checked by 'IN fast' command process.
 
 
 This `alldevices` structure is expandible additive: if some custom extension requires info on a `device/dp` basis, that information can be added to `alldevices`, provided that the pre-existing definitions are not changed.
@@ -183,9 +183,9 @@ This `alldevices` structure is expandible additive: if some custom extension req
 
 -------------
 ## devices structuration ##
- _Since ver. 1.4_ 
+ _Since ver. 2.0_ 
 
-_Version 1.4 introduces the **device structuration** concept, implemented by a **fast IN** entry point and **SHARE actions**, a powerful and fast mechanism of interaction between devices.  This way is easier to define 'custom' devices (level 2), that specialize tuya general-purpose devices at level 1, for special tasks._
+_Version 2.0 introduces the **device structuration** concept, implemented by a **fast IN** entry point and **SHARE actions**, a powerful and fast mechanism of interaction between devices.  This way is easier to define 'custom' devices (level 2), that specialize tuya general-purpose devices at level 1, for special tasks._
 
 **fast IN entry point**
 
@@ -216,34 +216,33 @@ In any DP can be defined a 'share' array like this:
               "test": [
                    "tuyastatus[\"HAL@home\"][\"_ACpower\"] == true",
                    "msg.info.value === \"ON\"",
-                   "var now = new Date(); (now.getHours() < 10)"
+                   "var xnow = new Date(); (xnow.getHours() < 10)"
                  ],
               "action": [
                     {
                    "device": "_system",
                    "property": "_trigger",
-                   "value": "5000"
-                    },
-                   "_cmd.payload[\"device\"] = \"_system\"; _cmd.payload[\"property\"] = \"_trigger\"; _cmd.payload[\"value\"] = 4000+1000;"
+                   "value": "@4000+1000"
+                    }
                  ]
              }, ... more {(test,) action} ...
          ]
 
 ````
 **notes**
+3. "share" (optional) defines one or more commands to be sent when an event occurs.  `share[]` is an array of `{(test[],) action[]}` objects.
 
-1.  "action[]" is a mandatory array of 1...n tuyaDAEMON commands, defines using 2 formats:
-       - 'static', as a standard tuyaDAEMON command object 
-       - 'dynamic', as a string processed by `eval()`. The code must update the pre-defined variable `_cmd.payload`.
+2. "action[]" is a mandatory array of 1...n tuyaDAEMON commands, defined using the standard format: {"device", "property", value"}
+       - 'static', definitions are strings, not starting by '@'.
+       - 'dynamic', if the definition starts with @, the rest is processed by `eval()`. 
+       - If some of "device", "property", "value" is missed, the default is from the answer message.
        - _All commands in the array are executed, but only if the related `test` is `true`._
 
 2. optional "test[]" is an array of expressions that can verify some conditions required to fire all commands in the array. The expression MUST `eval()` to `true|false`, examples:
-      - testing the 'value' of the incoming message.
+      - testing the 'value' of the incoming message (in `msg.info.value`, decoded)
       - testing any value in `tuyastatus`
-      - accepts also multiline code, ending with condition
+      - `eval()` accepts also multiline code, ending with condition
       - _'test' is optional, the default is `true`. In the case of more than one test, tests are valued in `AND` (i.e. all must be `true` to execute the commands)._
-
-3. "share" (optional) defines one or more commands to be sent when an event occurs.  share[] is an array of {(test[],) action[]} objects.
 
 -------------
 
