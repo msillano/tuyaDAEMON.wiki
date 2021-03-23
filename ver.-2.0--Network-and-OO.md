@@ -44,12 +44,12 @@ New features are added to tuyaDAEMON to handle the OO paradigm.
 
 2. _**'share'** option in 'alldevice'_ JSON structure: it can be added to any `dp`, allowing tuyaDAEMON to send automatically a new command triggered by the answer. The "share" command uses the "fast_IN" entry point. For the syntax details see [alldevices documentation](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices).
 
-3. _**SKIP** `dp` capability, do not send a GET/SET command to the device. Added to handle extra `dp` (like "_connected") as standard property. 
+3. _**SKIP** `dp` capability_: do not send a GET/SET command to the device. Added to handle extra `dp` (like "_connected") as a standard property. 
 
 ## OO Patterns implementation
 
 **use**
-- _The_ watering_sys _'uses' the temperature data pushed by a_ sensor _to update the chart_.
+_The_ watering_sys _'uses' the temperature data pushed by a_ sensor _to update the chart_.
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/share03.jpg)
 
