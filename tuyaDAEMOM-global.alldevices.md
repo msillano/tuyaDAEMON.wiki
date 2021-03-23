@@ -230,19 +230,20 @@ In any DP can be defined a 'share' array like this:
 
 ````
 **notes**
-3. "share" (optional) defines one or more commands to be sent when an event occurs.  `share[]` is an array of `{(test[],) action[]}` objects.
+3. "share" (optional) defines one or more commands to be sent when an event occurs, and the answer message is ready.  `share[]` is an array of `{(test[],) action[]}` objects.
 
 2. "action[]" is a mandatory array of 1...n tuyaDAEMON commands, defined using the standard format: {"device", "property", value"}
-       - 'static', definitions are strings, not starting by '@'.
-       - 'dynamic', if the definition starts with @, the rest is processed by `eval()`. 
-       - If some of "device", "property", "value" is missed, the default is from the answer message.
+       - 'static' mode: the definitions are strings not starting with '@'.
+       - 'dynamic' mode: if the string begins with '@', the rest is processed using `eval()`. 
+       - `device` is mandatory: you cannot send a 'share' message to the device itself.
+       - If `property` or `value` are missed, the default is from the answer message.
        - _All commands in the array are executed, but only if the related `test` is `true`._
 
 2. optional "test[]" is an array of expressions that can verify some conditions required to fire all commands in the array. The expression MUST `eval()` to `true|false`, examples:
-      - testing the 'value' of the incoming message (in `msg.info.value`, decoded)
+      - testing the 'value' of the answer message (in `msg.info.value`, decoded)
       - testing any value in `tuyastatus`
-      - `eval()` accepts also multiline code, ending with condition
-      - _'test' is optional, the default is `true`. In the case of more than one test, tests are valued in `AND` (i.e. all must be `true` to execute the commands)._
+      - `eval()` accepts also multiline code, ending with a condition.
+      - _'test' is optional, the default is `true`. In the case of more than one test, tests are avalued in `AND` (i.e. all must be `true` to execute the commands)._
 
 -------------
 
