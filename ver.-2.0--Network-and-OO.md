@@ -49,26 +49,28 @@ New features are added to tuyaDAEMON to handle the OO paradigm.
 ## OO Patterns implementation
 
 **use**
-- _The_ watering_sys _'uses' the temperature data pushed by a_ sensor _to calculate the optimum watering and to update the chart_.
+- _The_ watering_sys _'uses' the temperature data pushed by a_ sensor _to update the chart_.
+
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/share03.jpg)
 
-You must update 'alldevices', adding to "sensor", dp.name = "temperature" the fallowing 'share' object.
+The device pushes a message (same format as the answer for a GET(103) command) when data change. 
+You must update 'alldevices' adding to "sensor", dp.name = "temperature", the fallowing 'share' object, where 201 is the `dp` reserved to the temperature in "watering_sys":
 
 ````
            "share": [{
                  "action": [{
                        "device": "watering_sys",
                                  "property": "201"
-                    }]}
+                 }] }]
   ````
-and in the "pick" node, inside a `switch(msg.payload.dp)` you must add:
-```` 
+Implementing the "watering_sys" flow, in the "pick" function node, inside a `switch(msg.payload.dp)` you must add:
+ ```` 
           case "201":
- 
-               return [null, null, null, {
+                return [null, null, null, {
                      payload: msg.payload.value,
-                     topic: "Temp." } ];          // out[4] is for the chart       
-````
+                     topic: "Temp." } ];          // out[4] is the output for the chart       
+ ````
+
 
 **inheritance**
 
@@ -76,13 +78,12 @@ _The smart_breaker.relay is inherited by watering_system, in the simplest way (s
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/inher02.jpg)
 
-The inheritance can be as simple as adding, to the base device, dp = <:
+The inheritance can be as simple as adding in `alldevices`, to the `smart_breaker.relay` (the dp is the same):
 ```` 
            "share": [{
-                  "action": [
-                    {
-                   "device": "<derived_device>"
-                    }]}]
+                 "action": [{
+                      "device": "watering_sys"
+                }]  }]
  ````
 
       
