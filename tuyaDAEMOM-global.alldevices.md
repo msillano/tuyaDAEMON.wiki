@@ -172,9 +172,7 @@ Rich optional structure (used by CORE, _system):
     - `'WO`'   == write-only, i.e. only SET for this dps.
     - `'TRG`'  == only TRIGGERS, i.e. SET and GET are not allowed (e.g. in some `'mirror devices'`).
     - `'PUSH`' == only data pushed from the device, i.e. SET and GET are not allowed.
-
- _Since ver. 2.0:_ 
-    - `'SKIP'` ==  SETs are not sent to the device, but transformed as an answer and send directly 'to logging'. To process extra status info, not accepted by the device (e.g. '_connected'). This is the unique capability value checked by 'IN fast' command process.
+    - `'SKIP'` ==  commands like SET are not sent to the device, but transformed as an answer and send directly 'to logging'. Used to process extra info, not accepted by the tuya device (e.g. '_connected'). This is the unique capability checked by 'fast IN' command process. (_since Ver. 2.0_)
 
 
 This `alldevices` structure is expandible additive: if some custom extension requires info on a `device/dp` basis, that information can be added to `alldevices`, provided that the pre-existing definitions are not changed.
