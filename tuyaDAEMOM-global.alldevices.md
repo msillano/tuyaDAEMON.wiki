@@ -184,9 +184,9 @@ This `alldevices` structure is expandible additive: if some custom extension req
 ## devices structuration ##
  _Since ver. 2.0_ 
 
-_Version 2.0 introduces the **device structuration** concept, implemented by a **fast IN** entry point and **SHARE actions**, a powerful and fast mechanism of interaction between devices.  This way is easier to define 'custom' devices (level 2), that specialize tuya general-purpose devices at level 1, for special tasks._
+_Version 2.0 introduces the **device structuration** concept, implemented by a new **fast IN** entry point (see [ver.-2.0--Network-and-OO](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--Network-and-OO)) and **SHARE actions**, a powerful and fast mechanism of interaction between devices.  This way is easier to define 'custom' devices (level 2), that specialize tuya general-purpose devices at level 1, for special tasks._
 
-**fast IN entry point**
+**"fast IN" entry point**
 
 A new entry point "fast IN" for fast command processing. The rules are the same as the standard _"IN commands"_ entry point, the difference is that "fast IN" commands are not checked against `device` and `dp` capabilities.
  
