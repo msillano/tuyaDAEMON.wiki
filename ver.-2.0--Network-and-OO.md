@@ -42,17 +42,34 @@ New features are added to tuyaDAEMON to handle the OO paradigm.
      - the control absence makes the use limited to tested and safe operations.
      - duplication of the `dataencode` function() array in 'Fastformat' and 'Format commands' nodes.
 
-2. _**'share'** option in  in 'alldevice'_ JSON structure: it can be added to any `dp`, allowing tuyaDAEMON to send automatically a new command triggered by the answer. The "share" commands uses the "fast_IN" entry point. For the syntax details see [alldevices documentation](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices).
+2. _**'share'** option in 'alldevice'_ JSON structure: it can be added to any `dp`, allowing tuyaDAEMON to send automatically a new command triggered by the answer. The "share" command uses the "fast_IN" entry point. For the syntax details see [alldevices documentation](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices).
 
-
+3. _**SKIP** `dp` capability, do not send a GET/SET command to the device. Added to handle extra `dp` (like "_connected") as standard property. 
 
 ## OO Patterns implementation
 
 **use**
-_The_ watering_sys _'uses' the temperature data pusched by a_ sensor'.
-````
+- _The_ watering_sys _'uses' the temperature data pushed by a_ sensor _to calculate the optimum watering and to update the chart_.
+![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/share03.jpg)
+
+You must update 'alldevices', adding to "sensor", dp.name = "temperature" the fallowing 'share' object.
 
 ````
+           "share": [{
+                 "action": [{
+                       "device": "watering_sys",
+                                 "property": "201"
+                    }]}
+  ````
+and in the "pick" node, inside a `switch(msg.payload.dp)` you must add:
+```` 
+          case "201":
+ 
+               return [null, null, null, {
+                     payload: msg.payload.value,
+                     topic: "Temp." } ];          // out[4] is for the chart       
+````
+
 **inheritance**
 
 _The smart_breaker.relay is inherited by watering_system, in the simplest way (same dp)_
