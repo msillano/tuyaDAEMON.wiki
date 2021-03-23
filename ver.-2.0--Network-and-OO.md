@@ -49,6 +49,7 @@ New features are added to tuyaDAEMON to handle the OO paradigm.
 ## OO Patterns implementation
 
 **use**
+
 _The_ watering_sys _'uses' the temperature data pushed by a_ sensor _to update the chart_.
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/share03.jpg)
