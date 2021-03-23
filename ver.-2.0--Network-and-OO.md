@@ -1,4 +1,4 @@
-With the version 2.0 tuyaDAEMON reaches 2 important goals: the possibility of using the devices in a hierarchical OO perspective, and a more homogeneous ability to create distributed TuyaDAEMON networks.
+_With the version 2.0 tuyaDAEMON reaches 2 important goals: the possibility of using the devices in a hierarchical OO perspective, and a more homogeneous ability to create distributed TuyaDAEMON networks._
 ## personation OO of tuyaDAEMON devices
 The OO approach has many advantages, including:
  - A robust and accepted general model, a common language.
