@@ -9,15 +9,16 @@ This data structure must be user-maintained, containing info on all connected tu
  
  - A `virtual device` is a _tuya device accessible_ from a _smart-tuya-device_ node that connects not directly to the device, but _via a gateway_ (e.g.  `Zigbee Gateway`), shared by many virtual devices (or 'sub-devices').
  
- - A `fake device` is a real or artificial device, _not handled by  _smart-tuya-device_ nodes_, but maintained by some ad hoc **node-red** modules. Also, all fake devices use `global.tuyastatus` and the `dB 'message' table` to share values. 
+ - A `fake device` is a real or artificial device, _not handled by  _smart-tuya-device_ nodes_, but maintained by some ad hoc **node-red** module. Also, all fake devices use `global.tuyastatus` and the `dB 'message' table` to share values. 
     Some fake devices:
 
-    -  `'mirror' devices`: are tuya devices existing in _smartlife_, but for some reason not found using the _smart-tuya-device_ node, e.g. a battery-powered WiFi sensor.  _These devices can send/receive status and events to/from _node-red_ using `TRIGGERS`, via automation in _tuya-cloud_. See [**tuyaTRIGGERS**](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER) flow, e.g. WiFi PIR motion sensor, IR TV remotes, etc. To keep the **tuyaDAEMON** light, we will implement this not in an extended manner, but only on real exigences basis._
+    -  `'mirror' devices`: are tuya devices existing in _smartlife_, but for some reason not found using the _smart-tuya-device_ node, e.g. a battery-powered WiFi sensor.  _These devices can send/receive status and events to/from _node-red_ using `TRIGGERS`, via automation in _tuya-cloud_. See [**tuyaTRIGGERS**](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER) flow, e.g. WiFi PIR motion sensor, IR TV remotes, etc. To keep the **tuyaDAEMON** light, we will implement this not in an extended manner, but only on real exigences basis. Example: [Smoke_Detector](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smoke_Detector/device_Smoke_Detector.pdf)_
+
+    -  `'custom' devices`, real HW devices not tuya-compatibles, using any protocol of communication, with dedicated node-red flows doing the required transformations. Example the ["PM_detector"](https://github.com/msillano/tuyaDAEMON/blob/main/devices/PM_detector/device_PM_detector.pdf).
     
-    -  `'abstract' devices`, handled by  **tuyaDEAMON** extensions. Example: `'_system'`, that reports some parameters about the tuyaDAEMON run.
+    -  `'software' devices`, handled by  **tuyaDEAMON** extensions. Example: `'_system'`, that reports some parameters about the tuyaDAEMON run, or "watering sys".
     
-    -  `'custom' devices`, using any private protocol of communication, with dedicated node-red flows doing the required transformations.
-      
+   
 
 ### devices definition: JSON 'global.alldevices'
 **JSON alldevices structure: device examples**
@@ -243,7 +244,7 @@ In any DP can be defined a 'share' array like this:
       - testing the 'value' of the answer message (in `msg.info.value`, decoded)
       - testing any value in `tuyastatus`
       - `eval()` accepts also multiline code, ending with a condition.
-      - _'test' is optional, the default is `true`. In the case of more than one test, tests are avalued in `AND` (i.e. all must be `true` to execute the commands)._
+      - _'test' is optional, the default is `true`. In the case of more than one test, tests are evaluated in `AND` (i.e. all must be `true` to execute the commands)._
 
 -------------
 
