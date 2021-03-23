@@ -64,7 +64,7 @@ You must update 'alldevices' adding to "sensor", dp.name = "temperature", the fa
                                  "property": "201"
                  }] }]
   ````
-Implementing the "watering_sys" flow, in the "pick" function node, inside a `switch(msg.payload.dp)` you must add:
+Implementing the "watering_sys" flow, in the "pick" function node, inside a `switch(msg.payload.dp)` you can change the `msg`, as required by "chart" node:
  ```` 
           case "201":
                 return [null, null, null, {
