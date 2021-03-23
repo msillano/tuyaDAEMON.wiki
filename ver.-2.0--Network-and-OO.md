@@ -1,4 +1,4 @@
-With version 2.0 tuyaDAEMON reaches 2 important goals: the possibility of using the devices in a hierarchical OO perspective, and a more homogeneous ability to create distributed TuyaDAEMON networks.
+With the version 2.0 tuyaDAEMON reaches 2 important goals: the possibility of using the devices in a hierarchical OO perspective, and a more homogeneous ability to create distributed TuyaDAEMON networks.
 ## personation OO of tuyaDAEMON devices
 The OO approach has many advantages, including:
  - A robust and accepted general model, a common language.
@@ -11,13 +11,62 @@ As an example, we use the `class diagram` of the 'watering system', a _node-red_
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/watering_sys_02a.png)
 
 Let's start with some terminology, trying to relate the three contexts: **OO**, **tuyaDAEMON**, and **Tuya-cloud**.
-1. A new second-level device (e.g. 'watering_sys') can use one or more existing devices, exclusively (`composition` ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/comp.png)) or partially (`aggregation` ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/agg.png)) or shared (`use` ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/use.png)).  _In fact the 'Smart: Switch01' device has the 'countdown' resource which can still be used as '[tuya_bridge](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER#implementation)' by tuyaTRIGGER_.
+1. A new second-level device (e.g. 'watering_sys') or `derived` device can use one or more `base` devices, exclusively (`composition` ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/comp.png)) or partially (`aggregation` ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/agg.png)) or shared (`use` ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/use.png)):
+    - _All 'smart_breaker' resources are required by the 'irrigation system' device. No interference is allowed._
+    - _The 'Smart_Switch01' device has the 'countdown' resource which can still be used as '[tuya_bridge](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER#implementation)' by tuyaTRIGGER._
+     - _The sensor 'temperature' data can be_ used _by many other devices_
 
       For a device with a `component` role, this leads to an immediate consequence: the device can be `hidden` in tuyaDAEMON, i.e. not reachable via SET, GET, and without any log in DB.
   
 
-2. A device can use the node-red dashboard or other user interfaces: they are UI to set a `publicly accessible` (`+`) `attribute` (dp, property, or field), listed in UML at the top of the `class`, or to do actions using a `public method`(`+`) (SET, GET, trigger, command, function), presented at the bottom.
+2. A device can use the node-red dashboard or other user interfaces: they are UI to set a `publicly accessible` (`+`) `attribute` (dp, property, or field), listed in UML at the top of the `class`, or to do actions using a `public method`(`+`) (SET, GET, push, trigger, command, function), presented at the bottom of the `class`.
 
 3. A device can have some `attributes` (values, data points) `accessible` with standard GET() and SET() (`#`dp, `#`property), or `inaccessible` directly (`-`dp, `-`property) but communicated through `#`push() `method` on the initiative of the device (timed or in case of changes).
 
-So this `class diagram` contains many pieces of information about the new device: the  _inheritance_ defines some specifications, 
+So this `class diagram` contains many pieces of information about the new device: 
+ - the  'inheritance' defines some attribute specification (i.e. the 'circulate' in 'watering_sys' is the same as in 'smart_breaker'.
+ - Regarding the methods in general, they are `inherited`, but, for example, watering_sys.relay `overrides` smart_breaker.relay by adding some side effects (button color change) to the inherited ON/OFF functionality.
+
+## OO extensions since ver. 2.0
+New features are added to tuyaDAEMON to handle the OO paradigm.
+
+1. A _new entry point **fast IN**_ for fast command processing is defined in _tuyaDAEMON CORE_: it works like the standard `IN commands`, but with some differences:
+      - it doesn't check the device and dp capabilities (exception: the 'SKIP' dp capability).
+      - it doesn't update the global.status variable and doesn't store a log on DB.
+
+     _pros:_
+     - faster process
+     - commands are directly sent to devices, also to devices with 'capabilities' = 'NONE'. So a base device can be protected from direct access, still receiving 'share' commands from a derived device.
+ 
+     _cons:_
+     - the control absence makes the use limited to tested and safe operations.
+     - duplication of the `dataencode` function() array in 'Fastformat' and 'Format commands' nodes.
+
+2. _**'share'** option in  in 'alldevice'_ JSON structure: it can be added to any `dp`, allowing tuyaDAEMON to send automatically a new command triggered by the answer. The "share" commands uses the "fast_IN" entry point. For the syntax details see [alldevices documentation](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices).
+
+
+
+## OO Patterns implementation
+
+**use**
+_The_ watering_sys _'uses' the temperature data pusched by a_ sensor'.
+````
+
+````
+**inheritance**
+
+_The smart_breaker.relay is inherited by watering_system, in the simplest way (same dp)_
+
+![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/inher02.jpg)
+
+The inheritance can be as simple as adding, to the base device, dp = <:
+```` 
+           "share": [{
+                  "action": [
+                    {
+                   "device": "<derived_device>"
+                    }]}]
+ ````
+
+      
+                          
