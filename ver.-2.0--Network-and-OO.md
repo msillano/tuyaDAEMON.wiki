@@ -75,10 +75,32 @@ Implementing the "watering_sys" flow, in the "pick" function node, inside a `swi
 
 **inheritance**
 
-_The smart_breaker.relay is inherited by watering_system, in the simplest way (same dp)_
+_The smart_breaker.relay (dp 1) is inherited by watering_system (dp 1):_
 
-![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/inher02.jpg)
+![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/inheritance02.jpg)
 
+A command SET(1) to "watering_system" is processed by 'do_pre', in the  in the "pick" function node, inside a `switch(msg.payload.dp)` to build a 'low level IN' message (faster than  'fast IN') for the "smart_breaker":
+ ```` 
+          case "1":
+                return [null, {
+                     to: "smart_breaker-ID",
+                     payload: {
+                              dp: "1",
+                              set: msg.payload.value == "OFF"? false: true
+ msg.payload.value,
+                     topic: "Temp." } ];          // out[4] is the output for the chart       
+ ````
+
+
+    {
+      "to":"60a823fffeb5b90d",  // tuyaDAEMON extrension: deviceID/gatewayID
+      "payload": {
+      // virtual devices, add cid:    "devId": "60a453fffeb1b908",
+          "dps":103,
+          "set":220  // BOOLEAN, INT/ENUM, STRING      
+          }
+      }
+`
 The inheritance can be as simple as adding in `alldevices`, to the `smart_breaker.relay` (the dp is the same):
 ```` 
            "share": [{
