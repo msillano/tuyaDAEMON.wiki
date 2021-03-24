@@ -104,7 +104,9 @@ The shared message is a SET(1ans), processed  by 'do_post', in the  in the "pick
                                    }}}];                         // out[3] is the output for the 'logging' node.
 ````
 
-Using the 'smartLife' application, we cannot see the "watering_sys" device, but we can see the 'base' devices: "smart_breaker" and  "Smart_Switch01".  To send commands to  "watering_sys".
+**remote control**
+
+Using the 'smartLife' application, we cannot see the "watering_sys" device, but we can see the 'base' devices: "smart_breaker" and  "Smart_Switch01".  To send commands to  "watering_sys":
 
 1. We can define some TUYATRG associated with actions on "watering_sys", and defined in 'smartLife' as automation 'Tap to run' ( they are also required to use voice control). Fast and intuitive. Example TUYATRG1700, as 'STOP watering'. On 'smartLife': 
 ````
