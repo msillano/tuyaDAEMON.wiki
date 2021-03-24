@@ -124,7 +124,7 @@ Using the 'smartLife' application, we cannot see the fake "watering_sys" device,
 
 2. In 'smartLife' we can access directly the 'base devices'. As you can see in the `Sequence Diagram`,  a 'smartLife' command to  "smart_breaker" is correctly sent to the "watering_sys" device. So much information and control can be done directly on base devices.
                            
-## Networking tuyaDAEMON##
+##Networking tuyaDAEMON
 
 The exigence of many tuyaDAEMON servers can derive from very different exigencies:
      - To have separate UI for different 
@@ -132,5 +132,5 @@ The exigence of many tuyaDAEMON servers can derive from very different exigencie
 
 In any case, in version 2.0 is added the tuyaDAEMON capability to satisfies different exigencies:
 
-1. More that one instance in the same PC. 
+1. **More instances of node-red in the same PC.**  Any node-red instance as one and only one dashboard. To have many separate UI for any different purposes (security, climatization, watering, etc.), one solution is to run more node-red instances.
 
