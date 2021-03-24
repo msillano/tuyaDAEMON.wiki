@@ -55,7 +55,7 @@ _The_ watering_sys _'uses' the temperature data pushed by a_ sensor _to update t
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/share03.jpg)
 
 The device pushes a message (same format as the answer for a GET(103) command) when data change. 
-You must update 'alldevices' adding to "sensor", dp.name = "temperature", the fallowing 'share' object, where 201 is the `dp` reserved to the temperature in "watering_sys":
+You must update 'alldevices' adding to "sensor", dp.name = "temperature", the fallowing 'share' object, where '201' is the `dp` reserved to the temperature in "watering_sys":
 
 ````
            "share": [{
@@ -64,12 +64,12 @@ You must update 'alldevices' adding to "sensor", dp.name = "temperature", the fa
                                  "property": "201"
                  }] }]
   ````
-Implementing the "watering_sys" flow, in the "pick" function node, inside a `switch(msg.payload.dp)` you can change the `msg`, as required by "chart" node:
+Implementing the "watering_sys" flow, the "pick" function node does a function of demultiplexer and format changer. In the "pick" node, inside a `switch(msg.payload.dp)` you must change the `msg` as required by the chart, and send it to the "chart" node:
  ```` 
           case "201":
                 return [null, null, null, {
                      payload: msg.payload.value,
-                     topic: "Temp." } ];          // out[4] is the output for the chart node.      
+                     topic: "Temp." } ];             // out[4] is the output for the chart node.      
  ````
 
 
@@ -85,7 +85,7 @@ A command SET(1) to "watering_system" is processed by 'do_pre', in the  in the "
                 return [null, { payload: {
                                  device:"smart_breaker", 
                                  property:"relay", 
-                                 value: msg.payload.value}}];  // out[2] is the output for 'fast IN' node.  
+                                 value: msg.payload.value}}];    // out[2] is the output for the 'fast IN' node.  
 ````
  This is processed as usual, and  smart_breaker sends the answer. In `alldevices.real[5].dps[0]` is defined the 'share':
 ````    
@@ -93,32 +93,26 @@ A command SET(1) to "watering_system" is processed by 'do_pre', in the  in the "
                          "device":"watering_sys",
                          "property":"1ans" }]}] 
 ````
-Note the property is "1ans" and not "1": if we send a new command to "1" we will get an infinite loop.
-This the shared message is e GET(1ans), processed  by 'do_post', in the  in the "pick" function node, inside a `switch(msg.payload.dp)`.  Here is builded the answer message, but for dp(1)!.
+Note that the property is "1ans" and not "1": if we send a new command to "1" we will get an infinite loop.
+The shared message is a SET(1ans), processed  by 'do_post', in the  in the "pick" function node, inside a `switch(msg.payload.dp)`.  Here is built the answer message, but for dp(1), and not for '1ans'!.
 ````
-            case "1":
+            case "1ans":
                 return [null, null, { payload: {
-                                 "deviceId": DEVID,
+                                 "deviceId": "watering_sys_ID",
+                                 "data":{
+                                      "1" : msg.payload.value
+                                   }}}];                         // out[3] is the output for the 'logging' node.
+````
 
-        "payload": {
-            "deviceId": DEVID,
-            "data": {
-                "dps": {}
-                //          "dps":[dpname = value]
-            }
-        }
+Using the 'smartLife' application, we cannot see the "watering_sys" device, but we can see the 'base' devices: "smart_breaker" and  "Smart_Switch01".  To send commands to  "watering_sys".
 
-                                 device:"smart_breaker", 
-                                 property:"relay", 
-                                 value: msg.payload.value}}];  // out[2] is the output for 'fast IN' node.  
+1. We can define some TUYATRG associated with actions on "watering_sys", and defined in 'smartLife' as automation 'Tap to run' ( they are also required to use voice control). Fast and intuitive. Example TUYATRG1700, as 'STOP watering'. On 'smartLife': 
+````
+       set tuya_bridge:countdown = 1700
+````
+On tuyaDAEMOM:
 
-The inheritance can be as simple as adding in `alldevices`, to the `smart_breaker.relay` (the dp is the same):
-```` 
-           "share": [{
-                 "action": [{
-                      "device": "watering_sys"
-                }]  }]
- ````
+![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ScreenShot_ws.png)
 
-      
-                          
+2. In 'smartLife' we can access directly the 'base devices'. As you can see in the `Sequence Diagram`,  a 'smartLife' command to  "smart_breaker" is correctly sent to the "watering_sys" device. So much information and control can be done directly on base devices.
+                           
