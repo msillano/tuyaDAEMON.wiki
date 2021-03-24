@@ -112,9 +112,16 @@ Using the 'smartLife' application, we cannot see the "watering_sys" device, but 
 ````
        set tuya_bridge:countdown = 1700
 ````
-On tuyaDAEMOM:
+  On tuyaDAEMOM:
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ScreenShot_ws.png)
 
 2. In 'smartLife' we can access directly the 'base devices'. As you can see in the `Sequence Diagram`,  a 'smartLife' command to  "smart_breaker" is correctly sent to the "watering_sys" device. So much information and control can be done directly on base devices.
                            
+**encapsulation**
+
+To hide the internals of the `derived` device we can:
+A. limitate the visibility of a `component` device:
+    - use 'fast IN' and set the `device capability` to 'NONE': this not allows standard commands.
+    - set the '*DB mux-filter' and '*info messages filter' nodes to filter the device.
+    -
