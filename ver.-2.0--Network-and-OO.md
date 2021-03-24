@@ -94,7 +94,7 @@ A command SET(1) to "watering_system" is processed by 'do_pre', in the  in the "
                          "property":"1ans" }]}] 
 ````
 Note that the property is "1ans" and not "1": if we send a new command to "1" we will get an infinite loop.
-The shared message is a SET(1ans), processed  by 'do_post', in the  in the "pick" function node, inside a `switch(msg.payload.dp)`.  Here is built the answer message, but for dp(1), and not for '1ans'!.
+The shared message is a SET(1ans), processed  by 'do_post', also in the  in the "pick" function node, inside a `switch(msg.payload.dp)`.  Here is built the answer message, but for dp(1), and not for '1ans'!.
 ````
             case "1ans":
                 return [null, null, { payload: {
@@ -103,12 +103,18 @@ The shared message is a SET(1ans), processed  by 'do_post', in the  in the "pick
                                       "1" : msg.payload.value
                                    }}}];                         // out[3] is the output for the 'logging' node.
 ````
+**encapsulation**
+
+To hide the internals of the `derived` device we can limitate the visibility of a `component` device:
+ - using 'fast IN' and set the `device capability` to 'NONE': this will not allow standard commands.
+ - setting the '*DB mux-filter' and '*info messages filter' nodes to filter the device.
+    
 
 **remote control**
 
-Using the 'smartLife' application, we cannot see the "watering_sys" device, but we can see the 'base' devices: "smart_breaker" and  "Smart_Switch01".  To send commands to  "watering_sys":
+Using the 'smartLife' application, we cannot see the fake "watering_sys" device, but we can see the 'base' devices: "smart_breaker" and  "Smart_Switch01".  To send commands to  "watering_sys":
 
-1. We can define some TUYATRG associated with actions on "watering_sys", and defined in 'smartLife' as automation 'Tap to run' ( they are also required to use voice control). Fast and intuitive. Example TUYATRG1700, as 'STOP watering'. On 'smartLife': 
+1. We can define some [TUYATRGXXXX](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER-info) associated with actions on "watering_sys", and defined in 'smartLife' as automation 'Tap to run' (they are also required to use voice control). Fast and intuitive. Example TUYATRG1700, as 'STOP watering'. On 'smartLife': 
 ````
        set tuya_bridge:countdown = 1700
 ````
@@ -118,10 +124,3 @@ Using the 'smartLife' application, we cannot see the "watering_sys" device, but 
 
 2. In 'smartLife' we can access directly the 'base devices'. As you can see in the `Sequence Diagram`,  a 'smartLife' command to  "smart_breaker" is correctly sent to the "watering_sys" device. So much information and control can be done directly on base devices.
                            
-**encapsulation**
-
-To hide the internals of the `derived` device we can:
-A. limitate the visibility of a `component` device:
-    - use 'fast IN' and set the `device capability` to 'NONE': this not allows standard commands.
-    - set the '*DB mux-filter' and '*info messages filter' nodes to filter the device.
-    -
