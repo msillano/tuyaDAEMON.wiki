@@ -1,6 +1,6 @@
 # TuyaDAEMON ver. 2.0: Network and 00
 
-_With the version 2.0 tuyaDAEMON reaches 2 important goals: the possibility of using the devices in a hierarchical OO perspective, and a more homogeneous ability to create distributed TuyaDAEMON networks._
+_With version 2.0 tuyaDAEMON reaches 2 important goals: the possibility of using the devices in a hierarchical OO perspective, and a more homogeneous ability to create distributed TuyaDAEMON networks._
 ## personation OO of tuyaDAEMON devices
 The OO approach has many advantages, including:
  - A robust and accepted general model, a common language.
@@ -38,13 +38,13 @@ New features are added to tuyaDAEMON to handle the OO paradigm.
 
      _pros:_
      - faster process
-     - commands are directly sent to devices, also to devices with 'capabilities' = 'NONE'. So a base device can be protected from direct access, still receiving 'share' commands from a derived device.
+     - commands are directly sent to all devices, also to devices with 'capabilities' = 'NONE'. So a base device can be protected from direct access, still receiving 'share' commands from a derived device.
  
      _cons:_
      - the control absence makes the use limited to tested and safe operations.
      - duplication of the `dataencode` function() array in 'Fastformat' and 'Format commands' nodes.
 
-2. _**'share'** option in 'alldevice'_ JSON structure: it can be added to any `dp`, allowing tuyaDAEMON to send automatically a new command triggered by the answer. The "share" command uses the "fast_IN" entry point. For the syntax details see [alldevices documentation](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices).
+2. _**'share'** option in 'alldevices'_ JSON structure: it can be added to any `dp`, allowing tuyaDAEMON to send automatically a new command triggered by the answer. The "share" command uses the "fast_IN" entry point. For the syntax details see [alldevices documentation](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices).
 
 3. _**SKIP** `dp` capability_: do not send a GET/SET command to the device. Added to handle extra `dp` (like "_connected") as a standard property. 
 
@@ -142,7 +142,7 @@ In any case, in version 2.0 new tuyaDAEMON features can satisfy different exigen
 
 Any node-red instance as one and only one dashboard. One solution is to run more node-red instances to have many separate UI for different purposes (security, climatization, watering, etc.). This can be done this way:
 - You  must use different dirs (e.g. "D:/node-red/flow-1984", "D:/node-red/node-1985"..) and different ports (1984, 1985..). 
-- To do this in an easy way, I use the following 'start_node1984.bat' (Windows) to start node-red:
+- To do this easily, I use the following 'start_node1984.bat' (Windows) to start node-red:
 ````
              REM node-red/flow-1984 (project tuyaDEAMON security) user interface
              REM (if required) set DEBUG=*
@@ -173,7 +173,7 @@ Any node-red instance as one and only one dashboard. One solution is to run more
 2. **Data exchange between tuyaDAEMON instances.**
     - Different flows can share the same 'global.tuyastatus' variable, but only on the same instance.
     - the **DEAMONmap**, since ver. 2.0
-          - This global structure (in the CONFIG node) maps all instances of tuyaDAEMON, with local and remote URLs. The 'self' identifies the local tuyaDAEMON, the 'NAMEx' (any) is used also on DB, in the new field `tuyathome.messages.daemon`, to identify the record provenience. Only 'self' must be updated in any instance.
+          - This global structure (in the CONFIG node) maps all instances of tuyaDAEMON, with local and remote URLs. The 'self' identifies the local tuyaDAEMON instance, the 'NAMEx' (any) is used also on DB, in the new field `tuyathome.messages.daemon`, to identify the record provenience. Only 'self' must be updated in any instance. Example:
 ````
              self:"NAME1",    
              local: {
@@ -186,7 +186,7 @@ Any node-red instance as one and only one dashboard. One solution is to run more
                     NAME3 : "http://192.168.1.43:1880" }
 ````
 
-3. **_system __proxy_ property**.  
+3.  **New _system __proxy_ property**.  
 
 This is a new feature for the '_system' device: the ability to send a request via **REST** to a remote server. Can be used with 'share' to remote signal some event or value. The result, if it exists, can be read on local `tuyastatus._system.proxy`:
 ````
