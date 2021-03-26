@@ -89,7 +89,7 @@ A command SET(1) to "watering_system" is processed by 'do_pre', in the  in the "
                                  property:"relay", 
                                  value: msg.payload.value}}];    // out[2] is the output for the 'fast IN' node.  
 ````
- This is processed as usual, and  smart_breaker sends the answer. In `alldevices.real[5].dps[0]` is defined the 'share':
+ This is processed as usual, and  smart_breaker sends the answer. In `alldevices.real.smart_breaker.dps.dp = 1` is defined the 'share':
 ````    
           "share": [{ "action":[{
                          "device":"watering_sys",
@@ -99,6 +99,7 @@ Note that the property is "1ans" and not "1": if we send a new command to "1" we
 The shared message is a SET(1ans), processed  by 'do_post', also in the  in the "pick" function node, inside a `switch(msg.payload.dp)`.  Here is built the answer message, but for dp(1), and not for '1ans'!.
 ````
             case "1ans":
+                // optional, here more side effects code...
                 return [null, null, { payload: {
                                  "deviceId": "watering_sys_ID",
                                  "data":{
@@ -107,7 +108,7 @@ The shared message is a SET(1ans), processed  by 'do_post', also in the  in the 
 ````
 **encapsulation**
 
-To hide the internals of the `derived` device we can limitate the visibility of a `component` device:
+To hide the internals of the `derived` device we can limit the visibility of a `component` device:
  - using 'fast IN' and set the `device capability` to 'NONE': this will not allow standard commands.
  - setting the '*DB mux-filter' and '*info messages filter' nodes to filter the device.
     
@@ -128,22 +129,22 @@ Using the 'smartLife' application, we cannot see the fake "watering_sys" device,
                            
 ## Networking tuyaDAEMON
 
-The exigence of many tuyaDAEMON servers can derive from very different exigencies, as:
-   - To have separate UI for different purposes. 
+The need of many tuyaDAEMON servers can derive from very different exigencies, such as:
+   - To have separate node-red dashboard UI for different purposes. 
    - Required security (UPS, battery, ...) and access (local, public,...) different levels.
    - Limits on devices, divers, nodes versus OS (e.g. the 'PM_sensor' requires a 'serial node' that doesn't work on Android).
    - WiFi capacity limits, network segmentation. 
-   - Server (PC) limits.
+   - Server limits.
 
 In any case, in version 2.0 new tuyaDAEMON features can satisfy different exigencies:
 
-1. **More instances of tuyaDAEMON in the same PC.** 
+1. **More instances of tuyaDAEMON in the same server.** 
 
-Any node-red instance as one and only one dashboard. To have many separate UI for any different purposes (security, climatization, watering, etc.), one solution is to run more node-red instances. This can be done this way:
+Any node-red instance as one and only one dashboard. One solution is to run more node-red instances to have many separate UI for different purposes (security, climatization, watering, etc.). This can be done this way:
 - You  must use different dirs (e.g. "D:/node-red/flow-1984", "D:/node-red/node-1985"..) and different ports (1984, 1985..). 
-- To make it in an easy way, I use the following 'start_node1984.bat' (Windows) to start node-red:
+- To do this in an easy way, I use the following 'start_node1984.bat' (Windows) to start node-red:
 ````
-             REM node-red/flow-1984 (project xxx) user interface
+             REM node-red/flow-1984 (project tuyaDEAMON security) user interface
              REM (if required) set DEBUG=*
                start /b cmd /c node-red -p 1984 -u d:/node-red/flow-1984
                ping -n 8 127.0.0.1 > nul
@@ -172,29 +173,28 @@ Any node-red instance as one and only one dashboard. To have many separate UI fo
 2. **Data exchange between tuyaDAEMON instances.**
     - Different flows can share the same 'global.tuyastatus' variable, but only on the same instance.
     - the **DEAMONmap**, since ver. 2.0
-          - This global structure (in the CONFIG node) maps all instances of tuyaDAEMON, with local and remote URL. The 'self' identifies the local tuyaDAEMON, The 'self.NAMEx' (any) is used also on DB, in the new field `tuyathome.messages.daemon`, to identify the record provenience.
+          - This global structure (in the CONFIG node) maps all instances of tuyaDAEMON, with local and remote URLs. The 'self' identifies the local tuyaDAEMON, the 'NAMEx' (any) is used also on DB, in the new field `tuyathome.messages.daemon`, to identify the record provenience. Only 'self' must be updated in any instance.
 ````
              self:"NAME1",    
              local: {
                     NAME1 : "http://localhost:1984",
                     NAME2 : "http://localhost:1985",
-                    NAME3 : "http://localhost:1880" }'
-                    }
+                    NAME3 : "http://localhost:1880" },
              remote: {
                     NAME1 : "http://192.168.1.3:1984",
                     NAME2 : "http://192.168.1.3:1985",
-                    NAME3 : "http://192.168.1.43:1880" }'
+                    NAME3 : "http://192.168.1.43:1880" }
 ````
     - the **_system _proxy_** property.  This is a new feature for the _system device: the ability to send a request via REST to a remote server. Can be used with 'share' to remote signal some event or value. The result, if it exists, can be read on local `tuyastatus._system.proxy`:
 ````
                     { 
                     device: "_system",
-                    property: "proxy";
+                    property: "_proxy";
                     value: {
                            remote : "NAMEx",
-                           device : "remote_device|id",
-                           property: "name|dp",
-                           value: any }}
+                           device : "remote_device|id", 
+                           property: "name|dp",         // with 'share' can be missed or start with '@' to be evalued
+                           value: any }}                // with 'share' can be missed or start with '@' to be evalued
 ````
                            
                
