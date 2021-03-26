@@ -1,4 +1,4 @@
-# TuyaDAEMON ver. 2.0: Nertwoirk and 00
+# TuyaDAEMON ver. 2.0: Network and 00
 
 _With the version 2.0 tuyaDAEMON reaches 2 important goals: the possibility of using the devices in a hierarchical OO perspective, and a more homogeneous ability to create distributed TuyaDAEMON networks._
 ## personation OO of tuyaDAEMON devices
@@ -141,18 +141,18 @@ In any case, in version 2.0 new tuyaDAEMON features can satisfy different exigen
 
 Any node-red instance as one and only one dashboard. To have many separate UI for any different purposes (security, climatization, watering, etc.), one solution is to run more node-red instances. This can be done this way:
 - You  must use different dirs (e.g. "D:/node-red/flow-1984", "D:/node-red/node-1985"..) and different ports (1984, 1985..). 
-- To make it in an easy way, I use the following 'start_node1984.bat' (Windows);
+- To make it in an easy way, I use the following 'start_node1984.bat' (Windows) to start node-red:
 ````
              REM node-red/flow-1984 (project xxx) user interface
-             REM set DEBUG=*
+             REM (if required) set DEBUG=*
                start /b cmd /c node-red -p 1984 -u d:/node-red/flow-1984
                ping -n 8 127.0.0.1 > nul
              REM the dashboard:
                dashboard-1984.html
-               REM the interface
+             REM the interface:
                start chrome http://localhost:1984
 ````
-- the UI is fired by this 'dasboard-1984.html' file:
+- the UI is fired by this 'dasboard-1984.html' file, to get a browser window of the right size:
 ````
                    <head>
                      <script class="code" type="text/javascript">
@@ -169,7 +169,7 @@ Any node-red instance as one and only one dashboard. To have many separate UI fo
                       window.close();
                      </script></head><body></body>
 ````
-2. **Data exchange between tuyaDAEMON instance.**
+2. **Data exchange between tuyaDAEMON instances.**
     - Different flows can share the same 'global.tuyastatus' variable, but only on the same instance.
     - the **DEAMONmap**, since ver. 2.0
           - This global structure (in the CONFIG node) maps all instances of tuyaDAEMON, with local and remote URL. The 'self' identifies the local tuyaDAEMON, The 'self.NAMEx' (any) is used also on DB, in the new field `tuyathome.messages.daemon`, to identify the record provenience.
@@ -185,7 +185,7 @@ Any node-red instance as one and only one dashboard. To have many separate UI fo
                     NAME2 : "http://192.168.1.3:1985",
                     NAME3 : "http://192.168.1.43:1880" }'
 ````
-    - the **_system _proxy_** property.  This is a new feature for the _system device: the ability to send a request via REST to a remote server. Can be used with 'share' to remote signal some event or value. The result, if it exists, can be read on local `tuyastatus._system.proxy`.
+    - the **_system _proxy_** property.  This is a new feature for the _system device: the ability to send a request via REST to a remote server. Can be used with 'share' to remote signal some event or value. The result, if it exists, can be read on local `tuyastatus._system.proxy`:
 ````
                     { 
                     device: "_system",
