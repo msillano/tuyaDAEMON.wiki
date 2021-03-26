@@ -136,7 +136,7 @@ The need of many tuyaDAEMON servers can derive from very different exigencies, s
    - WiFi capacity limits, network segmentation. 
    - Server limits.
 
-In any case, in version 2.0 new tuyaDAEMON features can satisfy different exigencies:
+In any case, in version 2.0 new tuyaDAEMON features can satisfy different exigencies.
 
 1. **More instances of tuyaDAEMON in the same server.** 
 
@@ -173,7 +173,7 @@ Any node-red instance as one and only one dashboard. One solution is to run more
 2. **Data exchange between tuyaDAEMON instances.**
     - Different flows can share the same 'global.tuyastatus' variable, but only on the same instance.
     - the **DEAMONmap**, since ver. 2.0
-          - This global structure (in the CONFIG node) maps all instances of tuyaDAEMON, with local and remote URLs. The 'self' identifies the local tuyaDAEMON instance, the 'NAMEx' (any) is used also on DB, in the new field `tuyathome.messages.daemon`, to identify the record provenience. Only 'self' must be updated in any instance. Example:
+          - This global structure (in the CONFIG node) maps all instances of tuyaDAEMON, with local and remote URLs. The 'self' identifies the local tuyaDAEMON instance, the 'NAMEx' (any) is used also on DB, in the new field `tuyathome.messages.daemon`, to identify the record provenience. Only 'self' must be updated in any instance. The DB info is in the 'MySQLdatabase' nodes. Example:
 ````
              self:"NAME1",    
              local: {
@@ -185,10 +185,18 @@ Any node-red instance as one and only one dashboard. One solution is to run more
                     NAME2 : "http://192.168.1.3:1985",
                     NAME3 : "http://192.168.1.43:1880" }
 ````
+3. **device duplication**
+    The same device can be handled by more than one tuyaDAEMON (with the limit of the max number of MQTT connections available per device [see 6](https://github.com/msillano/tuyaDAEMON/blob/main/tuyaDAEMON/README.md#implementation)). This is the case of 'Zigbee Gateway' car I wanna handle the sub-devices (virtual devices) in more than one tuyaDAEMOM instance.
 
-3.  **New _system __proxy_ property**.  
+    To hide pushed data by some device in an instance, update the "*check and kill answer" node.
+    
 
-This is a new feature for the '_system' device: the ability to send a request via **REST** to a remote server. Can be used with 'share' to remote signal some event or value. The result, if it exists, can be read on local `tuyastatus._system.proxy`:
+4. **_system refactoring**
+   The fake device '_system' has been updated to be more performant in a multi-server environment, and to work with a super-system general app. Since ver. 2.0 '_system' is implemented in a dedicated flow.
+
+5.  **New _system __proxy_ property**.  
+
+This is a new feature for the '_system' device: the ability to send a request via **REST** to a remote server. Can be used with 'share', to send some event or value between tuyaDAEMON instances. The result, if it exists, can be read on local `tuyastatus._system.proxy`:
 ````
                     { 
                     device: "_system",
