@@ -53,7 +53,7 @@ Using the basic application 'PM2.5' and 'SerialMon', (by [DuNovo](https://www.du
     
 notes 
 
-- Data is like JSON data, but with some exceptions. The extra ending '}' is not required.
+- Data is like JSON data, but with some exceptions. The extra ending '}' is from 'PM23.5' app and not mandatory.
 - The display is updated every second, the data is sent every "sendtime" sec, and stored every "storetime" sec.
 - The "particle number" is shown on the display but not sent.
 - The data shown on the display as PM is APM (total). Sent also CPM (Condensable PM).
