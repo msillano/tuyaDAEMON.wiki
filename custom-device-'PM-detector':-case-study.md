@@ -72,8 +72,8 @@ See [extra/custom PM detector](https://github.com/msillano/tuyaDAEMON/tree/main/
 
 **pick and execute**
  - Format standard input commands from tuyaDAEMON  `device/capability/value` to required serial command. 
-      note: _The input 'fake' commands have 2 extra fields: `msg.to:<deviceId>` and `msg.payload.dp:<dp>` added by CORE to speedup the process._
- - Setup: inizialize `'tuyastatus'` structure.
+      note: _The input 'fake' commands have 2 extra fields: `msg.to:<deviceId>` and `msg.infodp:<dp>` added by CORE to speedup the process._
+ - Setup: initializes the `'tuyastatus'` structure.
  
 **RT data processing**
  - Convert serial responses to standard tuya answer object with multiple DPs.
