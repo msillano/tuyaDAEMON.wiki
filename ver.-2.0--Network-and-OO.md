@@ -185,7 +185,8 @@ Any node-red instance as one and only one dashboard. One solution is to run more
                     NAME2 : "http://192.168.1.3:1985",
                     NAME3 : "http://192.168.1.43:1880" }
 ````
-    - the **_system _proxy_** property.  This is a new feature for the _system device: the ability to send a request via REST to a remote server. Can be used with 'share' to remote signal some event or value. The result, if it exists, can be read on local `tuyastatus._system.proxy`:
+
+3. **_system _proxy_ property**.  This is a new feature for the '_system' device: the ability to send a request via **REST** to a remote server. Can be used with 'share' to remote signal some event or value. The result, if it exists, can be read on local `tuyastatus._system.proxy`:
 ````
                     { 
                     device: "_system",
