@@ -34,17 +34,17 @@ So this `class diagram` contains many pieces of information about the new device
 ## OO extensions 
 New features are added to tuyaDAEMON since ver. 2.0 to handle the OO paradigm.
 
-1. A _new entry point **fast IN**_ for fast command processing is defined in _tuyaDAEMON CORE_: it works like the standard `IN commands`, but with some differences:
+1. A _new entry point '**fast IN**'_ for fast command processing is defined in _tuyaDAEMON CORE_: it works like the standard '`IN commands`', but with some differences:
       - it doesn't check the device and dp capabilities (exception: the 'SKIP' dp capability).
-      - it doesn't update the global.tuyastatus variable and doesn't store a log on DB.
+      - The request is 'quiet' processed: no info on the debug pad and doesn't store a log on DB.
 
      _pros:_
      - faster process
-     - commands are directly sent to all devices (also to devices with 'capabilities' = 'NONE'). So a base device can be protected from direct access, still receiving 'share' commands from a derived device.
+     - commands are directly sent to all devices (also to devices with 'capabilities' = 'NONE'). So a base device can be protected from any direct access, still receiving some commands from a derived device.
  
      _cons:_
      - the control absence makes the use limited to tested and safe operations.
-     - duplication of the `dataencode` function() array in 'Fastformat' and 'Format commands' nodes.
+     - duplication of the `dataencode` function() user array in 'Fastformat' and 'Format commands' nodes.
 
 2. _**'share'** option in 'global.alldevices'_ JSON structure: it can be added to any `dp`, allowing tuyaDAEMON to send automatically a new command triggered by the answer. The "share" command uses the "fast_IN" entry point. For the syntax details see [alldevices documentation](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices).
 
