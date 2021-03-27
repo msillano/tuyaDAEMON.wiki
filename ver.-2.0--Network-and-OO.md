@@ -1,7 +1,7 @@
 # TuyaDAEMON ver. 2.0: Network and 00
 
 _With version 2.0 tuyaDAEMON reaches 2 important goals: the possibility of using the devices in a hierarchical OO perspective, and a more homogeneous ability to create distributed devices on TuyaDAEMON networks._
-
+------------------------------------------
 ## personation OO of tuyaDAEMON devices
 The OO approach has many advantages, including:
  - A robust and accepted general model, a common language.
@@ -127,7 +127,7 @@ Using the 'smartLife' application, we cannot see the fake "watering_sys" device,
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ScreenShot_ws.png)
 
 2. In 'smartLife' we can access directly the 'base devices'. As you can see in the `Sequence Diagram`,  a 'smartLife' command to  "smart_breaker" is correctly sent to the "watering_sys" device. So much information and control can be done directly on the base devices.
-                           
+---------------------------------------------------------------      
 ## Networking tuyaDAEMON
 
 The need for a distributed tuyaDAEMON system can derive from very different exigencies, such as:
@@ -173,14 +173,12 @@ The 'remote'  style command can be used in standard tuyaDEAMON inputs ("IN comma
                    "remote": "ANDROID",
                    "device": "switch module #1",   // name|id
                    "property": "switch",           // name|dp: with 'share' can be missed or start with '@' to be evalued
-                   "value": "OFF" } }              // any: with 'share' can be missed or start with '@' to be evalued
-
-                  { 
-````
-
+                   "value": "OFF" } }              // any: with 'share' can be missed or start with '@' to be evalue
+````            
+               
 3. The **answer**, if required, is available in local at `global.tuyastatus._system._proxy` but it will be overwritten by any new message:
 
-- remote SET:   `{"remote": "xxx", "device": "yyy", "property": "zzz",  "value": "vvv"}` The SET is fired in the remote server, and the answer is:
+- remote SET:   `{"remote": "xxx", "device": "yyy", "property": "zzz",  "value": "vvv"}` The SET is fired on the remote server, and the answer is:
                `{"from": "xxx", "device": "yyy", "property": "zzz",  "status": "sent"}`.
 - remote GET:  `{"remote": "xxx", "device": "yyy", "property": "zzz" }` The GET read the value from the remote `tuyastatus`, and the answer is:
                `{"from": "xxx", "device": "yyy", "property": "zzz",  "value": "www"}`.
@@ -225,26 +223,11 @@ Any node-red instance as one and only one dashboard. One solution is to run more
 ````
 
 2. **device duplication**
-    The same device can be handled by more than one tuyaDAEMON (with the limit of the max number of MQTT connections available per device [see 6](https://github.com/msillano/tuyaDAEMON/blob/main/tuyaDAEMON/README.md#implementation)). This is the case of 'Zigbee Gateway' car I wanna handle the sub-devices (virtual devices) in more than one tuyaDAEMOM instance.
+ The same device can be handled by more than one tuyaDAEMON (with the limit of the max number of MQTT connections available per device [see 6](https://github.com/msillano/tuyaDAEMON/blob/main/tuyaDAEMON/README.md#implementation)). This is the case of 'Zigbee Gateway' car I wanna handle the sub-devices (virtual devices) in more than one tuyaDAEMOM instance.
 
     To hide pushed data by some device in an instance, update the "*check and kill answer" node.
     
 
-4. **_system refactoring**
-   The fake device '_system' has been updated to be more performant in a multi-server environment, and to work with a super-system general app. Since ver. 2.0 '_system' is implemented in a dedicated flow.
+3. **_system refactoring**
+ The fake device '_system' has been updated to be more performant in a multi-server environment, and to work with a super-system general app. Since ver. 2.0 '_system' is implemented in a dedicated flow.
 
-5.  **New _system __proxy_ property**.  
-
-This is a new feature for the '_system' device: the ability to send a request via **REST** to a remote server. Can be used with 'share', to send some event or value between tuyaDAEMON instances. The result, if it exists, can be read on local `tuyastatus._system.proxy`:
-````
-                    { 
-                    device: "_system",
-                    property: "_proxy";
-                    value: {
-                           remote : "NAMEx",
-                           device : "remote_device|id", 
-                           property: "name|dp",         // with 'share' can be missed or start with '@' to be evalued
-                           value: any }}                // with 'share' can be missed or start with '@' to be evalued
-````
-                           
-               
