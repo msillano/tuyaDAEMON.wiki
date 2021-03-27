@@ -1,6 +1,7 @@
 # TuyaDAEMON ver. 2.0: Network and 00
 
 _With version 2.0 tuyaDAEMON reaches 2 important goals: the possibility of using the devices in a hierarchical OO perspective, and a more homogeneous ability to create distributed devices on TuyaDAEMON networks._
+
 ------------------------------------------
 ## personation OO of tuyaDAEMON devices
 The OO approach has many advantages, including:
@@ -30,8 +31,8 @@ So this `class diagram` contains many pieces of information about the new device
  - the  'inheritance' defines some attribute specification (i.e. the 'circulate' in 'watering_sys' is the same as in 'smart_breaker').
  - Regarding the 'methods' in general, they are `inherited`, but, for example, watering_sys.relay `overrides` smart_breaker.relay by adding some side effects (button color change) to the inherited ON/OFF functionality.
 
-## OO extensions since ver. 2.0
-New features are added to tuyaDAEMON to handle the OO paradigm.
+## OO extensions 
+New features are added to tuyaDAEMON since ver. 2.0 to handle the OO paradigm.
 
 1. A _new entry point **fast IN**_ for fast command processing is defined in _tuyaDAEMON CORE_: it works like the standard `IN commands`, but with some differences:
       - it doesn't check the device and dp capabilities (exception: the 'SKIP' dp capability).
@@ -49,7 +50,7 @@ New features are added to tuyaDAEMON to handle the OO paradigm.
 
 3. _**SKIP** `dp` capability_: do not send any GET/SET command to the device. Added to handle extra `dp` (like "_connected") as a standard property. 
 
-## OO Patterns implementation
+## OO patterns implementation
 
 **use**
 
@@ -139,7 +140,7 @@ The need for a distributed tuyaDAEMON system can derive from very different exig
    - tuyaDAEMON limits, better performances.
    - Centralization or specialization of DB... etc.
 
-In any case, in version 2.0 new tuyaDAEMON features can satisfy different requirements, enabling exchanges between distributed tuyaDAEMON server.
+In any case, in version 2.0 new tuyaDAEMON features can satisfy different requirements, enabling exchanges between distributed tuyaDAEMON servers.
 
 1.  **DEAMONmap** for tuyaDEAMON network.
 This global structure (in the CONFIG node) maps all instances of tuyaDAEMON, with local and remote URLs. The `self` identifies the local tuyaDAEMON instance, the 'NAMEx' (any) is used to identify the instance, and it is used also on DB, in the new field `tuyathome.messages.daemon`, to identify the record provenience. Only 'self' must be updated in any instance. Example:
@@ -187,13 +188,13 @@ The 'remote'  style command can be used in standard tuyaDEAMON inputs ("IN comma
 - remote LIST: `{"remote": "xxx"}` returns the LIST of devices found in 'tuyastatus' (not in `alldevices`): `{from: "xxx", "list":["dev1","dev2",...]}`
 
 
-## Network pattern implementation
+## Network patterns implementation
 
 1. **More instances of tuyaDAEMON in the same server.** 
 
 Any node-red instance as one and only one dashboard. One solution is to run more node-red instances to have many separate UI for different purposes (security, climatization, watering, etc.). This can be done this way:
 - You  must use different dirs (e.g. "D:/node-red/flow-1984", "D:/node-red/node-1985"..) and different ports (1984, 1985..). 
-- To do this easily, I use the following 'start_node1984.bat' (Windows) to start node-red:
+- _To do this easily, I use the following 'start_node1984.bat' (Windows) to start the node-red instance at `d:/node-red/flow-1984`, using the port 1984:_
 ````
              REM node-red/flow-1984 (project tuyaDEAMON security) user interface
              REM (if required) set DEBUG=*
@@ -201,10 +202,10 @@ Any node-red instance as one and only one dashboard. One solution is to run more
                ping -n 8 127.0.0.1 > nul
              REM the dashboard:
                dashboard-1984.html
-             REM the interface:
+             REM the node-red interface:
                start chrome http://localhost:1984
 ````
-- the UI is fired by this 'dasboard-1984.html' file, to get a browser window of the right size:
+- the UI is fired by this related 'dasboard-1984.html' file, to get a browser window with the right size:
 ````
                    <head>
                      <script class="code" type="text/javascript">
@@ -223,11 +224,11 @@ Any node-red instance as one and only one dashboard. One solution is to run more
 ````
 
 2. **device duplication**
- The same device can be handled by more than one tuyaDAEMON (with the limit of the max number of MQTT connections available per device [see 6](https://github.com/msillano/tuyaDAEMON/blob/main/tuyaDAEMON/README.md#implementation)). This is the case of 'Zigbee Gateway' car I wanna handle the sub-devices (virtual devices) in more than one tuyaDAEMOM instance.
+ The same device can be handled by more than one tuyaDAEMON (with the limit of the max number of MQTT connections available per device [see 6](https://github.com/msillano/tuyaDAEMON/blob/main/tuyaDAEMON/README.md#implementation)). This is the case of my 'Zigbee Gateway' device, car I wanna handle the sub-devices (virtual devices) in more than one tuyaDAEMOM instance.
 
     To hide pushed data by some device in an instance, update the "*check and kill answer" node.
     
 
-3. **_system refactoring**
+3. **device '_system' refactoring**
  The fake device '_system' has been updated to be more performant in a multi-server environment, and to work with a super-system general app. Since ver. 2.0 '_system' is implemented in a dedicated flow.
 
