@@ -1,4 +1,4 @@
-# TuyaDAEMON ver. 2.0: Network and 00
+# ver. 2.0: Object Oriented devices and distributed tuyaDAEMON
 
 _With version 2.0 tuyaDAEMON reaches 2 important goals: the ability to model the Tuya and custom devices in an OO perspective, and the ability to create distributed devices on TuyaDAEMON network._
 
