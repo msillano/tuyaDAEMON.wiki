@@ -3,7 +3,7 @@
 _With version 2.0 tuyaDAEMON reaches 2 important goals: the ability to model the Tuya and custom devices in an OO perspective, and the ability to create distributed devices on TuyaDAEMON network._
 
 ------------------------------------------
-## personation OO of tuyaDAEMON devices
+## OO devices
 The OO approach has many advantages, including:
  - A robust and accepted general model, a common language.
  - Some OO concepts, like _inheritance_ and _data hiding_, are powerful and very useful in simplifying the projects.
