@@ -1,6 +1,7 @@
 # TuyaDAEMON ver. 2.0: Network and 00
 
 _With version 2.0 tuyaDAEMON reaches 2 important goals: the possibility of using the devices in a hierarchical OO perspective, and a more homogeneous ability to create distributed TuyaDAEMON networks._
+
 ## personation OO of tuyaDAEMON devices
 The OO approach has many advantages, including:
  - A robust and accepted general model, a common language.
@@ -136,7 +137,54 @@ The need of many tuyaDAEMON servers can derive from very different exigencies, s
    - WiFi capacity limits, network segmentation. 
    - Server limits.
 
-In any case, in version 2.0 new tuyaDAEMON features can satisfy different exigencies.
+In any case, in version 2.0 new tuyaDAEMON features can satisfy different exigencies, enabling exchanges between distributed tuyaDAEMON.
+
+1.  **DEAMONmap** for tuyaDEAMON network.
+This global structure (in the CONFIG node) maps all instances of tuyaDAEMON, with local and remote URLs. The `self` identifies the local tuyaDAEMON instance, the 'NAMEx' (any) is used to identify the instance, and it is used also on DB, in the new field `tuyathome.messages.daemon`, to identify the record provenience. Only 'self' must be updated in any instance. Example:
+````
+        {    "self":"NAME1",    
+             "local": {
+                    "NAME1" : "http://localhost:1984",
+                    "NAME2" : "http://localhost:1985",
+                    "NAME3" : "http://localhost:1880" },
+             "remote": {
+                    "NAME1" : "http://192.168.1.3:1984",
+                    "NAME2" : "http://192.168.1.3:1985",
+                    "NAME3" : "http://192.168.1.43:1880"   } }
+````
+
+2.  **New message format** for remote access.
+A new optional field is added to the standard messages: `"remote": "NAMExx"` to access a remote tuyaDAEMON. Example:
+````
+      {    "remote": "ANDROID",
+           "device": "switch module #1",
+           "property": "switch",
+           "value": "OFF"   }
+````
+This _remote_ command can be used in standard tuyaDEAMON inputs ("IN command" and "fast IN") and also in "share" definitions in `global.alldevices`.
+
+3. **_system._proxy** Remote messaging implementation
+The communication process is implemented as a new property of `_system`, named `_proxy`, and utilizes the REST channel. So the message in the example is equivalent to:
+````
+        {    "device": "_system",
+             "property": "_proxy",
+             "value":    {  
+                   "remote": "ANDROID",
+                   "device": "switch module #1",
+                   "property": "switch",
+                   "value": "OFF" } }
+````
+The answer, if required, is available in local at `global.tuyastatus._system._proxy` but it will be overwritten by any new message:
+
+- remote SET: `{"remote": "xxx", "device": "yyy", "property": "zzz",  "value": "vvv"}` The SET is fired in the remote server, and the answer is:
+               `{"from": "xxx", "device": "yyy", "property": "zzz",  "status": "sent"}`.
+- remote GET:`{"remote": "xxx", "device": "yyy", "property": "zzz" }` The GET read the value from the remote `tuyastatus`, and the answer is:
+               `{"from": "xxx", "device": "yyy", "property": "zzz",  "value": "www"}`.
+- remote SCHEMA: `{"remote": "xxx", "device": "yyy" }` The SCHEMA is read from the remote `tuyastatus`, and the answer is:
+               `{"from": "xxx", "device": "yyy", "schema": {"pp1":"vv1", "pp2":"vv2",...}}`.
+- remote LIST: `{"remote": "xxx"}` returns the LIST of devices found in 'tuyastatus' (not in `alldevices`): `{from: "xxx", "list":["dev1","dev2",...]}`
+
+
 
 1. **More instances of tuyaDAEMON in the same server.** 
 
