@@ -1,6 +1,6 @@
 # TuyaDAEMON ver. 2.0: Network and 00
 
-_With version 2.0 tuyaDAEMON reaches 2 important goals: the possibility of using the devices in a hierarchical OO perspective, and a more homogeneous ability to create distributed devices on TuyaDAEMON networks._
+_With version 2.0 tuyaDAEMON reaches 2 important goals: the ability to model the Tuya and custom devices in an OO perspective, and the ability to create distributed devices on TuyaDAEMON network._
 
 ------------------------------------------
 ## personation OO of tuyaDAEMON devices
@@ -17,7 +17,7 @@ As an example, we use the `class diagram` of the 'watering system', a _node-red_
 Let's start with some terminology, trying to relate the three contexts: **OO**, **tuyaDAEMON**, and **Tuya-cloud**.
 1. A new second-level device (e.g. 'watering_sys') or `derived` device can use one or more `base` devices, exclusively (`composition` ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/comp.png)) or partially (`aggregation` ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/agg.png)) or shared (`use` ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/use.png)):
     - _All 'smart_breaker' resources are required by the 'irrigation system' device. No interference is allowed._
-    - _The 'Smart_Switch01' device has the 'countdown' resource which can still be used as '[tuya_bridge](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER#implementation)' by one tuyaDAEMON instance._
+    - _The 'Smart_Switch01' device has the 'countdown' resource which can still be used as '[tuya_bridge](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER#implementation)' by some tuyaDAEMON instance._
      - _The sensor 'temperature' data can be_ used _by many other devices_
 
       For a device with a `component` role, this leads to an immediate consequence: the device can be `hidden` in tuyaDAEMON, i.e. not reachable via SET, GET, and without any log in DB.
