@@ -1,6 +1,6 @@
 # TuyaDAEMON ver. 2.0: Network and 00
 
-_With version 2.0 tuyaDAEMON reaches 2 important goals: the possibility of using the devices in a hierarchical OO perspective, and a more homogeneous ability to create distributed TuyaDAEMON networks._
+_With version 2.0 tuyaDAEMON reaches 2 important goals: the possibility of using the devices in a hierarchical OO perspective, and a more homogeneous ability to create distributed devices on TuyaDAEMON networks._
 
 ## personation OO of tuyaDAEMON devices
 The OO approach has many advantages, including:
@@ -16,7 +16,7 @@ As an example, we use the `class diagram` of the 'watering system', a _node-red_
 Let's start with some terminology, trying to relate the three contexts: **OO**, **tuyaDAEMON**, and **Tuya-cloud**.
 1. A new second-level device (e.g. 'watering_sys') or `derived` device can use one or more `base` devices, exclusively (`composition` ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/comp.png)) or partially (`aggregation` ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/agg.png)) or shared (`use` ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/use.png)):
     - _All 'smart_breaker' resources are required by the 'irrigation system' device. No interference is allowed._
-    - _The 'Smart_Switch01' device has the 'countdown' resource which can still be used as '[tuya_bridge](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER#implementation)' by tuyaTRIGGER._
+    - _The 'Smart_Switch01' device has the 'countdown' resource which can still be used as '[tuya_bridge](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER#implementation)' by one tuyaDAEMON instance._
      - _The sensor 'temperature' data can be_ used _by many other devices_
 
       For a device with a `component` role, this leads to an immediate consequence: the device can be `hidden` in tuyaDAEMON, i.e. not reachable via SET, GET, and without any log in DB.
@@ -27,33 +27,33 @@ Let's start with some terminology, trying to relate the three contexts: **OO**, 
 3. A device can have some `attributes` (values, data points) `accessible` with standard GET() and SET() (`#`dp, `#`property), or `inaccessible` directly (`-`dp, `-`property) but communicated through `#`push() `method` on the initiative of the device (timed or in case of changes).
 
 So this `class diagram` contains many pieces of information about the new device: 
- - the  'inheritance' defines some attribute specification (i.e. the 'circulate' in 'watering_sys' is the same as in 'smart_breaker'.
- - Regarding the methods in general, they are `inherited`, but, for example, watering_sys.relay `overrides` smart_breaker.relay by adding some side effects (button color change) to the inherited ON/OFF functionality.
+ - the  'inheritance' defines some attribute specification (i.e. the 'circulate' in 'watering_sys' is the same as in 'smart_breaker').
+ - Regarding the 'methods' in general, they are `inherited`, but, for example, watering_sys.relay `overrides` smart_breaker.relay by adding some side effects (button color change) to the inherited ON/OFF functionality.
 
 ## OO extensions since ver. 2.0
 New features are added to tuyaDAEMON to handle the OO paradigm.
 
 1. A _new entry point **fast IN**_ for fast command processing is defined in _tuyaDAEMON CORE_: it works like the standard `IN commands`, but with some differences:
       - it doesn't check the device and dp capabilities (exception: the 'SKIP' dp capability).
-      - it doesn't update the global.status variable and doesn't store a log on DB.
+      - it doesn't update the global.tuyastatus variable and doesn't store a log on DB.
 
      _pros:_
      - faster process
-     - commands are directly sent to all devices, also to devices with 'capabilities' = 'NONE'. So a base device can be protected from direct access, still receiving 'share' commands from a derived device.
+     - commands are directly sent to all devices (also to devices with 'capabilities' = 'NONE'). So a base device can be protected from direct access, still receiving 'share' commands from a derived device.
  
      _cons:_
      - the control absence makes the use limited to tested and safe operations.
      - duplication of the `dataencode` function() array in 'Fastformat' and 'Format commands' nodes.
 
-2. _**'share'** option in 'alldevices'_ JSON structure: it can be added to any `dp`, allowing tuyaDAEMON to send automatically a new command triggered by the answer. The "share" command uses the "fast_IN" entry point. For the syntax details see [alldevices documentation](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices).
+2. _**'share'** option in 'global.alldevices'_ JSON structure: it can be added to any `dp`, allowing tuyaDAEMON to send automatically a new command triggered by the answer. The "share" command uses the "fast_IN" entry point. For the syntax details see [alldevices documentation](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices).
 
-3. _**SKIP** `dp` capability_: do not send a GET/SET command to the device. Added to handle extra `dp` (like "_connected") as a standard property. 
+3. _**SKIP** `dp` capability_: do not send any GET/SET command to the device. Added to handle extra `dp` (like "_connected") as a standard property. 
 
 ## OO Patterns implementation
 
 **use**
 
-_The_ watering_sys _'uses' the temperature data pushed by a_ sensor _to update the chart_.
+_The_ watering_sys _'uses' the temperature data pushed by a_ sensor _to update the chart and control the output_.
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/share03.jpg)
 
@@ -64,10 +64,10 @@ You must update 'alldevices' adding to "sensor", dp.name = "temperature", the fa
            "share": [{
                  "action": [{
                        "device": "watering_sys",
-                                 "property": "201"
+                       "property": "201"
                  }] }]
   ````
-Implementing the "watering_sys" flow, the "pick" function node does a function of demultiplexer and format changer. In the "pick" node, inside a `switch(msg.payload.dp)` you must change the `msg` as required by the chart, and send it to the "chart" node:
+Implementing the "watering_sys" flow, the "pick" function node does a function of demultiplexer and format changer. In the "pick" node, inside a `switch(msg.infodp)` you must change the `msg` as required by the chart, and send it to the "chart" node:
  ```` 
           case "201":
                 return [null, null, null, {
@@ -82,7 +82,7 @@ _The smart_breaker.relay (dp 1) is inherited by watering_system (dp 1):_
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/inheritance02.jpg)
 
-A command SET(1) to "watering_system" is processed by 'do_pre', in the  in the "pick" function node, inside a `switch(msg.payload.dp)` to build the message for the "smart_breaker":
+A command SET(1) to "watering_system" is processed by 'do_pre', in the  in the "pick" function node, inside a `switch(msg.infodp)` to build the message for the "smart_breaker":
  ```` 
           case "1":
                 return [null, { payload: {
@@ -90,14 +90,14 @@ A command SET(1) to "watering_system" is processed by 'do_pre', in the  in the "
                                  property:"relay", 
                                  value: msg.payload.value}}];    // out[2] is the output for the 'fast IN' node.  
 ````
- This is processed as usual, and  smart_breaker sends the answer. In `alldevices.real.smart_breaker.dps.dp = 1` is defined the 'share':
+ This is processed as usual, and  the smart_breaker sends the answer. In `alldevices.real.smart_breaker.dps.dp = 1` is defined the 'share':
 ````    
           "share": [{ "action":[{
                          "device":"watering_sys",
                          "property":"1ans" }]}] 
 ````
 Note that the property is "1ans" and not "1": if we send a new command to "1" we will get an infinite loop.
-The shared message is a SET(1ans), processed  by 'do_post', also in the  in the "pick" function node, inside a `switch(msg.payload.dp)`.  Here is built the answer message, but for dp(1), and not for '1ans'!.
+The shared message is a SET(1ans), processed  by 'do_post', also in the  in the "pick" function node, inside a `switch(msg.infodp)`.  Here is built the answer message, but for dp(1), and not for '1ans'!.
 ````
             case "1ans":
                 // optional, here more side effects code...
@@ -126,18 +126,20 @@ Using the 'smartLife' application, we cannot see the fake "watering_sys" device,
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ScreenShot_ws.png)
 
-2. In 'smartLife' we can access directly the 'base devices'. As you can see in the `Sequence Diagram`,  a 'smartLife' command to  "smart_breaker" is correctly sent to the "watering_sys" device. So much information and control can be done directly on base devices.
+2. In 'smartLife' we can access directly the 'base devices'. As you can see in the `Sequence Diagram`,  a 'smartLife' command to  "smart_breaker" is correctly sent to the "watering_sys" device. So much information and control can be done directly on the base devices.
                            
 ## Networking tuyaDAEMON
 
-The need of many tuyaDAEMON servers can derive from very different exigencies, such as:
+The need for a distributed tuyaDAEMON system can derive from very different exigencies, such as:
    - To have separate node-red dashboard UI for different purposes. 
    - Required security (UPS, battery, ...) and access (local, public,...) different levels.
-   - Limits on devices, divers, nodes versus OS (e.g. the 'PM_sensor' requires a 'serial node' that doesn't work on Android).
+   - Redundancy for better fault tolerance.
+   - Limits on devices, divers, node-red versus OS (e.g. the 'PM_sensor' requires a 'serial node' that doesn't work on Android).
    - WiFi capacity limits, network segmentation. 
-   - Server limits.
+   - tuyaDAEMON limits, better performances.
+   - Centralization or specialization of DB... etc.
 
-In any case, in version 2.0 new tuyaDAEMON features can satisfy different exigencies, enabling exchanges between distributed tuyaDAEMON.
+In any case, in version 2.0 new tuyaDAEMON features can satisfy different requirements, enabling exchanges between distributed tuyaDAEMON server.
 
 1.  **DEAMONmap** for tuyaDEAMON network.
 This global structure (in the CONFIG node) maps all instances of tuyaDAEMON, with local and remote URLs. The `self` identifies the local tuyaDAEMON instance, the 'NAMEx' (any) is used to identify the instance, and it is used also on DB, in the new field `tuyathome.messages.daemon`, to identify the record provenience. Only 'self' must be updated in any instance. Example:
@@ -154,37 +156,40 @@ This global structure (in the CONFIG node) maps all instances of tuyaDAEMON, wit
 ````
 
 2.  **New message format** for remote access.
-A new optional field is added to the standard messages: `"remote": "NAMExx"` to access a remote tuyaDAEMON. Example:
+A new optional field is added to the standard messages: `"remote": "NAMExx"` to access a device in a remote tuyaDAEMON instance.
+The 'remote'  style command can be used in standard tuyaDEAMON inputs ("IN command" and "fast IN") and also in "share" definitions in `global.alldevices`. Example:
 ````
       {    "remote": "ANDROID",
            "device": "switch module #1",
            "property": "switch",
            "value": "OFF"   }
 ````
-This _remote_ command can be used in standard tuyaDEAMON inputs ("IN command" and "fast IN") and also in "share" definitions in `global.alldevices`.
 
-3. **_system._proxy** Remote messaging implementation
-The communication process is implemented as a new property of `_system`, named `_proxy`, and utilizes the REST channel. So the message in the example is equivalent to:
+3. **_system._proxy**: the communication process is implemented as a new property of `_system`, named `_proxy`, and it utilizes the REST channel. So the message in the example is equivalent to standard message:
 ````
         {    "device": "_system",
              "property": "_proxy",
              "value":    {  
                    "remote": "ANDROID",
-                   "device": "switch module #1",
-                   "property": "switch",
-                   "value": "OFF" } }
-````
-The answer, if required, is available in local at `global.tuyastatus._system._proxy` but it will be overwritten by any new message:
+                   "device": "switch module #1",   // name|id
+                   "property": "switch",           // name|dp: with 'share' can be missed or start with '@' to be evalued
+                   "value": "OFF" } }              // any: with 'share' can be missed or start with '@' to be evalued
 
-- remote SET: `{"remote": "xxx", "device": "yyy", "property": "zzz",  "value": "vvv"}` The SET is fired in the remote server, and the answer is:
+                  { 
+````
+
+3. The **answer**, if required, is available in local at `global.tuyastatus._system._proxy` but it will be overwritten by any new message:
+
+- remote SET:   `{"remote": "xxx", "device": "yyy", "property": "zzz",  "value": "vvv"}` The SET is fired in the remote server, and the answer is:
                `{"from": "xxx", "device": "yyy", "property": "zzz",  "status": "sent"}`.
-- remote GET:`{"remote": "xxx", "device": "yyy", "property": "zzz" }` The GET read the value from the remote `tuyastatus`, and the answer is:
+- remote GET:  `{"remote": "xxx", "device": "yyy", "property": "zzz" }` The GET read the value from the remote `tuyastatus`, and the answer is:
                `{"from": "xxx", "device": "yyy", "property": "zzz",  "value": "www"}`.
 - remote SCHEMA: `{"remote": "xxx", "device": "yyy" }` The SCHEMA is read from the remote `tuyastatus`, and the answer is:
                `{"from": "xxx", "device": "yyy", "schema": {"pp1":"vv1", "pp2":"vv2",...}}`.
 - remote LIST: `{"remote": "xxx"}` returns the LIST of devices found in 'tuyastatus' (not in `alldevices`): `{from: "xxx", "list":["dev1","dev2",...]}`
 
 
+## Network pattern implementation
 
 1. **More instances of tuyaDAEMON in the same server.** 
 
@@ -218,22 +223,8 @@ Any node-red instance as one and only one dashboard. One solution is to run more
                       window.close();
                      </script></head><body></body>
 ````
-2. **Data exchange between tuyaDAEMON instances.**
-    - Different flows can share the same 'global.tuyastatus' variable, but only on the same instance.
-    - the **DEAMONmap**, since ver. 2.0
-          - This global structure (in the CONFIG node) maps all instances of tuyaDAEMON, with local and remote URLs. The 'self' identifies the local tuyaDAEMON instance, the 'NAMEx' (any) is used also on DB, in the new field `tuyathome.messages.daemon`, to identify the record provenience. Only 'self' must be updated in any instance. The DB info is in the 'MySQLdatabase' nodes. Example:
-````
-             self:"NAME1",    
-             local: {
-                    NAME1 : "http://localhost:1984",
-                    NAME2 : "http://localhost:1985",
-                    NAME3 : "http://localhost:1880" },
-             remote: {
-                    NAME1 : "http://192.168.1.3:1984",
-                    NAME2 : "http://192.168.1.3:1985",
-                    NAME3 : "http://192.168.1.43:1880" }
-````
-3. **device duplication**
+
+2. **device duplication**
     The same device can be handled by more than one tuyaDAEMON (with the limit of the max number of MQTT connections available per device [see 6](https://github.com/msillano/tuyaDAEMON/blob/main/tuyaDAEMON/README.md#implementation)). This is the case of 'Zigbee Gateway' car I wanna handle the sub-devices (virtual devices) in more than one tuyaDAEMOM instance.
 
     To hide pushed data by some device in an instance, update the "*check and kill answer" node.
