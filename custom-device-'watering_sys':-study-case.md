@@ -1,4 +1,4 @@
-# custom device 'watering_sys'#
+# custom device 'watering_sys'
 
 Time changes requirements and options, so even good designs become obsolete when new solutions are possible. This is the case of the [Sonoff-watering (2018)](https://github.com/msillano/sonoff_watering) project, my terrace irrigation timer.
 Points for improvement to achieve a safer and "greener" irrigation device:
@@ -32,12 +32,12 @@ Between many options I chose:
 4. In all irrigation intervals, the timer cycles between an 'ON' phase, with a fixed duration (in CONFIG, e.g. 6 min), and an 'OFF' phase, with variable duration calculated by the timer: this way we have a strong water control via *pulse-duration modulation* (PDM). 
 5. Fault tolerance. *The maximum cost of malfunctions is not the situation of lack of irrigation (only the value of the plants) but is the situation of too much water (it can cause significant damages to other apartments).*
 5. Events scenarios:
-  - `AC off`: no irrigation and nothing to do, the solenoid valve works at 220 V.
-  - `WiFi off`: the 'watering timer' guarantees the data storage: the last cycle will be repeated every week.
-  - `tuyaDAEMON shut down`: same as `WIFI off`.
-  - `broken water pipe`: as we know it, we can set OFF the timer from anywhere.
-  - `watering timer stuck OFF`: no irrigation.
-  - `watering timer stuck ON`: the only solution is redundancy: a second emergency switch normally ON: as we know, we can turn the emergency switch OFF from anywhere (think the emergency switch as an insurance fee).
+    - `AC off`: no irrigation and nothing to do, the solenoid valve works at 220 V.
+    - `WiFi off`: the 'watering timer' guarantees the data storage: the last cycle will be repeated every week.
+    - `tuyaDAEMON shut down`: same as `WIFI off`.
+    - `broken water pipe`: as we know it, we can set OFF the timer from anywhere.
+    - `watering timer stuck OFF`: no irrigation.
+    - `watering timer stuck ON`: the only solution is redundancy: a second emergency switch normally ON: as we know, we can turn the emergency switch OFF from anywhere (think the emergency switch as an insurance fee).
 6.  I chose as second switch this ['watering switch'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smart_Switch01/device_Smart_Switch01.pdf), used to give power to the  'watering timer'. This solution allows:
      - to cut-off the irrigation in emergencies.
      - to suspend for some time the irrigation without de-programming the 'watering timer'.
@@ -70,6 +70,7 @@ The detailed definition of all DPs is on [custom device 'watering_sys']() defini
 
 
 ## *watering system* implementation ##
+![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/watering_sys01.png)
 
 6.  create a new flow, called "irrigation timer", also a "custom device" tuyaDAEMON, which manages the command and configuration of the target "smart switch".
  - the 'watering timer' also accepts some TRIGGERs, so it can be controlled by tuya 'scenes' and 'automations' from anywhere (in this case tuya-cloud is our guarantee).
