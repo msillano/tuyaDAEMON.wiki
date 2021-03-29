@@ -8,7 +8,7 @@ Points for improvement to achieve a safer and "greener" irrigation device:
 3. Irrigation controlled by the weather. 
 4. Fault tolerance.
 
-The use of **tuyaDAEMON** and the excellent [smart breaker](https://github.com/msillano/tuyaDAEMON/blob/main/devices/smart_breaker/device_smart_breaker.pdf) facilitate the implementation of an advanced smart watering timer.
+The use of **tuyaDAEMON** and the excellent 'water timer'([device_smart_breaker](https://github.com/msillano/tuyaDAEMON/blob/main/devices/smart_breaker/device_smart_breaker.pdf)) facilitate the implementation of an advanced smart watering timer.
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/water_sys_05.jpg)
 
@@ -16,7 +16,7 @@ The use of **tuyaDAEMON** and the excellent [smart breaker](https://github.com/m
 
 1. The days of irrigation can be user chosen: this is a function of the local regulations, of the year period, and plant's exigencies.
 2. Another user value, roughly corresponding to the max volume (liters) of water in a week, controls the timer.
-3. The real irrigation volume will be controlled also by environmental variables (temperature, humidity, ...) from tuya sensors.
+3. The real irrigation volume will also be controlled by environmental variables (temperature, humidity, ...) from tuya sensors.
 3. Irrigation must be carried out at night, to reduce water evaporation, roots thermal shock, and the nuisance of leachate to the housemates of the floors below.
 4. The terrace irrigation nighttime is better if divided into many `short` periods because a single long period does not favor the soil absorption and increases the leachate.
 5. A short ON period, during the day, at the time I am at the home, is useful for monitoring the status of the tubes (the tubes often come off and the nozzles clog).
@@ -39,7 +39,7 @@ Between many options I chose:
     - `broken water pipe`: _as we know it, we can set OFF the timer from anywhere._
     - `watering timer stuck OFF`: _no irrigation._
     - `watering timer stuck ON`: _the only solution is redundancy: a second emergency switch normally ON: as we know, we can turn the emergency switch OFF from anywhere (think the emergency switch as an insurance fee)._
-8.  I chose a second switch, as ['watering switch'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smart_Switch01/device_Smart_Switch01.pdf), used to give power to the  'watering timer'. This solution allows:
+8.  I chose a second switch, as 'water switch'(['device_Smart_Switch01'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smart_Switch01/device_Smart_Switch01.pdf)), used to give power to the  'watering timer'. This solution allows:
      - to cut-off the irrigation in emergencies.
      - to suspend for some time the irrigation without de-programming the 'watering timer'.
 9. This **watering system** is a *custom device tuyaDAEMON* with a *node-red* user interface, because its features are not possible using only the "automation" by _smartLife._ I used in this project some [OO tecniques](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-devices).
