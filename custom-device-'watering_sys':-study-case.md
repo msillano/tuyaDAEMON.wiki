@@ -78,4 +78,4 @@ The detailed definition of all DPs is on [custom device 'watering_sys']() defini
  
 ## _fuzzytool_
 
-
+[](https://github.com/msillano/tuyaDAEMON/blob/main/pics/watering_sys06.png)
