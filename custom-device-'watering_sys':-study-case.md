@@ -8,8 +8,6 @@ Points for improvement to achieve a safer and "greener" irrigation device:
 3. Irrigation controlled by the weather. 
 4. Fault tolerance.
 
-The use of **tuyaDAEMON** and the excellent 'water timer'([device_smart_breaker](https://github.com/msillano/tuyaDAEMON/blob/main/devices/smart_breaker/device_smart_breaker.pdf)) facilitate the implementation of an advanced smart watering timer.
-
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/water_sys_05.jpg)
 
 ## terrace irrigation specifications ##
@@ -26,10 +24,10 @@ The use of **tuyaDAEMON** and the excellent 'water timer'([device_smart_breaker]
 
 Between many options I chose:
 
-1. To use a [smart breaker](https://github.com/msillano/tuyaDAEMON/blob/main/devices/smart_breaker/device_smart_breaker.pdf) as 'watering timer', because its 'circulate' mode simplifies the project and guarantees data memorization.
+1. To use a [smart_breaker](https://github.com/msillano/tuyaDAEMON/blob/main/devices/smart_breaker/device_smart_breaker.pdf) as 'watering timer', because its 'circulate' mode simplifies the project and guarantees data memorization.
 2. A fuzzy logic algorithm takes into count all environment variables available (for now 'temperature' and 'humidity'). I choose a 'fuzzy' logic control because it is easy to customize and expand. The result is an 'adjust' factor (0...100%).
-3. All definitions required by the `fuzzy engine` are in a variable called `fuzzyset` in the `PARAMETERS`. The _fuzzy set_ can be tested and tuned using an offline application, "fuzzytool".
-4.  The user defines the watering days and max. 3 intervals of time for the irrigation.
+3. All definitions required by the `fuzzy engine` are in a variable called `fuzzyset` in the `PARAMETERS`. The _fuzzy set_ can be tested and tuned using an offline application, ["fuzzytool"]().
+4. The user defines the watering days and max. 3 intervals of time for the irrigation.
 5. In all irrigation intervals, the timer cycles between an 'ON' phase, with a fixed duration, and an 'OFF' phase, with variable duration calculated by the timer: this way we have a strong water control via *pulse-duration modulation* (PDM). 
 6. Fault tolerance. *The maximum cost of malfunctions is not the situation of lack of irrigation (only the value of the plants) but is the situation of too much water (it can cause significant damages to other apartments).*
 7. Accident scenarios:
@@ -39,7 +37,7 @@ Between many options I chose:
     - `broken water pipe`: _as we know it, we can set OFF the timer from anywhere._
     - `watering timer stuck OFF`: _no irrigation._
     - `watering timer stuck ON`: _the only solution is redundancy: a second emergency switch normally ON: as we know, we can turn the emergency switch OFF from anywhere (think the emergency switch as an insurance fee)._
-8.  I chose a second switch, as 'water switch'(['device_Smart_Switch01'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smart_Switch01/device_Smart_Switch01.pdf)), used to give power to the  'watering timer'. This solution allows:
+8.  I chose a second switch, as 'watering switch'(['Smart_Switch01'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smart_Switch01/device_Smart_Switch01.pdf)), used to give power to the  'watering timer'. This solution allows:
      - to cut-off the irrigation in emergencies.
      - to suspend for some time the irrigation without de-programming the 'watering timer'.
 9. This **watering system** is a *custom device tuyaDAEMON* with a *node-red* user interface, because its features are not possible using only the "automation" by _smartLife._ I used in this project some [OO tecniques](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-devices).
