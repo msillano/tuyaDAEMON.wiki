@@ -117,9 +117,10 @@ To hide the internals of the `derived` device we can limit the visibility of a `
 
 **remote control**
 
-Using the 'smartLife' application, we cannot see the fake "watering_sys" device, but we can see the 'base' devices: "smart_breaker" and  "Smart_Switch01".  To send commands to  "watering_sys":
+Using the 'smartLife' application, we cannot see a fake device like "watering_sys", but we can see the 'base' devices: "smart_breaker" and  "Smart_Switch01". So, to send commands to  "watering_sys" from anywhere:
 
-1. We can define some [TUYATRGXXXX](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER-info) associated with actions on "watering_sys", and defined in 'smartLife' as automation 'Tap to run' (they are also required to use voice control). Fast and intuitive. Example TUYATRG1700, as 'STOP watering'. On 'smartLife': 
+1. We can define some [TUYATRGXXXX](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER-info) associated with actions on "watering_sys", and defined in 'smartLife' as automation 'Tap to run' (they are also required to use voice control). Fast and intuitive. Example TUYATRG1700, as 'STOP watering'. 
+  On 'smartLife': 
 ````
        set tuya_bridge:countdown = 1700
 ````
@@ -127,13 +128,13 @@ Using the 'smartLife' application, we cannot see the fake "watering_sys" device,
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ScreenShot_ws.png)
 
-2. In 'smartLife' we can access directly the 'base devices'. As you can see in the `Sequence Diagram`,  a 'smartLife' command to  "smart_breaker" is correctly sent to the "watering_sys" device. So much information and control can be done directly on the base devices.
+2. In 'smartLife' we can access directly the 'base devices'. As you can see in the `Sequence Diagram`,  a 'smartLife' command to a base device as the "smart_breaker" is correctly sent to the "watering_sys" device. This way is not really user-friendly, but much information and control can be done directly on the base devices.
 ---------------------------------------------------------------      
 ## Networking tuyaDAEMON
 
 The need for a distributed tuyaDAEMON system can derive from very different exigencies, such as:
    - To have separate node-red dashboard UI for different purposes. 
-   - Required security (UPS, battery, ...) and access (local, public,...) different levels.
+   - Required security (UPS, battery, ...) and [access](https://nodered.org/docs/user-guide/runtime/securing-node-red) (local, public,...) different levels.
    - Redundancy for better fault tolerance.
    - Limits on devices, divers, node-red versus OS (e.g. the 'PM_sensor' requires a 'serial node' that doesn't work on Android).
    - WiFi capacity limits, network segmentation. 
@@ -143,9 +144,9 @@ The need for a distributed tuyaDAEMON system can derive from very different exig
 In any case, in version 2.0 new tuyaDAEMON features can satisfy different requirements, enabling exchanges between distributed tuyaDAEMON servers.
 
 1.  **DEAMONmap** for tuyaDEAMON network.
-This global structure (in the CONFIG node) maps all instances of tuyaDAEMON, with local and remote URLs. The `self` identifies the local tuyaDAEMON instance, the 'NAMEx' (any) is used to identify the instance, and it is used also on DB, in the new field `tuyathome.messages.daemon`, to identify the record provenience. Only 'self' must be updated in any instance. Example:
+This global structure (in the CONFIG node) maps all instances of tuyaDAEMON, with local and remote URLs. The `itself` identifies the local tuyaDAEMON instance, the 'NAMEx' (any) is used to identify any instance, and it is used also on DB, in the new field `tuyathome.messages.daemon`, to identify the record provenience. Only 'itself' must be updated in any instance. Example:
 ````
-        {    "self":"NAME1",    
+        {    "itself":"NAME1",    
              "local": {
                     "NAME1" : "http://localhost:1984",
                     "NAME2" : "http://localhost:1985",
@@ -161,31 +162,32 @@ A new optional field is added to the standard messages: `"remote": "NAMExx"` to 
 The 'remote'  style command can be used in standard tuyaDEAMON inputs ("IN command" and "fast IN") and also in "share" definitions in `global.alldevices`. Example:
 ````
       {    "remote": "ANDROID",
-           "device": "switch module #1",
-           "property": "switch",
-           "value": "OFF"   }
+           "device": "switch module #1",  // name|id
+           "property": "switch",          // name|dp: in 'share' can be missed or start with '@' to be evalued
+           "value": "OFF"   }             // any: with 'share' can be missed or start with '@' to be evalued
 ````
 
-3. **_system._proxy**: the communication process is implemented as a new property of `_system`, named `_proxy`, and it utilizes the REST channel. So the message in the example is equivalent to standard message:
+3. **_system._proxy**: the communication process is implemented as a new property of `_system`, named `_proxy`, and it utilizes the REST channel. So the remote message in the example is equivalent to the standard message:
 ````
         {    "device": "_system",
              "property": "_proxy",
              "value":    {  
                    "remote": "ANDROID",
-                   "device": "switch module #1",   // name|id
-                   "property": "switch",           // name|dp: with 'share' can be missed or start with '@' to be evalued
-                   "value": "OFF" } }              // any: with 'share' can be missed or start with '@' to be evalue
+                   "device": "switch module #1",  
+                   "property": "switch",          
+                   "value": "OFF" } }             
 ````            
                
-3. The **answer**, if required, is available in local at `global.tuyastatus._system._proxy` but it will be overwritten by any new message:
+3. The **answer**, if required, is available in local at `global.tuyastatus._system._proxy` but it will be overwritten by any new remote message:
 
-- remote SET:   `{"remote": "xxx", "device": "yyy", "property": "zzz",  "value": "vvv"}` The SET is fired on the remote server, and the answer is:
+- remote SET:  `{"remote": "xxx", "device": "yyy", "property": "zzz",  "value": "vvv"}` The SET is fired on the remote server, and the answer is:
                `{"from": "xxx", "device": "yyy", "property": "zzz",  "status": "sent"}`.
-- remote GET:  `{"remote": "xxx", "device": "yyy", "property": "zzz" }` The GET read the value from the remote `tuyastatus`, and the answer is:
+- remote GET:  `{"remote": "xxx", "device": "yyy", "property": "zzz" }` The GET read the value from the remote `tuyastatus`:
                `{"from": "xxx", "device": "yyy", "property": "zzz",  "value": "www"}`.
-- remote SCHEMA: `{"remote": "xxx", "device": "yyy" }` The SCHEMA is read from the remote `tuyastatus`, and the answer is:
+- remote SCHEMA: `{"remote": "xxx", "device": "yyy" }` The SCHEMA is read from the remote `tuyastatus`:
                `{"from": "xxx", "device": "yyy", "schema": {"pp1":"vv1", "pp2":"vv2",...}}`.
-- remote LIST: `{"remote": "xxx"}` returns the LIST of devices found in 'tuyastatus' (not in `alldevices`): `{from: "xxx", "list":["dev1","dev2",...]}`
+- remote LIST: `{"remote": "xxx"}` returns the LIST of devices found in 'tuyastatus' (not in `alldevices`): 
+               `{from: "xxx", "list":["dev1","dev2",...]}`
 
 
 ## Network patterns implementation
@@ -193,7 +195,7 @@ The 'remote'  style command can be used in standard tuyaDEAMON inputs ("IN comma
 1. **More instances of tuyaDAEMON in the same server.** 
 
 Any node-red instance as one and only one dashboard. One solution is to run more node-red instances to have many separate UI for different purposes (security, climatization, watering, etc.). This can be done this way:
-- You  must use different dirs (e.g. "D:/node-red/flow-1984", "D:/node-red/node-1985"..) and different ports (1984, 1985..). 
+- You  must use different dirs (e.g. "D:/node-red/flow-1984", "D:/node-red/node-1985"..) and different ports (e.g. 1984, 1985..). 
 - _To do this easily, I use the following 'start_node1984.bat' (Windows) to start the node-red instance at `d:/node-red/flow-1984`, using the port 1984:_
 ````
              REM node-red/flow-1984 (project tuyaDEAMON security) user interface
@@ -227,8 +229,9 @@ Any node-red instance as one and only one dashboard. One solution is to run more
  The same device can be handled by more than one tuyaDAEMON (with the limit of the max number of MQTT connections available per device [see 6](https://github.com/msillano/tuyaDAEMON/blob/main/tuyaDAEMON/README.md#implementation)). This is the case of my 'Zigbee Gateway' device, car I wanna handle the sub-devices (virtual devices) in more than one tuyaDAEMOM instance.
 
     To hide pushed data by some device in an instance, update the "*check and kill answer" node.
-    
 
+In the development phase, all my tuyaDAEMON are equals, so it is easy to update the network. The unique difference is that some `tuya-device-nodes` are disabled, to reduce 'device duplication' to really useful cases. In production, the fine-tuning will produce more differences.
+    
 3. **device '_system' refactoring**
  The fake device '_system' has been updated to be more performant in a multi-server environment, and to work with a super-system general app. Since ver. 2.0 '_system' is implemented in a dedicated flow.
 
