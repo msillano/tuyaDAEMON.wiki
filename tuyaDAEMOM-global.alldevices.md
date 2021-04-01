@@ -160,11 +160,11 @@ Rich optional structure (used by CORE, _system):
   
       _note: If the '`power`' is miss, the device is NOT used in connections statistics done by the `_system` device (see)._
 
-12) identifies the `decode()` and `encode()` functions used to convert data from/to devices. Values are user defined in `'format command'` and `'OUT data process'` nodes (see), optional (default 'no convertion'), used by CORE.
+12) identifies the `decode()` and `encode()` functions used to convert data from/to devices. Values are user defined in `'format command'` `'FastFormat'` and `'OUT data process'` nodes (see), optional (default 'no convertion'), used by CORE.
 
        _note: If there is a  `'typefield'` it is the responsibility of the encode()/decode() functions to return the required type (case 'SET'/'GET').  The value of 'type', if it exists, is ignored. _
 
-13) single `dp` capability, to filter or change the user commands, one of `'RO'|'WO'|'WW'|'GW'|'RW'|'TRG'|'PUSH'`, optional (default 'RW'), used by _CORE_ and by _tuyaTRIGGERS_ flows:
+13) single `dp` capability, to filter or change the user commands, one of `'RO'|'WO'|'WW'|'GW'|'RW'|'TRG'|'PUSH'!'SKIP'`, optional (default 'RW'), used by _CORE_ and by _tuyaTRIGGERS_ flows:
     - `'RW`'   == read write, i.e.  SET and GET are ok.
     - `'WW`'   == SET is ok, `GET(dp)` is implemented as `SET(dp):null` (this can works when `GET(dp)` has not standard behavior). SET and GET are ok.
     - `'RO`'   == read-only, i.e. only GET for this dps.
