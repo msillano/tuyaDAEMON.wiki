@@ -1,4 +1,4 @@
-# custom device 'watering_sys'
+# derived device 'watering_sys'
 
 Time changes requirements and options, so even good designs become obsolete when new solutions are possible. This is the case of the [Sonoff-watering (2018)](https://github.com/msillano/sonoff_watering) project, my terrace irrigation timer.
 Points for improvement to achieve a safer and "greener" irrigation device:
@@ -12,7 +12,7 @@ Points for improvement to achieve a safer and "greener" irrigation device:
 
 ## terrace irrigation specifications ##
 
-1. The days of irrigation can be user chosen: this is a function of the local regulations, of the year period, and plant's exigencies.
+1. The days of irrigation must be user chosen: this is a function of the local regulations, of the year period, and plant's exigencies.
 2. Another user value, roughly corresponding to the max volume (liters) of water in a week, controls the timer.
 3. The real irrigation volume will also be controlled by environmental variables (temperature, humidity, ...) from tuya sensors.
 3. Irrigation must be carried out at night, to reduce water evaporation, roots thermal shock, and the nuisance of leachate to the housemates of the floors below.
