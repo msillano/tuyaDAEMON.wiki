@@ -16,7 +16,7 @@ This data structure must be user-maintained, containing info on all connected de
 
     -  `'custom' devices`, real HW devices not tuya-compatibles, using any protocol of communication, with dedicated node-red flows doing the required transformations. Example the ["PM_detector"](https://github.com/msillano/tuyaDAEMON/blob/main/devices/PM_detector/device_PM_detector.pdf).
     
-    -  `'software' devices`, handled by  **tuyaDEAMON** extensions. Example: `'_system'`, that reports some parameters about the tuyaDAEMON run, or "watering sys", a derived device that uses 3 tuya deces.
+    -  `'software' devices`, handled by  **tuyaDEAMON** extensions. Example: `'_system'`, that reports some parameters about the tuyaDAEMON run, or ["watering_sys"](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-'watering_sys':-case-study), a derived device that uses 3 tuya devices.
     
    
 
