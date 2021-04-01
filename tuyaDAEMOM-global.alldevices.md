@@ -200,7 +200,7 @@ A new entry point "fast IN" for fast command processing. The rules are the same 
 
 **SHARE actions**
 
-Any event (dp) can fire one or many tuyaDAEMON commands, and the commands can have one or more conditions to be tested before executing them.
+Any event (dp) can fire one or many tuyaDAEMON commands, and the commands can have one or more conditions to be tested before executing them. The command can be directed also to a [remote tuyaDAERMON instance](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#networking-tuyadaemon).
 This mechanism is more flexible than Tuya's 'automations' because the use of 'eval()' allows dynamic commands and extended conditions.
 
 
@@ -219,8 +219,9 @@ In any DP can be defined a 'share' array like this:
                  ],
               "action": [
                     {
+                   "remote" = "NAMEXX",       // optional, send to a remote tuyaDAEMON instance
                    "device": "_system",
-                   "property": "_trigger",
+                   "property": "_trigger",    
                    "value": "@4000+1000"
                     }
                  ]
@@ -235,15 +236,16 @@ In any DP can be defined a 'share' array like this:
 2. "action[]" is a mandatory array of 1...n tuyaDAEMON commands, defined using the standard format: {"device", "property", "value"}
     - 'static' mode: the definitions are strings not starting with '@'.
     - 'dynamic' mode: if the string begins with '@', the rest is processed using `eval()`. 
+    - 'remote' is optional. It is the name of a tuyaDEAMON instance defined in [DEAMONmap](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones). 
     - `device` is mandatory: you cannot send a 'share' message to the device itself (you get an infinite loop)
     - If `property` or `value` are missed, the default is from the answer message.
-    - _All commands in the array are executed, but only if the related `test` is `true`._
+    - _All commands in the array are executed, but only if the related `test[]` eval to `true`._
 
-3. optional "test[]" is an array of expressions that can verify some conditions required to fire all commands in the array. The expression MUST `eval()` to `true|false`, examples:
+3. optional "test[]" is an array of expressions that can verify some conditions required to fire all commands in the array. Any expression MUST `eval()` to `true|false`, examples:
       - testing the 'value' of the answer message (decoded in `msg.info.value`)
       - testing any value in `tuyastatus`
       - `eval()` accepts also multiline code, ending with a condition.
-      - _'test' is optional, the default is `true`. In the case of more than one test, tests are evaluated in `AND` (i.e. all must be `true` to execute the commands)._
+      - _'test[]' is optional, the default is `true`. In the case of more than one test, tests are evaluated in `AND` (i.e. all must be `true` to execute the commands)._
 
 -------------
 
