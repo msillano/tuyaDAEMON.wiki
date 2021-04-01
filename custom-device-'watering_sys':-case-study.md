@@ -71,8 +71,8 @@ The detailed definition of all DPs is on [custom device 'watering_sys']() defini
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/watering_sys01.png)
 
- The 'watering system' device is equipped with a simple configuration interface (node-red) that can be used locally via WiFi from any smartphone.
- - note: _By using a 'dynamic DNS', such as [no-ip](https://www.noip.com/), you can get public access to your _node-red_ server from anywhere. This can be risky, so you need to think carefully before starting this route._
+ The 'watering system' device is equipped with a simple configuration interface (node-red) that can be used locally via WiFi from any smartphone. Some commands can be done by 'smartLife' via TRIGGER or base devices.
+ - note: _By using a 'dynamic DNS', such as [no-ip](https://www.noip.com/), you can get public access to your [_node-red_ server](https://nodered.org/docs/user-guide/runtime/securing-node-red) from anywhere. This can be risky, so you need to think carefully before starting this route._
  
 ## _fuzzytool_
 
