@@ -184,46 +184,34 @@ This `alldevices` structure is expandible additive: if some custom extension req
 ## devices structuration ##
  _Since ver. 2.0_ 
 
-_Version 2.0 introduces the **device structuration** concept, implemented by a new **fast IN** entry point (see [ver.-2.0--Network-and-OO](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--Network-and-OO)) and **SHARE actions**, a powerful and fast mechanism of interaction between devices.  This way is easier to define 'custom' devices (level 2), that specialize tuya general-purpose devices at level 1, for special tasks._
-
-**"fast IN" entry point**
-
-A new entry point "fast IN" for fast command processing. The rules are the same as the standard _"IN commands"_ entry point, the difference is that "fast IN" commands are not checked against `device` and `dp` capabilities.
- 
- _PROS:_
- - faster process
- - commands are directly sent to devices, also for devices with 'capabilities' = 'none', so a level 1 device can be protected from direct access, still receiving 'share' commands.
- 
- _CONS:_
- - the control absence makes the use limited to tested and safe operations.
- - duplication of `dataencode` function() array in 'Fastformat' and 'Format commands' nodes.
+_Version 2.0 introduces the **device structuration** concept, implemented by a new **fast IN** entry point and **SHARE actions** (see [ver.-2.0--Network-and-OO](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--Network-and-OO)), a powerful and fast mechanism of interaction between devices.  This way is easier to define 'derived' devices in OO style, that specialize some base tuya devices for custom tasks._
 
 **SHARE actions**
 
 Any event (dp) can fire one or many tuyaDAEMON commands, and the commands can have one or more conditions to be tested before executing them. The command can be directed also to a [remote tuyaDAERMON instance](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#networking-tuyadaemon).
 This mechanism is more flexible than Tuya's 'automations' because the use of 'eval()' allows dynamic commands and extended conditions.
 
-
-The advantages of this mechanism are:
+The advantages of "share" are:
  - powerful distributed logic, can solve many problems without custom code.
+ - essential to implement ['inheritance'](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-patterns-implementation)  between devices.
  - fast implementation: commands are directly sent via 'fast IN'.
 
-In any DP can be defined a 'share' array like this:
+Tn the `global.alldvices` structure, any DP can define a 'share' array like this:
 
 ````
-         "share": [{
-              "test": [
+   (1)    "share": [{
+   (3)        "test": [
                    "tuyastatus[\"HAL@home\"][\"_ACpower\"] == true",
                    "msg.info.value === \"ON\"",
                    "var xnow = new Date(); (xnow.getHours() < 10)"
                  ],
-              "action": [
+   (2)        "action": [
                     {
                    "remote" = "NAMEXX",       // optional, send to a remote tuyaDAEMON instance
                    "device": "_system",
                    "property": "_trigger",    
                    "value": "@4000+1000"
-                    }
+                    } ... more action {}...
                  ]
              }, ... more {(test,) action} ...
          ]
@@ -233,9 +221,9 @@ In any DP can be defined a 'share' array like this:
 
 1. "share" (optional) defines one or more commands to be sent when an event occurs and the answer message is ready.  `share[]` is an array of `{(test[],) action[]}` objects.
 
-2. "action[]" is a mandatory array of 1...n tuyaDAEMON commands, defined using the standard format: {"device", "property", "value"}
+2. "action[]" is a mandatory array of 1...n tuyaDAEMON commands, defined using the standard format: {"remote", "device", "property", "value"}
     - 'static' mode: the definitions are strings not starting with '@'.
-    - 'dynamic' mode: if the string begins with '@', the rest is processed using `eval()`. 
+    - 'dynamic' mode: if the string begins with '@', the rest is processed using `eval()` (e.g. '@4000 + 1000 => 5000) 
     - 'remote' is optional. It is the name of a tuyaDEAMON instance defined in [DEAMONmap](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones). 
     - `device` is mandatory: you cannot send a 'share' message to the device itself (you get an infinite loop)
     - If `property` or `value` are missed, the default is from the answer message.
@@ -244,7 +232,7 @@ In any DP can be defined a 'share' array like this:
 3. optional "test[]" is an array of expressions that can verify some conditions required to fire all commands in the array. Any expression MUST `eval()` to `true|false`, examples:
       - testing the 'value' of the answer message (decoded in `msg.info.value`)
       - testing any value in `tuyastatus`
-      - `eval()` accepts also multiline code, ending with a condition.
+      - `eval()` accepts also multiline code, ending with a condition. (e.g. 'var xnow = new Date(); (xnow.getHours() < 10)' => true until 9:59)
       - _'test[]' is optional, the default is `true`. In the case of more than one test, tests are evaluated in `AND` (i.e. all must be `true` to execute the commands)._
 
 -------------
