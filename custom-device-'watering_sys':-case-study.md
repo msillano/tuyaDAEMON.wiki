@@ -90,16 +90,23 @@ The detailed definition of all DPs is on [derived device 'watering_sys']() defin
  In the 'parameter.watering' node we can found some values that influence the 'watering_sys' device and that can need some tuning:
   - "maxwater":1000, same as the max.range value in 'slide' node. Change both if required.
   - "litresminute":3.2, for the conversion time/volume. Adjust to the measured value in your system.
+  - "ontime":5, minutes, cyclic watering ON time (the OFF time is calculated).
   - "OFFtemperature":4, if the minimum temperature is less than this value, no irrigation.
   - "OFFRH":90 if the maximum RH is more than this value, no irrigation.
 
  In the 'parameter.fuzzyset' are all information used by the fuzzy engine.
   - You can save it in a file (change path and name in the "save path" node).
   - You can test the saved file using the 'fuzzytool' web application.
-  - Use ['notepad++'](https://notepad-plus-plus.org/downloads/) and the 'JSON Viewer' plugin to edit the fuzzyset file in an easy way.
+  - Use ['notepad++'](https://notepad-plus-plus.org/downloads/) and the 'JSON Viewer' plugin to edit the fuzzy-set file in an easy way.
 
  The time for updating the data is defined in the "timerswitch" node.
 
 ## _fuzzytool_
+
+This tool shows the fuzzy-set and allows tests. Use it to fine-tune the fuzzy engine.
+It is easy to add or modify the weather factors used.
+
+Unzip the file in the WEB working dir (e.g. `D:\xampp\htdocs\fuzzytool` ).
+
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/watering_sys06.png)
