@@ -74,6 +74,32 @@ The detailed definition of all DPs is on [derived device 'watering_sys']() defin
  The 'watering system' device is equipped with a simple configuration interface (node-red) that can be used locally via WiFi from any smartphone. Some commands can be done by 'smartLife' via TRIGGER or base devices.
  - note: _By using a 'dynamic DNS', such as [no-ip](https://www.noip.com/), you can get public access to your [_node-red_ server](https://nodered.org/docs/user-guide/runtime/securing-node-red) from anywhere. This can be risky, so you need to think carefully before starting this route._
  
+  - Many nodes implement the UI elements.
+  - Three function nodes handle the incoming request: one for the 'inheritance', one for the 'use', and the last for custom commands.
+  - Some function nodes solve specific problems:
+       - "status msg" generates status messages for the UI.
+       - "timer button" and "main button" handle the appearance of the buttons on the UI.
+       - "fuzzy" implements the irrigation controller, updating the data any  24h.
+       - "flow store data" saves UI data to a flow variable.
+       - "process data" generates the compact structure 'circulate' from UI data and Fuzzy calculations.
+       - Reset (RST) uses some nodes to configure the switches.
+       - Clear (CLR) initialize the graph.
+
+**PARAMETERS**
+
+ In the 'parameter.watering' node we can found some values that influence the 'watering_sys' device and that can need some tuning:
+  - "maxwater":1000, same as the max.range value in 'slide' node. Change both if required.
+  - "litresminute":3.2, for the conversion time/volume. Adjust to the measured value in your system.
+  - "OFFtemperature":4, if the minimum temperature is less than this value, no irrigation.
+  - "OFFRH":90 if the maximum RH is more than this value, no irrigation.
+
+ In the 'parameter.fuzzyset' are all information used by the fuzzy engine.
+  - You can save it in a file (change path and name in the "save path" node).
+  - You can test the saved file using the 'fuzzytool' web application.
+  - Use ['notepad++'](https://notepad-plus-plus.org/downloads/) and the 'JSON Viewer' plugin to edit the fuzzyset file in an easy way.
+
+ The time for updating the data is defined in the "timerswitch" node.
+
 ## _fuzzytool_
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/watering_sys06.png)
