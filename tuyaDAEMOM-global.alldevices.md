@@ -2,7 +2,7 @@
 
 _The goal of `'global.alldevices'` JSON structure is to store in a unique place all information required by tuyaDAEMON to get a full insulation layer from the tuya communication details and to have a safe preventive control on allowed operations._
 
-This data structure must be user-maintained, containing info on all connected tuya devices.
+This data structure must be user-maintained, containing info on all connected devices (tuya-compatible or custom).
 
 ### tuyaDAEMON devices
  - A `real device` is a _tuya device standard_, WiFi and AC-powered (i.e. permanently connected to WiFi), compatible with the `_smart-tuya-device_` node. See [note](https://github.com/codetheweb/tuyapi#-notes). 
@@ -16,7 +16,7 @@ This data structure must be user-maintained, containing info on all connected tu
 
     -  `'custom' devices`, real HW devices not tuya-compatibles, using any protocol of communication, with dedicated node-red flows doing the required transformations. Example the ["PM_detector"](https://github.com/msillano/tuyaDAEMON/blob/main/devices/PM_detector/device_PM_detector.pdf).
     
-    -  `'software' devices`, handled by  **tuyaDEAMON** extensions. Example: `'_system'`, that reports some parameters about the tuyaDAEMON run, or "watering sys".
+    -  `'software' devices`, handled by  **tuyaDEAMON** extensions. Example: `'_system'`, that reports some parameters about the tuyaDAEMON run, or "watering sys", a derived device that uses 3 tuya deces.
     
    
 
