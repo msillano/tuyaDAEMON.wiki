@@ -40,9 +40,9 @@ Between many options I chose:
 8.  I chose a second switch, as 'watering switch'(['Smart_Switch01'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smart_Switch01/device_Smart_Switch01.pdf)), used to give power to the  'watering timer'. This solution allows:
      - to cut-off the irrigation in emergencies.
      - to suspend for some time the irrigation without de-programming the 'watering timer'.
-9. This **watering system** is a *custom device tuyaDAEMON* with a *node-red* user interface, because its features are not possible using only the "automation" by _smartLife._ I used in this project some [OO tecniques](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-devices).
+9. This **watering system** is a *derived device tuyaDAEMON* with a *node-red* user interface, because its features are not possible using only the "automation" by _smartLife._ I used in this project some [OO tecniques](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-devices).
 
-## custom device definitions ##
+## derived device definitions ##
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/watering_sys_02a.png)
 
@@ -64,7 +64,7 @@ In any custom device, we can choose the DPs. Using the _inheritance_ of some `dp
   - off-time, variable, calculated by the fuzzy control ('adjust').
   - all timing info, plus `water/week` and last 'adjust', are handled as a unique variable, 'circulate', in the 'watering timer'. This value is stored in non-volatile memory, so it can be recovered also after a power off.
 
-The detailed definition of all DPs is on [custom device 'watering_sys']() definition.
+The detailed definition of all DPs is on [derived device 'watering_sys']() definition.
 
 
 ## *watering system* implementation ##
