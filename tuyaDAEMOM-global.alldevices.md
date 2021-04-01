@@ -184,7 +184,7 @@ This `alldevices` structure is expandible additive: if some custom extension req
 ## devices structuration ##
  _Since ver. 2.0_ 
 
-_Version 2.0 introduces the **device structuration** concept, implemented by a new **fast IN** entry point and **SHARE actions** (see [ver.-2.0--Network-and-OO](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--Network-and-OO)), a powerful and fast mechanism of interaction between devices.  This way is easier to define 'derived' devices in OO style, that specialize some base tuya devices for custom tasks._
+_Version 2.0 introduces the **device structuration** concept (see [ver.-2.0--Network-and-OO](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--Network-and-OO)), a powerful and fast mechanism of interaction between devices.  This way is easier to define 'derived' devices in OO style, that specialize some base tuya devices for custom tasks._
 
 **SHARE actions**
 
@@ -194,7 +194,7 @@ This mechanism is more flexible than Tuya's 'automations' because the use of 'ev
 The advantages of "share" are:
  - powerful distributed logic, can solve many problems without custom code.
  - essential to implement ['inheritance'](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-patterns-implementation)  between devices.
- - fast implementation: commands are directly sent via 'fast IN'.
+ - fast implementation: commands are directly sent via ['fast IN'](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-extensions).
 
 Tn the `global.alldvices` structure, any DP can define a 'share' array like this:
 
