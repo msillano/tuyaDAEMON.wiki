@@ -44,7 +44,7 @@ New features are added to tuyaDAEMON since ver. 2.0 to handle the OO paradigm.
  
      _cons:_
      - the control absence makes the use limited to tested and safe operations.
-     - duplication of the `dataencode` function() user array in 'Fastformat' and 'Format commands' nodes.
+     - the duplication of the user array `dataencode` in both 'Fastformat' and 'Format commands' nodes.
 
 2. _**'share'** option in 'global.alldevices'_ JSON structure: it can be added to any `dp`, allowing tuyaDAEMON to send automatically a new command triggered by the answer. The "share" command uses the "fast_IN" entry point. For the syntax details see [alldevices documentation](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices).
 
@@ -98,7 +98,7 @@ A command SET(1) to "watering_system" is processed by 'do_pre', in the  in the "
                          "property":"1ans" }]}] 
 ````
 Note that the property is "1ans" and not "1": if we send a new command to "1" we will get an infinite loop.
-The shared message is a SET(1ans), processed  by 'do_post', also in the  in the "pick" function node, inside a `switch(msg.infodp)`.  Here is built the answer message, but for dp(1), and not for '1ans'!.
+The shared message is a SET(1ans), processed  by 'do_post', also in the  in the "pick" function node, inside a `switch(msg.infodp)`.  Here is built also the answer message, but for dp(1), and not for '1ans'!.
 ````
             case "1ans":
                 // optional, here more side effects code...
