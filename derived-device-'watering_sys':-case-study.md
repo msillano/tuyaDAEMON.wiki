@@ -85,7 +85,7 @@ The detailed definition of all DPs is on [derived device 'watering_sys']() defin
        - "fuzzy" implements the irrigation controller, updating the data any  24h.
        - "flow store data" saves UI data to a flow variable.
        - "process data" generates the compact structure 'circulate' from UI data and Fuzzy calculations.
-       - Reset (RST) uses some nodes to configure the switches.
+       - Reset (RST) uses some nodes to setup the switches and restore configuration.
        - Clear (CLR) initializes the graph.
 
 **PARAMETERS**
