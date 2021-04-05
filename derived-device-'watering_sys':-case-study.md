@@ -104,6 +104,17 @@ The detailed definition of all DPs is on [derived device 'watering_sys']() defin
 
  The time for run the fuzzy engine is defined in the "timerswitch" node.
 
+**required nodes**
+
+Insall following nodes in pallette:
+
+ - node-red-contrib-config
+ - node-red-contrib-timerswitch
+ - node-red-dashboard
+ - node-red-contrib-ui-led
+
+
+
 ## _fuzzytool_
 
 This tool shows the fuzzy-set and allows tests. Use it to fine-tune the fuzzy engine.
