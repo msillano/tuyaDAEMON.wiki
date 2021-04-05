@@ -106,7 +106,7 @@ The detailed definition of all DPs is on [derived device 'watering_sys']() defin
 
 **required nodes**
 
-Intsall following nodes in palette:
+Install following nodes in palette:
 
  - node-red-contrib-config
  - node-red-contrib-timerswitch
