@@ -10,7 +10,7 @@ The OO approach has many advantages, including:
  - Ability to use UML tools, with the prospect of automating certain tasks.
  - Easily obtainable documentation and artifacts, from the earliest stages of the project, which help the development.
 
-As an example, we use the `class diagram` of the 'watering system', a _node-red_ app implemented as a second-level **tuyaDAEMON** device.
+As an example, we use the `class diagram` of the ['watering system'](https://github.com/msillano/tuyaDAEMON/wiki/derived-device-'watering_sys':-case-study), a _node-red_ app implemented as a 'derived' **tuyaDAEMON** device.
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/watering_sys_02a.png)
 
@@ -29,7 +29,7 @@ Let's start with some terminology, trying to relate the three contexts: **OO**, 
 
 So this `class diagram` contains many pieces of information about the new device: 
  - the  'inheritance' defines some attribute specification (i.e. the 'circulate' in 'watering_sys' is the same as in 'smart_breaker').
- - Regarding the 'methods' in general, they are `inherited`, but, for example, watering_sys.relay `overrides` smart_breaker.relay by adding some side effects (button color change) to the inherited ON/OFF functionality.
+ - Regarding the 'methods', they can be `inherited`. In the example, watering_sys.relay `overrides` smart_breaker.relay by adding some side effects (button color change) to the inherited ON/OFF functionality.
 
 ## OO extensions 
 New features are added to tuyaDAEMON since ver. 2.0 to handle the OO paradigm.
@@ -40,7 +40,7 @@ New features are added to tuyaDAEMON since ver. 2.0 to handle the OO paradigm.
 
      _pros:_
      - faster process
-     - commands are directly sent to all devices (also to devices with 'capabilities' = 'NONE'). So a base device can be protected from any direct access, still receiving some commands from a derived device.
+     - commands are directly sent to any device (also to devices with 'capabilities' = 'NONE'). So a base device can be protected from any direct access, still receiving some commands from a derived device.
  
      _cons:_
      - the control absence makes the use limited to tested and safe operations.
@@ -48,7 +48,7 @@ New features are added to tuyaDAEMON since ver. 2.0 to handle the OO paradigm.
 
 2. _**'share'** option in 'global.alldevices'_ JSON structure: it can be added to any `dp`, allowing tuyaDAEMON to send automatically a new command triggered by the answer. The "share" command uses the "fast_IN" entry point. For the syntax details see [alldevices documentation](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices).
 
-3. _**SKIP** `dp` capability_: do not send any GET/SET command to the device. Added to handle extra `dp` (like "_connected") as a standard property. 
+3. _**SKIP** new `dp` capability_: _do not send any GET/SET command to the device_. Added to handle extra `dp` (like "_connected") as a standard property. 
 
 ## OO patterns implementation
 
@@ -59,7 +59,7 @@ _The_ watering_sys _'uses' the temperature data pushed by a_ sensor _to update t
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/share03.jpg)
 
 The device pushes a message (same format as the answer for a GET(103) command) when data change. 
-You must update 'alldevices' adding to "sensor", dp.name = "temperature", the fallowing 'share' object, where '201' is the `dp` reserved to the temperature in "watering_sys":
+You must update 'alldevices' adding to "sensor", dp.name = "temperature", the fallowing 'share' object, where '201' is the `dp` reserved to the temperature in the "watering_sys":
 
 ````
            "share": [{
