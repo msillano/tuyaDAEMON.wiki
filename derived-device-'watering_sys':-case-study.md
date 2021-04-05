@@ -55,7 +55,8 @@ In any custom device, we can choose the DPs. Using the _inheritance_ of some `dp
 - status of the 'watering timer' and the 'watering switch' (UI)
 - water/week, liters (0...1000) (UI)
 - days of the week (UI)
-- adjust (0..100%) internally calculated by fuzzy logic control.
+- 'adjust' (0..100%) internally calculated by fuzzy logic control, once a day (e.g. at 19:30)
+- skip irrigation for frosts at night and rain, limits defined in `PARAMETERS`.
 
 *Day cycles* definitions. We can have until 3 irrigation intervals per day (I use only 2: day and night):
   - start time HH:MM (UI)
@@ -83,7 +84,7 @@ The detailed definition of all DPs is on [derived device 'watering_sys']() defin
        - "flow store data" saves UI data to a flow variable.
        - "process data" generates the compact structure 'circulate' from UI data and Fuzzy calculations.
        - Reset (RST) uses some nodes to configure the switches.
-       - Clear (CLR) initialize the graph.
+       - Clear (CLR) initializes the graph.
 
 **PARAMETERS**
 
@@ -99,7 +100,7 @@ The detailed definition of all DPs is on [derived device 'watering_sys']() defin
   - You can test the saved file using the 'fuzzytool' web application.
   - Use ['notepad++'](https://notepad-plus-plus.org/downloads/) and the 'JSON Viewer' plugin to edit the fuzzy-set file in an easy way.
 
- The time for updating the data is defined in the "timerswitch" node.
+ The time for run the fuzzy engine is defined in the "timerswitch" node.
 
 ## _fuzzytool_
 
