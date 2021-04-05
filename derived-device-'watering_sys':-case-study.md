@@ -12,7 +12,7 @@ Points for improvement to achieve a safer and "greener" irrigation device:
 
 ## terrace irrigation specifications ##
 
-1. The days of irrigation must be user chosen: this is a function of the local regulations, of the year period, and plant's exigencies.
+1. The days of irrigation must be user chosen: this is a function of the local regulations, the year period, and the plant's exigencies.
 2. Another user value, roughly corresponding to the max volume (liters) of water in a week, controls the timer.
 3. The real irrigation volume will also be controlled by environmental variables (temperature, humidity, ...) from tuya sensors.
 3. Irrigation must be carried out at night, to reduce water evaporation, roots thermal shock, and the nuisance of leachate to the housemates of the floors below.
@@ -62,8 +62,10 @@ In any custom device, we can choose the DPs. Using the _inheritance_ of some `dp
   - start time HH:MM (UI)
   - end time HH:MM (UI)
   - on-time constant, defined in `PARAMETERS`, e.g. 6 min.
-  - off-time, variable, calculated by the fuzzy control ('adjust').
-  - all timing info, plus `water/week` and last 'adjust', are handled as a unique variable, 'circulate', in the 'watering timer'. This value is stored in non-volatile memory, so it can be recovered also after a power off.
+  - off-time variable, calculated by the fuzzy control ('adjust') to get the required PDM.
+  - Irrigation is disabled if no days or intervals are chosen, or if the actual Tmin is too low or the RHmax too high. 
+  - To disable irrigation all the intervals are set as not "active" and the real values are stored in three 'store' variables.
+  - All timing info, the 'store' vars, plus `water/week` and last 'adjust', are handled as a unique variable, 'circulate', in the 'watering timer'. This value is stored in non-volatile memory, so it can be recovered also after a power off or a node.red 'Deploy'.
 
 The detailed definition of all DPs is on [derived device 'watering_sys']() definition.
 
@@ -90,10 +92,10 @@ The detailed definition of all DPs is on [derived device 'watering_sys']() defin
 
  In the 'parameter.watering' node we can found some values that influence the 'watering_sys' device and that can need some tuning:
   - "maxwater":1000, same as the max.range value in 'slide' node. Change both if required.
-  - "litresminute":3.2, for the conversion time/volume. Adjust to the measured value in your system.
+  - "litresminute":2.5, for the conversion time/volume. Adjust to the measured value in your system.
   - "ontime":5, minutes, cyclic watering ON time (the OFF time is calculated).
-  - "OFFtemperature":4, if the minimum temperature is less than this value, no irrigation.
-  - "OFFRH":90 if the maximum RH is more than this value, no irrigation.
+  - "OFFtemperature":4, if the minimum temperature is less than this value, no irrigation (risk of frost).
+  - "OFFRH":90 if the maximum RH is more than this value, no irrigation (it's raining).
 
  In the 'parameter.fuzzyset' are all information used by the fuzzy engine.
   - You can save it in a file (change path and name in the "save path" node).
