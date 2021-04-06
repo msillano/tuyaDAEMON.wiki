@@ -16,7 +16,7 @@ Points for improvement to achieve a safer and "greener" irrigation device:
 2. Another user value, roughly corresponding to the max volume (liters) of water in a week, controls the timer.
 3. The real irrigation volume will also be controlled by environmental variables (temperature, humidity, ...) from tuya sensors.
 3. Irrigation must be carried out at night, to reduce water evaporation, roots thermal shock, and the nuisance of leachate to the housemates of the floors below.
-4. The terrace irrigation nighttime is better if divided into many `short` periods because a single long period does not favor the soil absorption and increases the leachate.
+4. The terrace irrigation nighttime is better if divided into many short periods (cycles) because a single long period does not favor the soil absorption and increases the leachate.
 5. A short ON period, during the day, at the time I am at the home, is useful for monitoring the status of the tubes (the tubes often come off and the nozzles clog).
 6. The project, also if targeted to my terrace watering exigencies, must be as 'general-purpose' as possible.
 
@@ -74,7 +74,7 @@ The detailed definition of all DPs is on [derived device 'watering_sys']() defin
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/watering_sys01.png)
 
- The 'watering system' device is equipped with a simple configuration interface (node-red) that can be used locally via WiFi from any smartphone. Some commands can be done by 'smartLife' via TRIGGER or base devices.
+ The 'watering system' device is equipped with a simple configuration interface (node-red) that can be used locally via WiFi from any smartphone. Some commands can be done by 'smartLife' via TRIGGER or directly to base devices.
  - note: _By using a 'dynamic DNS', such as [no-ip](https://www.noip.com/), you can get public access to your [_node-red_ server](https://nodered.org/docs/user-guide/runtime/securing-node-red) from anywhere. This can be risky, so you need to think carefully before starting this route._
  
   - Many nodes implement the UI elements.
@@ -82,10 +82,10 @@ The detailed definition of all DPs is on [derived device 'watering_sys']() defin
   - Some function nodes solve specific problems:
        - "status msg" generates status messages for the UI.
        - "timer button" and "main button" handle the appearance of the buttons on the UI.
-       - "fuzzy" implements the irrigation controller, updating the data any  24h.
+       - "fuzzy" implements the irrigation controller, updating the data any  24h ('SET TIME' acts as the trigger).
        - "flow store data" saves UI data to a flow variable.
        - "process data" generates the compact structure 'circulate' from UI data and Fuzzy calculations.
-       - Reset (RST) uses some nodes to setup the switches and restore configuration.
+       - Reset (RST) uses some nodes to set up the switches and restore the configuration.
        - Clear (CLR) initializes the graph.
 
 **PARAMETERS**
@@ -102,7 +102,7 @@ The detailed definition of all DPs is on [derived device 'watering_sys']() defin
   - You can test the saved file using the 'fuzzytool' web application.
   - Use ['notepad++'](https://notepad-plus-plus.org/downloads/) and the 'JSON Viewer' plugin to edit the fuzzy-set file in an easy way.
 
- The time for run the fuzzy engine is defined in the "timerswitch" node.
+ The time for run the fuzzy engine is defined in the 'SET TIME' timerswitch node.
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/watering_sys02.jpg) ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/watering_sys_04.jpg)
 
@@ -122,7 +122,7 @@ Install following nodes in palette:
 This tool shows the fuzzy-set and allows tests. Use it to fine-tune the fuzzy engine.
 It is easy to add or modify the weather factors used.
 
-Unzip the file in the WEB working dir (e.g. `D:\xampp\htdocs\fuzzytool` ).
+Unzip the file in the WEB server working dir (e.g. `D:\xampp\htdocs\fuzzytool` ).
 
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/watering_sys06.png)
