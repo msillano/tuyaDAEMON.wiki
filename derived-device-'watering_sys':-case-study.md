@@ -67,7 +67,7 @@ In any custom device, we can choose the DPs. Using the _inheritance_ of some `dp
   - To disable irrigation all the intervals are set as not "active" and the real values are stored in three 'store' variables.
   - All timing info, the 'store' vars, plus `water/week` and last 'adjust', are handled as a unique variable, 'circulate', in the 'watering timer'. This value is stored in non-volatile memory, so it can be recovered also after a power off or a node.red 'Deploy'.
 
-The detailed definition of all DPs is on [derived device 'watering_sys']() definition.
+The detailed definition of all DPs is on [derived device 'watering_sys'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/watering_sys/device_watering_sys.pdf) definition.
 
 
 ## *watering system* implementation ##
