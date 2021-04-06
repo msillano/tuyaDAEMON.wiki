@@ -25,8 +25,8 @@ Points for improvement to achieve a safer and "greener" irrigation device:
 Between many options I chose:
 
 1. To use a [smart_breaker](https://github.com/msillano/tuyaDAEMON/blob/main/devices/smart_breaker/device_smart_breaker.pdf) as 'watering timer', because its 'circulate' mode simplifies the project and guarantees data memorization.
-2. A fuzzy logic algorithm takes into count all environment variables available (for now 'temperature' and 'humidity'). I choose a 'fuzzy' logic control because it is easy to customize and expand. The result is an 'adjust' factor (0...100%).
-3. All definitions required by the `fuzzy engine` are in a variable called `fuzzyset` in the `PARAMETERS`. The _fuzzy set_ can be tested and tuned using an offline application, ["fuzzytool"](#fuzzytool).
+2. A fuzzy logic algorithm takes into count all environment variables available (for now 'temperature' and 'humidity'). I choose a 'fuzzy' logic control because it is easy to customize and expand. The result is an 'adjust' factor (0...100%) updated once a day.
+3. All definitions required by the `fuzzy engine` are in a variable called `fuzzyset` in the `PARAMETERS` node. The _fuzzy set_ can be tested and tuned using an offline application, ["fuzzytool"](#fuzzytool).
 4. The user defines the watering days and max. 3 intervals of time for the irrigation.
 5. In all irrigation intervals, the timer cycles between an 'ON' phase, with a fixed duration, and an 'OFF' phase, with variable duration calculated by the timer: this way we have a strong water control via *pulse-duration modulation* (PDM). 
 6. Fault tolerance. *The maximum cost of malfunctions is not the situation of lack of irrigation (only the value of the plants) but is the situation of too much water (it can cause significant damages to other apartments).*
