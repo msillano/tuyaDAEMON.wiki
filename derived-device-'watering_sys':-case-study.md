@@ -31,7 +31,7 @@ Between many options I chose:
 5. In all irrigation intervals, the timer cycles between an 'ON' phase, with a fixed duration, and an 'OFF' phase, with variable duration calculated by the timer: this way we have a strong water control via *pulse-duration modulation* (PDM). 
 6. Fault tolerance. *The maximum cost of malfunctions is not the situation of lack of irrigation (only the value of the plants) but is the situation of too much water (it can cause significant damages to other apartments).*
 7. Accident scenarios:
-    - `AC off`: _no irrigation and nothing to do, the solenoid valve works at 220 V._
+    - `AC off`: _no irrigation and nothing to do, the solenoid valve works at 220 V. When the AC is restored, the timer resumes all data._
     - `WiFi off`: _the 'watering timer' guarantees the data storage: the last cycle will be repeated every week._
     - `tuyaDAEMON shut down`: _same as `WIFI off`._
     - `broken water pipe`: _as we know it, we can set OFF the timer from anywhere._
