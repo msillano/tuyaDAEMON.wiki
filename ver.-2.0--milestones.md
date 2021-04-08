@@ -35,10 +35,9 @@ So this `class diagram` contains many pieces of information about the new device
 New features are added to tuyaDAEMON since ver. 2.0 to handle the OO paradigm.
 
 1. A _new entry point '**fast_cmds**'_ for fast command processing is defined in _tuyaDAEMON CORE_: it works like the standard '`std_cmd`', but with some differences:
-      - Implements 'remote', SET, GET, not SCHEMA, MULTIPLE
+      - Implements SET and GET, not SCHEMA, MULTIPLE
       - It doesn't check the device and dp capabilities (exception: the 'SKIP' dp capability).
       - The request is 'quiet' processed: no info on the debug pad and doesn't store a log on DB.
-
 
      _pros:_
      - faster process
