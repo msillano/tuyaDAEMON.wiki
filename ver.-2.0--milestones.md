@@ -1,10 +1,10 @@
-# ver. 2.0: Object Oriented devices and distributed tuyaDAEMON
+# ver. 2.0: Object-Oriented devices and distributed tuyaDAEMON
 
 _With version 2.0 tuyaDAEMON reaches 2 important goals: the ability to model the Tuya and custom devices in an OO perspective, and the ability to create distributed devices on TuyaDAEMON network._
 
 ------------------------------------------
 ## OO devices
-The OO approach has many advantages, including:
+The Object-Oriented approach has many advantages, including:
  - A robust and accepted general model, a common language.
  - Some OO concepts, like _inheritance_ and _data hiding_, are powerful and very useful in simplifying the projects.
  - Ability to use UML tools, with the prospect of automating certain tasks.
@@ -34,13 +34,15 @@ So this `class diagram` contains many pieces of information about the new device
 ## OO extensions 
 New features are added to tuyaDAEMON since ver. 2.0 to handle the OO paradigm.
 
-1. A _new entry point '**fast IN**'_ for fast command processing is defined in _tuyaDAEMON CORE_: it works like the standard '`IN commands`', but with some differences:
-      - it doesn't check the device and dp capabilities (exception: the 'SKIP' dp capability).
+1. A _new entry point '**fast_cmds**'_ for fast command processing is defined in _tuyaDAEMON CORE_: it works like the standard '`std_cmd`', but with some differences:
+      - Implements 'remote', SET, GET, not SCHEMA, MULTIPLE
+      - It doesn't check the device and dp capabilities (exception: the 'SKIP' dp capability).
       - The request is 'quiet' processed: no info on the debug pad and doesn't store a log on DB.
+
 
      _pros:_
      - faster process
-     - commands are directly sent to any device (also to devices with 'capabilities' = 'NONE'). So a base device can be protected from any direct access, still receiving some commands from a derived device.
+     - commands are directly sent to any device (also to devices with 'capabilities' = 'NONE'). So a base device can be protected from any direct access, still receiving commands from a derived device.
  
      _cons:_
      - the control absence makes the use limited to tested and safe operations.
@@ -59,7 +61,7 @@ _The_ watering_sys _'uses' the temperature data pushed by a_ sensor _to update t
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/share03.jpg)
 
 The device pushes a message (same format as the answer for a GET(103) command) when data change. 
-You must update 'alldevices' adding to "sensor", dp.name = "temperature", the fallowing 'share' object, where '201' is the `dp` reserved to the temperature in the "watering_sys":
+You must update 'alldevices' adding to "sensor", dp.name = "temperature", the following 'share' object, where '201' is the `dp` reserved to the temperature in the "watering_sys":
 
 ````
            "share": [{
@@ -91,14 +93,14 @@ A command SET(1) to "watering_system" is processed by 'do_pre', in the  in the "
                                  property:"relay", 
                                  value: msg.payload.value}}];    // out[2] is the output for the 'fast IN' node.  
 ````
- This is processed as usual, and  the smart_breaker sends the answer. In `alldevices.real.smart_breaker.dps.dp = 1` is defined the 'share':
+ This is processed as usual, and the smart_breaker sends the answer. In `alldevices.real.smart_breaker.dps.dp = 1` is defined the 'share':
 ````    
           "share": [{ "action":[{
                          "device":"watering_sys",
                          "property":"1ans" }]}] 
 ````
 Note that the property is "1ans" and not "1": if we send a new command to "1" we will get an infinite loop.
-The shared message is a SET(1ans), processed  by 'do_post', also in the  in the "pick" function node, inside the `switch(msg.infodp)`.  Here is built also the answer message, but for dp(1), and not for '1ans'!.
+The shared message is a SET(1ans), processed by 'do_post', also in the "pick" function node, inside the `switch(msg.infodp)`.  Here is built also the answer message, but for dp(1), and not for '1ans'!.
 ````
             case "1ans":
                 // optional, here more side effects code...
@@ -144,17 +146,17 @@ The need for a distributed tuyaDAEMON system can derive from very different exig
 In any case, in version 2.0 new tuyaDAEMON features can satisfy different requirements, enabling exchanges between distributed tuyaDAEMON servers.
 
 1.  **DEAMONmap** for tuyaDEAMON network.
-This global structure (in the CONFIG node) maps all instances of tuyaDAEMON, with local and remote URLs. The `itself` identifies the local tuyaDAEMON instance, the 'NAMEx' (any) is used to identify any instance, and it is used also on DB, in the new field `tuyathome.messages.daemon`, to identify the record provenience. Only 'itself' must be updated in any instance. Example:
+This global structure (in the CONFIG node) maps all instances of tuyaDAEMON, with local and remote URLs. The `itself` identifies the local tuyaDAEMON instance, the 'NAMEx' (any) is used to identify the instances, and it is used also on DB, in the new field `tuyathome.messages.daemon`, to identify the record provenience. Only 'itself' must be updated in any instance. Example:
 ````
-        {    "itself":"NAME1",    
+        {    "itself":"TEST1",    
              "local": {
-                    "NAME1" : "http://localhost:1984",
-                    "NAME2" : "http://localhost:1985",
-                    "NAME3" : "http://localhost:1880" },
+                    "TEST1" : "http://localhost:1984",
+                    "WIN"   : "http://localhost:1985",
+                    "ANDROID" : "http://localhost:1880" },
              "remote": {
-                    "NAME1" : "http://192.168.1.3:1984",
-                    "NAME2" : "http://192.168.1.3:1985",
-                    "NAME3" : "http://192.168.1.43:1880"   } }
+                    "TEST1" : "http://192.168.1.3:1984",
+                    "WIN"   : "http://192.168.1.3:1985",
+                    "ANDROID" : "http://192.168.1.43:1880"   } }
 ````
 
 2.  **New message format** for remote access.
@@ -207,7 +209,7 @@ Any node-red instance as one and only one dashboard. One solution is to run more
              REM the node-red interface:
                start chrome http://localhost:1984
 ````
-- the UI is fired by this related 'dasboard-1984.html' file, to get a browser window with the right size:
+- the UI is fired by this related 'dashboard-1984.html' file, to get a browser window with the right size:
 ````
                    <head>
                      <script class="code" type="text/javascript">
