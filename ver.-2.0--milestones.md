@@ -137,7 +137,7 @@ The need for a distributed tuyaDAEMON system can derive from very different exig
    - To have separate node-red dashboard UI for different purposes. 
    - Required security (UPS, battery, ...) and [access](https://nodered.org/docs/user-guide/runtime/securing-node-red) (local, public,...) different levels.
    - Redundancy for better fault tolerance.
-   - Limits on devices, divers, node-red versus OS (e.g. the 'PM_sensor' requires a 'serial node' that doesn't work on Android).
+   - Limits on devices, divers, node-red versus OS (e.g. the [PM_sensor](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-'PM-detector':-case-study) requires a 'serial node' that doesn't work on Android).
    - WiFi capacity limits, network segmentation. 
    - tuyaDAEMON limits, better performances.
    - Centralization or specialization of DB... etc.
