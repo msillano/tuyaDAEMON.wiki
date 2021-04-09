@@ -104,7 +104,7 @@ The detailed definition of all DPs is on [derived device 'watering_sys'](https:/
 
  The time for run the fuzzy engine is defined in the 'SET TIME' timerswitch node.
 
-![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/watering_sys02.jpg) ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/watering_sys_04.jpg)
+![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/watering_sys02.jpg) 
 
 **required nodes**
 
