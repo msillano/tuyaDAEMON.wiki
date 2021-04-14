@@ -1,0 +1,37 @@
+# SW custom device: _system
+
+Whit the version 2.0. the '_system' device has undergone refactoring and now is in a separate flow. The goal of this custom device is to group together some useful extra functionality. Here an overview of the _system features, for details see the standard [documentation]().
+
+### Timer functions
+
+The timer function are simply build around the ['node-red-contrib-jsontimer'](https://flows.nodered.org/node/node-red-contrib-jsontimer). This implementation allows to define and add a temporized start of any device function only using a command. The timer itself is simple: it has only one function, to send a 'share' message at a specific time. The time can be defined by three ways: timeout (in ms), time (as 22:13:36.010), and datetime (unixtimestamp).
+The timer doesn't offer any kind of repetitions. But it can handle many timers, identified by 'id'. 
+**_timeON** sets a new timer, **_timerOFF** deletes an existing timer. **_timerList** gets the list of all active timers.
+Because it uses a structure ['share'](), the task can be conditioned and parametrized.
+
+### _proxy
+
+This _system property implements the message exchange between tuyaDAEMON. It uses the REST interface to connect the remote tuyaDAEMON server. A map of the URLs for the existing tuyaDAMON instances is in CORE, in config 'global' node, named 'remotemap'. **_name** returns the user-friendly name of a tuyaDAEMON instance.
+
+### _trgPing
+
+Offers a measure of the [roundtrip time](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER-info#tuyadaemon_system_trgping) for TRIGGERs: from tuyaDAEMO to tuya-cloud, and back. Can be compared with tuya [official data](https://developer.tuya.com/en/docs/iot/introduction-of-tuya/tuya-smart-cloud-platform-overview?id=K914joiyhhf7r#title-9-Network%20acceleration).
+
+
+### _trigger
+
+This is a helper utility, offers an alternative way to send TRIGGERs to tuya-cloud. The advantage is that can be used in 'share' structures.
+
+### security and recovery
+
+A group of properties is present to help the user to build robust and fault-tolerant applications. This is one strong [motivation](https://github.com/msillano/tuyaDAEMON/wiki/why-tuyaDAEMON-%3F#5-integrations-and-customizations) for the tuyaDAEMON project.
+
+Random or malicious events can cause serious problems: here some accident scenarios
+1. _loss of remote connection:_ tuya-cloud is out. Also the user control from remote. Only tuyaDAEMON works. **_LANnet** 
+(and related **LAN_ALARM** node) are triggered by this event.
+2. _local WiFi down:_ all devices are offline. Only the cabled LAN and devices (a siren?) can works. **_WiFinet**, **WiFi_ALARM** and **_WiFiunconnected** (a list of unconnected devices, includes 'disabled' devices) can handle this event.
+3. **_DBase** and **DB_ALARM** control the MySQL connections (note: this is placed in the CORE flow).
+4. _AC power off:_ blackout or external action? Only the UPS devices are available. Good to provide for the WiFi router, the tuyaDAMON server, the siren, the battery-powered sensors, also the IP cams... **_ACpower**, **AC_ALARM** and **ACunconnected** are triggered by this event. 
+
+_It is now common for apartment thieves to interrupt the AC power and to use a jammer to disrupt communications. If you build your own security alarm think carefully to chose a good solution._
+
