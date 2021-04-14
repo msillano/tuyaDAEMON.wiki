@@ -15,7 +15,7 @@ This _system property implements the [message exchange](https://github.com/msill
 
 ### _trgPing
 
-Offers a measure of the [roundtrip time](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER-info#tuyadaemon_system_trgping) for TRIGGERs: from tuyaDAEMO to tuya-cloud, and back. Can be compared with tuya [official data](https://developer.tuya.com/en/docs/iot/introduction-of-tuya/tuya-smart-cloud-platform-overview?id=K914joiyhhf7r#title-9-Network%20acceleration).
+Offers a measure of the [roundtrip time](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER-info#tuyadaemon_system_trgping) for TRIGGERs: from tuyaDAEMON to tuya-cloud, and back. Can be compared with tuya [official data](https://developer.tuya.com/en/docs/iot/introduction-of-tuya/tuya-smart-cloud-platform-overview?id=K914joiyhhf7r#title-9-Network%20acceleration).
 
 
 ### _trigger
