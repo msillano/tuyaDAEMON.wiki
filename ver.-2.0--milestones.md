@@ -144,8 +144,8 @@ The need for a distributed tuyaDAEMON system can derive from very different exig
 
 In any case, in version 2.0 new tuyaDAEMON features can satisfy different requirements, enabling exchanges between distributed tuyaDAEMON servers.
 
-1.  **DEAMONmap** for tuyaDEAMON network.
-This global structure (in the CONFIG node) maps all instances of tuyaDAEMON, with local and remote URLs. The `itself` identifies the local tuyaDAEMON instance, the 'NAMEx' (any) is used to identify the instances, and it is used also on DB, in the new field `tuyathome.messages.daemon`, to identify the record provenience. Only 'itself' must be updated in any instance. Example:
+1.  **remotemap** for tuyaDEAMON network.
+This global structure (in the CORE.CONFIG node) maps all instances of tuyaDAEMON, with local and remote URLs. The `itself` identifies the local tuyaDAEMON instance, the 'NAMEx' (any) is used to identify the instances, and it is used also on DB, in the new field `tuyathome.messages.daemon`, to identify the record provenience. Only 'itself' must be updated in any instance. Example:
 ````
         {    "itself":"TEST1",    
              "local": {
