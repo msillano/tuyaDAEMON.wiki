@@ -1,6 +1,6 @@
 # SW custom device: _system
 
-With the version 2.0. the '_system' device has undergone refactoring and now is in a separate flow. The goal of this custom device is to group together some useful extra functionalities. Here an overview of the _system features, for details see the [standard documentation]().
+With version 2.0. the '_system' device has undergone refactoring and now is in a separate flow. The goal of this SW-only custom device is to group together some useful extra functionalities. Here an overview of the _system features, for details see the [standard documentation]().
 
 ### Timer functions
 
