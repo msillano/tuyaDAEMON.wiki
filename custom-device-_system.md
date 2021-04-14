@@ -1,17 +1,17 @@
 # SW custom device: _system
 
-Whit the version 2.0. the '_system' device has undergone refactoring and now is in a separate flow. The goal of this custom device is to group together some useful extra functionality. Here an overview of the _system features, for details see the standard [documentation]().
+Whit the version 2.0. the '_system' device has undergone refactoring and now is in a separate flow. The goal of this custom device is to group together some useful extra functionalities. Here an overview of the _system features, for details see the [standard documentation]().
 
 ### Timer functions
 
-The timer function are simply build around the ['node-red-contrib-jsontimer'](https://flows.nodered.org/node/node-red-contrib-jsontimer). This implementation allows to define and add a temporized start of any device function only using a command. The timer itself is simple: it has only one function, to send a 'share' message at a specific time. The time can be defined by three ways: timeout (in ms), time (as 22:13:36.010), and datetime (unixtimestamp).
-The timer doesn't offer any kind of repetitions. But it can handle many timers, identified by 'id'. 
+The timer functions are simply build around the ['node-red-contrib-jsontimer'](https://flows.nodered.org/node/node-red-contrib-jsontimer). This implementation allows to define and add a temporized start to any task only using a command. The timer itself is simple: it has only one function, to send a 'share' message at a specific time. The time can be defined in three ways: timeout (in ms), time (as 22:13:36.010), and datetime (unixtimestamp).
+The timer doesn't offer any kind of repetitions. But it can handle many timers, identified by an 'id'. 
 **_timeON** sets a new timer, **_timerOFF** deletes an existing timer. **_timerList** gets the list of all active timers.
-Because it uses a structure ['share'](), the task can be conditioned and parametrized.
+Because it uses a structure ['share'](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-extensions), the task can be conditioned and parametrized.
 
 ### _proxy
 
-This _system property implements the message exchange between tuyaDAEMON. It uses the REST interface to connect the remote tuyaDAEMON server. A map of the URLs for the existing tuyaDAMON instances is in CORE, in config 'global' node, named 'remotemap'. **_name** returns the user-friendly name of a tuyaDAEMON instance.
+This _system property implements the [message exchange](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#networking-tuyadaemon) between tuyaDAEMON. It uses the REST interface to connect the remote tuyaDAEMON server. A map of the URLs for the existing tuyaDAMON instances is in CORE, in config 'global' node, named 'remotemap'. **_name** returns the user-friendly name of a tuyaDAEMON instance.
 
 ### _trgPing
 
