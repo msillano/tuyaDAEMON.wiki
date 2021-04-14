@@ -7,7 +7,7 @@ With the version 2.0. the '_system' device has undergone refactoring and now is 
 The timer functions are simply build around the ['node-red-contrib-jsontimer'](https://flows.nodered.org/node/node-red-contrib-jsontimer). This implementation allows to define and add a temporized start to any task only using a standard msg. The timer itself is simple: it has only one function, _to send a 'share' message at a specific time_. The time can be defined in three ways: `timeout` (in ms), `time` (as 22:13:36.010), and `datetime` (unixtimestamp).
 The timer doesn't offer any kind of repetitions. But it can handle many timers, identified by an 'id'. 
 **_timeON** sets a new timer, **_timerOFF** deletes an existing timer. **_timerList** gets the list of all active timers.
-Because it uses a structure ['share'](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-extensions), the task can be conditioned and parametrized.
+Because any timer uses a structure ['share'](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-extensions), any task can be conditioned and parametrized.
 
 ### _proxy
 
@@ -20,7 +20,7 @@ Offers a measure of the [roundtrip time](https://github.com/msillano/tuyaDAEMON/
 
 ### _trigger
 
-This is a helper utility, offers an alternative way to send TRIGGERs to tuya-cloud. The advantage is that can be used in 'share' structures.
+This is a helper utility, offers an alternative way to send TRIGGERs to tuya-cloud. The advantage is that it can be used in 'share' structures.
 
 ### security and recovery
 
