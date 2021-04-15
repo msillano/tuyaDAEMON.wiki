@@ -4,7 +4,7 @@ The tuyaDEAMON must run in a dedicated HW server 24/7.
 
 You can choose between many options. 
 
-![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/Android.png)
+![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/android2.0.jpg)
 
 I like, for my dedicated servers that work 24/7, to use a Tv Box. Why? They are small, ready to use, with a good case, and require little power (5V, 2A) easily upgradable to UPS.  For tuyaDAEMON I used the rooted model **H96 MAX 3318** (_Android 10.0 Smart TV Box Rockchip RK3318 4GB RAM 32GB ROM BT4.0 USB3.0 2.4G 5G Dual WIFI 3D 4K HDR Media Player_).
 For less than USD 35, you get the [model 4GB/32GB](https://it.aliexpress.com/item/33017414051.html), what more? Maybe you wanna use a [Raspberry](https://it.aliexpress.com/item/4000054868537.html)? You can, we live in a free world.
