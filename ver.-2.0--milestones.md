@@ -245,7 +245,7 @@ Any node-red instance as one and only one dashboard. One solution is to run more
 The _system ver. 2.0 introduces new properties:
 
  1. **timer task**
-
-Now it is possible to schedule any tuyaDAEMON command (local or remote) using the [_timerON](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system#timer-functions) property. More, because there is used a ['share' structure](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions) any timer can handle many tasks, and any task can be conditioned and parametrized.
+   Now it is possible to schedule any tuyaDAEMON command (local or remote) using the [_timerON] 
+(https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system#timer-functions) property. More, because there is used a ['share' structure](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions), any timer can handle many tasks, and any task can be conditioned and parametrized.
 
  
