@@ -2,21 +2,25 @@
 
 With version 2.0. the '_system' device has undergone refactoring and now is in a separate flow. The goal of this SW-only custom device is to group together some useful extra functionalities. Here an overview of the `_system` features, for details see the [standard documentation]().
 
-### Timer functions
+### _laststart
 
-The timer functions are simply build around the ['node-red-contrib-jsontimer'](https://flows.nodered.org/node/node-red-contrib-jsontimer). This implementation allows to define and add a temporized start to any task only using a standard msg. The timer itself is simple: it has only one function, _to send a 'share' message at a specific time_. The time can be defined in three ways: `timeout` (in ms), `time` (as 22:13:36.010), and `datetime` (unixtimestamp).
-The timer doesn't offer any kind of repetitions. But it can handle many timers, identified by an 'id'. 
-**_timeON** sets a new timer, **_timerOFF** deletes an existing timer. **_timerList** gets the list of all active timers.
-Because any timer uses a structure ['share'](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-extensions), any task can be conditioned and parametrized.
+This _system property (and related **start_DEAMON** node) is SET only one time, some seconds after a restart.
+Used to do some delayed startup operations on custom devices, or to check the status of the devices.
 
 ### _proxy
 
 This _system property implements the [message exchange](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#networking-tuyadaemon) between tuyaDAEMON on lan. It uses the REST interface to connect a remote tuyaDAEMON server. A map of the URLs for the existing tuyaDAMON instances is in CORE, in config 'global' node, named 'remotemap'. **_name** returns the user-friendly name of this tuyaDAEMON instance.
 
+### Timer functions
+
+The timer functions are build around the ['node-red-contrib-jsontimer'](https://flows.nodered.org/node/node-red-contrib-jsontimer). This implementation allows to define and add a temporized start to any task (local or remote tuyaDAEMON standard command) only by using a standard msg. The timer itself is simple: it has only one function, _to send a 'share' message at a specific time_. The time can be defined in three ways: `timeout` (in ms), `time` (as 22:13:36.010), and `datetime` (unixtimestamp).
+The timer doesn't offer any kind of repetitions. But it can handle many timers, identified by an 'id'. 
+**_timeON** sets a new timer, **_timerOFF** deletes an existing timer. **_timerList** gets the list of all active timers.
+Because any timer uses a structure ['share'](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-extensions), a timer can handle many tasks, and any task can be conditioned and parametrized.
+
 ### _trgPing
 
 Offers a measure of the [roundtrip time](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER-info#tuyadaemon_system_trgping) for TRIGGERs: from tuyaDAEMON to tuya-cloud, and back. Can be compared with tuya [official data](https://developer.tuya.com/en/docs/iot/introduction-of-tuya/tuya-smart-cloud-platform-overview?id=K914joiyhhf7r#title-9-Network%20acceleration).
-
 
 ### _trigger
 
