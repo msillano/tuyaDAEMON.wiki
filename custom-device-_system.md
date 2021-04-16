@@ -4,7 +4,7 @@ With version 2.0. the '_system' device has undergone refactoring and now is in a
 
 ### _laststart
 
-This _system property (and related **start_DEAMON** node) is SET only one time, some seconds after a restart.
+This _system property (and the related **start_DEAMON** node) is SET only one time, some seconds after a restart.
 Used to do some delayed startup operations on custom devices, or to check the status of the devices.
 
 ### _proxy
@@ -32,9 +32,9 @@ A group of properties is present to help the user to build robust and fault-tole
 
 Random or malicious events can cause serious problems: here some accident scenarios
 1. _loss of remote connection:_ tuya-cloud is out. Also the user control from remote. Only tuyaDAEMON works. **_LANnet** 
-(and related **LAN_ALARM** node) are triggered by this event.
+(and the related **LAN_ALARM** node) are triggered by this event.
 2. _local WiFi down:_ all devices are offline. Only the cabled LAN and devices (a siren?) can works. **_WiFinet**, **WiFi_ALARM** and **_WiFiunconnected** (a list of unconnected devices, includes 'disabled' devices) can handle this event.
-3. **_DBase** and **DB_ALARM** control the MySQL connections (note: this is placed in the CORE flow).
+3. **_DBase** and **DB_ALARM** node control the MySQL connections (note: this is placed in the CORE flow).
 4. _AC power off:_ blackout or external action? Only the UPS devices are available. Good to provide for the WiFi router, one tuyaDEAMON server, the siren, also the IP cams... **_ACpower**, **AC_ALARM** and **_ACunconnected** are triggered by this event. 
 
 _It is now common for apartment thieves to interrupt the AC power and to use a jammer to disrupt communications. If you build your own security alarm think carefully to choose a good solution._
