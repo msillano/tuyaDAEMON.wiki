@@ -2,21 +2,21 @@
 
 _The goal of `'global.alldevices'` JSON structure is to store in a unique place all information required by tuyaDAEMON to get a full insulation layer from the tuya communication details and to have a safe preventive control on allowed operations._
 
-This data structure must be user-maintained, containing info on all connected devices (tuya-compatible or custom).
+This data structure must be user-maintained, containing info on all controlled devices (tuya-compatible or custom).
 
 ### tuyaDAEMON devices
  - A `real device` is a _tuya device standard_, WiFi and AC-powered (i.e. permanently connected to WiFi), compatible with the `_smart-tuya-device_` node. See [note](https://github.com/codetheweb/tuyapi#-notes). 
  
- - A `virtual device` is a _tuya device accessible_ from a _smart-tuya-device_ node that connects not directly to the device, but _via a gateway_ (e.g.  `Zigbee Gateway`), shared by many virtual devices (or 'sub-devices').
+ - A `virtual device` is a _tuya device accessible_ from a _smart-tuya-device_ node that connects not directly to the device, but _via a gateway_ (e.g.  `Zigbee Gateway`), shared by many _virtual devices_ (or 'sub-devices').
  
- - A `fake device` is a real or artificial device, _not handled by  _smart-tuya-device_ nodes_, but maintained by some ad hoc **node-red** module. Also, all fake devices use `global.tuyastatus` and the `dB 'message' table` to share values. 
+ - A `fake device` is a real or artificial device, _not handled by `smart-tuya-device` nodes_, but maintained by some ad hoc **node-red** flow. Also, all fake devices use `global.tuyastatus` and the `dB 'message' table` to share values. 
     Some fake devices:
 
-    -  `'mirror' devices`: are tuya devices existing in _smartlife_, but for some reason not found using the _smart-tuya-device_ node, e.g. a battery-powered WiFi sensor.  _These devices can send/receive status and events to/from _node-red_ using `TRIGGERS`, via automation in _tuya-cloud_. See [**tuyaTRIGGERS**](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER) flow, e.g. WiFi PIR motion sensor, IR TV remotes, etc. To keep the **tuyaDAEMON** light, we will implement this not in an extended manner, but only on real exigences basis. Example: [Smoke_Detector](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smoke_Detector/device_Smoke_Detector.pdf)_
+    -  `'mirror' devices`: are tuya devices existing in _smartlife_, but for some reason not found using the `smart-tuya-device node`, e.g. a battery-powered WiFi sensor.  _These devices can send/receive status and events to/from _node-red_ using `TRIGGERS`, via automation in _tuya-cloud_. See [**tuyaTRIGGERS**](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER) flow, e.g. WiFi PIR motion sensor, IR TV remotes, etc. To keep the **tuyaDAEMON** light, we will implement this not in an extended manner, but only on real exigences basis. Example: [Smoke_Detector](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smoke_Detector/device_Smoke_Detector.pdf)_
 
     -  `'custom' devices`, real HW devices not tuya-compatibles, using any protocol of communication, with dedicated node-red flows doing the required transformations. Example the ["PM_detector"](https://github.com/msillano/tuyaDAEMON/blob/main/devices/PM_detector/device_PM_detector.pdf).
     
-    -  `'software' devices`, handled by  **tuyaDEAMON** extensions. Example: `'_system'`, that reports some parameters about the tuyaDAEMON run, or ["watering_sys"](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-'watering_sys':-case-study), a derived device that uses 3 tuya devices.
+    -  `'software' devices`, handled by  **tuyaDEAMON** extensions. Example: [_system](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system), that reports some parameters about the tuyaDAEMON run, or ["watering_sys"](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-'watering_sys':-case-study), a derived device that uses 3 tuya devices.
     
    
 
