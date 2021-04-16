@@ -31,10 +31,10 @@ This is a helper utility, offers an alternative way to send TRIGGERs to tuya-clo
 A group of properties is present to help the user to build robust and fault-tolerant applications. This is one strong [motivation](https://github.com/msillano/tuyaDAEMON/wiki/why-tuyaDAEMON-%3F#5-integrations-and-customizations) for the tuyaDAEMON project.
 
 Random or malicious events can cause serious problems: here some accident scenarios
-1. _loss of remote connection:_ tuya-cloud is out. Also the user control from remote. Only tuyaDAEMON works. **_LANnet** 
+1. **_DBase** and **DB_ALARM** node control the MySQL connections (note: this is placed in the CORE flow).
+2. _loss of remote connection:_ tuya-cloud is out. Also the user control from remote. Only tuyaDAEMON works. **_LANnet** 
 (and the related **LAN_ALARM** node) are triggered by this event.
-2. _local WiFi down:_ all devices are offline. Only the cabled LAN and devices (a siren?) can works. **_WiFinet**, **WiFi_ALARM** and **_WiFiunconnected** (a list of unconnected devices, includes 'disabled' devices) can handle this event.
-3. **_DBase** and **DB_ALARM** node control the MySQL connections (note: this is placed in the CORE flow).
+3. _local WiFi down:_ all devices are offline. Only the cabled LAN and devices (a siren?) can works. **_WiFinet**, **WiFi_ALARM** and **_WiFiunconnected** (a list of unconnected devices, includes 'disabled' devices) can handle this event.
 4. _AC power off:_ blackout or external action? Only the UPS devices are available. Good to provide for the WiFi router, one tuyaDEAMON server, the siren, also the IP cams... **_ACpower**, **AC_ALARM** and **_ACunconnected** are triggered by this event. 
 
 _It is now common for apartment thieves to interrupt the AC power and to use a jammer to disrupt communications. If you build your own security alarm think carefully to choose a good solution._
