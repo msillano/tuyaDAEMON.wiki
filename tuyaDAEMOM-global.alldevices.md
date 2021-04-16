@@ -186,7 +186,7 @@ This `alldevices` structure is expandible additive: if some custom extension req
 
 _Version 2.0 introduces the **device structuration** concept (see [ver.-2.0--Network-and-OO](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--Network-and-OO)), a powerful and fast mechanism of interaction between devices.  This way is easier to define 'derived' devices in OO style, that specialize some base tuya devices for custom tasks._
 
-**SHARE actions**
+### SHARE actions
 
 Any event (dp) can fire one or many tuyaDAEMON commands, and the commands can have one or more conditions to be tested before executing them. The command can be directed also to a [remote tuyaDAERMON instance](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#networking-tuyadaemon).
 This mechanism is more flexible than Tuya's 'automations' because the use of 'eval()' allows dynamic commands and extended conditions.
