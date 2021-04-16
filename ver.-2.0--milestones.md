@@ -234,7 +234,18 @@ Any node-red instance as one and only one dashboard. One solution is to run more
     To hide pushed data by some device in an instance, update the "*check and kill answer" node.
 
     In the development phase, all my tuyaDAEMON are equals, so it is easy to update the network. One difference is that some `tuya-device-nodes` are disabled, to reduce the 'device duplication' to only really useful cases. Also, some URLs and paths must be updated (in 'remotemap', in 'mySQL' nodes, in 'save path' node, etc.). In production, the fine-tuning will produce more differences.
-    
-3. **device '_system' refactoring**
- The fake device '_system' has been updated to be more performant in a multi-server environment, and to work with a super-system general app. Since ver. 2.0 '_system' is implemented in a dedicated flow. See ['_system' intro.](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system)
+--------------------------------------------------
 
+## More ver. 2.0 features
+
+**device '_system' refactoring**
+
+ The fake device '_system' has been updated to be more performant in a multi-server environment, and to work with a super-system general app. Since ver. 2.0 '_system' is implemented in a dedicated flow. See ['_system' intro.](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system) and, for details, the standard [device documentation.]()
+
+The _system ver. 2.0 introduces new properties:
+
+ 1. **timer task**
+
+Now it is possible to schedule any tuyaDAEMON command (local or remote) using the [_timerON](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system#timer-functions) property. More, because there is used a ['share' structure](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions) any timer can handle many tasks, and any task can be conditioned and parametrized.
+
+ 
