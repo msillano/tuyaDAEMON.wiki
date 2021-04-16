@@ -111,6 +111,9 @@ The shared message is a SET(1ans), processed by 'do_post', also in the "pick" fu
                                       "1" : msg.payload.value
                                    }}}];                         // out[3] is the output for the 'logging' node.
 ````
+
+This closes the processing of the initial command SET(1) to the "watering_system".  
+
 **encapsulation**
 
 To hide the internals of the `derived` device we can limit the visibility of a `component` device:
