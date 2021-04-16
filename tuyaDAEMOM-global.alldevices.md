@@ -221,9 +221,9 @@ Tn the `global.alldvices` structure, any DP can define a 'share' array like this
 
 1. "share" (optional) defines one or more commands to be sent when an event occurs and the answer message is ready.  `share[]` is an array of `{(test[],) action[]}` objects.
 
-2. "action[]" is a mandatory array of 1...n tuyaDAEMON commands, defined using the standard format: {"remote", "device", "property", "value"}
+2. "action[]" is a mandatory array of 1...n tuyaDAEMON commands, defined using the standard extended format: {"remote", "device", "property", "value"}
     - 'static' mode: the definitions are strings not starting with '@'.
-    - 'dynamic' mode: if the string begins with '@', the rest is processed using `eval()` (e.g. '@4000 + 1000 => 5000) 
+    - 'dynamic' mode: if the string begins with '@', the rest is processed using `eval()` (e.g. '@4000 + 1000' => 5000) 
     - 'remote' is optional. It is the name of a tuyaDEAMON instance defined in [DEAMONmap](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones). 
     - `device` is mandatory: you cannot send a 'share' message to the device itself (you get an infinite loop)
     - If `property` or `value` are missed, the default is from the answer message.
