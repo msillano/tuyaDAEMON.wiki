@@ -25,7 +25,10 @@ This _system property implements the [message exchange](https://github.com/msill
 The timer functions are build around the ['node-red-contrib-jsontimer'](https://flows.nodered.org/node/node-red-contrib-jsontimer). This implementation allows to define and add a temporized start to any task (local or remote tuyaDAEMON standard command) only by using a standard msg. The timer itself is simple: it has only one function, _to send a 'share' message at a specific time_. The time can be defined in three ways: `timeout` (in ms), `time` (as 22:13:36.010), and `datetime` (unixtimestamp).
 The timer doesn't offer any kind of repetitions. But it can handle many timers, identified by an 'id'. 
 **_timerON** sets a new timer, **_timerOFF** deletes an existing timer. **_timerList** gets the list of all active timers.
-Because any timer uses a structure ['share'](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-extensions), a timer can handle many tasks, and any task can be conditioned and parametrized. Example with **_timerON**, _sends a TRIGGER 5000 to Tuya-cloud 100 seconds later._
+Because any timer uses a structure ['share'](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-extensions), a timer can handle many tasks, and any task can be conditioned and parametrized. 
+A timer can be used also inside a standard share, to have a delay effect on a task triggered by an event,
+
+Use example for **_timerON**: _this new timer sends a TRIGGER5000 to Tuya-cloud, 100 seconds later._
 ````
     {
           "device": "_system",
@@ -73,23 +76,23 @@ _It is now common for apartment thieves to interrupt the AC power and to use a j
 
 ### helper functions
 
-These are some low-level properties that offer access to CORE functions via messages. This way can be useful for applications that use REST or for remote control:
+These are some low-level properties that offer access to CORE functions via messages. This way can be useful for applications that use `REST` or `share` or for remote control:
 
 1. **_doTrigger(number)**
     Offers an alternative way to send TRIGGERs to tuya-cloud. The advantage is that it can be used in 'share' structures (see timer example).
 2. **_toLowIN(toDev, msg)**
-    The `msg` is sent directly to the tuya-smart-device node, selected by `toDev` ('core.low_level_IN' node).
+    The `msg` is sent directly to the tuya-smart-device node, selected by `toDev` ('core.low_level_IN' node). To test new device functions.
 3. **_toFastIN(std_msg)**
-    The `standard message` is sent to the 'core.fast_cmds' node
+    The `standard message` is sent to the 'core.fast_cmds' node to be executed.
 4. **_toStdCmd(std_msg)**
-    The `standard message` is sent to the 'core.std_cmd' node
+    The `standard message` is sent to the 'core.std_cmd' node to be executed.
 5. **_toShare(share)**
-    The `share` structure is sent to 'core.share_IN' node
+    The `share` structure is sent to 'core.share_IN' node to be processed.
 6. **_toLogging(out_msg)**
     The `out_msg` is processed as a device message (to 'core.logging' node).
 7. **_toDebug(string|obj)**
-    The `string|obj` is printed on the debug pad by a `debug` node. Tho share results between tuyaDAEMON servers.
+    The `string|obj` is printed on the debug pad by a `debug` node. To share results and infos between tuyaDAEMON servers.
 8. **_toWarn(string|obj)**
     The `string|obj` is printed on the debug pad by a `node.warn()` call. To share alarms between tuyaDAEMON servers.
 9. **_tuyastatus(msg)**
-    To access the `global.tuyastatus` structure. We can get a device list (if `msg` is undefined), a SCHEMA for a device, if `msg.property` is undefined, a GET from some property if `msg.value is undefined, or also a SET if `msg` is full.
+    To access the `global.tuyastatus` structure. We can get a device list (if `msg` is undefined), a SCHEMA for a device, if `msg.property` is undefined, a GET from some property if `msg.value is undefined, or also a SET if `msg` is full. Useful to get and process a device response.
