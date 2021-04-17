@@ -1,11 +1,11 @@
 # SW custom device: _system
 
-With **version 2.0** the '_system' device has undergone refactoring and now is a device, in a separate flow. The goal of this _SW-only custom device_ is to group together some useful extra functionalities. Here an overview of the `_system` features, for details see the [standard documentation]().
+With **version 2.0** the '_system' device has undergone refactoring and now is a device, in a separate flow. The goal of this _SW-only custom device_ is to group some useful extra functionalities. Here an overview of the `_system` features, for details see the [standard documentation]().
 
 ### _laststart
 
 This _system property (and the related **start_DEAMON** node) is SET only one time, some seconds after a **node-red** restart.
-Used to do some delayed startup operations on custom devices, or to check the status of the devices.
+Used to do some delayed startup operations on custom devices or check the devices' status.
 
 ### _proxy
 
@@ -87,12 +87,14 @@ These are some low-level properties that offer access to CORE functions via mess
 4. **_toStdCmd(std_msg)**
     The `standard message` is sent to the 'core.std_cmd' node to be executed.
 5. **_toShare(share)**
-    The `share` structure is sent to 'core.share_IN' node to be processed.
+    The `share` structure is sent to the 'core.share_IN' node to be processed.
 6. **_toLogging(out_msg)**
-    The `out_msg` is processed as a device message (to 'core.logging' node).
+    The `out_msg` is processed as a device message (to the 'core.logging' node).
 7. **_toDebug(string|obj)**
-    The `string|obj` is printed on the debug pad by a `debug` node. To share results and infos between tuyaDAEMON servers.
+    The `string|obj` is printed on the debug pad by a `debug` node. To share results and info between tuyaDAEMON servers.
 8. **_toWarn(string|obj)**
     The `string|obj` is printed on the debug pad by a `node.warn()` call. To share alarms between tuyaDAEMON servers.
 9. **_tuyastatus(msg)**
     To access the `global.tuyastatus` structure. We can get a device list (if `msg` is undefined), a SCHEMA for a device, if `msg.property` is undefined, a GET from some property if `msg.value is undefined, or also a SET if `msg` is full. Useful to get and process a device response.
+
+_To make easier the use of these helper functions and behave more like a real function(), in the node 'result_system_dps' are available the clean 'dps' portion of all `_system` responses._
