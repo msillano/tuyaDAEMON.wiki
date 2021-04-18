@@ -102,10 +102,10 @@ _To make easier the use of these helper functions and behave more like a real fu
 
 ### Call entry point
 
-   A new `_system` entry point, `call_cmd`, acceps all `standard commands` (they are processed by **Fast_cmds**) and the result value is avalaible in the payload from the `call_return` node. In case of error a timeout signals the problem. This new entry point makes easier to think _any msg as a function call_, and semplifies the custom applications.
-Exanple:
+   A new `_system` entry point, `call_cmd`, accepts all `standard commands` (they are processed by **Fast_cmds**) and the result value is available in the payload from the `call_return` node. In case of error, a timeout signals the problem. This new entry point makes it easier to think _any msg as a function call_, and simplifies the custom applications.
+Example:
 ````
-// Standard GET cmd, used to test 'call_cmd':
+// Standard GET cmd, put in 'call_cmd':
        {
             "device":"HAL@home",
             "property":"_laststart"
