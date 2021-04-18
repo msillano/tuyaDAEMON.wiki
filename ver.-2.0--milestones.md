@@ -255,6 +255,6 @@ The _system ver. 2.0 introduces new properties:
    In version 2 are added many mew properties to `_system`, so now is present a rich set of utilities: see [details]().
 
 3. **Call entry point**
-   A new entry point, `call_cmd`, acceps all `standard commands` (they are processed by **Fast_cmds**) and the result value is avalaible as simple message via `call_return` node. In case of error a timeout signals the problem. This new entry point makes easier to think _any msg_ as a _function call_, and semplifies the custom applications.
+   A new entry point, `call_cmd`, accepts all `standard commands` (they are processed by **Fast_cmds**) and the result value is available as simple message via the `call_return` node. In case of error, a timeout signals the problem. This new entry point makes it easier to think _any msg as a function call_, and simplifies writing custom applications.
 
  
