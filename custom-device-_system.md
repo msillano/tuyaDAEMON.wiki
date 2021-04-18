@@ -95,14 +95,14 @@ These are some low-level properties that offer access to CORE functions via mess
 8. **_toWarn(string|obj)**
     The `string|obj` is printed on the debug pad by a `node.warn()` call. To share alarms between tuyaDAEMON servers.
 9. **_tuyastatus(msg)**
-    To access the `global.tuyastatus` structure. We can get a device list (if `msg` is undefined), a SCHEMA for a device, if `msg.property` is undefined, a GET from some property if `msg.value` is undefined, or also an unconditioned SET (take care: potentially dangerous) if the `msg` is full. 
+    To access the `global.tuyastatus` structure, regardless of dp capabilities. We can get a device list (if `msg` is undefined), a SCHEMA for a device, if `msg.property` is undefined, a GET from some property if `msg.value` is undefined, or also an unconditioned SET (take care: potentially dangerous) if the `msg` is full. 
 
 ### Call entry point
 
    A new `_system` entry point, `call_cmd`, accepts all `standard commands` (they are processed by **Fast_cmds**) and the result value is available in the payload from the `call_return` node. In case of error, a timeout signals the problem. This new entry point makes it easier to think _any msg as a function call_, and simplifies the custom applications.
 Example:
 ````
-// Standard GET cmd, put in 'call_cmd':
+// Standard GET cmd, using 'call_cmd':
        {
             "device":"HAL@home",
             "property":"_laststart"
@@ -110,12 +110,32 @@ Example:
 
 // Result from 'call_return':
        {
-             payload: "2021-04-18 11:27:41"
-             from: "_system"
-             infodp: "_laststart"
+             payload: "2021-04-18 11:27:41",
+             from: "_system",
+             infodp: "_laststart",
              _msgid: "49d75a82.c55534"
        }
 
-// The same, but using _system._tuyastatus
+// The same, but indirect, using _system._tuyastatus
+       {
+             "device":"_system",
+             "property":"_tuyastatus",
+             "value":{
+                     "device":"HAL@home",
+                     "property":"_laststart"
+             }
+        }
+
+// Result from 'call_return':
+       {
+            payload:{
+                  device: "HAL@home",
+                  property: "_laststart",
+                  value: "2021-04-18 12:12:23"
+           },
+           from: "_system",
+           infodp: "_tuyastatus",
+           _msgid: "92261c4a.71901"
+        }
 ````
 
