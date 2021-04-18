@@ -98,3 +98,25 @@ These are some low-level properties that offer access to CORE functions via mess
     To access the `global.tuyastatus` structure. We can get a device list (if `msg` is undefined), a SCHEMA for a device, if `msg.property` is undefined, a GET from some property if `msg.value is undefined, or also a SET if `msg` is full. Useful to get and process a device response.
 
 _To make easier the use of these helper functions and behave more like a real function(), in the node 'result_system_dps' are available the clean 'dps' portion of all `_system` responses._
+
+
+### Call entry point
+
+   A new `_system` entry point, `call_cmd`, acceps all `standard commands` (they are processed by **Fast_cmds**) and the result value is avalaible in the payload from the `call_return` node. In case of error a timeout signals the problem. This new entry point makes easier to think _any msg as a function call_, and semplifies the custom applications.
+Exanple:
+````
+// Standard GET cmd, used to test 'call_cmd':
+       {
+            "device":"HAL@home",
+            "property":"_laststart"
+       }
+
+// Result from 'call_return':
+       {
+             payload: "2021-04-18 11:27:41"
+             from: "_system"
+             infodp: "_laststart"
+             _msgid: "49d75a82.c55534"
+       }
+````
+
