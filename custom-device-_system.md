@@ -33,7 +33,7 @@ _Because any timer uses a structure ['share'](https://github.com/msillano/tuyaDA
  
 A timer can be used also inside a standard share, to have a delay effect on a task triggered by an event.
 
-Use example for **_timerON**: _this new timer sends a TRIGGER5000 to Tuya-cloud, 100 seconds later._
+Use of **_timerON**: _this example sets a timer to send a TRIGGER5000 to Tuya-cloud, 100 seconds later._
 ````
     {
           "device": "_system",
