@@ -174,7 +174,7 @@ This global structure (in the CORE.CONFIG node) maps all instances of tuyaDAEMON
 
 2.  **New message format** for remote access.
 A new optional field is added to the standard messages: `"remote": "NAMExx"` to access a device in a remote tuyaDAEMON instance.
-The 'remote'  style command can be used in standard tuyaDEAMON inputs ("IN command" and "fast IN") and also in "share" definitions in `global.alldevices`. Example:
+The 'remote'  style command can be used in standard tuyaDEAMON inputs ("IN command" and "fast IN") and also in "share" definitions. Example:
 ````
       {    "remote": "ANDROID",
            "device": "switch module #1",  // name|id
