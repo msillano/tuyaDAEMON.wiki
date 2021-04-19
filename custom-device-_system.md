@@ -39,7 +39,7 @@ Use example for **_timerON**: _this new timer sends a TRIGGER5000 to Tuya-cloud,
           "device": "_system",
           "property": "_timerON",
           "value": {
-               "id": "test1",
+               "id": "test1",            // optional, required to use _timerOFF
                "timeout": 100000,        // or time|datetime
                "alarmPayload": {         // the 'share' structure
                      "share": [{   
