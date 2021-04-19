@@ -120,27 +120,5 @@ Example:
              infodp: "_laststart",
              _msgid: "49d75a82.c55534"
        }
-
-// The same, but indirect, using _system._tuyastatus
-       {
-             "device":"_system",
-             "property":"_tuyastatus",
-             "value":{
-                     "device":"HAL@home",
-                     "property":"_laststart"
-             }
-        }
-
-// Result from 'call_return':
-       {
-            payload:{
-                  device: "HAL@home",
-                  property: "_laststart",
-                  value: "2021-04-18 12:12:23"
-           },
-           from: "_system",
-           infodp: "_tuyastatus",
-           _msgid: "92261c4a.71901"
-        }
 ````
 
