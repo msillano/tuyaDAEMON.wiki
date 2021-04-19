@@ -252,7 +252,7 @@ Any node-red instance as one and only one dashboard. One solution is to run more
 
 ### REFRESH devices
 
-     With [tuyapi ver. 7.1.0](https://github.com/codetheweb/tuyapi) is introduced a new command, `refresh()`.  This command, in some new devices (e.g. 'AC power meters'), forces a data sample. So the application can control the sampling rate of the device. 
+With [tuyapi ver. 7.1.0](https://github.com/codetheweb/tuyapi) is introduced a new command, `refresh()`.  This command, in some new devices (e.g. 'AC power meters'), forces a data sample. So the application can control the sampling rate of the device. 
 
 From ver 2.0, tuyaDAEMON can handle the refresh of such devices by adding a few nodes.  That adds to the device the new property: "_fast" (true|false). In the 'FAST' mode, the sampling rate for any device is user-defined in a `looptimer2` node.
 
