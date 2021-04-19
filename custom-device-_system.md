@@ -79,26 +79,6 @@ Random or malicious events can cause serious problems: here some accident scenar
 
 _It is now common for apartment thieves to interrupt the AC power and to use a jammer to disrupt communications. If you build your own security alarm think carefully to choose a good solution._
 
-### Call entry point
-
-   A new `_system` entry point, `call_cmd`, accepts all `standard commands` (they are processed by **Fast_cmds**) and the result value is available in the payload from the `call_return` node. In case of error, a timeout signals the problem. This new entry point makes it easier to think _any msg as a function call_, and simplifies the custom applications.
-Example:
-````
-// Standard GET cmd, using 'call_cmd':
-       {
-            "device":"HAL@home",
-            "property":"_laststart"
-       }
-
-// Result from 'call_return':
-       {
-             payload: "2021-04-18 11:27:41",
-             from: "_system",
-             infodp: "_laststart",
-             _msgid: "49d75a82.c55534"
-       }
-````
-
 ### helper functions
 
 These are some low-level properties that offer access to CORE functions via messages. This way can be useful for applications that use `REST` or `share` or for remote control:
