@@ -2,14 +2,15 @@
 
 note: still in development
 
-_With version 2.0 tuyaDAEMON reaches 2 important goals: the ability to model the Tuya and custom devices in an OO perspective, and the ability to create distributed devices on TuyaDAEMON network._
+_With version 2.0 tuyaDAEMON reaches 2 important goals: the ability to model the Tuya and custom devices in an OO perspective, and the ability to create distributed devices on TuyaDAEMON network:_
 * [OO devices](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-devices)
      * [OO extensions]( https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-extensions)
      * [OO patterns implementation](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-patterns-implementation)
 * [Networking tuyaDAEMON](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#networking-tuyadaemon)
   * [network patterns implementation](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#network-patterns-implementation )
 * [More ver. 2.0 features](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#more-ver-20-features )
-  * [call entry- point](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#call-entry-point )
+  * [REFRESH devices]()
+  * [call entry point](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#call-entry-point )
   * [device `_system` refactoring](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#device-_system-refactoring )
 
 ------------------------------------------
@@ -249,6 +250,11 @@ Any node-red instance as one and only one dashboard. One solution is to run more
 
 ## More ver. 2.0 features
 
+### REFRESH devices
+
+     With [tuyapi ver. 7.1.0](https://github.com/codetheweb/tuyapi) is introduced a new command, `refresh()`.  This command, in some new devices (e.g. 'AC power meters'), forces a data sample. So the application can control the sampling rate of the device. 
+
+From ver 2.0, tuyaDAEMON can handle the refresh of such devices by adding a few nodes.  That adds to the device the new property: "_fast" (true|false). In the 'FAST' mode, the sampling rate for any device is user-defined in a `looptimer2` node.
 
 ### Call entry point
 
