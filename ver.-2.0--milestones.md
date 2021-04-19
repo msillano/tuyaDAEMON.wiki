@@ -241,20 +241,39 @@ Any node-red instance as one and only one dashboard. One solution is to run more
 
 ## More ver. 2.0 features
 
-**device '_system' refactoring**
+
+### Call entry point
+
+   A new entry point, `call_cmd`, accepts all `standard commands` (they are processed by **Fast_cmds**) and the result value is available in the payload from the `call_return` node. In case of error, a timeout signals the problem. This new entry point makes it easier to think _any msg as a function call_, and simplifies the custom applications.
+
+Example:
+````
+// Standard GET cmd, using 'call_cmd':
+       {
+            "device":"HAL@home",
+            "property":"_laststart"
+       }
+
+// Result from 'call_return':
+       {
+             payload: "2021-04-18 11:27:41",
+             from: "_system",
+             infodp: "_laststart",
+             _msgid: "49d75a82.c55534"
+       }
+````
+
+### device '_system' refactoring
 
  The fake device '_system' has been updated to be more performant in a multi-server environment, and to work with a super-system general app. Since ver. 2.0 '_system' is implemented in a dedicated flow. See ['_system' intro.](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system) and, for details, the standard [device documentation.]()
 
-The _system ver. 2.0 introduces new properties:
+The _system ver. 2.0 introduces:
 
- 1. **timer task**
+ 1. **timers for tasks**
    Now it is possible to schedule any tuyaDAEMON command (local or remote) using the [_timerON] 
 (https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system#timer-functions) property. More, because there is used a ['share' structure](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions), any timer can handle many tasks, and any task can be conditioned and parametrized.
 
 2. **new properties**
    In version 2 are added many mew properties to `_system`, so now is present a rich set of utilities: see [details]().
-
-3. **Call entry point**
-   A new entry point, `call_cmd`, accepts all `standard commands` (they are processed by **Fast_cmds**) and the result value is available as simple message via the `call_return` node. In case of error, a timeout signals the problem. This new entry point makes it easier to think _any msg as a function call_, and simplifies writing custom applications.
 
  
