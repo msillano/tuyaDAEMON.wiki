@@ -7,6 +7,7 @@ _With version 2.0 tuyaDAEMON reaches 2 important goals: the ability to model the
      * [OO extensions]( https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-extensions)
      * [OO patterns implementation](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-patterns-implementation)
 * [Networking tuyaDAEMON](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#networking-tuyadaemon)
+  * [Net extensions](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#net-extensions)
   * [network patterns implementation](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#network-patterns-implementation )
 * [More ver. 2.0 features](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#more-ver-20-features )
   * [REFRESH devices]()
@@ -195,7 +196,7 @@ The 'remote'  style command can be used in standard tuyaDEAMON inputs ("IN comma
                    "value": "OFF" } }             
 ````            
                
-3. The **answer**, if required, is available in local at `global.tuyastatus._system._proxy` but it will be overwritten by any new remote message:
+4. The **answer**, if required, is available in local at `global.tuyastatus._system._proxy` but it will be overwritten by any new remote message:
 
 - remote SET:  `{"remote": "xxx", "device": "yyy", "property": "zzz",  "value": "vvv"}` The SET is fired on the remote server, and the answer is:
                `{"from": "xxx", "device": "yyy", "property": "zzz",  "status": "sent"}`.
