@@ -194,8 +194,8 @@ The 'remote'  style command can be used in standard tuyaDEAMON inputs ("IN comma
                    "device": "switch module #1",  
                    "property": "switch",          
                    "value": "OFF" } }             
-````            
-               
+````        
+    
 4. The **answer**, if required, is available in local at `global.tuyastatus._system._proxy` but it will be overwritten by any new remote message:
 
 - remote SET:  `{"remote": "xxx", "device": "yyy", "property": "zzz",  "value": "vvv"}` The SET is fired on the remote server, and the answer is:
