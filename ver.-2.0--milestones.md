@@ -8,7 +8,7 @@ _With version 2.0 tuyaDAEMON reaches 2 important goals: the ability to model the
      * [OO patterns implementation](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-patterns-implementation)
 * [Networking tuyaDAEMON](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#networking-tuyadaemon)
   * [network patterns implementation](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#network-patterns-implementation )
-* [more ver. 2.0 features](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#more-ver-20-features )
+* [More ver. 2.0 features](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#more-ver-20-features )
   * [call entry- point](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#call-entry-point )
   * [device `_system` refactoring](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#device-_system-refactoring )
 
