@@ -100,18 +100,18 @@ Example for 'real' device with two data points:
         ]
     },
   ````
-7. Resend same command using _smartlife_, in the debug pad you can see the standard info from **tuyaDAEMON**:
+7. Resend the same command using _smartlife_, in the debug pad you can see the standard info from **tuyaDAEMON**:
+    _note: in the case of complex objects, you can expand the result._
 
  ````  
-    27/12/2020, 13:02:09node: updates global.tuyastatus, formats SQL
-       function : (warn)
-        "STATUS: '<new-device-name>'/'<new-value-name>' = 7"
+    27/12/2020, 13:02:09 node: info  
+       ["RX: 'power strip'/'Switch1' ", "OFF"]
  ````
 
 8. _First data point is found and added_. 
      - Well: now you must repeat steps 5, 6, 7 for all commands and config options you fund in _smartlife_.
      - Because the device works, it is not necessary to update any time `alldevices`, you can only write them with the dp_nomes on a piece of paper (see next step 9). 
-     - _"There is no way to autodetect dpId's and their functions"_ (says [Tasmota](https://tasmota.github.io/docs/TuyaMCU/#dpid-function-tables) about TuyaMCU).
+     - _"There is no way to autodetect dpId's and their functions"_ (says [Tasmota](https://tasmota.github.io/docs/TuyaMCU/#dpid-function-tables) about TuyaMCU)).
      - You must keep calm: I found a _TRV_Thermostatic_radiator_valve_ with 28 data points!
      - You can also keep running **tuyaDAEMON** 24h, then you can explore the DB for all the records with 'undefined' or 'unknown' 'dp': you can find the new push only data points.
      - The value you get can be more complicated than '7' or 'colour': maybe it is _coded_. Don't care about it for now.
@@ -129,7 +129,7 @@ Example for 'real' device with two data points:
          - simplest case: `true`|`false` or a number '7' or a string 'colour'. ok.
      - [test GET/SET] good answer:  _code64 string_ (this is the more common, but you can found also different codes)
          - A string like 'BAAAAKABpADIA94A0gTsAKU=' maybe is coded. Some tests are required to re-engineering the codification used.
-         - Copy the string and use the small flow 'TEST UNKNOW RESPONSES' (in `'TEST DEVICE'` flow): you can test if data are binary and coded using _'code64'_. 
+         - Copy the string and use the small flow 'TEST UNKNOW RESPONSES' (in `'extra.test'` flow): you can test if data are binary and coded using _'code64'_. 
          - Every coding type is defined by a 'typefield' and by two functions: encode() and decode().
          - The decode() function is in the  "OUT data process" node and the dual encode() function is in 'format command' and 'FastFormat' nodes.
          - You can write your own `decode()` and `encode()` functions for a new `typefield`, and place it on the function nodes.
