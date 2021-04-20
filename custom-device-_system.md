@@ -102,5 +102,5 @@ These are some low-level properties that offer access to CORE functions via mess
 9. **_toWarn(string|obj)**
     The `string|obj` is printed on the debug pad by a `node.warn()` call. To share alarms between tuyaDAEMON servers.
 10. **_tuyastatus(msg)**
-    To access the `global.tuyastatus` structure, regardless of dp capabilities. We can get a device list (if `msg` is undefined), a SCHEMA for a device, if `msg.property` is undefined, a GET from some property if `msg.value` is undefined, or also an unconditioned SET (take care: potentially dangerous) if the `msg` is full. 
+    To access the `global.tuyastatus` structure, regardless of dp capabilities. We can get a device list (if `msg` is empty `{}`), a SCHEMA for a device, if `msg.property` is undefined, a GET from some property if `msg.value` is undefined, or also an unconditioned SET (take care: potentially dangerous) if the `msg` is full. 
 
