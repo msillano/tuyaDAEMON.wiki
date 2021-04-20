@@ -196,7 +196,7 @@ The advantages of "share" are:
  - essential to implement ['inheritance'](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-patterns-implementation)  between devices.
  - fast implementation: commands are directly sent via ['fast IN'](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-extensions).
 
-The 'share' structure is also used in [timers](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system#timer-functions) definitions.
+The 'share' structure is also used in [timers](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system#timer-functions) definitions. The user can process any custom 'share' sending it to input node `'core.share IN'`.
 
 Tn the `global.alldvices` structure, any DP can define a 'share' array like this:
 
