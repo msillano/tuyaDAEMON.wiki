@@ -64,7 +64,7 @@ For 'mirror' devices (fake)
                       ]
             }
   
-For `_system` (abstract fake device)
+For `_system` (software fake device)
 // handled by tuyaDEAMON extensions: some GET/SET can be defined using capabilities
            {
         (9)    "id": "_system",
