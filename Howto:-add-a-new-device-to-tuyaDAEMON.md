@@ -111,7 +111,7 @@ Example for 'real' device with two data points:
 8. _First data point is found and added_. 
      - Well: now you must repeat steps 5, 6, 7 for all commands and config options you fund in _smartlife_.
      - Because the device works, it is not necessary to update any time `alldevices`, you can only write them with the dp_nomes on a piece of paper (see next step 9). 
-     - _"There is no way to autodetect dpId's and their functions"_ (says [Tasmota](https://tasmota.github.io/docs/TuyaMCU/#dpid-function-tables) about TuyaMCU)).
+     - _"There is no way to autodetect dpId's and their functions"_ (says [Tasmota](https://tasmota.github.io/docs/TuyaMCU/#dpid-function-tables) about TuyaMCU).
      - You must keep calm: I found a _TRV_Thermostatic_radiator_valve_ with 28 data points!
      - You can also keep running **tuyaDAEMON** 24h, then you can explore the DB for all the records with 'undefined' or 'unknown' 'dp': you can find the new push only data points.
      - The value you get can be more complicated than '7' or 'colour': maybe it is _coded_. Don't care about it for now.
