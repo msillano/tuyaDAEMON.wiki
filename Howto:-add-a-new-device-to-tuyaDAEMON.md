@@ -195,11 +195,12 @@ msg : string[72]
     
 16. _Notes on other fields for data points (see also [global.alldevices info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)):_
       - On the single **dp**, you define a _"capability"_ that filters the user access:
-           - values: `'RO' |'WO' | 'GW' |'RW' |'WW' |'PUSH'|'TRG'` (default `RW`)
+           - values: `'RO' |'WO' | 'GW' |'RW' |'WW' |'PUSH'|'TRG'|'SKIP'` (default `RW`)
            - note `WW`: the 'GET' is replaced by 'SET:null'. SET allowed (same as 'RW').
            - note `GW`: the 'GET' is replaced by 'SET:null'. Other SET not allowed (same as 'RO').
            - note `PUSH`: the value is sent autonomously by the device, the user cant do 'GET'/'SET'
            - note `TRG:` the value is reserved to TRIGGER, user cant do 'GET'/'SET'
+           - note `SKIP:` do not send to the device.
  ---------------------
 17. You finish when all 'dp' are tested and doing a [auto ALL TESTS] you get all green buttons.
      - Maybe you like now to set some field to a different 'production' value (e.g. 'WW' in place of 'RW').
