@@ -10,7 +10,7 @@ This data structure must be user-maintained, containing info on all controlled d
  - A `virtual device` is a _tuya device accessible_ from a _smart-tuya-device_ node that connects not directly to the device, but _via a gateway_ (e.g.  `Zigbee Gateway`), shared by many _virtual devices_ (or 'sub-devices').
  
  - A `fake device` is a real or artificial device, _not handled by `smart-tuya-device` nodes_, but maintained by some ad hoc **node-red** flow. Also, all fake devices use `global.tuyastatus` and the `dB 'message' table` to share values. 
-    Some fake devices:
+    Some _fake devices_:
 
     -  `'mirror' devices`: are tuya devices existing in _smartlife_, but for some reason not found using the `smart-tuya-device node`, e.g. a battery-powered WiFi sensor.  _These devices can send/receive status and events to/from _node-red_ using `TRIGGERS`, via automation in _tuya-cloud_. See [**tuyaTRIGGERS**](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER) flow, e.g. WiFi PIR motion sensor, IR TV remotes, etc. To keep the **tuyaDAEMON** light, we will implement this not in an extended manner, but only on real exigences basis. Example: [Smoke_Detector](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smoke_Detector/device_Smoke_Detector.pdf)_
 
