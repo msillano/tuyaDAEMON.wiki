@@ -131,7 +131,7 @@ Example for 'real' device with two data points:
          - A string like 'BAAAAKABpADIA94A0gTsAKU=' maybe is coded. Some tests are required to re-engineering the codification used.
          - Copy the string and use the small flow 'TEST UNKNOW RESPONSES' (in `'TEST DEVICE'` flow): you can test if data are binary and coded using _'code64'_. 
          - Every coding type is defined by a 'typefield' and by two functions: encode() and decode().
-         - The decode() function is in the  "OUT data process" node and the dual encode() function is in 'format command' node.
+         - The decode() function is in the  "OUT data process" node and the dual encode() function is in 'format command' and 'FastFormat' nodes.
          - You can write your own `decode()` and `encode()` functions for a new `typefield`, and place it on the function nodes.
          - Add the new `typefield` also in the DB 'lookupdecode' table (see [tuyaDAEMON.toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit)).
 
