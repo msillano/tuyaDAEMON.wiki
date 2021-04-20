@@ -140,19 +140,19 @@ Rich optional structure (used by CORE, _system):
    - _`'int'`_ -  number-strings ("4") are converted to `'int'`.
    - _`'string'`_ - numbers (6) are converted to strings: ("6"). Note: sometimes you can see defined as 'enum' a limited choice of strings: e.g. "slow"|"fast". For tuyaDEAMON this is a 'string' type.
    - _`'binary'`_ - data is usually a string code64, or data is handled by dedicated `decode()` and `encode()` functions (see `'typefield'`).
-   - _`'numeric'`_ like 'string'. Note: not a Tuya type, added for better handle decimals in any locale.
+   - _`'numeric'`_ like 'string'. Note: not a Tuya type, added for better handling the decimals in any locale.
 
      _note: For the 'MULTIPLE' command it is the user's responsibility to give the right coded values, as an object or a JSON string.
       
-9) a `'fake' device` must use any unique `id`. Conventions: 
-    - `'abstract' devices`: uses a string starting with an underscore ("_system"),  defined in code.
+9) a `'fake' device` must use any unique `id`. Suggestions: 
+    - `'software' devices`: uses a string starting with an underscore ("_system"),  defined in code.
     - `'mirror' devices`: uses a string starting with an underscore ("_siren"),  defined in code. 
 
        _note: the same device can exist as a `'real'` (or `'virtual'`) device (id from Tuya) for test purposes,  and as a `'mirror'` device (id from code) in production._
 
-10) a `fake device` can use any `dp`. Conventions:
+10) a `fake device` can use any `dp`. Suggestions:
     - `'mirror' devices`: equal to TUYATRG number (I chose 1000-1999),  used by **tuyaTRIGGERS** extension, defined in code so cannot be changed. 
-    - `'abstract' and 'custom' devices`: uses numbers or a string starting with an underscore ("_mode"),  defined in code, the user can't change it.
+    - `'software' and 'custom' devices`: uses numbers or a string starting with an underscore ("_mode"),  defined in code, the user can't change it.
 11) classifies the `real devices` using the type of power supply, values: `'BAT'` | `'AC'` | `'UPS'`, optional (default 'BAT'), used by SYSTEM.
     - `'BAT'` == Battery powered.
     - `'AC'`  == AC grid powererd.
@@ -175,7 +175,7 @@ Rich optional structure (used by CORE, _system):
     - `'SKIP'` ==  commands like SET are not sent to the device, but transformed as an answer and send directly 'to logging'. Used to process extra info, not accepted by the tuya device (e.g. '_connected'). This is the unique capability checked by 'fast IN' command process. (_since Ver. 2.0_)
 
 
-This `alldevices` structure is expandible additive: if some custom extension requires info on a `device/dp` basis, that information can be added to `alldevices`, provided that the pre-existing definitions are not changed.
+_This `alldevices` structure is 'expandible additive': if some custom extension requires info on a `device/dp` basis, that information can be added to `alldevices`, provided that the pre-existing definitions are not changed._
 
 
 [**tuyaDAEMOM toolkit**](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) can help users to manage the global.alldevices structure and to create some useful artifacts in the device [installation process](https://github.com/msillano/tuyaDAEMON/wiki/Howto:-add-a-new-device-to-tuyaDAEMON).
@@ -207,7 +207,7 @@ Tn the `global.alldvices` structure, any DP can define a 'share' array like this
                    "msg.info.value === \"ON\"",
                    "var xnow = new Date(); (xnow.getHours() < 10)"
                  ],
-   (2)        "action": [
+   (2)        "action": [                     // like a standard command
                     {
                    "remote" = "NAMEXX",       // optional, send to a remote tuyaDAEMON instance
                    "device": "_system",
@@ -221,18 +221,19 @@ Tn the `global.alldvices` structure, any DP can define a 'share' array like this
 ````
 **notes**
 
-1. "share" (optional) defines one or more commands to be sent when an event occurs and the answer message is ready.  `share[]` is an array of `{(test[],) action[]}` objects.
+1. "share" (optional) defines one or more commands to be sent. In `global.alldevices` are processed when an event occurs and the answer message is ready. 
+ `share[]` is an array of `{(test[],) action[]}` objects.
 
 2. "action[]" is a mandatory array of 1...n tuyaDAEMON commands, defined using the standard extended format: {"remote", "device", "property", "value"}
     - 'static' mode: the definitions are strings not starting with '@'.
     - 'dynamic' mode: if the string begins with '@', the rest is processed using `eval()` (e.g. '@4000 + 1000' => 5000) 
     - 'remote' is optional. It is the name of a tuyaDEAMON instance defined in [DEAMONmap](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones). 
     - `device` is mandatory: you cannot send a 'share' message to the device itself (you get an infinite loop)
-    - If `property` or `value` are missed, the default is from the answer message.
+    - If `property` or `value` are missed, the default is from the answer message (in `global.alldevices`).
     - _All commands in the array are executed, but only if the related `test[]` eval to `true`._
 
 3. optional "test[]" is an array of expressions that can verify some conditions required to fire all commands in the array. Any expression MUST `eval()` to `true|false`, examples:
-      - testing the 'value' of the answer message (decoded in `msg.info.value`)
+      - testing the 'value' of the answer message (decoded in `msg.info.value`, only in `global.alldevices`)
       - testing any value in `tuyastatus`
       - `eval()` accepts also multiline code, ending with a condition. (e.g. 'var xnow = new Date(); (xnow.getHours() < 10)' => true until 9:59)
       - _'test[]' is optional, the default is `true`. In the case of more than one test, tests are evaluated in `AND` (i.e. all must be `true` to execute the commands)._
