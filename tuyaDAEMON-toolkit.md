@@ -40,7 +40,10 @@ Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effor
  - The 'capability' of a `dp` controls the external access by SET, GET. This 'capability' can change also according to your objectives: for example, the same 'dp' can be defined 'RW' for a test, 'WW' in production, and 'TRG' if it is used internally by tuyaDEAMON. 
  - If you need new decode/encode functions for your data, add them to `format command` and `OUT data process` nodes, and add the new `fieldtype` in the DB 'lookupdecode' table, using _phpmyadmin_.
 
- 
+ ### version 2.0
+
+Added test of the REFRESH operation. Look at debug pad for the device response, with OUT trace enabled.
+
 ----------------
 ***Toolkit*** uses [crudClass4.php](https://github.com/msillano/simple-CRUD) for the simple CRUD interface and [odtReportSQL.php](https://github.com/msillano/odtReportSQL) to create the OpenOffice document. It also uses the [PclZip library](https://www.phpconcept.net/) to create the final zip file.
 
