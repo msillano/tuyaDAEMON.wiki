@@ -264,22 +264,22 @@ They are like standard DP, defined in CORE, added to some devices and not sent t
 | schema | NONE | NONE | internal, only in `msg.infodp`, signals tuya SCHEMA operation |
 | multiple| WO  | `{ dp:value, ...}` |in cmd and `msg.infodp`, signals tuya MULTIPLE operation |
 | _connected | PUSH|  `true\|false` | for real devices, also in `tuyastatus` |
-| _t      | PUSH| NONE| all devices, time of last device update, only in `tuyastatus` |
-| _fast | RW | `true\|false` | to repeat the tuya REFRESH operation, only for some real devices|
-| _findTimeout | WO| `1000...` [ms] | the interval between re-connection tentatives, for real device|
+| _t      | PUSH| NONE| all devices, time of the last device update, only in `tuyastatus` |
+| _fast | RW | `true\|false` | to auto-repeat the tuya REFRESH operation, only for some real devices|
+| _findTimeout | WO| `1000...` [ms] | the interval between re-connection tentatives, for real devices|
 | _standby | WO | `true\|false` | sets a real device in a hibernate disconnected state|
 
 notes:
      -  **_findTimeout ** to change dynamically the timeout in case of disconnected devices. 
        _It is better to have a fast (2-10 s) timeout when the device is working (to reconnect it soon in case of any problem) and a very slow (60-600 s) timeout when the device is OFF (so DAEMON can poll it, and auto-reconnect when turned on)._
   
-### REFRESH devices
+### REFRESH operation
 
 With [tuyapi ver. 7.1.0](https://github.com/codetheweb/tuyapi) is introduced a new command, `refresh()`.  This command, in some new devices (e.g. 'AC power meters'), forces a data sample. So an application can control the sampling rate of the device by repeating the `refresh()` command. 
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/refreshdevice.png)
 
-From ver 2.0, tuyaDAEMON can handle the refresh of such devices by adding a few nodes.  That adds to the device a new pseudo-property: "_fast" (true|false). In the 'FAST' mode, the sampling rate for the device is user-defined in a `looptimer2` node.
+From ver 2.0, tuyaDAEMON can handle the refresh of such devices by adding a few nodes.  That adds to the device a pseudoDP "_fast" (true|false). In the 'FAST' mode, the sampling rate for the device is user-defined in a `looptimer2` node.
 
 ### Call entry point
 
