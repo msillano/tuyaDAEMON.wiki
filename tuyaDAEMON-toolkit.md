@@ -42,7 +42,7 @@ Here using the ***tuyaDEAMON toolkit*** is really productive, reducing the effor
 
  ### version 2.0
 
-Added test of the [REFRESH](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation) operation. Look at the debug pad for the device response, with the 'OUT trace' enabled, to see if the device accepts a REFRESH.
+Added test for the [REFRESH](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation) operation. Look at the debug pad for the device response, with the 'OUT trace' enabled, to see if the device accepts a REFRESH.
 
 ----------------
 ***Toolkit*** uses [crudClass4.php](https://github.com/msillano/simple-CRUD) for the simple CRUD interface and [odtReportSQL.php](https://github.com/msillano/odtReportSQL) to create the OpenOffice document. It also uses the [PclZip library](https://www.phpconcept.net/) to create the final zip file.
