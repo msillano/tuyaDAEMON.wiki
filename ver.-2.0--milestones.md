@@ -268,8 +268,8 @@ Some are for internal use only, but some can be used in standard tuyaDAEMON comm
 | multiple| WO  | `{ dp:value,... }` || in cmd and `msg.infodp`, signals tuya MULTIPLE operation |
 | _connected | PUSH|  `true\|false` || for real devices, also in `tuyastatus` |
 | _t      | PUSH| timestamp [s]|| all devices, time of the last device update, only in `tuyastatus` |
-| _refresh | WO | `any` |yes| trigger, sends a REFRESH operation, only for some real devices|
-| _fast | RW | `true\|false` |yes| to auto-repeat the tuya REFRESH operation, only for some real devices|
+| _refresh | WO | `any` |yes| trigger, sends a [REFRESH](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation) operation, only for some real devices|
+| _fast | RW | `true\|false` |yes| to auto-repeat the tuya [REFRESH](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation) operation, only for some real devices|
 | _findTimeout | WO| `1000...` [ms] |yes| the interval between re-connection tentatives, for real devices|
 | _standby | WO | `true\|false` |yes| sets a real device in a hibernate disconnected state|
 
