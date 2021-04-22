@@ -259,10 +259,10 @@ Any node-red instance as one and only one dashboard. One solution is to run more
 To handle some old and new features in `tuya-smart-device` node (see [ISSUE#54](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/54#issuecomment-819603939) and [ISSUE#57](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/57#issue-863780858)) in tuyaDAEMON ver. 2.0 is introduced the concept of _pseudo-dp_. 
 
 They are like standard DP, defined in CORE, automatically added to devices but not sent to devices, used internally to perform special tasks. 
-For the `pseudoDP` the presence in `global.alldevices` is required only to define a user-friendly name (not for all pseudoDP).
+For the `pseudoDP` the presence in `global.alldevices` is required only to define a user-friendly name (see table).
 Some are for internal use only, but some can be used in standard tuyaDAEMON commands:
 
-|  DP  | capability | value|rename| description |
+|  DP  | capability | value|name| description |
 | --- | :---: | --- | :---: | --- |
 | schema | NONE | NONE || internal, only in `msg.infodp`, signals tuya SCHEMA operation |
 | multiple| WO  | `{ dp:value, ...}` || in cmd and `msg.infodp`, signals tuya MULTIPLE operation |
