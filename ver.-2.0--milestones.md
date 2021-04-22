@@ -279,13 +279,15 @@ notes:
   
 ### REFRESH operation
 
-With [tuyapi ver. 7.1.0](https://github.com/codetheweb/tuyapi) is introduced a new command, `refresh()`.  This command, in some new devices (e.g. 'AC power meters'), forces a data sample. So an application can control the sampling rate of the device by repeating the `refresh()` command (so does, e.g. `smartLife`, using a 5 sec rate). 
+With [tuyapi ver. 7.1.0](https://github.com/codetheweb/tuyapi) is introduced a new command, `refresh()`.  This command, in some new devices (e.g. 'AC power meters'), forces a data sample. An application can control the sampling rate of a device by repeating the `refresh()` command.
+_So does `smartLife`, using a 5 sec rate: use it only when required (e.g. UI open) to not waste resources._
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/refreshdevice.png)
 
 From ver 2.0, tuyaDAEMON can handle the refresh of such devices by adding a few nodes.  That adds to the device 2 pseudoDP  "_refresh" (any) and "_fast" (true|false) .
 - The "_refresh" sends a single REFRESH, that forces an immediate data sampling.
-- In the 'FAST' mode, many REFRESHs are sent: the sampling rate for the device is user-defined in a `looptimer2` node.
+- In the 'FAST' mode, many REFRESHs are sent: the sampling rate for the device is user-defined in a `looptimer2` node. 
+- In `looptimer2` is also possible to configure a max time for the 'FAST' mode.
 
 ### Call entry point
 
