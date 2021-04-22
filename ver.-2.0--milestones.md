@@ -255,31 +255,24 @@ Any node-red instance as one and only one dashboard. One solution is to run more
 
 ### PseudoDP
 
-To handle some new features in smart-tuya-device node (see [ISSUE#54](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/54#issuecomment-819603939) and [ISSUE#57](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/57#issue-863780858)) in tuyaDAEMON ver. 2.0 is introduced the new concept of _pseudo-dp_. They are new DP, defined in CORE, added to some devices and not sent to devices, but used internally. 
+To handle some old and new features in smart-tuya-device node (see [ISSUE#54](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/54#issuecomment-819603939) and [ISSUE#57](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/57#issue-863780858)) in tuyaDAEMON ver. 2.0 is introduced the concept of _pseudo-dp_. 
+
+They are like standard DP, defined in CORE, added to some devices and not sent to devices, but used internally to perform special tasks. Some are for internal use only, but some can be used in standard tuyaDAEMON commands:
 
 |  DP  | capability | value| description |
 | --- | :---: | --- | --- |
-| schema | NONE | NONE | internal, used only in `msg.infodp` for fake devices|
-| multiple| WO  | `{ dp:value, ...}` |in cmd and `msg.infodp`, for tuya MULTIPLE operations |
-| _connected | PUSH|  `true\|false` | for real device |
-| _t      | PUSH| NONE| time of last device update, only in `tuyastatus` |
-| _fast | WO | `true\|false` | to repeat the tuya REFRESH operation, only some real devices|
-| _findTimeout | WO| `1000...` [ms] | the interval between re-connection tentatives for real device|
-| _standby | WO | `true\|false` | sets a real device in a hibernate state|
+| schema | NONE | NONE | internal, only in `msg.infodp`, signals tuya SCHEMA operation |
+| multiple| WO  | `{ dp:value, ...}` |in cmd and `msg.infodp`, signals tuya MULTIPLE operation |
+| _connected | PUSH|  `true\|false` | for real devices, also in `tuyastatus` |
+| _t      | PUSH| NONE| all devices, time of last device update, only in `tuyastatus` |
+| _fast | RW | `true\|false` | to repeat the tuya REFRESH operation, only for some real devices|
+| _findTimeout | WO| `1000...` [ms] | the interval between re-connection tentatives, for real device|
+| _standby | WO | `true\|false` | sets a real device in a hibernate disconnected state|
 
 notes:
-
-Now are defined the followings:
--  **_findTimeout **(values: 1000...100000 in milliseconds) to change dynamically the timeout in case of disconnected devices. 
-   It is better to have a fast (2-10 s) timeout when the device is working (to reconnect it soon in case of any problem) and a very slow (60-600 s) timeout when the device is OFF (so DAEMON can poll it, and auto-reconnect when turned on).
--  **_standby** (values: true|false)  to set any device in an hibernate disconnected state.
--  **_fast**  (values: true|false) to send a REFRESH command (see next) to devices that accepts it.
-
-notes: 
-    - the advantage is that the pseudoDP can be handled as native DPS, with all ways allowed by tuyaDAEMON.
-    - the disadvantage is that must be implemented in fakes devices.
-    - the pseudoDPs are not present in global.alldevices.
-
+     -  **_findTimeout ** to change dynamically the timeout in case of disconnected devices. 
+       _It is better to have a fast (2-10 s) timeout when the device is working (to reconnect it soon in case of any problem) and a very slow (60-600 s) timeout when the device is OFF (so DAEMON can poll it, and auto-reconnect when turned on)._
+  
 ### REFRESH devices
 
 With [tuyapi ver. 7.1.0](https://github.com/codetheweb/tuyapi) is introduced a new command, `refresh()`.  This command, in some new devices (e.g. 'AC power meters'), forces a data sample. So an application can control the sampling rate of the device by repeating the `refresh()` command. 
