@@ -26,7 +26,7 @@ How to **_add a new device_**? step by step guides:
 - [tuyaDAEMON toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) uses a MySQL database to store all information about the devices and creates some useful artifacts.
 - [case study: smoke alarm](https://github.com/msillano/tuyaDAEMON/wiki/mirror-device-'Smoke_Detector':-case-study) An example of _'mirror' device_. This _case study_ can be used as a model for custom 'mirror' devices.
 - [case study: PM detector](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-'PM-detector':-case-study) An example of _'custom' device_ not Tuya compatible, using USB-serial, handled by an ad hoc flow.
-- [case study: watering system](https://github.com/msillano/tuyaDAEMON/wiki/derived-device-'watering_sys':-case-study) An example of specialized _'derived' device_, developed using the **Object-Oriented** perspective from some 'base' Tuya devices.
+- [case study: watering system](https://github.com/msillano/tuyaDAEMON/wiki/derived-device-'watering_sys':-case-study) An example of specialized _'derived' device_ with UI, developed using the **Object-Oriented** perspective from some 'base' Tuya devices.
 
 Notes on **tuyaDAEMON installation and use**:
  - [Standard installation](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#installation).
