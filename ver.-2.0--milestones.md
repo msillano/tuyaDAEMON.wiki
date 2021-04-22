@@ -256,20 +256,22 @@ Any node-red instance as one and only one dashboard. One solution is to run more
 
 ### pseudoDP
 
-To handle some old and new features in smart-tuya-device node (see [ISSUE#54](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/54#issuecomment-819603939) and [ISSUE#57](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/57#issue-863780858)) in tuyaDAEMON ver. 2.0 is introduced the concept of _pseudo-dp_. 
+To handle some old and new features in `tuya-smart-device` node (see [ISSUE#54](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/54#issuecomment-819603939) and [ISSUE#57](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/57#issue-863780858)) in tuyaDAEMON ver. 2.0 is introduced the concept of _pseudo-dp_. 
 
-They are like standard DP, defined in CORE, added to some devices and not sent to devices, but used internally to perform special tasks. Some are for internal use only, but some can be used in standard tuyaDAEMON commands:
+They are like standard DP, defined in CORE, automatically added to devices but not sent to devices, used internally to perform special tasks. 
+For the `pseudoDP` the presence in `global.alldevices` is required only to define a user-friendly name (not for all pseudoDP).
+Some are for internal use only, but some can be used in standard tuyaDAEMON commands:
 
-|  DP  | capability | value| description |
-| --- | :---: | --- | --- |
-| schema | NONE | NONE | internal, only in `msg.infodp`, signals tuya SCHEMA operation |
-| multiple| WO  | `{ dp:value, ...}` |in cmd and `msg.infodp`, signals tuya MULTIPLE operation |
-| _connected | PUSH|  `true\|false` | for real devices, also in `tuyastatus` |
-| _t      | PUSH| NONE| all devices, time of the last device update, only in `tuyastatus` |
-| _refresh | WO | `any` | trigger, sends a REFRESH operation, only for some real devices|
-| _fast | RW | `true\|false` | to auto-repeat the tuya REFRESH operation, only for some real devices|
-| _findTimeout | WO| `1000...` [ms] | the interval between re-connection tentatives, for real devices|
-| _standby | WO | `true\|false` | sets a real device in a hibernate disconnected state|
+|  DP  | capability | value|rename| description |
+| --- | :---: | --- | :---: | --- |
+| schema | NONE | NONE || internal, only in `msg.infodp`, signals tuya SCHEMA operation |
+| multiple| WO  | `{ dp:value, ...}` || in cmd and `msg.infodp`, signals tuya MULTIPLE operation |
+| _connected | PUSH|  `true\|false` || for real devices, also in `tuyastatus` |
+| _t      | PUSH| NONE|| all devices, time of the last device update, only in `tuyastatus` |
+| _refresh | WO | `any` |yes| trigger, sends a REFRESH operation, only for some real devices|
+| _fast | RW | `true\|false` |yes| to auto-repeat the tuya REFRESH operation, only for some real devices|
+| _findTimeout | WO| `1000...` [ms] |yes| the interval between re-connection tentatives, for real devices|
+| _standby | WO | `true\|false` |yes| sets a real device in a hibernate disconnected state|
 
 notes:
      -  **_findTimeout** changes dynamically the timeout (default in `tuya-smart-device` node configuration) in case of disconnected devices. 
