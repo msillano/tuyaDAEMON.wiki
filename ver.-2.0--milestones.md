@@ -10,7 +10,8 @@ _With version 2.0 tuyaDAEMON reaches 2 important goals: the ability to model the
   * [Net extensions](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#net-extensions)
   * [network patterns implementation](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#network-patterns-implementation )
 * [More ver. 2.0 features](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#more-ver-20-features )
-  * [REFRESH devices]()
+  * [pseudoDP](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#pseudodp)
+  * [REFRESH devices](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#pseudodp)
   * [call entry point](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#call-entry-point )
   * [device `_system` refactoring](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#device-_system-refactoring )
 
