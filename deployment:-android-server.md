@@ -1,6 +1,6 @@
 # deployment: android server
 
-The tuyaDEAMON must run in a dedicated HW server 24/7. 
+In production, the tuyaDEAMON must run in a dedicated HW server 24/7. 
 
 You can choose between many options. 
 
