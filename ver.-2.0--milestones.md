@@ -253,7 +253,7 @@ Any node-red instance as one and only one dashboard. One solution is to run more
 
 ## More ver. 2.0 features
 
-### PseudoDP
+### pseudoDP
 
 To handle some old and new features in smart-tuya-device node (see [ISSUE#54](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/54#issuecomment-819603939) and [ISSUE#57](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/57#issue-863780858)) in tuyaDAEMON ver. 2.0 is introduced the concept of _pseudo-dp_. 
 
