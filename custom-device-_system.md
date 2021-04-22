@@ -81,10 +81,10 @@ _It is now common for apartment thieves to interrupt the AC power and to use a j
 
 ### helper functions
 
-These are some low-level properties that offer access to CORE functions via messages. This way can be useful for applications that use `REST` or `share` or for remote control:
+These are some low-level properties that offer access to CORE functions via messages. This way allows meta-Programmation and can be useful for applications that use `REST` or `share` or for remote control:
 
 1. **_doTrigger(number)**
-    Offers an alternative way to send TRIGGERs to tuya-cloud. The advantage is that it can be used in 'share' structures (see timer example).
+    Offers an alternative way to send TRIGGERs to tuya-cloud. Can be used in 'share' structures (see timer example).
 2. **_toLowIN(toDev, msg)**
     The `msg` is sent directly to the tuya-smart-device node, selected by `toDev` ('core.low_level_IN' node). To test new device functions.
 3. **_toFastIN(std_msg)**
