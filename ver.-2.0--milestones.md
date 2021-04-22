@@ -265,6 +265,7 @@ They are like standard DP, defined in CORE, added to some devices and not sent t
 | multiple| WO  | `{ dp:value, ...}` |in cmd and `msg.infodp`, signals tuya MULTIPLE operation |
 | _connected | PUSH|  `true\|false` | for real devices, also in `tuyastatus` |
 | _t      | PUSH| NONE| all devices, time of the last device update, only in `tuyastatus` |
+| _refresh | WO | `any` | trigger, sends a REFRESH operation, only for some real devices|
 | _fast | RW | `true\|false` | to auto-repeat the tuya REFRESH operation, only for some real devices|
 | _findTimeout | WO| `1000...` [ms] | the interval between re-connection tentatives, for real devices|
 | _standby | WO | `true\|false` | sets a real device in a hibernate disconnected state|
@@ -279,7 +280,9 @@ With [tuyapi ver. 7.1.0](https://github.com/codetheweb/tuyapi) is introduced a n
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/refreshdevice.png)
 
-From ver 2.0, tuyaDAEMON can handle the refresh of such devices by adding a few nodes.  That adds to the device a pseudoDP "_fast" (true|false). In the 'FAST' mode, the sampling rate for the device is user-defined in a `looptimer2` node.
+From ver 2.0, tuyaDAEMON can handle the refresh of such devices by adding a few nodes.  That adds to the device 2 pseudoDP  "_refresh" (any) and "_fast" (true|false) .
+- The "_refresh" sends a single REFRESH, that forces an immediate data sampling.
+- In the 'FAST' mode, many REFRESHs are sent: the sampling rate for the device is user-defined in a `looptimer2` node.
 
 ### Call entry point
 
