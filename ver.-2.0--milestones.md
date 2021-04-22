@@ -255,13 +255,19 @@ Any node-red instance as one and only one dashboard. One solution is to run more
 
 ### PseudoDP
 
-To handle some new features in smart-tuya-device node (see [ISSUE#54](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/54#issuecomment-819603939) and [ISSUE#57](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/57#issue-863780858)) in tuyaDAEMON ver. 2.0 is introduced the new concept of pseudo-dp. They are new DP, defined in CORE, added to all devices (or only some, like '_fast') and not sent to devices, but used internally. 
+To handle some new features in smart-tuya-device node (see [ISSUE#54](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/54#issuecomment-819603939) and [ISSUE#57](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/57#issue-863780858)) in tuyaDAEMON ver. 2.0 is introduced the new concept of _pseudo-dp_. They are new DP, defined in CORE, added to some devices and not sent to devices, but used internally. 
 
-|  DP  | capability | description |
-| --- | --- | --- |
-| schema | NONE | used in msg.infodp for fake devices|
-| multiple| WO  | In cmd and msg.infodp |
-| _t      | PUSH| Time of last device update |
+|  DP  | capability | value| description |
+| --- | :---: | --- | --- |
+| schema | NONE | NONE | internal, used only in `msg.infodp` for fake devices|
+| multiple| WO  | `{ dp:value, ...}` |in cmd and `msg.infodp`, for tuya MULTIPLE operations |
+| _connected | PUSH|  `true\|false` | for real device |
+| _t      | PUSH| NONE| time of last device update, only in `tuyastatus` |
+| _fast | WO | `true\|false` | to repeat the tuya REFRESH operation, only some real devices|
+| _findTimeout | WO| `1000...` [ms] | the interval between re-connection tentatives for real device|
+| _standby | WO | `true\|false` | sets a real device in a hibernate state|
+
+notes:
 
 Now are defined the followings:
 -  **_findTimeout **(values: 1000...100000 in milliseconds) to change dynamically the timeout in case of disconnected devices. 
