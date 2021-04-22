@@ -271,7 +271,7 @@ They are like standard DP, defined in CORE, added to some devices and not sent t
 | _standby | WO | `true\|false` | sets a real device in a hibernate disconnected state|
 
 notes:
-     -  **_findTimeout ** to change dynamically the timeout in case of disconnected devices. 
+     -  **_findTimeout** changes dynamically the timeout (default in `tuya-smart-device` node configuration) in case of disconnected devices. 
        _It is better to have a fast (2-10 s) timeout when the device is working (to reconnect it soon in case of any problem) and a very slow (60-600 s) timeout when the device is OFF (so DAEMON can poll it, and auto-reconnect when turned on)._
   
 ### REFRESH operation
