@@ -255,7 +255,15 @@ Any node-red instance as one and only one dashboard. One solution is to run more
 
 ### PseudoDP
 
-To handle some new features in smart-tuya-device node (see [ISSUE#54](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/54#issuecomment-819603939) and [ISSUE#57](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/57#issue-863780858)) in tuyaDAEMON ver. 2.0 is introduced the new concept of pseudo-dp. They are new DP, defined in CORE, added to all devices (or only some, like '_fast'). Now are defined the followings:
+To handle some new features in smart-tuya-device node (see [ISSUE#54](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/54#issuecomment-819603939) and [ISSUE#57](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/57#issue-863780858)) in tuyaDAEMON ver. 2.0 is introduced the new concept of pseudo-dp. They are new DP, defined in CORE, added to all devices (or only some, like '_fast') and not sent to devices, but used internally. 
+
+|  DP  | capability | description |
+| --- | --- | --- |
+| schema | NONE | used in msg.infodp for fake devices|
+| multiple| WO  | In cmd and msg.infodp |
+| _t      | PUSH| Time of last device update |
+
+Now are defined the followings:
 -  **_findTimeout **(values: 1000...100000 in milliseconds) to change dynamically the timeout in case of disconnected devices. 
    It is better to have a fast (2-10 s) timeout when the device is working (to reconnect it soon in case of any problem) and a very slow (60-600 s) timeout when the device is OFF (so DAEMON can poll it, and auto-reconnect when turned on).
 -  **_standby** (values: true|false)  to set any device in an hibernate disconnected state.
