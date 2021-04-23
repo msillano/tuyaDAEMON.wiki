@@ -180,6 +180,8 @@ msg : string[72]
 
 13. [test SCHEMA/MULTIPLE] good answer: green button (see also at the debug pad). This is for completeness, you don't really need it using **_tuyaDAEMON_**.
 
+   **Version 2.0** Some devices accept also a **REFRESH** command. Send it and see at the debug pad: the good response is a new data message for every `REFRESH`. You can try also (but using ad hoc flows) the messages: {operation: REFRESH, dps:20} or  {operation: REFRESH, schema: true}, see [ISSUE#407](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/57#issue-863780858).
+
 ----------------------------------
 14.  Do not use the '"' (double quotation mark) char. In some fields, unallowed chars are replaced automatically.
 
