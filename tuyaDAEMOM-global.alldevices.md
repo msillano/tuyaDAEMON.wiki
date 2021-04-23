@@ -207,6 +207,7 @@ Tn the `global.alldvices` structure, any DP can define a 'share' array like this
                    "tuyastatus[\"HAL@home\"][\"_ACpower\"] == true",
                    "msg.info.value === \"ON\"",
                    "var xnow = new Date(); (xnow.getHours() < 10)"
+                         ... more test strings ...
                  ],
    (2)        "action": [                     // like a standard command
                     {
@@ -216,7 +217,7 @@ Tn the `global.alldvices` structure, any DP can define a 'share' array like this
                    "value": "@4000+1000"
                     } ... more action {}...
                  ]
-             }, ... more {(test,) action} ...
+             } ... more {(test[],) action[]} ...
          ]
 
 ````
