@@ -119,6 +119,7 @@ Rich optional structure (used by CORE, _system):
    - `'GET'`  == some dp  have the GET capability.
    - `'SCHEMA'`  ==  the device honors SCHEMA command.
    - `'MULTIPLE'`== the device accepts MULTIPLE command.
+   - `'REFRESH'`== the device accepts REFRESH command (since ver. 2.0).
    - `'NONE'`  ==  the device doesn't accept any command.
    - `'ALL'`== the device accepts all commands.
  
