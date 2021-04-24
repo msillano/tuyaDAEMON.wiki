@@ -265,10 +265,10 @@ From ver. 1.1 I'm using this strategy, solving many problems, the principal is t
 | name | parameters | description|
 | --- | --- | --- |
 | `__pseododp` | | An array that defines the [pseudo-DP](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#pseudodp) used. |
-| `__getODev`  | (id, limit = null) | Find a device object [(ODev)](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#devices-definition-json-globalalldevices) in alldevices. Params: id := name\|cid\|id, limit := real\|virtual\|fake\|null (= all)|
-| `__getDevName` | (ODev) | Get the device name, using the priority: name &gt; cid &gt; id |
-| `__getConnectName` | (ODev) | Get the the gateway\|device name|
-| `__getODps` | (ODev, property) | Get a DP object [(ODps)](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#devices-definition-json-globalalldevices). Params: ODev, property :=  name\|dp |
-| `__getDpsName` | (ODps, property) | Get a pd id: name|dp |
-| `__normalize` | (msg, ODev, ODps, pseudo =[]) | Normalize the `msg` (see core.fake_cmds node) |
+| `__getODev`  | (id, limit = null) | Find a device object [(ODev)](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#devices-definition-json-globalalldevices) in alldevices. Params: id := usr-dev-name\|cid\|id, limit := real\|virtual\|fake\|null (= all)|
+| `__getDevName` | (ODev) | Get the device name, using the priority: usr-dev-name &gt; cid &gt; id |
+| `__getConnectName` | (ODev) | Get the the gateway\|device usr-name|
+| `__getODps` | (ODev, property) | Get a DP object [(ODps)](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#devices-definition-json-globalalldevices). Params: ODev, property :=  usr-dp-name\|dp |
+| `__getDpsName` | (ODps, property) | Get a pd id: usr-dp-name|dp |
+| `__normalize` | (msg, ODev, ODps, pseudo =[]) | Normalize the `msg` (see 'core.fake_cmds' node  documentation) |
 
