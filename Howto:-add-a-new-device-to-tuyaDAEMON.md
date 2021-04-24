@@ -14,9 +14,11 @@
 2.  _tuyaDAEMON flow modifications_ 
     - Add (or copy) a new `tuya-smart-device` node.
         - Set new node _properties_:  `device id`, `device key` and `device name` (the name can be any, it is not used by tuyaDEAMON).
-        - Set 'interval for retry' and 'interval to find' to big enough unique prime number, until a device can be frozen, this solution reduces the load for devices that are temporarily not connected.
-    - Edit the properties of the existing _switch node_ `'*real device selector'`: 
+        - Set 'interval for retry' and 'interval to find' to big enough unique prime number, until a device can be frozen, this solution reduces the load for devices that are temporarily not connected 
+        - vers. 2.0: you can change dynamically the 'interval to find', so a strategy can be: set 'interval for retry' short to 1000 (1s) and 'interval to find' > 20s. You can also put on `standby` the unconnected devices).
+    - Edit the properties of the existing _switch node_ `'*device selector'`: 
         - Add a new rule:  `msg.toDev == <device_id>` for a new output.
+    - ver. 2.0: if you discover during the tests (see 13) that your device accepts the REFRESH operation, move them to the 'refresh_device_selector' and copy the relative nodes: 'REFRESH control' and 'fast rate', setting a good rate in the node properties (> 5 s).
         - Link the new output of the `switch node` to the input node of the new `tuya-smart-device`. 
     - Select and duplicate a couple of nodes: `'spy status'` and `'connect'` (`connect` is a subflow, you can also find it in _palette:subflows_):
        - Connect the `tuya-smart-device` output.
