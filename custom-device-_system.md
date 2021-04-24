@@ -29,7 +29,7 @@ The timer doesn't offer any kind of repetitions. But it can handle many timers, 
 * **_timerOFF{id}** deletes an existing timer. 
 * **_timerList{}** gets the list of all active timers.
 
-_Because any timer uses a structure ['share'](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-extensions), a timer can handle many tasks, and any task can be conditioned and parametrized._
+_Because any timer uses a structure ['share'](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions), a timer can handle many tasks, and any task can be conditioned and parametrized._
  
 A timer can be used also inside a standard share, to have a delay effect on a task triggered by an event.
 
