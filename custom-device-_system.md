@@ -89,18 +89,16 @@ These are some low-level properties that offer access to CORE functions via mess
     The `msg` is sent directly to the tuya-smart-device node, selected by `toDev` ('core.low_level_IN' node). To test new device functions.
 3. **_toFastIN(std_msg)**
     The `standard message` is sent to the 'core.fast_cmds' node to be executed.
-4. **_toCallIN(std_msg)**
-    The `standard message` is sent to the 'core.call_cmd' node to be executed.
-5. **_toStdCmd(std_msg)**
+4. **_toStdCmd(std_msg)**
     The `standard message` is sent to the 'core.std_cmd' node to be executed.
-6. **_toShare(share)**
+5. **_toShare(share)**
     The `share` structure is sent to the 'core.share_IN' node to be processed.
-7. **_toLogging(out_msg)**
+6. **_toLogging(out_msg)**
     The `out_msg` is processed as a device message (to the 'core.logging' node).
-8. **_toDebug(string|obj)**
+7. **_toDebug(string|obj)**
     The `string|obj` is printed on the debug pad by a `debug` node. To share results and info between tuyaDAEMON servers.
-9. **_toWarn(string|obj)**
+8. **_toWarn(string|obj)**
     The `string|obj` is printed on the debug pad by a `node.warn()` call. To share alarms between tuyaDAEMON servers.
-10. **_tuyastatus(msg)**
+9. **_tuyastatus(msg)**
     To access the `global.tuyastatus` structure, regardless of dp capabilities. We can get a device list (if `msg` is empty `{}`), a SCHEMA for a device, if `msg.property` is undefined, a GET from some property if `msg.value` is undefined, or also an unconditioned SET (take care: potentially dangerous) if the `msg` is full. 
 
