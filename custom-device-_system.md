@@ -25,9 +25,9 @@ This _system property implements the [message exchange](https://github.com/msill
 The timer functions are build around the ['node-red-contrib-jsontimer'](https://flows.nodered.org/node/node-red-contrib-jsontimer). This implementation allows to define and add a temporized start to any task (local or remote tuyaDAEMON standard command) only by using a standard msg. The timer itself is simple: it has only one function, _to send a 'share' message at a specific time_. The time can be defined in three ways: `timeout` (in ms), `time` (as 22:13:36.010), and `datetime` (unixtimestamp).
 
 The timer doesn't offer any kind of repetitions. But it can handle many timers, identified by an 'id'. 
-* **_timerON** sets a new timer. 
-* **_timerOFF** deletes an existing timer. 
-* **_timerList** gets the list of all active timers.
+* **_timerON ((id,) timeout|time|datetime, alarmPayload:{<share>}) ** sets a new timer. 
+* **_timerOFF(id)** deletes an existing timer. 
+* **_timerList()** gets the list of all active timers.
 
 _Because any timer uses a structure ['share'](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-extensions), a timer can handle many tasks, and any task can be conditioned and parametrized._
  
