@@ -247,7 +247,7 @@ Tn the `global.alldvices` structure, any DP can define a 'share' array like this
 
 But libraries of utility functions are very useful: the code maintenance is easier, function nodes are not full of copy/paste sections. In tuyaDAEMON some functions, about the `global.alldevice` data, are used in many places. A nightmare.
 
-So I [found](https://stackoverflow.com/questions/49125059/how-to-pass-parameters-to-an-eval-based-function-injavascript) a  way to use functions stored in a JSON object. I use for that the `global.alldevice`. This solution is not perfect, not fast, requires in any node both `global.alldevice` and the following function to call the methods, the library functions cannot call each other, but it works!.
+So I [found](https://stackoverflow.com/questions/49125059/how-to-pass-parameters-to-an-eval-based-function-injavascript) a  way to use functions stored in a JSON object. I use for that the `global.alldevice`, now a '_JSON object_'. This solution is not perfect, not fast, requires in any node both `global.alldevice` and the following function to call the methods, the library functions cannot call each other, but it works!.
 
 ````
 // local function:
@@ -259,8 +259,9 @@ function _callJSONMethod(obj, fname, a, b, c, d) {
 
 ````
 From ver. 1.1 I'm using this strategy, solving many problems, the principal is to have only one version of the code! Other advantages:
-     - No special operations are required to the user when it imports tuyaDAEMON.
-     - Only one file for tuyaDAEMON and libraries, using a 'config' node.
+  - No special operations are required to the user when it imports tuyaDAEMON.
+  - Only one file for tuyaDAEMON and libraries, using a 'config' node.
+  - _note: Don't change the code: the debug in the JSON form is quasi impossible. To do changes, extract the code and use it in a standard js function._
 
 | name | parameters | description|
 | --- | --- | --- |
