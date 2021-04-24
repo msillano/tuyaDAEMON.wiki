@@ -12,7 +12,6 @@ _With version 2.0 tuyaDAEMON reaches 2 important goals: the ability to model the
 * [More ver. 2.0 features](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#more-ver-20-features )
   * [pseudoDP](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#pseudodp)
   * [REFRESH devices](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation)
-  * [call entry point](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#call-entry-point )
   * [device `_system` refactoring](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#device-_system-refactoring )
 
 ------------------------------------------
@@ -258,12 +257,13 @@ Any node-red instance as one and only one dashboard. One solution is to run more
 
 To handle some old and new features in `tuya-smart-device` node (see [ISSUE#54](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/54#issuecomment-819603939) and [ISSUE#57](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/57#issue-863780858)) in tuyaDAEMON ver. 2.0 is introduced the concept of _pseudo-dp_. 
 
-They are like standard DP, defined in CORE, automatically added to devices but not sent to devices, used internally to perform special tasks. 
+They are like standard DP, automatically added to devices but not sent to devices, used internally to perform special tasks. 
 For the `pseudoDP` the presence in `global.alldevices` is required only to define a user-friendly name (see table).
 Some are for internal use only, but some can be used in standard tuyaDAEMON commands:
 
 |  DP  | capability | value|name| description |
 | --- | :---: | --- | :---: | --- |
+| list| NONE | NONE || internal, only in `msg.infodp`, signals device LIST operation |
 | schema | NONE | NONE || internal, only in `msg.infodp`, signals tuya SCHEMA operation |
 | multiple| WO  | `{ dp:value,... }` || in cmd and `msg.infodp`, signals tuya MULTIPLE operation |
 | _connected | PUSH|  `true\|false` || for real devices, also in `tuyastatus` |
@@ -288,27 +288,6 @@ From ver 2.0, tuyaDAEMON can handle the refresh of such devices by adding a few 
 - The "_refresh" sends a single REFRESH, that forces an immediate data sampling.
 - In the 'FAST' mode, many REFRESHs are sent: the sampling rate for the device is user-defined in a `looptimer2` node. 
 - In `looptimer2` is also possible to configure a max time for the 'FAST' mode.
-
-### Call entry point
-
-   A new entry point, `call_cmd`, accepts all `standard commands` (they are processed by **Fast_cmds**) and the result value is available in the payload from the `call_return` node. In case of error, a timeout signals the problem. This new entry point makes it easier to think _any msg as a function call_, and simplifies the custom applications.
-
-Example:
-````
-// Standard GET cmd, using 'call_cmd':
-       {
-            "device":"HAL@home",
-            "property":"_laststart"
-       }
-
-// Result from 'call_return':
-       {
-             payload: "2021-04-18 11:27:41",
-             from: "_system",
-             infodp: "_laststart",
-             _msgid: "49d75a82.c55534"
-       }
-````
 
 ### device '_system' refactoring
 
