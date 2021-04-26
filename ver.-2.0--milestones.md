@@ -289,6 +289,8 @@ From ver 2.0, tuyaDAEMON can handle the refresh of such devices by adding a few 
 - In the 'FAST' mode, many REFRESHs are sent: the sampling rate for the device is user-defined in a `looptimer2` node. 
 - In `looptimer2` is also possible to configure a max time for the 'FAST' mode.
 
+_note: Usually after a REFRESH a device sends only the changed values. So it is possible to send a REFRESH and do not get any value._
+
 ### device '_system' refactoring
 
  The fake device '_system' has been updated to be more performant in a multi-server environment, and to work with a super-system general app. Since ver. 2.0 '_system' is implemented in a dedicated flow. See ['_system' intro.](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system) and, for details, the standard [device documentation.]()
