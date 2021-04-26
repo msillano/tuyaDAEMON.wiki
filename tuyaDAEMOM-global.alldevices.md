@@ -230,24 +230,24 @@ Tn the `global.alldvices` structure, any DP can define a 'share' array like this
     - 'static' mode: the definitions are strings not starting with '@'.
     - 'dynamic' mode: if the string begins with '@', the rest is processed using `eval()` (e.g. '@4000 + 1000' => 5000) 
     - 'remote' is optional. It is the name of a tuyaDEAMON instance defined in [DEAMONmap](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones). 
-    - `device` is mandatory: you cannot send a 'share' message to the device itself (you get an infinite loop)
-    - If `property` or `value` are missed, the default is from the answer message (in `global.alldevices`).
-    - _All commands in the array are executed, but only if the related `test[]` eval to `true`._
+    - `device` is mandatory, and you cannot send a 'share' message to the device itself (you get an infinite loop)
+    - 'property' and 'value', for 'share' defined in `global.alldevices`, can be set to the answer message using '@msg.infodp' and '@msg.info.value'.
+    - _All commands in the `action` array are executed, but only if the related `test[]` eval to `true`._
 
-3. optional "test[]" is an array of expressions that can verify some conditions required to fire all commands in the array. Any expression MUST `eval()` to `true|false`, examples:
+3. optional "test[]" is an array of expressions that can verify some conditions required to fire all commands in `action[]`. Any expression MUST `eval()` to `true|false`, examples:
       - testing the 'value' of the answer message (decoded in `msg.info.value`, only in `global.alldevices`)
       - testing any value in `tuyastatus`
       - `eval()` accepts also multiline code, ending with a condition. (e.g. 'var xnow = new Date(); (xnow.getHours() < 10)' => true until 9:59)
       - _'test[]' is optional, the default is `true`. In the case of more than one test, tests are evaluated in `AND` (i.e. all must be `true` to execute the commands)._
 
 -------------
-### stored JSON object
+### stored JSON objects
 
 'There is no built-in way to store your Function node code in external files.', says [knolleary](https://discourse.nodered.org/t/include-functions-file-in-function-node-possible/36981). Really, the [unique built-in](https://flows.nodered.org/flow/195773d3b493d81c9bf012f64da02ea3) way to include a library requires from the user the update of the `settings.js` file and spread a project on many files. Very bad.
 
 But libraries of utility functions are very useful: the code maintenance is easier, function nodes are not full of copy/paste sections. In tuyaDAEMON some functions, about the `global.alldevice` data, are used in many places. A nightmare.
 
-So I [found](https://stackoverflow.com/questions/49125059/how-to-pass-parameters-to-an-eval-based-function-injavascript) a  way to use functions stored in a JSON string. I use for that the `global.alldevice`, now a real '_JSON object_' in OO sense. This solution is not perfect, not fast, requires in any node both `global.alldevice` and the following function to call the methods, the method functions cannot call each other, but it works!.
+So I [found](https://stackoverflow.com/questions/49125059/how-to-pass-parameters-to-an-eval-based-function-injavascript) a  way to use functions stored in a JSON string. I use for that the `global.alldevice`: now it is a real '_JSON object_' in OO sense, with attributes and methods. This solution is not perfect, not fast, requires in any node both `global.alldevice` and the following function to call the methods, the method cannot call each other, but it works!.
 
 ````
 // local function:
