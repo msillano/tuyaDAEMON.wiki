@@ -65,6 +65,44 @@ Offers a measure of the [roundtrip time](https://github.com/msillano/tuyaDAEMON/
           min: 274
       }
 ````
+### benchmark
+
+Benchmarks can be done by repeatedly running a task in free-run and counting the number of runs performed by tuyaDAEMON in a given time. In the CORE, 2 nodes limit the speed: the 'limit 30msg/10s' node for real devices, and the 'limit 100msg/10s' node for the fake devices.
+
+Some `_system` properties simplify the benchmarks:
+- **_zeroTask**: the fastest SW only task, does nothing, and it is without any logging (no debug pad, no DB).
+- **_zeroLog**: like _zeroTask, but with logging (debug pad and DB).
+- **_benchmark**: to SET/GET the tested task (default _zeroTask) and the benchmark duration (default 20000 ms).
+- **_startBenchmark**: to execute a benchmark.
+
+To do a benchmark, choose the `device` and `property`, then:
+
+1. To retrigger in free-run the chosen task, add to `global.alldevice.&lt;device&gr;.&lt;&lt;property&gr;` the `share`:
+
+````
+                    "share": [{
+                            "action": [{
+                                    "device": "_system",
+                                    "property": "_benchmark_step"
+                                }]}]
+````
+
+  _note: the `_benchmark_step` does is retrigger action only inside a running benchmark, so this `share` can be permanent (see `global.alldevices._system._zeroTask` and `global.alldevices._system._zeroTask`), or you can delete it after the benchmark._
+
+2. Use the `_benchmark` property to SET the task: 
+
+````
+                  "payload":{
+                            "device": "_system",
+                            "property": "_benchmark",
+                            "value" {
+                                    "device":"_system",              // the chosen task
+                                    "property":"_zeroTask",
+                                    "timeout": 20000                 // optional, default 20000 ms
+                                }}
+````
+3. Use `_startBenchmark` (GET/SET: trigger) to start the benchmark.
+
 
 ### security and recovery
 
