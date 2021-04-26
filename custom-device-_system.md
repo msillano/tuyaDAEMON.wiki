@@ -73,7 +73,7 @@ Some `_system` properties simplify the benchmarks:
 - **_zeroTask**: the fastest SW only task, does nothing, and it is without any logging (no debug pad, no DB).
 - **_zeroLog**: like _zeroTask, but with logging (debug pad and DB).
 - **_benchmark**: to SET/GET the tested task (default _zeroTask) and the benchmark duration (default 20000 ms).
-- **_startBenchmark**: to execute a benchmark.
+- **_doBenchmark**: to execute a benchmark.
 
 To do a benchmark, choose the `device` and `property`, then:
 
@@ -101,7 +101,7 @@ To do a benchmark, choose the `device` and `property`, then:
                                     "timeout": 20000                 // optional, default 20000 ms
                                 }}
 ````
-3. Use `_startBenchmark` (GET/SET: trigger) to start the benchmark.
+3. Use `_doBenchmark` (GET/SET: trigger) to start the benchmark.
 
 
 ### security and recovery
