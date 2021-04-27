@@ -10,7 +10,7 @@
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_PIR_MOTION.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/PIR_motion/device_PIR_motion.pdf) [PIR_motion](https://github.com/msillano/tuyaDAEMON/blob/main/devices/PIR_motion/device_PIR_motion.pdf) 
 
-- [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_PM_detector.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/PM_detector/device_PM_detector.pdf) [PM_detector](https://github.com/msillano/tuyaDAEMON/blob/main/devices/PM_detector/device_PM_detector.pdf) 
+- [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_PM_detector.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/PM_detector/device_PM_detector.pdf) [PM_detector (custom)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/PM_detector/device_PM_detector.pdf) 
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_power_strip.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/power_strip/device_power_strip.pdf) [power_strip](https://github.com/msillano/tuyaDAEMON/blob/main/devices/power_strip/device_power_strip.pdf) 
 
@@ -25,13 +25,13 @@
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_switch-4CH.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/switch-4CH/device_switch-4CH.pdf) [switch-4CH](https://github.com/msillano/tuyaDAEMON/blob/main/devices/switch-4CH/device_switch-4CH.pdf) 
 
-- [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico__system.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_system/device_switch-4CH.pdf) [_system](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_system/device__system.pdf) 
+- [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico__system.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_system/device_switch-4CH.pdf) [_system (SW custom)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_system/device__system.pdf) 
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Temperature_Humidity_Sensor.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Temperature_Humidity_Sensor/device_Temperature_Humidity_Sensor.pdf) [Temperature_Humidity_Sensor](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Temperature_Humidity_Sensor/device_Temperature_Humidity_Sensor.pdf) 
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_TRV_Thermostatic_Radiator_Valve.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/TRV_Thermostatic_Radiator_Valve/device_TRV_Thermostatic_Radiator_Valve.pdf) [TRV_Thermostatic_Radiator_Valve](https://github.com/msillano/tuyaDAEMON/blob/main/devices/TRV_Thermostatic_Radiator_Valve/device_TRV_Thermostatic_Radiator_Valve.pdf) 
 
-- [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_watering_sys.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/watering_sys/device_watering_sys.pdf) [watering_sys](https://github.com/msillano/tuyaDAEMON/blob/main/devices/watering_sys/device_watering_sys.pdf) 
+- [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_watering_sys.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/watering_sys/device_watering_sys.pdf) [watering_sys (custom)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/watering_sys/device_watering_sys.pdf) 
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_WiFi_IP_Camera.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/WiFi_IP_Camera/device_WiFi_IP_Camera.pdf) [WiFi_IP_Camera](https://github.com/msillano/tuyaDAEMON/blob/main/devices/WiFi_IP_Camera/device_WiFi_IP_Camera.pdf) 
 
