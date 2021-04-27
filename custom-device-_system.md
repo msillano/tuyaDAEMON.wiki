@@ -1,6 +1,6 @@
 # SW custom device: _system
 
-With **version 2.0** the '_system' device has undergone refactoring and now is a device, in a separate flow. The goal of this _SW-only custom device_ is to group some useful extra functionalities. Here an overview of the `_system` features, for details see the [standard documentation]().
+With **version 2.0** the '_system' device has undergone refactoring and now is a device, in a separate flow. The goal of this _SW-only custom device_ is to group some useful extra functionalities. Here an overview of the `_system` features, for details see the [standard documentation](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_system/device__system.pdf).
 
 ### _laststart
 
