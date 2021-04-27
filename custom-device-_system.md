@@ -4,12 +4,12 @@ With **version 2.0** the '_system' device has undergone refactoring and now is a
 
 ### _laststart
 
-This _system property (and the related **start_DEAMON** node) is SET only one time, some seconds after a **node-red** restart.
+This __system_ property (and the related **start_DEAMON** node) is SET only one time, some seconds after a **node-red** restart.
 Used to do some delayed startup operations on custom devices or check the devices' status.
 
 ### _proxy
 
-This _system property implements the [message exchange](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#networking-tuyadaemon) between tuyaDAEMON on lan. It uses the REST interface to connect a remote tuyaDAEMON server. A map of the URLs for the existing tuyaDAMON instances is in CORE, in config 'global' node, named 'remotemap'. **_name** returns the user-friendly name of this tuyaDAEMON instance. The user doesn't use this property, enough to extend the tuyaDAEMON standard messages so:
+_This __system_ property implements the [message exchange](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#networking-tuyadaemon) between tuyaDAEMON instances on lan._ It uses the REST interface to connect a remote tuyaDAEMON server. A map of the URLs for the existing tuyaDAMON instances is in CORE, in config 'global' node, named 'remotemap'. **_name** returns the user-friendly name of this tuyaDAEMON instance. The user doesn't use directly this property, enough to extend the tuyaDAEMON standard messages so:
 
 ````
        {
@@ -22,7 +22,7 @@ This _system property implements the [message exchange](https://github.com/msill
 
 ### Timer functions
 
-The timer functions are build around the ['node-red-contrib-jsontimer'](https://flows.nodered.org/node/node-red-contrib-jsontimer). This implementation allows to define and add a temporized start to any task (local or remote tuyaDAEMON standard command) only by using a standard msg. The timer itself is simple: it has only one function, _to send a 'share' message at a specific time_. The time can be defined in three ways: `timeout` (in ms), `time` (as 22:13:36.010), and `datetime` (unixtimestamp).
+The timer functions are build around the ['node-red-contrib-jsontimer'](https://flows.nodered.org/node/node-red-contrib-jsontimer). This implementation allows to _define and add a temporized start to any task_ (local or remote tuyaDAEMON standard command) only by using a standard msg. The timer itself is simple: it has only one function, _to send a 'share' message at a specific time_. The time can be defined in three ways: `timeout` (in ms), `time` (as 22:13:36.010), and `datetime` (unixtimestamp).
 
 The timer doesn't offer any kind of repetitions. But it can handle many timers, identified by an 'id'. 
 * **_timerON {(id,) timeout|time|datetime, alarmPayload:{&lt;share&gt;}}** sets a new timer. 
@@ -56,7 +56,7 @@ Use of **_timerON**: _this example sets a timer to send a TRIGGER5000 to Tuya-cl
 
 ### _trgPing
 
-Offers a measure of the [roundtrip time](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER-info#tuyadaemon_system_trgping) for TRIGGERs: from tuyaDAEMON to tuya-cloud, and back. Can be compared with tuya [official data](https://developer.tuya.com/en/docs/iot/introduction-of-tuya/tuya-smart-cloud-platform-overview?id=K914joiyhhf7r#title-9-Network%20acceleration). Example (times in ms)
+_Offers a measure of the [roundtrip time](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER-info#tuyadaemon_system_trgping) for TRIGGERs_: from tuyaDAEMON to tuya-cloud, and back. Can be compared with tuya [official data](https://developer.tuya.com/en/docs/iot/introduction-of-tuya/tuya-smart-cloud-platform-overview?id=K914joiyhhf7r#title-9-Network%20acceleration). Example (times in ms)
 ````
       {
           count: 5
@@ -67,7 +67,7 @@ Offers a measure of the [roundtrip time](https://github.com/msillano/tuyaDAEMON/
 ````
 ### benchmark
 
-Benchmarks can be done by repeatedly running a task in free-run and counting the number of runs performed by tuyaDAEMON in a given time. In the CORE, 2 nodes limit the speed: the 'limit 30msg/10s' node for real devices, and the 'limit 100msg/10s' node for the fake devices.
+Benchmarks can be done by _repeatedly running a task in free-run and counting the number of runs_ performed by tuyaDAEMON in a given time. In the CORE, 2 nodes limit the speed: the 'limit 30msg/10s' node for real devices, and the 'limit 100msg/10s' node for the fake devices.
 
 Some `_system` properties simplify the benchmarks:
 - **_zeroTask**: the fastest SW only task, does nothing, and it is without any logging (no debug pad, no DB).
@@ -106,9 +106,9 @@ To do a benchmark, choose the `device` and `property`, then:
 
 ### security and recovery
 
-A group of properties is present to help the user to build robust and fault-tolerant applications. This is one strong [motivation](https://github.com/msillano/tuyaDAEMON/wiki/why-tuyaDAEMON-%3F#5-integrations-and-customizations) for the tuyaDAEMON project.
+A group of properties is present to help the user to _build robust and fault-tolerant applications_. This is one strong [motivation](https://github.com/msillano/tuyaDAEMON/wiki/why-tuyaDAEMON-%3F#5-integrations-and-customizations) for the tuyaDAEMON project.
 
-Random or malicious events can cause serious problems: here some accident scenarios
+Random or malicious events can cause serious problems. Here some accident scenarios:
 1. **_DBase** and **DB_ALARM** node control the MySQL connections (note: this is placed in the CORE flow).
 2. _loss of remote connection:_ tuya-cloud is out. Also the user control from remote. Only tuyaDAEMON works. **_LANnet** 
 (and the related **LAN_ALARM** node) are triggered by this event.
@@ -119,7 +119,7 @@ _It is now common for apartment thieves to interrupt the AC power and to use a j
 
 ### helper functions
 
-These are some low-level properties that offer access to CORE functions via messages. This way allows meta-Programmation and can be useful for applications that use `REST` or `share` or for remote control:
+These are some low-level properties that offer access to CORE functions via messages. This way allows meta-Programmation and can be useful for applications that use `REST` or for remote control:
 
 1. **_doTrigger(number)**
     Offers an alternative way to send TRIGGERs to tuya-cloud. Can be used in 'share' structures (see timer example).
