@@ -103,7 +103,7 @@ To do a benchmark, choose the `device` and `property`, then:
 ````
 3. Use `_doBenchmark` (GET/SET: trigger) to start the benchmark.
 
-_In my test server (i7-4777, 3.40 GHz, Win 10) I get 3300/20s for `_zeroTask`, 600/20s for `_zeroLog`, and 61/20s for a GET from the tuya_bridge device. So I put as safe limits 100/10s for output (and SW tasks), and 20/10s for real devices._
+_In my test server (i7-4777, 3.40 GHz, Win 10) I get 15300/20s for `_zeroTask`, 11700/20s for `_zeroLog`, and 61/20s for a GET from the tuya_bridge device. So I put as safe limits 1000/10s for output (and SW tasks), and 20/10s for real devices._
 
 ### security and recovery
 
