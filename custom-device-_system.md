@@ -19,6 +19,24 @@ _This __system_ property implements the [message exchange](https://github.com/ms
           "value": "OFF"
        }
 ```` 
+### tuyastatus
+The `global.tuyastatus` variabile is the storage of all last values getted from devices, structured in `device.property.value`, plus some pseudoDP (`_t`, `_connected`).
+The `tuyastatus` is automatically updated any `GET` and `SET`. Some `_system` functions allow more control on it.
+
+* **_tuyastatus(msg)**
+    Alternative and indirect access the `global.tuyastatus` structure, regardless of dp capabilities. e.g. via REST. We can get:
+    - the device list (if `msg` is empty `{}`)
+    - the SCHEMA for a device, if `msg.property` is undefined
+    - to GET the last value of a property if `msg.value` is undefined 
+    - do a unconditioned SET (take care: potentially dangerous) if the `msg` is full. 
+
+* **_doSCHEMA(device)**
+    Simulates the SCHEMA commad for a device sending ALL GETs avalaibles (from alldevice definitions), and updating tuyastatus.
+    Returns a list of all DPs tested.
+
+* **_doUPDATE()**
+     For all devices connected, does a 'doSCHEMA' command. That can update the full `tuyastatus`, e.g. after a startyup.
+
 
 ### DB functions
 Any used DB can be cantrolled via `_system`: 
@@ -142,6 +160,4 @@ These are some low-level properties that offer access to CORE functions via mess
     The `string|obj` is printed on the debug pad by a `debug` node. To share results and info between tuyaDAEMON servers.
 8. **_toWarn(string|obj)**
     The `string|obj` is printed on the debug pad by a `node.warn()` call. To share alarms between tuyaDAEMON servers.
-9. **_tuyastatus(msg)**
-    Alternative and direct access the `global.tuyastatus` structure, regardless of dp capabilities. e.g. via REST. We can get a device list (if `msg` is empty `{}`), a SCHEMA for a device, if `msg.property` is undefined, a GET from some property if `msg.value` is undefined, or also an unconditioned SET (take care: potentially dangerous) if the `msg` is full. 
 
