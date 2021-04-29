@@ -20,6 +20,10 @@ _This __system_ property implements the [message exchange](https://github.com/ms
        }
 ```` 
 
+### DB functions
+Any used DB can be cantrolled via `_system`: 
+* **_sqlDBlocal{sql}** allows to send a _sql-string_ to a DB and get the answer (more **_sqlDBxxxx** properties can be user defined for all DB used). Used for DB maintenance and DB data access.  
+
 ### Timer functions
 
 The timer functions are build around the ['node-red-contrib-jsontimer'](https://flows.nodered.org/node/node-red-contrib-jsontimer). This implementation allows to _define and add a temporized start to any task_ (local or remote tuyaDAEMON standard command) only by using a standard msg. The timer itself is simple: it has only one function, _to send a 'share' message at a specific time_. The time can be defined in three ways: `timeout` (in ms), `time` (as 22:13:36.010), and `datetime` (unixtimestamp).
@@ -139,5 +143,5 @@ These are some low-level properties that offer access to CORE functions via mess
 8. **_toWarn(string|obj)**
     The `string|obj` is printed on the debug pad by a `node.warn()` call. To share alarms between tuyaDAEMON servers.
 9. **_tuyastatus(msg)**
-    To access the `global.tuyastatus` structure, regardless of dp capabilities. We can get a device list (if `msg` is empty `{}`), a SCHEMA for a device, if `msg.property` is undefined, a GET from some property if `msg.value` is undefined, or also an unconditioned SET (take care: potentially dangerous) if the `msg` is full. 
+    Alternative and direct access the `global.tuyastatus` structure, regardless of dp capabilities. e.g. via REST. We can get a device list (if `msg` is empty `{}`), a SCHEMA for a device, if `msg.property` is undefined, a GET from some property if `msg.value` is undefined, or also an unconditioned SET (take care: potentially dangerous) if the `msg` is full. 
 
