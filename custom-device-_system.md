@@ -34,8 +34,8 @@ The `tuyastatus` is automatically updated any `GET` and `SET`. Some `_system` fu
     Simulates the SCHEMA commad for a device sending ALL GETs avalaibles (from alldevice definitions), and updating tuyastatus.
     Returns a list of all DPs tested.
 
-* **_doUPDATE()**
-     For all devices connected, does a 'doSCHEMA' command. That can update the full `tuyastatus`, e.g. after a startyup.
+* **_doUPDATE(any)**
+     For all devices connected, does a 'doSCHEMA' command. That can update the full `tuyastatus`, e.g. after a startup. Returns a list of devices.
 
 
 ### DB functions
