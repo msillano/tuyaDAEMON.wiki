@@ -293,7 +293,7 @@ _note: Usually after a REFRESH a device sends only the changed values. So it is 
 
 ### device '_system' refactoring
 
- The fake device '_system' has been updated to be more performant in a multi-server environment, and to work with a super-system general app. Since ver. 2.0 '_system' is implemented in a dedicated flow. See ['_system' intro.](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system) and, for details, the standard [device documentation.]()
+ The fake device '_system' has been updated to be more performant in a multi-server environment, and to work with a super-system general app. Since ver. 2.0 '_system' is implemented in a dedicated flow. See ['_system' intro.](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system) and, for details, the standard [device documentation.](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_system/device__system.pdf)
 
 The _system ver. 2.0 introduces:
 
@@ -301,6 +301,6 @@ The _system ver. 2.0 introduces:
    Now it is possible to schedule any tuyaDAEMON command (local or remote) using the [_timerON](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system#timer-functions) property. More, because there is used a ['share' structure](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions), any timer can handle many tasks, and any task can be conditioned and parametrized.
 
 2. **new properties**
-   In version 2 are added many new properties to `_system`, so now is present a rich set of utilities: see [details]().
+   In version 2 are added many new properties to `_system`, so now is present a rich set of utilities: see [details](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system).
 
  
