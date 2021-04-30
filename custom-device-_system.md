@@ -94,7 +94,7 @@ Benchmarks can be done by _repeatedly running a task in free-run and counting th
 Some `_system` properties simplify the benchmarks:
 - **_zeroTask**: the fastest SW only task, does nothing, and it is without any logging (no debug pad, no DB).
 - **_zeroLog**: like _zeroTask, but with logging (debug pad and DB).
-- **_benchmark**: to SET/GET the tested task (default _zeroTask) and the benchmark duration (default 20000 ms).
+- **_benchmark**: to SET/GET the tested task (default _zeroTask) and the benchmark duration (default 10000 ms).
 - **_doBenchmark**: to execute a benchmark.
 
 To do a benchmark, choose the `device` and `property`, then:
@@ -118,9 +118,9 @@ To do a benchmark, choose the `device` and `property`, then:
                             "device": "_system",
                             "property": "_benchmark",
                             "value" {
-                                    "device":"_system",              // the chosen task
+                                    "device":"_system",              // the chosen task GET _system._zeroTask
                                     "property":"_zeroTask",
-                                    "timeout": 20000                 // optional, default 20000 ms
+                                    "timeout": 20000                 // optional, default 10000 ms
                                 }}
 ````
 3. Use `_doBenchmark` (GET/SET: trigger) to start the benchmark.
