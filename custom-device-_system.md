@@ -127,6 +127,9 @@ To do a benchmark, choose the `device` and `property`, then:
 
 _In my test server (i7-4777, 3.40 GHz, Win 10) I get 15300/20s for `_zeroTask`, 11700/20s for `_zeroLog`, and a good 480/20s for a GET from the tuya_bridge device. Nevertheless I have set very conservative limits: 1000/10s for output (and SW tasks), and 50/10s for real devices._
 
+** note on _zeroLog**
+_SET `\_zeroLog(value)` returns the `value` encoded (see [alldevices](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)note[8]) using `default` or `\_zeroLog.type` or `\_zeroLog.fieldtype` rules: this allows tests changing the `\_zeroLog.type` or `\_zeroLog.fieldtype` in `alldevices`._
+
 ### security and recovery
 
 A group of properties is present to help the user to _build robust and fault-tolerant applications_. This is one strong [motivation](https://github.com/msillano/tuyaDAEMON/wiki/why-tuyaDAEMON-%3F#5-integrations-and-customizations) for the tuyaDAEMON project.
