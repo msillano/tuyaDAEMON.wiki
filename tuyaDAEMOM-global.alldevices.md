@@ -131,7 +131,7 @@ Rich optional structure (used by CORE, _system):
    - the null ("") string and the "NULL" string becomes `NULL` (used to replace `GET(x)` with `SET(x):null`, see capability `'WW'`, `'GW'`).
    - only the strings 'false' and 'true'  and boolean becomes boolean values
    - integer (4) and int-strings ("4") are sent as `'int'`.
-   - not boolean-string ('true','false') , not int-string ("102") and not null ("","NULL"): data  is 'string'.
+   - not boolean-string ('true','false') , not int-string ("102") and not null ("","NULL"): data  is 'string'|'object'.
    
     
    With `'type'`, rules are:
