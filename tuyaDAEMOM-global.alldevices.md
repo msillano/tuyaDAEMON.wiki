@@ -261,7 +261,7 @@ function _callJSONMethod(obj, fname, a, b, c, d) {
 From ver. 1.1 I'm using this strategy, solving many problems, the principal is to have only one version of the code! Other advantages:
   - No special operations are required to the user when it imports tuyaDAEMON.
   - Only one file for tuyaDAEMON and libraries, using a 'config' node.
-  - _note: Don't change the code: the debug in the JSON form is quasi impossible. To do changes, extract the code and use it in a standard js function._
+  - _note: Don't change the code: the debug in the JSON form is quasi impossible. To do changes, extract the code and use it in a standard js function. (`notePad++` can help you)_
 
 | name | parameters | description|
 | --- | --- | --- |
