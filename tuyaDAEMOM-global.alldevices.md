@@ -270,6 +270,6 @@ From ver. 1.1 I'm using this strategy, solving many problems, the principal is t
 | `__getDevName` | (ODev) | Get the device name, using the priority: usr-dev-name &gt; cid &gt; id |
 | `__getConnectName` | (ODev) | Get the the gateway\|device usr-name\|id|
 | `__getODps` | (ODev, property) | Get a DP object [(ODps)](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#devices-definition-json-globalalldevices). Params: ODev, property :=  usr-dp-name\|dp |
-| `__getDpsName` | (ODps, property) | Get a pd name: usr-dp-name &gt; dp |
+| `__getDpsName` | (ODev, property) | Get a pd name: usr-dp-name &gt; dp |
 | `__normalize` | (msg, ODev, ODps, pseudo =[]) | Normalize the `msg` (see 'core.fake_cmds' node  documentation) |
 | `__encodeValue` | (value, ODps, dataencode = []) | Encodes a value as defined by `ODps.type` and `ODps.typefield`, see [alldevices-note[8]](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices). |
