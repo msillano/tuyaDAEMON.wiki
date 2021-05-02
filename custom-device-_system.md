@@ -123,7 +123,7 @@ To do a benchmark, choose the `device` and `property`, then:
                                     "timeout": 20000                 // optional, default 10000 ms
                                 }}
 ````
-3. Use `_doBenchmark` (GET/SET: trigger) to start the benchmark.
+3. Use `_doBenchmark` (SET: trigger) to start the benchmark.
 
 _In my test server (i7-4777, 3.40 GHz, Win 10) I get 15300/20s for `_zeroTask`, 11700/20s for `_zeroLog`, and a good 480/20s for a GET from the tuya_bridge real device. Nevertheless, I have set very conservative limits: 1000/10s for output (and SW tasks), and 50/10s for real devices._
 
