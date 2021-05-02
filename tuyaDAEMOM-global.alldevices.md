@@ -114,7 +114,7 @@ Rich optional structure (used by CORE, _system):
 4) `cid` index: only for virtual devices, you can find it in `messages` from the device (e.g. capturing status change after a command by _smartlife_), mandatory, used by CORE.
 5) `gateway` id of the associated gateway device, only for `virtual devices`, mandatory, used by CORE.
 6) `free comment`, allowed in any place, for private use. For multiline comments use 'comment01',  'comment02'.., optional.
-7) `device capability`, to filter the user commands. Array [ one or more of (`'SET'`,`'GET'`,`'SCHEMA'`,`'MULTIPLE'`) or `'NONE'` or `'ALL'`], optional (default ['ALL']), used by CORE.
+7) `device capability`, to filter the user commands. Array [ one or more of (`'SET'`,`'GET'`,`'SCHEMA'`,`'MULTIPLE'`,`'REFRESH'`) or `'NONE'` or `'ALL'`], optional (default ['ALL']), used by CORE.
    - `'SET'`  == some dp have the SET capability.
    - `'GET'`  == some dp  have the GET capability.
    - `'SCHEMA'`  ==  the device honors SCHEMA command.
@@ -127,7 +127,7 @@ Rich optional structure (used by CORE, _system):
 
     _Since ver. 1.4:_ added "numeric"|"see note" 
    
-   Default rules are:
+   Default coding rules are:
    - the null ("") string and the "NULL" string becomes `NULL` (used to replace `GET(x)` with `SET(x):null`, see capability `'WW'`, `'GW'`).
    - only the strings 'false' and 'true'  and boolean becomes boolean values
    - integer (4) and int-strings ("4") are sent as `'int'`.
@@ -136,7 +136,7 @@ Rich optional structure (used by CORE, _system):
     
    With `'type'`, rules are:
    - the null ("") string and the "NULL" string becomes `NULL`.
-   - _`'boolean'`_- are converted to `false`: false, "false", "FALSE", 0. Else `true`.
+   - _`'boolean'`_- are converted to `false`: `false`, "false", "FALSE", 0. Else `true`.
    - _`'enum'`_ -  number-strings ("4") are converted to `enum ('int')`. Note: take care of cases where is required a string, e.g. "4", for tuyayDAEMON the type is 'string'.
    - _`'int'`_ -  number-strings ("4") are converted to `'int'`.
    - _`'string'`_ - numbers (6) are converted to strings: ("6"). Note: sometimes you can see defined as 'enum' a limited choice of strings: e.g. "slow"|"fast". For tuyaDEAMON this is a 'string' type.
@@ -165,15 +165,15 @@ Rich optional structure (used by CORE, _system):
 
        _note: If there is a  `'typefield'` it is the responsibility of the encode()/decode() functions to return the required type (case 'SET'/'GET').  The value of 'type', if it exists, is ignored. _
 
-13) single `dp` capability, to filter or change the user commands, one of `'RO'|'WO'|'WW'|'GW'|'RW'|'TRG'|'PUSH'!'SKIP'`, optional (default 'RW'), used by _CORE_ and by _tuyaTRIGGERS_ flows:
+13) single `dp` capability, to filter or change the user commands, one of `'RO'|'WO'|'WW'|'GW'|'RW'|'TRG'|'PUSH'|'SKIP'`, optional (default 'RW'), used by _CORE_ and by _tuyaTRIGGERS_ flows:
     - `'RW`'   == read write, i.e.  SET and GET are ok.
     - `'WW`'   == SET is ok, `GET(dp)` is implemented as `SET(dp):null` (this can works when `GET(dp)` has not standard behavior). SET and GET are ok.
     - `'RO`'   == read-only, i.e. only GET for this dps.
     - `'GW`'   == `GET(dp)` is implemented as `SET(dp):null`. Other SET are not allowed, i.e. only GET is ok.
     - `'WO`'   == write-only, i.e. only SET for this dps.
     - `'TRG`'  == only TRIGGERS, i.e. SET and GET are not allowed (e.g. in some `'mirror devices'`).
-    - `'PUSH`' == only data pushed from the device, i.e. SET and GET are not allowed.
-    - `'SKIP'` ==  commands like SET are not sent to the device, but transformed as an answer and send directly 'to logging'. Used to process extra info, not accepted by the tuya device (e.g. '_connected'). This is the unique capability checked by 'fast IN' command process. (_since Ver. 2.0_)
+    - `'PUSH`' == only data PUSHed from the device, i.e. SET and GET are not allowed. PUSHed data is compatible with any other capability.
+    - `'SKIP'` ==  commands like SET are not sent to the device, but transformed as an answer and send directly 'to logging'. Used to process pseudoDP, not accepted by the tuya device (e.g. '_connected'). This is the unique capability checked by 'fast IN' command process. (_since Ver. 2.0_)
 
 
 _This `alldevices` structure is 'expandible additive': if some custom extension requires info on a `device/dp` basis, that information can be added to `alldevices`, provided that the pre-existing definitions are not changed._
