@@ -167,12 +167,13 @@ Rich optional structure (used by CORE, _system):
 
 13) single `dp` capability, to filter or change the user commands, one of `'RO'|'WO'|'WW'|'GW'|'RW'|'TRG'|'PUSH'|'SKIP'`, optional (default 'RW'), used by _CORE_ and by _tuyaTRIGGERS_ flows:
     - `'RW`'   == read write, i.e.  SET and GET are ok.
-    - `'WW`'   == SET is ok, `GET(dp)` is implemented as `SET(dp):null` (this can works when `GET(dp)` has not standard behavior). SET and GET are ok.
+    - `'WW`'   == SET is ok, `GET(dp)` becomes `SET(dp):null`. This is mandatory if `GET(dp)` has not standard behavior. SET and GET are ok.
     - `'RO`'   == read-only, i.e. only GET for this dps.
     - `'GW`'   == `GET(dp)` is implemented as `SET(dp):null`. Other SET are not allowed, i.e. only GET is ok.
     - `'WO`'   == write-only, i.e. only SET for this dps.
+    - `'W1`'   == write-only, i.e. only SET for this dps, but NOT `SET(dp):null` (_since Ver. 2.0_).
     - `'TRG`'  == only TRIGGERS, i.e. SET and GET are not allowed (e.g. in some `'mirror devices'`).
-    - `'PUSH`' == only data PUSHed from the device, i.e. SET and GET are not allowed. PUSHed data is compatible with any other capability.
+    - `'PUSH`' == only data PUSHed from the device, i.e. SET and GET not allowed. Proactive PUSHed data are compatibles with any other capability.
     - `'SKIP'` ==  commands like SET are not sent to the device, but transformed as an answer and send directly 'to logging'. Used to process pseudoDP, not accepted by the tuya device (e.g. '_connected'). This is the unique capability checked by 'fast IN' command process. (_since Ver. 2.0_)
 
 
