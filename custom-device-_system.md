@@ -39,7 +39,7 @@ The `tuyastatus` is automatically updated any `GET` and `SET`. Some `_system` fu
      `This can be a good check for 'alldevices' definitions, if it runs without 'warnining' messages.`
 
 ### _exec
-     Runs a system command and returns its output.
+Runs a system command and returns its output.
 
 ### DB functions
 Any used DB can be cantrolled via `_system`: 
