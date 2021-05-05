@@ -31,11 +31,12 @@ The `tuyastatus` is automatically updated any `GET` and `SET`. Some `_system` fu
     - do a unconditioned SET (take care: potentially dangerous) if the `msg` is full. 
 
 * **_doSCHEMA(device)**
-    Simulates the SCHEMA commad for a device sending ALL GETs avalaibles (from alldevice definitions), and updating tuyastatus.
+    Simulates the SCHEMA commad for any device (real, virtual, fake) sending ALL GETs avalaibles (from alldevice definitions), and updating tuyastatus.
     Returns a list of all DPs tested.
 
 * **_doUPDATE(any)**
      For all devices connected, does a 'doSCHEMA' command. That can update the full `tuyastatus`, e.g. after a startup. Returns a list of devices.
+     This can be a good 'stress test', and also a check for 'alldevices' definitions, if it runs without 'warnining' messages.
 
 
 ### DB functions
@@ -44,14 +45,12 @@ Any used DB can be cantrolled via `_system`:
 
 ### Timer functions
 
-The timer functions are build around the ['node-red-contrib-jsontimer'](https://flows.nodered.org/node/node-red-contrib-jsontimer). This implementation allows to _define and add a temporized start to any task_ (local or remote tuyaDAEMON standard command) only by using a standard msg. The timer itself is simple: it has only one function, _to send a 'share' message at a specific time_. The time can be defined in three ways: `timeout` (in ms), `time` (as 22:13:36.010), and `datetime` (unixtimestamp).
+The timer functions are build around the ['node-red-contrib-jsontimer'](https://flows.nodered.org/node/node-red-contrib-jsontimer). This implementation allows to _define and add a temporized start to any task_ (local or remote tuyaDAEMON standard command) only by using a standard msg. The timer itself is simple: it has only one function, _to send a 'command' message at a specific time_. The time can be defined in three ways: `timeout` (in ms), `time` (as 22:13:36.010), and `datetime` (unixtimestamp).
 
 The timer doesn't offer any kind of repetitions. But it can handle many timers, identified by an 'id'. 
-* **_timerON {(id,) timeout|time|datetime, alarmPayload:{&lt;share&gt;}}** sets a new timer. 
+* **_timerON {(id, timeout|time|datetime, alarmPayload:{&lt;std_msg&gt;}}** sets a new timer. 
 * **_timerOFF{id}** deletes an existing timer. 
 * **_timerList{}** gets the list of all active timers.
-
-_Because any timer uses a structure ['share'](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions), a timer can handle many tasks, and any task can be conditioned and parametrized._
  
 A timer can be used also inside a standard share, to have a delay effect on a task triggered by an event.
 
@@ -63,15 +62,11 @@ Use of **_timerON**: _this example sets a timer to send a TRIGGER5000 to Tuya-cl
           "value": {
                "id": "test1",            // optional, required to use _timerOFF
                "timeout": 100000,        // or time|datetime
-               "alarmPayload": {         // the 'share' structure
-                     "share": [{   
-                           "action": [{
-                                 "device": "_system",
-                                 "property": "_doTrigger",
-                                 "value": 5000
-                             }]
-                     }]
-               }
+               "alarmPayload": {         // the command                
+                      "device": "_system",
+                      "property": "_doTrigger",
+                      "value": 5000
+                 }
          }
    }
 ````
@@ -130,6 +125,21 @@ _In my test server (i7-4777, 3.40 GHz, Win 10) I get 15300/20s for `_zeroTask`, 
 ** note on _zeroLog**
 _SET `_zeroLog(value)` returns the `value` encoded (see [alldevices](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)note[8]) using `default` or `_zeroLog.type` rules: this allows tests changing the `_zeroLog.type` in `alldevices`._
 
+### User inreface
+
+Some _system features are about the UI:
+
+ **_toDebug(string|obj)**
+    The `string|obj` is printed on the debug pad by a `debug` node. To share results and info between tuyaDAEMON servers.
+ **_toWarn(string|obj)**
+    The `string|obj` is printed on the debug pad by a `node.warn()` call. To share alarms between tuyaDAEMON servers.
+ ** _play(WAV|string) **
+    Play a sound (WAV) or does text-to-speek function (browser  dependent: set language on interface)
+ ** _beep **  
+     Plays the short beep stored in globals.beep64 as WAV code64.
+ ** _beep_loop(count, interval) **
+     Example of **tuyaDAEMON-chain** : repeats 'beep' `count` times, with an `interval` in ms.
+
 ### security and recovery
 
 A group of properties is present to help the user to _build robust and fault-tolerant applications_. This is one strong [motivation](https://github.com/msillano/tuyaDAEMON/wiki/why-tuyaDAEMON-%3F#5-integrations-and-customizations) for the tuyaDAEMON project.
@@ -148,19 +158,15 @@ _It is now common for apartment thieves to interrupt the AC power and to use a j
 These are some low-level properties that offer access to CORE functions via messages. This way allows meta-Programmation and can be useful for applications that use `REST` or for remote control:
 
 1. **_doTrigger(number)**
-    Offers an alternative way to send TRIGGERs to tuya-cloud. Can be used in 'share' structures (see timer example).
-2. **_toLowIN(toDev, msg)**
-    The `msg` is sent directly to the tuya-smart-device node, selected by `toDev` ('core.low_level_IN' node). To test new device functions.
+    Offers an alternative way to send TRIGGERs to tuya-cloud. Useful used in 'share' structures (see timer example).
+2. **_toLowIN(toDev, dev-msg)**
+    The `dev-msg` is sent directly to the tuya-smart-device node, selected by `toDev` (see 'core.low_level_IN' node). To test new device functions.
 3. **_toFastIN(std_msg)**
     The `standard message` is sent to the 'core.fast_cmds' node to be executed.
 4. **_toStdCmd(std_msg)**
     The `standard message` is sent to the 'core.std_cmd' node to be executed.
 5. **_toShare(share)**
-    The `share` structure is sent to the 'core.share_IN' node to be processed.
+    The [`share`](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions) structure is sent to the 'core.share_IN' node to be processed. 
 6. **_toLogging(out_msg)**
-    The `out_msg` is processed as a device message (to the 'core.logging' node).
-7. **_toDebug(string|obj)**
-    The `string|obj` is printed on the debug pad by a `debug` node. To share results and info between tuyaDAEMON servers.
-8. **_toWarn(string|obj)**
-    The `string|obj` is printed on the debug pad by a `node.warn()` call. To share alarms between tuyaDAEMON servers.
+    The `out_msg` (see 'core.logging' node)  is processed like any device event.
 
