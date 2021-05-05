@@ -6,7 +6,8 @@ With vesion 2 tuyaDAEMON reaches its maturity and it is now possible try to come
      - real time info on debug pad.
      - storage of last value on 'tuyastatus' node-red structure.
      - historical logging in a DB table. 
-     - new commands.
+     - runs commands chains.
+
 - core internal event format, used only to define some filter nodes, or to access event data in a ['share'](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions):
 ````
             msg: {
@@ -44,7 +45,7 @@ _standard tuyaDAEMON commands_ format, very tolerant (see `core.std_cmd` for det
 ````
            msg: { 
                  payload:{
-                        remote:   undef|<remote-name>            //  remote tuyaDEAMON ID, optional: see global.remotemap. 
+                        remote:   undef|<remote-name>           //  remote tuyaDEAMON ID, optional: see global.remotemap. 
                         device:   undef|<usr-dev-name>|<deviceCid>|<deviceId>      // mandatory if remote missed
                         property: undef|<usr-dp-name>|<pseudoDP>|<dp>  
                         value:    undef|<any> 
@@ -54,13 +55,13 @@ _standard tuyaDAEMON commands_ format, very tolerant (see `core.std_cmd` for det
 Rich internal `normalized` format, e.g. sent to 'fake' devices (see `core.fake_cmds node`), to reduce the processing
 ````
             msg: { 
-                 to:      <deviceCid>|<deviceId>                   // used as key
-                 toDev:   <gatewayId>|<deviceId>                   // to select the drive node, not for 'fake' devices.
-                 infodp:  <pseudoDP>|<dp>                          // used as key
+                 to:      <deviceCid>|<deviceId>                    // used as key
+                 toDev:   <gatewayId>|<deviceId>                    // to select the drive node, not for 'fake' devices.
+                 infodp:  <pseudoDP>|<dp>                           // used as key
                  payload:{
-                       device   = <usr-dev-name>|msg.to            // used with tuyastats
-                       property = undef|<usr-dp-name>|msg.infodp   // used with tuyastats
-                       value    = undef|<any>                       
+                       device:   <usr-dev-name>|msg.to              // used with tuyastats
+                       property: undef|<usr-dp-name>|<msg.infodp>   // used with tuyastats
+                       value:    undef|<any>                       
                        }
                  }
 ````
@@ -70,11 +71,76 @@ Rich internal `normalized` format, e.g. sent to 'fake' devices (see `core.fake_c
  
              msg: { 
                  payload:{
-                     devId: <deviceCid>        // only for virtual devices 
+                     devId: <deviceCid>           // only for virtual devices 
                      dps : <pseudoDP>|<dp>     
                      set: <value>     
                      }
                  }  
 ````
+
+### share and command chains
+The [share](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions) structure was born to allow the building of derived devices from base devices in [OO style](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-patterns-implementation). But the share is the key of meta-programming in the tuyaDAEMON environment, offring to users a Turing complete language to **chain** task in complex commands.
+
+The more concise definition: a share conditionally transforms an event into one or more commands.
+
+                   share(<event1>) := [ if (<test1>(<event1>, tuyastatus) && <test2>(<event1>, tuyastatus) &&...)
+                                             do [<command2>(<event1>, tuyastatus), <command3>(<event1>, tuyastatus)...]
+                                        if ... more...]
+
+The exact format is simple: see [alldevices](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions) for details.
+
+
+### sequences and fork
+The default for null test is true, i.e. do command. The following share will start unconditionally command2 after event1:
+                  
+                   share(<event1>) := if (empty) do <command2>(<event1>, tuyastatus)
+
+The `command2.value` can be set by an eval(), so, because both <event1> and tuyastatus are defined, `command2.value` can be defined from both. In this case:
+
+                   "share": [{ "action": [{
+                                    "device":   "<device2>",
+                                    "property": "<foo>",
+                                    "value":    "@msg.info.value"
+                                     }]}]
+ 
+the share acts like a pipe: the device2.foo receives as value the previus event.value (in msg.info.value) doing sequences of filters.
+This share acts like a fork, genarating two chains working in parallel:
+
+                  share(<event1>) := if (empty) do [<command2>(<event1>, tuyastatus), <command3>(<event1>, tuyastatus)]
+
+### selection
+
+It is simple build share that acts like `if...then...else`  or like `switch...case...case`:
+
+                share(<event1>) := [{ if (event1.value  > n) do <command2>(<event1>, tuyastatus)},
+                                    { if (event1.value <= n) do <command3>(<event1>, tuyastatus)}]
+   
+
+
+
+
+                   "share": [
+                        {
+                            "test": [
+                                "msg.info.value.count > 0"
+                            ],
+                            "action": [
+                                {
+                                    "device": "_system",
+                                    "property": "_beep",
+                                    "value": 1
+                                },
+                                {
+                                    "device": "_system",
+                                    "property": "_timerON",
+                                    "value": "@ _xy = {timeout:msg.info.value.timeout,alarmPayload:{device:'_system', property:'_beep_loop',value: {count:(msg.info.value.count -1), timeout: msg.info.value.timeout}}}; _xy "
+                                }
+                            ]
+                        }
+                    ]
+ 
+                                           
+
+
 
 
