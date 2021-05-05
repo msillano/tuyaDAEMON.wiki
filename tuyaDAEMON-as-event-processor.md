@@ -95,7 +95,7 @@ The default for null test is true, i.e. do command. The following share will sta
                   
                    share(<event1>) := if (empty) do <command2>(<event1>, tuyastatus)
 
-The `command2.value` can be set by an eval(), so, because both <event1> and tuyastatus are defined, `command2.value` can be defined from both. In this case:
+The `command2.value` can be set by an eval(), so, because both &lt;event1&gt; and tuyastatus are defined, `command2.value` can be defined as function of both. i.e:
 
                    "share": [{ "action": [{
                                     "device":   "<device2>",
@@ -103,7 +103,7 @@ The `command2.value` can be set by an eval(), so, because both <event1> and tuya
                                     "value":    "@msg.info.value"
                                      }]}]
  
-the share acts like a pipe: the device2.foo receives as value the previus event.value (in msg.info.value) doing sequences of filters.
+Here the share acts like a pipe: the device2.foo receives as value the previus event.value (is in msg.info.value) doing sequences of filters.
 This share acts like a fork, genarating two chains working in parallel:
 
                   share(<event1>) := if (empty) do [<command2>(<event1>, tuyastatus), <command3>(<event1>, tuyastatus)]
@@ -116,31 +116,41 @@ It is simple build share that acts like `if...then...else`  or like `switch...ca
                                     { if (event1.value <= n) do <command3>(<event1>, tuyastatus)}]
    
 
+### iteration
 
+Using recursion it is natural implement shares that acts like _for()..._  or `while() do...` like in the following example:
+--------------
+We wont a function that repeat a beep n times, with the t [ms] interval. In pseudo-code it is easy to write a recursive function:
 
+                              repeatBeep(n,t) := 
+                                          if (n <= 0)  done
+                                          call beep()
+                                          wait(t)
+                                          call repeatBeep(n-1, t)
 
-                   "share": [
-                        {
-                            "test": [
-                                "msg.info.value.count > 0"
-                            ],
+To implemet it in tuyaDAEMON environment, using `_sistem._beep`, we must define a new dp (e.g. `_beep_loop`), in any device (e.g. `_system`) so:
+
+                    {
+                    "dp":         "_beep_loop",
+                    "capability": "SKIP",                               // SKIP: do not require code, _system is not called
+                    "share": [{
+                            "test": [ "msg.info.value.count > 0"],  // until count > 0
                             "action": [
-                                {
-                                    "device": "_system",
-                                    "property": "_beep",
-                                    "value": 1
-                                },
-                                {
-                                    "device": "_system",
-                                    "property": "_timerON",
-                                    "value": "@ _xy = {timeout:msg.info.value.timeout,alarmPayload:{device:'_system', property:'_beep_loop',value: {count:(msg.info.value.count -1), timeout: msg.info.value.timeout}}}; _xy "
-                                }
-                            ]
-                        }
-                    ]
+                                   {"device":    "_system",         // fork 1:  _system._beep
+                                    "property":  "_beep",
+                                    "value":     any },
+                                   {"device":    "_system",         // fork 2:  _system._timerON
+                                    "property":  "_timerON",
+                                    "value":     "@ _xy = {timeout:msg.info.value.timeout,
+                                                       alarmPayload:{        // after timeout command for _system._beep_loop
+                                                               device:   '_system', 
+                                                               property: '_beep_loop',
+                                                               value: {
+                                                                      count:   (msg.info.value.count -1),     // with count-1
+                                                                      timeout: msg.info.value.timeout     // and same timeout   
+                                                                      }}}; _xy "  
+                                      }]                               // note: the "@_xy =...;_xy" are required by the eval()                                    
+                              }]
+                     },
  
-                                           
-
-
-
 
