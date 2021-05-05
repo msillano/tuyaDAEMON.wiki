@@ -198,7 +198,7 @@ The advantages of "share" are:
  - essential to implement ['inheritance'](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-patterns-implementation)  between devices.
  - fast implementation: commands are directly sent via ['fast IN'](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-extensions).
 
-The 'share' structure is also used in [timers](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system#timer-functions) definitions. The user can process any custom 'share' sending it to input node `'core.share IN'`.
+The user can process any custom 'share' sending it to input node `'core.share IN'`.
 
 Tn the `global.alldvices` structure, any DP can define a 'share' array like this:
 
@@ -231,14 +231,14 @@ Tn the `global.alldvices` structure, any DP can define a 'share' array like this
     - 'static' mode: the definitions are strings not starting with '@'.
     - 'dynamic' mode: if the string begins with '@', the rest is processed using `eval()` (e.g. '@4000 + 1000' => 5000) 
     - 'remote' is optional. It is the name of a tuyaDEAMON instance defined in [DEAMONmap](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones). 
-    - `device` is mandatory, and you cannot send a 'share' message to the device itself (you get an infinite loop)
-    - 'property' and 'value', for 'share' defined in `global.alldevices`, can be set to the answer message using '@msg.infodp' and '@msg.info.value'.
+    - `device`(device-name|deviceId) is mandatory.
+    - 'property' and 'value', for 'share' defined in `global.alldevices`, can be set to the event message using '@msg.infodp' and '@msg.info.value'.
     - _All commands in the `action` array are executed, but only if the related `test[]` eval to `true`._
 
 3. optional "test[]" is an array of expressions that can verify some conditions required to fire all commands in `action[]`. Any expression MUST `eval()` to `true|false`, examples:
       - testing the 'value' of the answer message (decoded in `msg.info.value`, only in `global.alldevices`)
       - testing any value in `tuyastatus`
-      - `eval()` accepts also multiline code, ending with a condition. (e.g. 'var xnow = new Date(); (xnow.getHours() < 10)' => true until 9:59)
+      - `eval()` accepts also multiline code, ending with a condition. (e.g. 'let xnow = new Date(); (xnow.getHours() < 10)' => true until 9:59)
       - _'test[]' is optional, the default is `true`. In the case of more than one test, tests are evaluated in `AND` (i.e. all must be `true` to execute the commands)._
 
 -------------
