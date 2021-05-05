@@ -38,6 +38,8 @@ The `tuyastatus` is automatically updated any `GET` and `SET`. Some `_system` fu
      For all devices connected, does a 'doSCHEMA' command. That can fully update `tuyastatus`, e.g. after a startup. Returns a list of devices.
      `This can be a good check for 'alldevices' definitions, if it runs without 'warnining' messages.`
 
+### _exec
+     Runs a system command and returns its output.
 
 ### DB functions
 Any used DB can be cantrolled via `_system`: 
