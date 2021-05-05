@@ -31,12 +31,12 @@ The `tuyastatus` is automatically updated any `GET` and `SET`. Some `_system` fu
     - do a unconditioned SET (take care: potentially dangerous) if the `msg` is full. 
 
 * **_doSCHEMA(device)**
-    Simulates the SCHEMA commad for any device (real, virtual, fake) sending ALL GETs avalaibles (from alldevice definitions), and updating tuyastatus.
+    Uses native SCHEMA (if available) or does a SCHEMA simulation for any device (real, virtual, fake) sending ALL GETs avalaibles (from alldevice definitions), and updating tuyastatus.
     Returns a list of all DPs tested.
 
 * **_doUPDATE(any)**
-     For all devices connected, does a 'doSCHEMA' command. That can update the full `tuyastatus`, e.g. after a startup. Returns a list of devices.
-     This can be a good 'stress test', and also a check for 'alldevices' definitions, if it runs without 'warnining' messages.
+     For all devices connected, does a 'doSCHEMA' command. That can fully update `tuyastatus`, e.g. after a startup. Returns a list of devices.
+     `This can be a good check for 'alldevices' definitions, if it runs without 'warnining' messages.`
 
 
 ### DB functions
@@ -122,12 +122,14 @@ To do a benchmark, choose the `device` and `property`, then:
 
 _In my test server (i7-4777, 3.40 GHz, Win 10) I get 15300/20s for `_zeroTask`, 11700/20s for `_zeroLog`, and a good 480/20s for a GET from the tuya_bridge real device. Nevertheless, I have set very conservative limits: 1000/10s for output (and SW tasks), and 50/10s for real devices._
 
-** note on _zeroLog**
+**note on _zeroLog**
 _SET `_zeroLog(value)` returns the `value` encoded (see [alldevices](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)note[8]) using `default` or `_zeroLog.type` rules: this allows tests changing the `_zeroLog.type` in `alldevices`._
+**note **
+_Also `_doUPDATE`, with all trace enabled, is a good stress test. If you miss any message on debug pad, reduce limits_
 
-### User inreface
+### User interface
 
-Some _system features are about the UI:
+Some `_system` features are about the UI:
 
 - **_toDebug(string|obj)**
     The `string|obj` is printed on the debug pad by a `debug` node. To share results and info between tuyaDAEMON servers.
