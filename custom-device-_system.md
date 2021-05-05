@@ -133,11 +133,11 @@ Some _system features are about the UI:
     The `string|obj` is printed on the debug pad by a `debug` node. To share results and info between tuyaDAEMON servers.
 - **_toWarn(string|obj)**
     The `string|obj` is printed on the debug pad by a `node.warn()` call. To share alarms between tuyaDAEMON servers.
-- ** _play(WAV|string) **
-    Play a sound (WAV) or does text-to-speek function (browser  dependent: set language on interface)
-- ** _beep **  
+- **_play(WAV|string) **
+    Play a sound (WAV) or does text-to-speek function ([browser  dependent](https://flows.nodered.org/node/node-red-contrib-play-audio): set language on interface)
+- **_beep **  
      Plays the short beep stored in globals.beep64 as WAV code64.
-- ** _beep_loop(count, interval) **
+- **_beep_loop(count, interval) **
      Example of **tuyaDAEMON-chain** : repeats 'beep' `count` times, with an `interval` in ms.
 
 ### security and recovery
