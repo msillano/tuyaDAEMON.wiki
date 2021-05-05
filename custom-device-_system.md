@@ -175,4 +175,6 @@ These are some low-level properties that offer access to CORE functions via mess
     The [`share`](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions) structure is sent to the 'core.share_IN' node to be processed. 
 6. **_toLogging(out_msg)**
     The `out_msg` (see 'core.logging' node)  is processed like any device event.
+------------
 
+This _system v 2.0 is a collection of heterogeneous and basic utilities. It can be extended to meet the user's application needs. Better, it can be divided into more customized SW-only devices, by application fields, to become specialized user's "libraries".
