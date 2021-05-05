@@ -126,7 +126,7 @@ _In my test server (i7-4777, 3.40 GHz, Win 10) I get 15300/20s for `_zeroTask`, 
 **note on _zeroLog**
 _SET `_zeroLog(value)` returns the `value` encoded (see [alldevices](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)note[8]) using `default` or `_zeroLog.type` rules: this allows tests changing the `_zeroLog.type` in `alldevices`._
 
-**note **
+**note**
 _Also `_doUPDATE`, with all trace enabled, is a good stress test. If you miss any message on debug pad, reduce limits_
 
 ### User interface
