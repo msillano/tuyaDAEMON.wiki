@@ -129,15 +129,15 @@ _SET `_zeroLog(value)` returns the `value` encoded (see [alldevices](https://git
 
 Some _system features are about the UI:
 
- **_toDebug(string|obj)**
+- **_toDebug(string|obj)**
     The `string|obj` is printed on the debug pad by a `debug` node. To share results and info between tuyaDAEMON servers.
- **_toWarn(string|obj)**
+- **_toWarn(string|obj)**
     The `string|obj` is printed on the debug pad by a `node.warn()` call. To share alarms between tuyaDAEMON servers.
- ** _play(WAV|string) **
+- ** _play(WAV|string) **
     Play a sound (WAV) or does text-to-speek function (browser  dependent: set language on interface)
- ** _beep **  
+- ** _beep **  
      Plays the short beep stored in globals.beep64 as WAV code64.
- ** _beep_loop(count, interval) **
+- ** _beep_loop(count, interval) **
      Example of **tuyaDAEMON-chain** : repeats 'beep' `count` times, with an `interval` in ms.
 
 ### security and recovery
