@@ -108,7 +108,7 @@ _In a share, `test`, `command.property` and `command.value` can be defined using
 REF: The 'share' format is simple: see [alldevices](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions) for details.
 
 ### sequences and fork
-The default for undefined or null test is true, i.e. 'do command'. The following share will start unconditionally 'command2' after 'event1':
+The default for undefined or null _test_ is `true`, i.e. 'do command'. The following _share_ will start unconditionally 'command2' after 'event1':
                   
                    share(<event1>) := (if (empty)) do <command2>(<event1>, tuyastatus)
 
@@ -120,7 +120,7 @@ The `command2.value` can be set from `event.value`, like in the example:
                                     "value":    "@msg.info.value"
                                      }]}]        // the starting '@' signals the use of `eval()`.
 
-This _share_ acts like a pipe: the `device2.foo` receives as input the previous `event.value` (is in `msg.info.value`) doing a sequence of filters.
+This _share_ acts like a pipe: the `device2.foo` receives as input the previous `event.value` (it is in `msg.info.value`) doing a sequence of filters.
 
 This hoter _share_ acts like a fork, genarating two _chains_ working in [node-red in parallel](https://nodered.org/blog/2019/08/16/going-async):
 
