@@ -137,6 +137,7 @@ It is simple build _shares_ that acts like `if...then...else`  or like `switch..
 ### iteration
 
 Using recursion it is natural to implement _shares_ that act like 'for(){...}'  or `while() do{...}`. See he following example:
+
 --------------
 _We want a function that repeats a beep n times, with the t [ms] period._
 
