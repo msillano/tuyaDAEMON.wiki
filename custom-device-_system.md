@@ -9,7 +9,9 @@ Used to do some delayed startup operations on custom devices or check the device
 
 ### _proxy
 
-_This __system_ property implements the [message exchange](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#networking-tuyadaemon) between tuyaDAEMON instances on lan._ It uses the REST interface to connect a remote tuyaDAEMON server. A map of the URLs for the existing tuyaDAMON instances is in CORE, in config 'global' node, named 'remotemap'. **_name** returns the user-friendly name of this tuyaDAEMON instance. The user doesn't use directly this property, enough to extend the tuyaDAEMON standard messages so:
+_This __system_ property implements the [message exchange](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#networking-tuyadaemon) between tuyaDAEMON instances on lan._ It uses the REST interface to connect a remote tuyaDAEMON server. A map of the URLs for the existing tuyaDAMON instances is in CORE, in config 'global' node, named 'remotemap'. **_name** returns the user-friendly name of this tuyaDAEMON instance.
+
+The user doesn't use directly this property, enough to extend the _tuyaDAEMON standard messages_ so:
 
 ````
        {
@@ -20,30 +22,30 @@ _This __system_ property implements the [message exchange](https://github.com/ms
        }
 ```` 
 ### tuyastatus
-The `global.tuyastatus` variabile is the storage of all last values getted from devices, structured in `device.property.value`, plus some pseudoDP (`_t`, `_connected`).
+The `global.tuyastatus` variable is the storage of all last values got from devices, structured in `device.property.value`, plus some pseudoDP (`_t`, `_connected`).
 The `tuyastatus` is automatically updated any `GET` and `SET`. Some `_system` functions allow more control on it.
 
 * **_tuyastatus(msg)**
-    Alternative and indirect access the `global.tuyastatus` structure, regardless of dp capabilities. e.g. via REST. We can get:
+    Alternative and indirect access to the `global.tuyastatus` structure, regardless of dp capabilities. e.g. via REST. We can get:
     - the device list (if `msg` is empty `{}`)
     - the SCHEMA for a device, if `msg.property` is undefined
     - to GET the last value of a property if `msg.value` is undefined 
-    - do a unconditioned SET (take care: potentially dangerous) if the `msg` is full. 
+    - do an unconditioned SET (take care: potentially dangerous) if the `msg` is full. 
 
 * **_doSCHEMA(device)**
-    Uses native SCHEMA (if available) or does a SCHEMA simulation for any device (real, virtual, fake) sending ALL GETs avalaibles (from alldevice definitions), and updating tuyastatus.
+    Uses native SCHEMA (if available) or does a SCHEMA simulation for any device (real, virtual, fake) sending ALL GETs available (from alldevice definitions), and updating tuyastatus.
     Returns a list of all DPs tested.
 
 * **_doUPDATE(any)**
      For all devices connected, does a 'doSCHEMA' command. That can fully update `tuyastatus`, e.g. after a startup. Returns a list of devices.
-     `This can be a good check for 'alldevices' definitions, if it runs without 'warnining' messages.`
+     `This can be a good check for 'alldevices' definitions: it must run without 'warning messages.`
 
 ### _exec
 Runs a system command and returns its output.
 
 ### DB functions
-Any used DB can be cantrolled via `_system`: 
-* **_sqlDBlocal{sql}** allows to send a _sql-string_ to a DB and get the answer (more **_sqlDBxxxx** properties can be user defined for all DB used). Used for DB maintenance and DB data access.  
+Any used DB can be controlled via `_system`: 
+* **_sqlDBlocal{sql}** allows to send a _sql-string_ to a DB and get the answer (more **_sqlDBxxxx** properties can be user-defined for all DB used). Used for DB maintenance and DB data access.  
 
 ### Timer functions
 
@@ -140,7 +142,7 @@ Some `_system` features are about the UI:
 - **_toWarn(string|obj)**
     The `string|obj` is printed on the debug pad by a `node.warn()` call. To share alarms between tuyaDAEMON servers.
 - **_play(WAV|string) **
-    Play a sound (WAV) or does text-to-speek function ([browser  dependent](https://flows.nodered.org/node/node-red-contrib-play-audio): set language on interface)
+    Play a sound (WAV) or does text-to-speech function ([browser  dependent](https://flows.nodered.org/node/node-red-contrib-play-audio): set language on interface)
 - **_beep **  
      Plays the short beep stored in globals.beep64 as WAV code64.
 - **_beep_loop(count, interval) **
