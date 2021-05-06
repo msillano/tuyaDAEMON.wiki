@@ -179,9 +179,9 @@ To implement it in the tuyaDAEMON environment, using the `_system._beep` task, w
                      },
  
 
-Warning: because of the `alldevices` implementation, a _task_ can have only one _share_. This reduces the reusability of _tasks_ if a _task_ can be used only by one _chain_. Workarounds:
--  using a _test_, in some cases, it is possible to distinguish between the different chains, eg. using `msg.from` and `msg.infodp`, that identify the provenience _task_.
-- it is always possible to define an 'alias' task in a custom device: two names for the same code.
+Warning: because of the `alldevices` implementation, a _task_ can have only one _share_. This reduces the reusability of _tasks_ when a _task_ must be used by more than one _chain_. Workarounds:
+-  using a _test_, in some cases, it is possible to distinguish between the different _chains_, eg. using `msg.from` and `msg.infodp`, that identify the provenience _task_.
+- it is always possible to define an 'alias' _task_ in a custom device: two names for the same code.
 
 -------------------------------
 
@@ -189,7 +189,7 @@ Warning: because of the `alldevices` implementation, a _task_ can have only one 
 **tuyaDEAMON is a rich framework for IOT, offering to the user-programmer many ways to implement their own projects:**
 
 1. users can build a _chain_ using existing _tasks_ to get the required complex behavior
-2. users can add new functionalities, i.e. new SW _tasks_, building an SW only _device_, to cover a specialized sector of interest (see [_system](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system))
+2. users can add new functionalities, i.e. new _tasks_, building an SW only _device_, to cover a specialized sector of interest (see [_system](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system))
 3. users can design and build new _devices_ from existing ones, in OO style (see [watering_sys](https://github.com/msillano/tuyaDAEMON/wiki/derived-device-'watering_sys':-case-study))
 4. users can add an HW not-tuya _device_, with a simple node-red interface flow (see [PM_detector](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-'PM-detector':-case-study))
 
