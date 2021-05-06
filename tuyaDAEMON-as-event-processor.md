@@ -89,8 +89,8 @@ REF: _Native devices format_, defined by ['tuya-smart-device'](https://github.co
              msg: { 
                  payload:{
                      devId: <deviceCid>           // only for virtual devices 
-                     dps : <pseudoDP>|<dp>     
-                     set: <value>     
+                     dps :  <dp>     
+                     set:   <value>     
                      }
                  }  
 ````
@@ -189,8 +189,8 @@ Warning: because of the `alldevices` implementation, a _task_ can have only one 
 **tuyaDEAMON is a rich framework for IOT, offering to the user-programmer many ways to implement their own projects:**
 
 1. users can build a _chain_ using existing _tasks_ to get the required complex behavior
-2. users can add new functionalities, i.e. new SW _tasks_, building an SW only _device_, to cover a specialized sector of interest 
-3. users can design and build new _devices_ from existing ones, in OO style
-4. users can add an HW not-tuya _device_, with a simple node-red interface flow
+2. users can add new functionalities, i.e. new SW _tasks_, building an SW only _device_, to cover a specialized sector of interest (see [_system](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system))
+3. users can design and build new _devices_ from existing ones, in OO style (see [watering_sys](https://github.com/msillano/tuyaDAEMON/wiki/derived-device-'watering_sys':-case-study))
+4. users can add an HW not-tuya _device_, with a simple node-red interface flow (see [PM_detector](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-'PM-detector':-case-study))
 
 
