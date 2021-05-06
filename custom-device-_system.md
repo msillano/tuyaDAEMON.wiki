@@ -177,4 +177,4 @@ These are some low-level properties that offer access to CORE functions via mess
     The `out_msg` (see 'core.logging' node)  is processed like any device event.
 ------------
 
-This _system v 2.0 is a collection of heterogeneous and basic utilities. It can be extended to meet the user's application needs. Better, it can be divided into more customized SW-only devices, by application fields, to become specialized user's "libraries".
+This _system v 2.0 is now a collection of heterogeneous and basic utilities. It can be extended to meet the user's application needs. Better, it can be split into many SW-only devices, by application fields, to become specialized user's "libraries".
