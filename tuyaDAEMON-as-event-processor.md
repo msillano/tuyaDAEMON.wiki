@@ -15,13 +15,13 @@ With version 2, tuyaDAEMON reaches its maturity and now it is possible to try to
 >    - historical logging in a DB table. 
 >    - new commands.
 
-REF: core _internal event format_, used only to define some filter nodes, or to access event data in a ['share'](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions):
+REF: core _internal event format_, used only to define some filter nodes (e.g. core.'*info messages filter' node), or to access event data in a ['share'](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions):
 ````
             msg: {
                  from: <deviceID>|<deviceCid>
                  infodp: <dp>
                  info: {
-                       device: <usr-dev-name>|<deviceCid>|<deviceId>    // user defined name od ID
+                       device: <usr-dev-name>|<deviceCid>|<deviceId>    // user defined name or ID
                        property: <usr-dp-name>|<dp>                     // user defined name or DP
                        value: <decoded-value>
                        }
@@ -60,7 +60,7 @@ REF: Public _standard tuyaDAEMON command_ format (see `core.std_cmd node` for de
 ````
            msg: { 
                  payload:{
-                        remote:   undef|<remote-name>           //  remote tuyaDAEMON ID, optional: see global.remotemap. 
+                        remote:   undef|<remote-name>        //  tuyaDAEMON name, optional: see global.remotemap
                         device:   undef|<usr-dev-name>|<deviceCid>|<deviceId>      // mandatory if remote missed
                         property: undef|<usr-dp-name>|<pseudoDP>|<dp>  
                         value:    undef|<any> 
@@ -71,7 +71,7 @@ REF: Rich _internal `normalized` format_, e.g. sent to 'fake' devices (see `core
 ````
             msg: { 
                  to:      <deviceCid>|<deviceId>                    // used as key
-                 toDev:   <gatewayId>|<deviceId>                    // to select the tuya-smart-device node, not for 'fake' devices.
+                 toDev:   <gatewayId>|<deviceId>                    // to select the core.'tuya-smart-device' node
                  infodp:  <pseudoDP>|<dp>                           // used as key
                  payload:{
                        device:   <usr-dev-name>|<msg.to>            // used with tuyastats
@@ -108,11 +108,11 @@ _In a share, `test`, `command.property` and `command.value` can be defined using
 REF: The 'share' format is simple: see [alldevices](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions) for details.
 
 ### sequences and fork
-The default for undefined or null test is true, i.e. 'do command'. The following share will start unconditionally command2 after event1:
+The default for undefined or null test is true, i.e. 'do command'. The following share will start unconditionally 'command2' after 'event1':
                   
                    share(<event1>) := (if (empty)) do <command2>(<event1>, tuyastatus)
 
-The `command2.value` can be set by an eval(), like in the example:
+The `command2.value` can be set from `event.value`, like in the example:
 
                    "share": [{ "action": [{
                                     "device":   "<device2>",
@@ -120,11 +120,11 @@ The `command2.value` can be set by an eval(), like in the example:
                                     "value":    "@msg.info.value"
                                      }]}]        // the starting '@' signals the use of `eval()`.
 
-This _share_ acts like a pipe: the `device2.foo` receives as value the previous `event.value` (is in `msg.info.value`) doing a sequence of filters.
+This _share_ acts like a pipe: the `device2.foo` receives as input the previous `event.value` (is in `msg.info.value`) doing a sequence of filters.
 
 This hoter _share_ acts like a fork, genarating two _chains_ working in [node-red in parallel](https://nodered.org/blog/2019/08/16/going-async):
 
-                  share(<event1>) := if (empty) do [<command2>(<event1>, tuyastatus), <command3>(<event1>, tuyastatus)]
+                  share(<event1>) := (if (empty)) do [<command2>(<event1>, tuyastatus), <command3>(<event1>, tuyastatus)]
 
 ### selection
 
