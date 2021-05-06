@@ -183,7 +183,7 @@ Warning: cause of the alldevices implementation, a _task_ can have only one _sha
 
 -------------------------------
 
-##tuyaDAEMON ver. 2.0
+### tuyaDAEMON ver. 2.0
 **tuyaDEAMON is a rich framework for IOT, offering to the user-programmer many ways to implement their own projects:**
 
 1. users can build a _chain_ using existing _tasks_ to get the required complex behavior
