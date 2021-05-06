@@ -1,7 +1,7 @@
 With version 2, tuyaDAEMON reaches its maturity and now it is possible to try to come up with some more formal definitions.
 
 ### events
-- Any **devices** (tuya-smart or fake) can execute many ** tasks**,  described in [alldevices structure](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices). A _task_ is defined using two values:
+- Any **devices** (tuya-smart or fake) can execute many ** tasks**, defined by design and described in [alldevices structure](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices). A _task_ is defined using two values:
 
                                     thask := <device>.<property>
                    
@@ -15,7 +15,7 @@ With version 2, tuyaDAEMON reaches its maturity and now it is possible to try to
 >    - historical logging in a DB table. 
 >    - new commands.
 
-- core _internal event format_, used only to define some filter nodes, or to access event data in a ['share'](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions):
+REF: core _internal event format_, used only to define some filter nodes, or to access event data in a ['share'](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions):
 ````
             msg: {
                  from: <deviceID>|<deviceCid>
@@ -29,7 +29,7 @@ With version 2, tuyaDAEMON reaches its maturity and now it is possible to try to
 ````
 note: the device's and property's user-names (for internationalization), used in public messages and in _global.tuyastaus_, are defined in `global.alldevices` by the user. Otherwise, the native "id" and "dp" are used.
 
-- _native `event` format (defined by ['tuya-smart-device'](https://github.com/vinodsr/node-red-contrib-tuya-smart-device) node, used by any device, see core.logging node)_:
+REF: native `event` format (defined by ['tuya-smart-device'](https://github.com/vinodsr/node-red-contrib-tuya-smart-device) node, used by any device, see core.logging node):
 ````
              msg: { 
                  payload:{
@@ -56,7 +56,7 @@ note: the device's and property's user-names (for internationalization), used in
 
                             command := <remote>|(<remote>)<device>(<property>(<value>))
 
-Public _standard tuyaDAEMON command_ format, very tolerant (see `core.std_cmd node` for details):
+REF: Public _standard tuyaDAEMON command_ format (see `core.std_cmd node` for details):
 ````
            msg: { 
                  payload:{
@@ -67,7 +67,7 @@ Public _standard tuyaDAEMON command_ format, very tolerant (see `core.std_cmd no
                         }
                   }                      
 ````
-Rich _internal `normalized` format_, e.g. sent to 'fake' devices (see `core.fake_cmds node`), to reduce the processing
+REF: Rich _internal `normalized` format_, e.g. sent to 'fake' devices (see `core.fake_cmds node`), to reduce the processing:
 ````
             msg: { 
                  to:      <deviceCid>|<deviceId>                    // used as key
@@ -80,7 +80,7 @@ Rich _internal `normalized` format_, e.g. sent to 'fake' devices (see `core.fake
                        }
                  }
 ````
-- _native devices format_, defined by ['tuya-smart-device'](https://github.com/vinodsr/node-red-contrib-tuya-smart-device):
+REF: _Native devices format_, defined by ['tuya-smart-device'](https://github.com/vinodsr/node-red-contrib-tuya-smart-device):
 ````
  simple SET command (see `core.low_level_IN node` for all options):
  
@@ -105,11 +105,10 @@ But the _share_ is the key of meta-programming in the tuyaDAEMON environment, of
 
 In a _share_, `test`, `command.property` and `command.value` can be defined using the js 'eval()' on a user code fragment. Because in the visibility of the avalued fragment are both the `event` and `tuyastatus`, we can affirm that `test`, `command.property` and `command.value` are user _function(<event>, tuyastatus)_
 
-The exact 'share' format is simple: see [alldevices](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions) for details.
-
+REF: The 'share' format is simple: see [alldevices](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions) for details.
 
 ### sequences and fork
-The default for undefined or null test is true, i.e. do command. The following share will start unconditionally command2 after event1:
+The default for undefined or null test is true, i.e. 'do command'. The following share will start unconditionally command2 after event1:
                   
                    share(<event1>) := (if (empty)) do <command2>(<event1>, tuyastatus)
 
@@ -119,17 +118,17 @@ The `command2.value` can be set by an eval(), like in the example:
                                     "device":   "<device2>",
                                     "property": "<foo>",
                                     "value":    "@msg.info.value"
-                                     }]}]
- note: the starting '@' signals the use of `eval()`.
+                                     }]}]        // the starting '@' signals the use of `eval()`.
 
-This _share_ acts like a pipe: the device2.foo receives as value the previous event.value (is in msg.info.value) doing sequences of filters.
-This share acts like a fork, genarating two chains working in parallel:
+This _share_ acts like a pipe: the device2.foo receives as value the previous event.value (is in msg.info.value) doing a sequence of filters.
+
+This hoter _share_ acts like a fork, genarating two _chains_ working in [node-red in parallel](https://nodered.org/blog/2019/08/16/going-async):
 
                   share(<event1>) := if (empty) do [<command2>(<event1>, tuyastatus), <command3>(<event1>, tuyastatus)]
 
 ### selection
 
-It is simple build share that acts like `if...then...else`  or like `switch...case...case`:
+It is simple build _shares_ that acts like `if...then...else`  or like `switch...case...case`:
 
                 share(<event1>) := [{ if (event1.value  > n) do <command2>(<event1>, tuyastatus)},
                                     { if (event1.value <= n) do <command3>(<event1>, tuyastatus)}]
@@ -137,9 +136,9 @@ It is simple build share that acts like `if...then...else`  or like `switch...ca
 
 ### iteration
 
-Using recursion it is natural to implement shares that act like _for()..._  or `while() do...` like in the following example:
+Using recursion it is natural to implement _shares_ that act like 'for(){...}'  or `while() do{...}`. See he following example:
 --------------
-_We wont a function that repeat a beep n times, with the t [ms] period._
+_We want a function that repeats a beep n times, with the t [ms] period._
 
 In pseudo-code, it is easy to write a recursive function:_
 
@@ -149,13 +148,14 @@ In pseudo-code, it is easy to write a recursive function:_
                                           wait(t)
                                           call repeatBeep(n-1, t)
 
-To implement it in the tuyaDAEMON environment, using `_sistem._beep`, we must define a new task (e.g. `_beep_loop`), for a device (e.g. `_system`), in `global.alldevices`, like so:
+To implement it in the tuyaDAEMON environment, using `_system._beep`, we must define a new task (e.g. `_beep_loop`), for a device (e.g. `_system`), in `global.alldevices`, like so:
 
                     {
-                    "dp":         "_beep_loop",
-                    "capability": "SKIP",                           // SKIP: do not require code, _system is not called
+                    "dp":          "_beep_loop",
+                    "name":        "my first beep loop",
+                    "capability":  "SKIP",                          // SKIP: do not require code, _system is not called
                     "share": [{
-                            "test": [ "msg.info.value.count > 0"],  // until count > 0
+                            "test": [ "msg.info.value.count > 0"],  // until count > 0, 'test' always uses eval()
                             "action": [
                                    {"device":    "_system",         // fork 1:  _system._beep
                                     "property":  "_beep",
@@ -163,7 +163,7 @@ To implement it in the tuyaDAEMON environment, using `_sistem._beep`, we must de
                                    {"device":    "_system",         // fork 2:  _system._timerON
                                     "property":  "_timerON",
                                     "value":     "@ _xy = {timeout:msg.info.value.timeout,
-                                                       alarmPayload:{    // after timeout, do command for `_system._beep_loop`
+                                                       alarmPayload:{               // after delay, does 'command' for itself
                                                                device:   '_system', 
                                                                property: '_beep_loop',
                                                                value: {
