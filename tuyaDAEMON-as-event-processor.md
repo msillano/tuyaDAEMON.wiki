@@ -15,19 +15,21 @@ With version 2, tuyaDAEMON reaches its maturity and now it is possible to try to
 >    - historical logging in a DB table. 
 >    - new commands.
 
-REF: core _internal event format_, used only to define some filter nodes (e.g. core.'*info messages filter' node), or to access event data in a ['share'](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions):
+REF: core _internal event format_, used by user only to define some filter nodes (e.g. core.'*info messages filter' node), or to access event data in a ['share'](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions):
 ````
             msg: {
                  from: <deviceID>|<deviceCid>
-                 infodp: <dp>
+                 infodp: <dp>|<pseudoDP>
                  info: {
                        device: <usr-dev-name>|<deviceCid>|<deviceId>    // user defined name or ID
-                       property: <usr-dp-name>|<dp>                     // user defined name or DP
+                       property: <usr-dp-name>|<pseudoDP>|<dp>          // user defined name or DP
                        value: <decoded-value>
                        }
                  }
 ````
 _note: the device's and property's user-names (for internationalization), used in public messages and in `global.tuyastaus`, are defined in `global.alldevices` by the user. Otherwise, the native "id" and "dp" are used._
+
+_note: [pseudoDPs](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#pseudodp), internally defined, allow the handling of some special operations (e.g. `REFRESH`, or `_standby`) in the standard commands._
 
 REF: native `event` format (defined by ['tuya-smart-device'](https://github.com/vinodsr/node-red-contrib-tuya-smart-device) node, used by any device, see core.logging node):
 ````
