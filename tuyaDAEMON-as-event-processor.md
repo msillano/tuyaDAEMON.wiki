@@ -1,7 +1,14 @@
-With vesion 2 tuyaDAEMON reaches its maturity and it is now possible try to come up with more formal definitions.
+With version 2 tuyaDAEMON reaches its maturity and it is now possible to try to come up with more formal definitions.
 
 ### events
-- All devices (tuya-smart or fake) produce proactively `events`, as response to external changes (sensor, switch...) or as result of cammands, from the user or from tuyaDEAMON.
+- Any **devices** (tuya-smart or fake) can do many ** tasks**,  described in [alldevices structure](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices). Any task is defined by two values:
+
+                                    thask := <device>.<property>
+                   
+- Any _task_ can produce **events**: 
+  -  as a response to internal or external changes (sensor, switch...), or as the effect of executing **commands**, from the user or from tuyaDEAMON.
+ A command  l
+
 - **tuyaDAEMON** is a _event processor_ as it produces, starting from an `event`: 
      - real time info on debug pad.
      - storage of last value on 'tuyastatus' node-red structure.
