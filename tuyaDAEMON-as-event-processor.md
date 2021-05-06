@@ -114,7 +114,7 @@ The default for undefined or null _test_ is `true`, i.e. 'do command'. The follo
                   
                    share(<event1>) := (if (empty)) do <command2>(<event1>, tuyastatus)
 
-The `command2.value` can be set from `event.value`, like in the example:
+EXMP: The `command2.value` can be set from `event.value`, like in the example:
 
                    "share": [{ "action": [{
                                     "device":   "<device2>",
@@ -124,9 +124,9 @@ The `command2.value` can be set from `event.value`, like in the example:
 
 This _share_ acts like a pipe: the `device2.foo` receives as input the previous `event.value` (it is in `msg.info.value`) doing a sequence of filters.
 
-This hoter _share_ acts like a fork, genarating two _chains_ working in [node-red in parallel](https://nodered.org/blog/2019/08/16/going-async):
+EXMP: This hoter _share_ acts like a fork, genarating two _chains_ working in [parallel on node-red](https://nodered.org/blog/2019/08/16/going-async):
 
-                  share(<event1>) := (if (empty)) do [<command2>(<event1>, tuyastatus), <command3>(<event1>, tuyastatus)]
+                 share(<event1>) := (if (empty)) do [<command2>(<event1>, tuyastatus), <command3>(<event1>, tuyastatus)]
 
 ### selection
 
@@ -141,7 +141,7 @@ It is simple to build _shares_ that acts like `if...then...else`  or like `switc
 Using recursion it is natural to implement _shares_ that act like 'for(){...}'  or `while() do{...}`. See the following example:
 
 --------------
-_We want a function that repeats a beep n times, with the t [ms] period._
+EXMP: _We want a function that repeats a beep n times, with the t [ms] period._
 
 In pseudo-code, it is easy to write a recursive function:_
 
@@ -185,11 +185,11 @@ Warning: because of the `alldevices` implementation, a _task_ can have only one 
 
 -------------------------------
 
-### tuyaDAEMON ver. 2.0
-**tuyaDEAMON is a rich framework for IOT, offering to the user-programmer many ways to implement their own projects:**
+### abstract
+**tuyaDEAMON is an 'event' processor with a rich framework for IOT, offering to the user-programmer many ways to implement their own projects:**
 
 1. users can build a _chain_ using existing _tasks_ to get the required complex behavior
-2. users can add new functionalities, i.e. new _tasks_, building an SW only _device_, to cover a specialized sector of interest (see [_system](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system))
+2. users can add new functionalities, i.e. new _tasks_, building more SW only _device_, to cover the sector of interest (see [_system](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system))
 3. users can design and build new _devices_ from existing ones, in OO style (see [watering_sys](https://github.com/msillano/tuyaDAEMON/wiki/derived-device-'watering_sys':-case-study))
 4. users can add an HW not-tuya _device_, with a simple node-red interface flow (see [PM_detector](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-'PM-detector':-case-study))
 
