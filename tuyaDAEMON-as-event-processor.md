@@ -184,9 +184,10 @@ Warning: cause of the alldevices implementation, a _task_ can have only one _sha
 -------------------------------
 
 **tuyaDEAMON ver.2 is a rich framework, offering to the user-programmer many ways to implement their own projects:**
+
 **1. users can build a  _chain_ using existing _tasks_ to get the required complex behavior**
 **2. users can add new _tasks_, building an SW only _device_, to cover a specialized sector of interest**
-**3. users can design and build new_ devices_ from existing ones, in OO style**
-**4. users can add an HW not-tuya _device_, with a simple node-red interface flow**
+3. users can design and build new_ devices_ from existing ones, in OO style**
+4. users can add an HW not-tuya _device_, with a simple node-red interface flow**
 
 
