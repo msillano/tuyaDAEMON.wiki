@@ -105,7 +105,7 @@ But the _share_ is the key of meta-programming in the tuyaDAEMON environment, of
                                              do [<command2>(<event1>, tuyastatus), <command3>(<event1>, tuyastatus)...]
                                         if ... more...]
 
-_In a share, `test`, `command.property` and `command.value` can be defined using the js 'eval()' on a user code fragment. Because in the visibility of the avalued fragment are both the `event` and `tuyastatus`, we can affirm that `test`, `command.property` and `command.value` are user `function(event, tuyastatus)`_
+_In a share `test`, `command.property` and `command.value` can be defined using the js 'eval()' on a user code fragment. Because in the visibility of the avalued fragment are both the `event` and `tuyastatus`, we can affirm that `test`, `command.property` and `command.value` are user `function(event, tuyastatus)`_
 
 REF: The 'share' format is simple: see [alldevices](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions) for details.
 
