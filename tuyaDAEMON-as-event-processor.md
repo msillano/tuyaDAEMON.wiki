@@ -154,25 +154,39 @@ To implement it in the tuyaDAEMON environment, using `_system._beep`, we must de
                     {
                     "dp":          "_beep_loop",
                     "name":        "my first beep loop",
-                    "capability":  "SKIP",                          // SKIP: do not require code, _system is not called
+                    "capability":  "SKIP",                  // SKIP: do not require code, _system is not called
                     "share": [{
-                            "test": [ "msg.info.value.count > 0"],  // until count > 0, 'test' always uses eval()
+                            "test": [ "msg.info.value.count > 0"],       // until count > 0, 'test' uses eval()
                             "action": [
-                                   {"device":    "_system",         // fork 1:  _system._beep
+                                   {"device":    "_system",                           // fork 1:  _system._beep
                                     "property":  "_beep",
                                     "value":     any },
-                                   {"device":    "_system",         // fork 2:  _system._timerON
+                                   {"device":    "_system",                        // fork 2:  _system._timerON
                                     "property":  "_timerON",
-                                    "value":     "@ _xy = {timeout:msg.info.value.timeout,
-                                                       alarmPayload:{               // after delay, does 'command' for itself
-                                                               device:   '_system', 
-                                                               property: '_beep_loop',
-                                                               value: {
-                                                                      count:   (msg.info.value.count -1),     // with count-1
-                                                                      timeout: msg.info.value.timeout     // and same timeout   
-                                                                      }}}; _xy "  
-                                      }]                               // note: the "@_xy =...;_xy" are required by the `eval()`                                    
+                                    "value":     "@ _xy = {
+                                          timeout: msg.info.value.timeout,
+                                          alarmPayload:{               // after delay, does 'command' for itself
+                                               device:   '_system', 
+                                               property: '_beep_loop',
+                                               value: {
+                                                    count:   (msg.info.value.count -1),          // with count-1
+                                                    timeout: msg.info.value.timeout          // and same timeout   
+                                                    }}}; _xy "  
+                                      }]                     // the "@_xy ={...};_xy" is required by the `eval()`                                    
                               }]
                      },
  
+
+Warning: cause of the alldevices implementation, a _task_ can have only one _share_. This can reduce the reusability of a _task_ if it can be used only by one _chain_. Workarounds:
+-  using a _test_, in some cases it is possible to distinguish between the different chains, eg. using `msg.from` and `msg.infodp`, that identify the provenience _task_.
+- it is always possible to define an 'alias' task in a custom device: two names for the same code.
+
+-------------------------------
+
+**tuyaDEAMON ver.2 is a rich framework, offering to the user-programmer many ways to implement their own projects:**
+**1. users can build a  _chain_ using existing _tasks_ to get the required complex behavior**
+**2. users can add new _tasks_, building an SW only _device_, to cover a specialized sector of interest**
+**3. users can design and build new_ devices_ from existing ones, in OO style**
+**4. users can add an HW not-tuya _device_, with a simple node-red interface flow**
+
 
