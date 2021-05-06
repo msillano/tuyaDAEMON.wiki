@@ -103,7 +103,7 @@ But the _share_ is the key of meta-programming in the tuyaDAEMON environment, of
                                              do [<command2>(<event1>, tuyastatus), <command3>(<event1>, tuyastatus)...]
                                         if ... more...]
 
-_In a share, `test`, `command.property` and `command.value` can be defined using the js 'eval()' on a user code fragment. Because in the visibility of the avalued fragment are both the `event` and `tuyastatus`, we can affirm that `test`, `command.property` and `command.value` are user `function(&lt;event&gt;, tuyastatus)`_
+_In a share, `test`, `command.property` and `command.value` can be defined using the js 'eval()' on a user code fragment. Because in the visibility of the avalued fragment are both the `event` and `tuyastatus`, we can affirm that `test`, `command.property` and `command.value` are user `function(event, tuyastatus)`_
 
 REF: The 'share' format is simple: see [alldevices](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions) for details.
 
@@ -120,7 +120,7 @@ The `command2.value` can be set by an eval(), like in the example:
                                     "value":    "@msg.info.value"
                                      }]}]        // the starting '@' signals the use of `eval()`.
 
-This _share_ acts like a pipe: the device2.foo receives as value the previous event.value (is in msg.info.value) doing a sequence of filters.
+This _share_ acts like a pipe: the `device2.foo` receives as value the previous `event.value` (is in `msg.info.value`) doing a sequence of filters.
 
 This hoter _share_ acts like a fork, genarating two _chains_ working in [node-red in parallel](https://nodered.org/blog/2019/08/16/going-async):
 
@@ -128,7 +128,7 @@ This hoter _share_ acts like a fork, genarating two _chains_ working in [node-re
 
 ### selection
 
-It is simple build _shares_ that acts like `if...then...else`  or like `switch...case...case`:
+It is simple to build _shares_ that acts like `if...then...else`  or like `switch...case...case`:
 
                 share(<event1>) := [{ if (event1.value  > n) do <command2>(<event1>, tuyastatus)},
                                     { if (event1.value <= n) do <command3>(<event1>, tuyastatus)}]
@@ -136,7 +136,7 @@ It is simple build _shares_ that acts like `if...then...else`  or like `switch..
 
 ### iteration
 
-Using recursion it is natural to implement _shares_ that act like 'for(){...}'  or `while() do{...}`. See he following example:
+Using recursion it is natural to implement _shares_ that act like 'for(){...}'  or `while() do{...}`. See the following example:
 
 --------------
 _We want a function that repeats a beep n times, with the t [ms] period._
@@ -149,19 +149,19 @@ In pseudo-code, it is easy to write a recursive function:_
                                           wait(t)
                                           call repeatBeep(n-1, t)
 
-To implement it in the tuyaDAEMON environment, using `_system._beep`, we must define a new task (e.g. `_beep_loop`), for a device (e.g. `_system`), in `global.alldevices`, like so:
+To implement it in the tuyaDAEMON environment, using the `_system._beep` task, we must define a new task (e.g. `_beep_loop`), for a device (e.g. `_system`), in `global.alldevices`, like so:
 
                     {
                     "dp":          "_beep_loop",
                     "name":        "my first beep loop",
                     "capability":  "SKIP",                  // SKIP: do not require code, _system is not called
                     "share": [{
-                            "test": [ "msg.info.value.count > 0"],       // until count > 0, 'test' uses eval()
+                            "test": [ "msg.info.value.count > 0"],        // until count > 0, 'test' uses eval()
                             "action": [
-                                   {"device":    "_system",                           // fork 1:  _system._beep
+                                   {"device":    "_system",                          // fork 1:  `_system._beep`
                                     "property":  "_beep",
                                     "value":     any },
-                                   {"device":    "_system",                        // fork 2:  _system._timerON
+                                   {"device":    "_system",                       // fork 2:  `_system._timerON`
                                     "property":  "_timerON",
                                     "value":     "@ _xy = {
                                           timeout: msg.info.value.timeout,
@@ -177,8 +177,8 @@ To implement it in the tuyaDAEMON environment, using `_system._beep`, we must de
                      },
  
 
-Warning: cause of the alldevices implementation, a _task_ can have only one _share_. This can reduce the reusability of a _task_ if it can be used only by one _chain_. Workarounds:
--  using a _test_, in some cases it is possible to distinguish between the different chains, eg. using `msg.from` and `msg.infodp`, that identify the provenience _task_.
+Warning: because of the `alldevices` implementation, a _task_ can have only one _share_. This reduces the reusability of _tasks_ if a _task_ can be used only by one _chain_. Workarounds:
+-  using a _test_, in some cases, it is possible to distinguish between the different chains, eg. using `msg.from` and `msg.infodp`, that identify the provenience _task_.
 - it is always possible to define an 'alias' task in a custom device: two names for the same code.
 
 -------------------------------
@@ -187,8 +187,8 @@ Warning: cause of the alldevices implementation, a _task_ can have only one _sha
 **tuyaDEAMON is a rich framework for IOT, offering to the user-programmer many ways to implement their own projects:**
 
 1. users can build a _chain_ using existing _tasks_ to get the required complex behavior
-2. users can add new _tasks_, building an SW only _device_, to cover a specialized sector of interest 
-3. users can design and build new_ devices_ from existing ones, in OO style
+2. users can add new functionalities, i.e. new SW _tasks_, building an SW only _device_, to cover a specialized sector of interest 
+3. users can design and build new _devices_ from existing ones, in OO style
 4. users can add an HW not-tuya _device_, with a simple node-red interface flow
 
 
