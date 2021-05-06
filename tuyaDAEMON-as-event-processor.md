@@ -27,7 +27,7 @@ REF: core _internal event format_, used only to define some filter nodes, or to 
                        }
                  }
 ````
-note: the device's and property's user-names (for internationalization), used in public messages and in _global.tuyastaus_, are defined in `global.alldevices` by the user. Otherwise, the native "id" and "dp" are used.
+_note: the device's and property's user-names (for internationalization), used in public messages and in `global.tuyastaus`, are defined in `global.alldevices` by the user. Otherwise, the native "id" and "dp" are used._
 
 REF: native `event` format (defined by ['tuya-smart-device'](https://github.com/vinodsr/node-red-contrib-tuya-smart-device) node, used by any device, see core.logging node):
 ````
@@ -103,7 +103,7 @@ But the _share_ is the key of meta-programming in the tuyaDAEMON environment, of
                                              do [<command2>(<event1>, tuyastatus), <command3>(<event1>, tuyastatus)...]
                                         if ... more...]
 
-In a _share_, `test`, `command.property` and `command.value` can be defined using the js 'eval()' on a user code fragment. Because in the visibility of the avalued fragment are both the `event` and `tuyastatus`, we can affirm that `test`, `command.property` and `command.value` are user _function(<event>, tuyastatus)_
+_In a share, `test`, `command.property` and `command.value` can be defined using the js 'eval()' on a user code fragment. Because in the visibility of the avalued fragment are both the `event` and `tuyastatus`, we can affirm that `test`, `command.property` and `command.value` are user `function(&lt;event&gt;, tuyastatus)`_
 
 REF: The 'share' format is simple: see [alldevices](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions) for details.
 
