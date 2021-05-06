@@ -11,7 +11,7 @@ With version 2, tuyaDAEMON reaches its maturity and now it is possible to try to
  
 >  **tuyaDAEMON** is an _event processor_ as it produces, starting from an _event_: 
 >    - real-time info on debug pad.
->    - storage of last value on 'tuyastatus' node-red structure.
+>    - storage of last value on 'global.tuyastatus' node-red structure.
 >    - historical logging in a DB table. 
 >    - new commands.
 
@@ -21,18 +21,20 @@ With version 2, tuyaDAEMON reaches its maturity and now it is possible to try to
                  from: <deviceID>|<deviceCid>
                  infodp: <dp>
                  info: {
-                       device: <usr-dev-name>|<deviceCid>|<deviceId>    // user defined name in alldevice structure
-                       property: <usr-dp-name>|<dp>                     // user defined name in alldevice structure
+                       device: <usr-dev-name>|<deviceCid>|<deviceId>    // user defined name od ID
+                       property: <usr-dp-name>|<dp>                     // user defined name or DP
                        value: <decoded-value>
                        }
                  }
 ````
+note: the device's and property's user-names (for internationalization), used in public messages and in _global.tuyastaus_, are defined in `global.alldevices` by the user. Otherwise, the native "id" and "dp" are used.
+
 - _native `event` format (defined by ['tuya-smart-device'](https://github.com/vinodsr/node-red-contrib-tuya-smart-device) node, used by any device, see core.logging node)_:
 ````
              msg: { 
                  payload:{
                     deviceId: <deviceId>|<gatewayId>  // <gatewayId> only for virtual devices 
-                    deviceName: <deviceName>          // from 'tuya-smart-device' node, optional, not used 
+                    deviceName: <deviceName>          // from 'tuya-smart-device' node, not used 
                     data: {
                           t: <timestamp>              // timestamp (sec), optional 
                           cid: <deviceCid>            // only for virtual devices
@@ -45,8 +47,8 @@ With version 2, tuyaDAEMON reaches its maturity and now it is possible to try to
 
 ### commands
 - A **command** fires a _task_ process. The task execution can:
-    - SET device status values (_Data Points_ or _properties_)
-    - GET single or full SCHEMA status values from a device
+    - SET a single device status value (_Data Point_ or _property_)
+    - GET a single dp value or the full SCHEMA status values from a device
     - trigger operations in devices (e.g. [WiFi_IP_camera.'start SD format'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/WiFi_IP_Camera/device_WiFi_IP_Camera.pdf) 
     - in _fake custom devices: anything you can do programming **node-red**.
 
@@ -93,9 +95,9 @@ Rich _internal `normalized` format_, e.g. sent to 'fake' devices (see `core.fake
 
 ### share and command chains
 The [share](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions) structure was born to allow the building of derived devices from base devices in [OO style](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-patterns-implementation). 
-But the _share_ is the key of meta-programming in the tuyaDAEMON environment, offering to users the possibility to define any algorithm (_share_ implements _sequences_, _selections_, and _iterations_: hence it satisfies the assumptions of the theorem of Böhm-Jacopini).
+But the _share_ is the key of meta-programming in the tuyaDAEMON environment, offering to users the possibility to define any algorithm (_share_ implements _sequences_, _selections_, and _iterations_: hence it satisfies the assumptions of the Böhm-Jacopini theorem).
 
-> The more concise definition: _a share conditionally transforms an event into one or more commands._
+> The more concise definition: _a 'share' conditionally transforms an 'event' into one or more 'commands'._
 
                    share(<event1>) := [ if (<test1>(<event1>, tuyastatus) && <test2>(<event1>, tuyastatus) &&...)
                                              do [<command2>(<event1>, tuyastatus), <command3>(<event1>, tuyastatus)...]
@@ -107,19 +109,20 @@ The exact 'share' format is simple: see [alldevices](https://github.com/msillano
 
 
 ### sequences and fork
-The default for null test is true, i.e. do command. The following share will start unconditionally command2 after event1:
+The default for undefined or null test is true, i.e. do command. The following share will start unconditionally command2 after event1:
                   
-                   share(<event1>) := if (empty) do <command2>(<event1>, tuyastatus)
+                   share(<event1>) := (if (empty)) do <command2>(<event1>, tuyastatus)
 
-The `command2.value` can be set by an eval(), so, because both &lt;event1&gt; and tuyastatus are defined, `command2.value` can be defined as function of both. i.e:
+The `command2.value` can be set by an eval(), like in the example:
 
                    "share": [{ "action": [{
                                     "device":   "<device2>",
                                     "property": "<foo>",
                                     "value":    "@msg.info.value"
                                      }]}]
- 
-Here the share acts like a pipe: the device2.foo receives as value the previus event.value (is in msg.info.value) doing sequences of filters.
+ note: the starting '@' signals the use of `eval()`.
+
+This _share_ acts like a pipe: the device2.foo receives as value the previous event.value (is in msg.info.value) doing sequences of filters.
 This share acts like a fork, genarating two chains working in parallel:
 
                   share(<event1>) := if (empty) do [<command2>(<event1>, tuyastatus), <command3>(<event1>, tuyastatus)]
