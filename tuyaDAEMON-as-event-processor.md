@@ -1,21 +1,21 @@
 With version 2 tuyaDAEMON reaches its maturity and it is now possible to try to come up with more formal definitions.
 
 ### events
-- Any **devices** (tuya-smart or fake) can do many ** tasks**,  described in [alldevices structure](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices). Any task is defined by two values:
+- Any **devices** (tuya-smart or fake) can do many ** tasks**,  described in [alldevices structure](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices). Any _task_ is defined by two values:
 
                                     thask := <device>.<property>
                    
 - Any _task_ can produce **events**: 
-  -  as a response to internal or external changes (sensor, switch...), or as the effect of executing **commands**, from the user or from tuyaDEAMON.
- A command  l
-
-- **tuyaDAEMON** is a _event processor_ as it produces, starting from an `event`: 
-     - real time info on debug pad.
+  - proactively (PUSH) as a response to internal or external changes (sensor, switch...),
+  - as the effect of executing [**commands**](), (SET, GET, SCHEMA) from the user or from tuyaDEAMON.
+ 
+ - **tuyaDAEMON** is an _event processor_ as it produces, starting from an `event`: 
+     - real-time info on debug pad.
      - storage of last value on 'tuyastatus' node-red structure.
      - historical logging in a DB table. 
-     - runs commands chains.
+     - new commands.
 
-- core internal event format, used only to define some filter nodes, or to access event data in a ['share'](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions):
+- core _internal event format_, used only to define some filter nodes, or to access event data in a ['share'](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions):
 ````
             msg: {
                  from: <deviceID>|<deviceCid>
@@ -44,9 +44,14 @@ With version 2 tuyaDAEMON reaches its maturity and it is now possible to try to 
 ````
 
 ### commands
-- commands sets or gets device status values, can trigger operations in devices (e.g. [WiFi_IP_camera.'start SD format'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/WiFi_IP_Camera/device_WiFi_IP_Camera.pdf), or invoque a function, etc. (see core.std_cmd node)
+- a _command _actives a task process, that can 
+    - SET single or MULTIPLE device status values 
+    - GET single or full SCHEMA status values 
+    - trigger operations in devices (e.g. [WiFi_IP_camera.'start SD format'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/WiFi_IP_Camera/device_WiFi_IP_Camera.pdf) 
+    - in _fake custom devices_ anything you can program in **node-red**.
+ - A _command_ defines: the tuyaDAEMON server **remote** (default _locale_), the _task_, and, if required, some input data (**value**).
 
-            command := <remote>|(<remote>)<device>(<property>(<value>))
+                           command := <remote>|(<remote>)<device>(<property>(<value>))
 
 _standard tuyaDAEMON commands_ format, very tolerant (see `core.std_cmd` for details)
 ````
@@ -59,11 +64,11 @@ _standard tuyaDAEMON commands_ format, very tolerant (see `core.std_cmd` for det
                         }
                   }                      
 ````
-Rich internal `normalized` format, e.g. sent to 'fake' devices (see `core.fake_cmds node`), to reduce the processing
+Rich _internal `normalized` format_, e.g. sent to 'fake' devices (see `core.fake_cmds node`), to reduce the processing
 ````
             msg: { 
                  to:      <deviceCid>|<deviceId>                    // used as key
-                 toDev:   <gatewayId>|<deviceId>                    // to select the drive node, not for 'fake' devices.
+                 toDev:   <gatewayId>|<deviceId>                    // to select the tuya-smart-device node, not for 'fake' devices.
                  infodp:  <pseudoDP>|<dp>                           // used as key
                  payload:{
                        device:   <usr-dev-name>|msg.to              // used with tuyastats
@@ -72,7 +77,7 @@ Rich internal `normalized` format, e.g. sent to 'fake' devices (see `core.fake_c
                        }
                  }
 ````
-- _native devices format, defined by ['tuya-smart-device'](https://github.com/vinodsr/node-red-contrib-tuya-smart-device):
+- _native devices format_, defined by ['tuya-smart-device'](https://github.com/vinodsr/node-red-contrib-tuya-smart-device):
 ````
  simple SET command (see `core.low_level_IN` for all options):
  
