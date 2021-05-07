@@ -25,6 +25,7 @@ REF: core _internal event format_, used by user only to define some filter nodes
                        property: <usr-dp-name>|<pseudoDP>|<dp>          // user defined name or DP
                        value: <decoded-value>
                        }
+                 share: <share-object>                       // optional, a copy from 'alldevices'
                  }
 ````
 _note: the device's and property's user-names (for internationalization), used in public messages and in `global.tuyastaus`, can be defined in `global.alldevices` by the user. Otherwise, the native "id" and "dp" are used._
