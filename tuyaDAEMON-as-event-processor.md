@@ -107,7 +107,7 @@ But the _share_ is the key of meta-programming in the tuyaDAEMON environment, of
 
 _In a share `test`, `command.property` and `command.value` can be defined using the js 'eval()' on a user code fragment. Because in the visibility of the avalued fragment are both the `event` and `tuyastatus`, we can affirm that `test`, `command.property` and `command.value` are user `function(event, tuyastatus)`_
 
-REF: The 'share' format is simple: see [alldevices](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions) for details.
+REF: The 'share' format is simple: see [`alldevices` documentation](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions) for details.
 
 ### sequences and fork
 The default for undefined or null _test_ is `true`, i.e. 'do command'. The following _share_ will start unconditionally 'command2' after 'event1':
@@ -156,7 +156,7 @@ To implement it in the tuyaDAEMON environment, using the `_system._beep` task, w
                     {
                     "dp":          "_beep_loop",
                     "name":        "my first beep loop",
-                    "capability":  "SKIP",                  // SKIP: do not require code, _system is not called
+                    "capability":  "SKIP",                           // SKIP: the device (_system) is not called
                     "share": [{
                             "test": [ "msg.info.value.count > 0"],        // until count > 0, 'test' uses eval()
                             "action": [
@@ -166,18 +166,17 @@ To implement it in the tuyaDAEMON environment, using the `_system._beep` task, w
                                    {"device":    "_system",                       // fork 2:  `_system._timerON`
                                     "property":  "_timerON",
                                     "value":     "@ _xy = {
-                                          timeout: msg.info.value.timeout,
-                                          alarmPayload:{               // after delay, does 'command' for itself
+                                          timeout: msg.info.value.timeout,                        // timer delay
+                                          alarmPayload:{          // after delay, does this 'command' for itself
                                                device:   '_system', 
                                                property: '_beep_loop',
                                                value: {
                                                     count:   (msg.info.value.count -1),          // with count-1
-                                                    timeout: msg.info.value.timeout          // and same timeout   
+                                                    timeout: msg.info.value.timeout            // and same delay
                                                     }}}; _xy "  
                                       }]                     // the "@_xy ={...};_xy" is required by the `eval()`                                    
                               }]
                      },
- 
 
 Warning: because of the `alldevices` implementation, a _task_ can have only one _share_. This reduces the reusability of _tasks_ when a _task_ must be used by more than one _chain_. Workarounds:
 -  using a _test_, in some cases, it is possible to distinguish between the different _chains_, eg. using `msg.from` and `msg.infodp`, that identify the provenience _task_.
