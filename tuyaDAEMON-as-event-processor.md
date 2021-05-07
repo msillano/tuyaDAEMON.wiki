@@ -1,6 +1,6 @@
 With version 2, tuyaDAEMON reaches its maturity and now it is possible to try to come up with some more formal definitions.
 
-### events
+### events and tasks
 - Any IOT **device** (tuya-smart or fake) can execute many ** tasks**, defined by design and described in [alldevices structure](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices). A _task_ is defined using two names or id:
 
                                     thask := <device>.<property>
