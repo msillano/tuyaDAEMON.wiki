@@ -18,12 +18,13 @@ With version 2, tuyaDAEMON reaches its maturity and now it is possible to try to
 REF: core _internal event format_, used by user only to define some filter nodes (e.g. core.'*info messages filter' node), or to access event data in a ['share'](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions):
 ````
             msg: {
-                 from: <deviceID>|<deviceCid>
-                 infodp: <dp>|<pseudoDP>
+                 remote:  undef|<remote-name>
+                 from:    <deviceID>|<deviceCid>
+                 infodp:  <dp>|<pseudoDP>
                  info: {
-                       device: <usr-dev-name>|<deviceCid>|<deviceId>    // user defined name or ID
+                       device:   <usr-dev-name>|<deviceCid>|<deviceId>    // user defined name or ID
                        property: <usr-dp-name>|<pseudoDP>|<dp>          // user defined name or DP
-                       value: <decoded-value>
+                       value:    <decoded-value>
                        }
                  share: <share-object>                       // optional, a copy from 'alldevices'
                  }
@@ -36,13 +37,13 @@ REF: native `event` format (defined by ['tuya-smart-device'](https://github.com/
 ````
              msg: { 
                  payload:{
-                    deviceId: <deviceId>|<gatewayId>  // <gatewayId> only for virtual devices 
+                    deviceId:   <deviceId>|<gatewayId>   // <gatewayId> only for virtual devices 
                     deviceName: <deviceName>          // from 'tuya-smart-device' node, not used 
                     data: {
-                          t: <timestamp>              // timestamp (sec), optional 
-                          cid: <deviceCid>            // only for virtual devices
+                          t:   <timestamp>                          // timestamp (sec), optional 
+                          cid: <deviceCid>                           // only for virtual devices
                           dps:{
-                             <dp>: <value>            // <value> can be encoded, one or more <dp> 
+                             <dp>: <value>           // <value> can be encoded, one or more <dp> 
                              ... more ...
                               }
                 }}}
