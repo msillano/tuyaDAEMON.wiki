@@ -27,9 +27,9 @@ REF: core _internal event format_, used by user only to define some filter nodes
                        }
                  }
 ````
-_note: the device's and property's user-names (for internationalization), used in public messages and in `global.tuyastaus`, are defined in `global.alldevices` by the user. Otherwise, the native "id" and "dp" are used._
+_note: the device's and property's user-names (for internationalization), used in public messages and in `global.tuyastaus`, can be defined in `global.alldevices` by the user. Otherwise, the native "id" and "dp" are used._
 
-_note: [pseudoDPs](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#pseudodp), internally defined, allow the handling of some special operations (e.g. `REFRESH`, or `_standby`) in the standard commands._
+_note: [pseudoDPs](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#pseudodp), internally defined, allow the handling of some special operations (e.g. `REFRESH`, or `_standby`) as standard commands._
 
 REF: native `event` format (defined by ['tuya-smart-device'](https://github.com/vinodsr/node-red-contrib-tuya-smart-device) node, used by any device, see core.logging node):
 ````
