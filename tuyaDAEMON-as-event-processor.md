@@ -186,11 +186,11 @@ Warning: because of the `alldevices` implementation, a _task_ can have only one 
 -------------------------------
 
 ### abstract
-**tuyaDEAMON is a powerful 'event' processor with a rich framework for IoT, offering to the user-programmer many ways to implement their own projects:**
+**tuyaDEAMON is a powerful _event processor_ with a rich framework for IoT, offering to the user-programmer many ways to implement their own projects:**
 
 1. all devices: tuya-smart, virtual, custom, SW-only,... are handled in the same uniform way
-2. users can build a _chain_ using existing _tasks_ to get the required complex behavior
-3. users can add new functionalities, i.e. new _tasks_, building more SW only _devices_, to cover the sector of interest (see [_system](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system))
+2. users can build a _chain_ using existing _tasks_ to get the required complex behavior (meta-programming)
+3. users can add new functionalities, i.e. new _tasks_, building more js SW only _devices_, to cover the sector of interest (see [_system](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system))
 4. users can design and build new _devices_ from existing ones, in OO style (see [watering_sys](https://github.com/msillano/tuyaDAEMON/wiki/derived-device-'watering_sys':-case-study))
 5. users can add an HW not-tuya _device_, with a simple node-red interface flow (see [PM_detector](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-'PM-detector':-case-study))
 
