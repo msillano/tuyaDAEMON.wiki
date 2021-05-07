@@ -51,7 +51,7 @@ REF: native `event` format (defined by ['tuya-smart-device'](https://github.com/
 - A **command** fires a _task_ process. The task execution can:
     - SET a single device status value (_Data Point_ or _property_)
     - GET a single dp value or the full SCHEMA status values from a device
-    - trigger operations in devices (e.g. [WiFi_IP_camera.'start SD format'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/WiFi_IP_Camera/device_WiFi_IP_Camera.pdf) 
+    - trigger operations in devices (e.g. [WiFi_IP_camera.'start SD format'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/WiFi_IP_Camera/device_WiFi_IP_Camera.pdf)) 
     - in _fake custom devices: anything you can do programming **node-red**.
 
 >  - A _command_ defines: the tuyaDAEMON server **remote** (default _locale_), the _task_, and, if required, some input data (**value**).
