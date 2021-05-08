@@ -190,7 +190,7 @@ _Version 2.0 introduces the **device structuration** concept (see [ver.-2.0--Net
 
 ### SHARE actions
 
-Any event (dp) can fire one or many tuyaDAEMON commands, and the commands can have one or more conditions to be tested before executing them. The command can be directed also to a [remote tuyaDAERMON instance](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#networking-tuyadaemon).
+Any _event_ can fire one or many tuyaDAEMON commands, and the commands can have one or more conditions to be tested before executing them. The command can be directed also to a [remote tuyaDAERMON instance](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#networking-tuyadaemon).
 This mechanism is more flexible than Tuya's 'automations' because the use of 'eval()' allows dynamic commands and extended conditions.
 
 The advantages of "share" are:
@@ -224,16 +224,20 @@ Tn the `global.alldvices` structure, any DP can define a 'share' array like this
 ````
 **notes**
 
-1. "share" (optional) defines one or more commands to be sent. In `global.alldevices` are processed when an event occurs and the answer message is ready. 
+1. "share" (optional) defines one or more commands to be sent. In `global.alldevices` are processed when an event occurs and the answer message is ready (for format see[](). 
  `share[]` is an array of `{(test[],) action[]}` objects.
 
 2. "action[]" is a mandatory array of 1...n tuyaDAEMON commands, defined using the standard extended format: {"remote", "device", "property", "value"}
     - 'static' mode: the definitions are strings not starting with '@'.
     - 'dynamic' mode: if the string begins with '@', the rest is processed using `eval()` (e.g. '@4000 + 1000' => 5000) 
-    - 'remote' is optional. It is the name of a tuyaDEAMON instance defined in [DEAMONmap](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones). 
-    - `device`(device-name|deviceId) is mandatory.
-    - 'property' and 'value', for 'share' defined in `global.alldevices`, can be set to the event message using '@msg.infodp' and '@msg.info.value'.
-    - _All commands in the `action` array are executed, but only if the related `test[]` eval to `true`._
+3. rules:
+    - 'remote' is optional and static. It is the name of a tuyaDEAMON instance defined in [DEAMONmap](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones). 
+    - `device`(device-name|deviceId) is mandatory if 'remote' is missed.
+    - `device`, `property` and `value`:
+          - if missed, the default is from the 'event' (msg.info.device, msg.info.property, msg.info.value)
+          - if === `null` becomes `undefined`
+          - string, dynamic or static.
+   - _All commands in the `action` array are executed, but only if the related `test[]` eval to `true`._
 
 3. optional "test[]" is an array of expressions that can verify some conditions required to fire all commands in `action[]`. Any expression MUST `eval()` to `true|false`, examples:
       - testing the 'value' of the answer message (decoded in `msg.info.value`, only in `global.alldevices`)
