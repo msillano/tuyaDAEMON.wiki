@@ -123,24 +123,24 @@ Rich optional structure (used by CORE, _system):
    - `'NONE'`  ==  the device doesn't accept any command.
    - `'ALL'`== the device accepts all commands.
  
-8) the `type` can have a value: `'boolean'` | `'enum'` | `'int'`| `'string'`| `'binary'`, optional. Used by CORE to force the sent `'set'` data type.
+8) the `type` defines what values the dp accepts. The `type` can be: `'boolean'` | `'enum'` | `'int'`| `'string'`| `'binary'`, optional. Used by CORE to force the sent `'set'` data type.
 
     _Since ver. 1.4:_ added "numeric"|"see note" 
    
-   Default coding rules are:
+   _Default coding rules for values are_:
    - the null ("") string and the "NULL" string becomes `NULL` (used to replace `GET(x)` with `SET(x):null`, see capability `'WW'`, `'GW'`).
-   - only the strings 'false' and 'true'  and boolean becomes boolean values
+   - only the strings "false" and "true"  and boolean becomes boolean values
    - integer (4) and int-strings ("4") are sent as `'int'`.
    - not boolean-string ('true','false') , not int-string ("102") and not null ("","NULL"): data  is 'string'|'object'.
    
     
-   With `'type'`, rules are:
+   _With `'type'`, the coding rules are:_
    - the null ("") string and the "NULL" string becomes `NULL`.
    - _`'boolean'`_- are converted to `false`: `false`, "false", "FALSE", 0. Else `true`.
    - _`'enum'`_ -  number-strings ("4") are converted to `enum ('int')`. Note: take care of cases where is required a string, e.g. "4", for tuyayDAEMON the type is 'string'.
    - _`'int'`_ -  number-strings ("4") are converted to `'int'`.
    - _`'string'`_ - numbers (6) are converted to strings: ("6"). Note: sometimes you can see defined as 'enum' a limited choice of strings: e.g. "slow"|"fast". For tuyaDEAMON this is a 'string' type.
-   - _`'binary'`_ - data is usually a string code64, or data is handled by dedicated `decode()` and `encode()` functions (see `'typefield'`).
+   - _`'binary'`_ - data is usually a string code64, and data are handled by dedicated `decode()` and `encode()` functions (see `'typefield'`).
    - _`'numeric'`_ like 'string'. Note: not a Tuya type, added for better handling the decimals in any locale.
 
      _note: For the 'MULTIPLE' command it is the user's responsibility to give the right coded values, as an object or a JSON string.
@@ -166,15 +166,14 @@ Rich optional structure (used by CORE, _system):
        _note: If there is a  `'typefield'` it is the responsibility of the encode()/decode() functions to return the required type (case 'SET'/'GET').  The value of 'type', if it exists, is ignored. _
 
 13) single `dp` capability, to filter or change the user commands, one of `'RO'|'WO'|'WW'|'GW'|'RW'|'TRG'|'PUSH'|'SKIP'`, optional (default 'RW'), used by _CORE_ and by _tuyaTRIGGERS_ flows:
-    - `'RW`'   == read write, i.e.  SET and GET are ok.
-    - `'WW`'   == SET is ok, `GET(dp)` becomes `SET(dp):null`. This is mandatory if `GET(dp)` has not standard behavior. SET and GET are ok.
-    - `'RO`'   == read-only, i.e. only GET for this dps.
+    - `'RW`'   == read-write, i.e.  SET and GET are ok. Don't use SET(null): not useful and maybe not allowed.
+    - `'WW`'   == SET is ok, `GET(dp)` becomes `SET(dp):null`. This is mandatory if `GET(dp)` has a not standard behavior. SET and GET are ok.
+    - `'RO`'   == read-only, i.e. only GET for this dp.
     - `'GW`'   == `GET(dp)` is implemented as `SET(dp):null`. Other SET are not allowed, i.e. only GET is ok.
-    - `'WO`'   == write-only, i.e. only SET for this dps.
-    - `'W1`'   == write-only, i.e. only SET for this dps, but NOT `SET(dp):null` (_since Ver. 2.0_).
+    - `'WO`'   == write-only, i.e. only SET for this dps, not GET, not SET(dp):null
     - `'TRG`'  == only TRIGGERS, i.e. SET and GET are not allowed (e.g. in some `'mirror devices'`).
     - `'PUSH`' == only data PUSHed from the device, i.e. SET and GET not allowed. Proactive PUSHed data are compatibles with any other capability.
-    - `'SKIP'` ==  commands like SET are not sent to the device, but transformed as an answer and send directly 'to logging'. Used to process pseudoDP, not accepted by the tuya device (e.g. '_connected'). This is the unique capability checked by 'fast IN' command process. (_since Ver. 2.0_)
+    - `'SKIP'` ==  commands are not sent to the device, but transformed as an answer and sent directly 'to logging'. Used to process some pseudoDP, not accepted by the tuya device (e.g. '_connected') or to define 'share'. This is the unique capability checked by 'fast IN' command process. (_since Ver. 2.0_)
 
 
 _This `alldevices` structure is 'expandible additive': if some custom extension requires info on a `device/dp` basis, that information can be added to `alldevices`, provided that the pre-existing definitions are not changed._
@@ -228,15 +227,16 @@ Tn the `global.alldvices` structure, any DP can define a 'share' array like this
  `share[]` is an array of `{(test[],) action[]}` objects.
 
 2. "action[]" is a mandatory array of 1...n tuyaDAEMON commands, defined using the standard extended format: {"remote", "device", "property", "value"}
-    - 'static' mode: the definitions are strings not starting with '@'.
-    - 'dynamic' mode: if the string begins with '@', the rest is processed using `eval()` (e.g. '@4000 + 1000' => 5000) 
+    - 'static' mode: the definitions are objects or strings not starting with '@'.
+    - 'dynamic' mode: if the definitions is a string begins with '@', the rest must be a js code fragment, processed using `eval()` (e.g. '@4000 + 1000' => 5000) 
+
 3. rules:
     - 'remote' is optional and static. It is the name of a tuyaDEAMON instance defined in [DEAMONmap](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones). 
     - `device`(device-name|deviceId) is mandatory if 'remote' is missed.
     - `device`, `property` and `value`:
           - if missed, the default is from the 'event' (msg.info.device, msg.info.property, msg.info.value)
-          - if === `null` becomes `undefined`
-          - string, dynamic or static.
+          - if === `null` becomes `undefined`. (e.g. 'SCHEMA' from local 'switch' device: { device:'switch', property: null, value:null})
+          - else can be an object or a string (dynamic or static).
    - _All commands in the `action` array are executed, but only if the related `test[]` eval to `true`._
 
 3. optional "test[]" is an array of expressions that can verify some conditions required to fire all commands in `action[]`. Any expression MUST `eval()` to `true|false`, examples:
