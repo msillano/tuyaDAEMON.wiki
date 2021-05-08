@@ -148,17 +148,17 @@ It is simple to build _shares_ that acts like `if...then...else`  or like `switc
 Using recursion it is natural to implement _shares_ that act like 'for(){...}'  or `while() do{...}`. See the following example:
 
 --------------
-EXMP: _We want a function that repeats a beep n times, with the t [ms] period._
+EXMP: _We want a function that repeats a beep N times, with the T [ms] period._
 
 In pseudo-code, it is easy to write a recursive function:_
 
-                              repeatBeep(n,t) := 
-                                          if (n <= 0)  done
+                              repeatBeep(N,T) := 
+                                          if (N <= 0), done
                                           fork beep()
-                                          delay(t)
-                                          call repeatBeep(n-1, t)
+                                          delay(T)
+                                          call repeatBeep(N-1, T)
 
-To implement it in the tuyaDAEMON environment, using the `_system._beep` task, we must define a new task (e.g. `_beep_loop`), for a device (e.g. `_system`), in `global.alldevices`, like so:
+To implement it in the tuyaDAEMON environment, using the `_system._beep` _task_, we must define a new _task_ (e.g. `_beep_loop`), for a _device_ (e.g. `_system`), in `global.alldevices`, like so:
 
                     {
                     "dp":          "_beep_loop",
@@ -185,7 +185,7 @@ To implement it in the tuyaDAEMON environment, using the `_system._beep` task, w
                               }]
                      },
 
-Warning: because of the `alldevices` implementation, a _task_ can have only one _share_. This reduces the reusability of _tasks_ when a _task_ must be used by more than one _chain_. Workarounds:
+Warning: because of the `alldevices` implementation, a _task_ can have only one _share_. This reduces the reusability of _tasks_, when a _task_ must be used by more than one _chain_. Workarounds:
 -  using a _test_, in some cases, it is possible to distinguish between the different _chains_, eg. using `msg.from` and `msg.infodp`, that identify the provenience _task_.
 - it is always possible to define an 'alias' _task_ in a custom device: two names for the same code.
 
