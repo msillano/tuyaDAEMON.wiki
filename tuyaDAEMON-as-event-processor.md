@@ -11,12 +11,12 @@ With version 2, tuyaDAEMON reaches its maturity and now it is possible to try to
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/tuyadaemon02.jpg)
 
-tuyaDEAMON is asynchronous and 'event' drive, we can affirn:
+The node-red implementation of tuyaDEAMON.core is asynchronous and 'event' driven. In summary:
 
 >  **tuyaDAEMON** is an _event processor_. It can produce, starting from an _event_: 
 >    - real-time info on node.red UI (debug pad).
 >    - storage of last value on 'global.tuyastatus', a node-red structure.
->    - historical logging in one or more DB table. 
+>    - historical logging in one or more DB tables. 
 >    - new commands.
 
 REF: core _internal event format_, used by user only to define some filter nodes (e.g. core.'*info messages filter' node), or to access event data in a ['share'](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions):
