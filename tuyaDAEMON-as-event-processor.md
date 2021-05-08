@@ -55,10 +55,10 @@ REF: native `event` format (defined by ['tuya-smart-device'](https://github.com/
 
 ### commands
 - A **command** fires a _task_ process. The _task_ execution can (see [_tuya-devices_ behavior](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#tuyas-capabilities-as-currently-known)):
-    - SET a single device status value (called also 'Data Points' or 'dp' in Tuya documentation) 
-    - GET a single dp value or the full SCHEMA status values from a device
-    - force the update of one or more dp (REFRESH) 
-    - trigger operations in devices (e.g. [WiFi_IP_camera.'start SD format'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/WiFi_IP_Camera/device_WiFi_IP_Camera.pdf)) 
+    - SET a single _device status value_ (called also 'Data Points' or **'dp'** in Tuya documentation) 
+    - GET a single 'dp' value or the full SCHEMA status values from a _device_
+    - force the update of one or more 'dp' (REFRESH) 
+    - trigger operations in a _device_ (e.g. [WiFi_IP_camera.'start SD format'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/WiFi_IP_Camera/device_WiFi_IP_Camera.pdf)) 
     - in _fake custom devices: anything you can do programming **node-red**.
 
 >  - A _command_ defines: the tuyaDAEMON server **remote** (default _locale_), the _task_, and, if required, some input data (**value**).
@@ -69,9 +69,9 @@ REF: Public _standard tuyaDAEMON command_ format (see `core.std_cmd node` for de
 ````
            msg: { 
                  payload:{
-                        remote:   undef|<remote-name>        //  tuyaDAEMON name, optional: see global.remotemap
-                        device:   undef|<usr-dev-name>|<deviceCid>|<deviceId>      // mandatory if remote missed
-                        property: undef|<usr-dp-name>|<pseudoDP>|<dp>  
+                        remote:   undef|<remote-name>          //  tuyaDAEMON name, optional: see global.remotemap
+                        device:   undef|<usr-dev-name>|<deviceCid>|<deviceId>      // mandatory if `remote` missed 
+                        property: undef|<usr-dp-name>|<pseudoDP>|<dp>          // mandatory if `value` not `undef`
                         value:    undef|<any> 
                         }
                   }                      
