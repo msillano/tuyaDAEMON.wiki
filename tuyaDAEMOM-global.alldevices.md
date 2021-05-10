@@ -185,11 +185,11 @@ _This `alldevices` structure is 'expandible additive': if some custom extension 
 ## devices structuration ##
  _Since ver. 2.0_ 
 
-_Version 2.0 introduces the **device structuration** concept (see [ver.-2.0--Network-and-OO](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--Network-and-OO)), a powerful and fast mechanism of interaction between devices.  This way is easier to define 'derived' devices in OO style, that specialize some base tuya devices for custom tasks._
+_Version 2.0 introduces the **device structuration** concept (see [ver.-2.0--Network-and-OO](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--Network-and-OO)), a powerful and fast mechanism of interaction between devices.  This way is easier to define 'derived' devices in OO style, that specialize some base tuya devices for custom tasks, and to create powerful 'chains' of commands._
 
 ### SHARE actions
 
-Any _event_ can fire one or many tuyaDAEMON commands, and the commands can have one or more conditions to be tested before executing them. The command can be directed also to a [remote tuyaDAERMON instance](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#networking-tuyadaemon).
+Any _event_ can fire one or many tuyaDAEMON _commands_, and any commands can have one or more conditions to be tested before executing them. The command can be directed also to a [remote tuyaDAERMON instance](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#networking-tuyadaemon).
 This mechanism is more flexible than Tuya's 'automations' because the use of 'eval()' allows dynamic commands and extended conditions.
 
 A _share_ can be used also alone, without a firing _action_ but on the user control, on 'core.share IN' node or '_system._doShare' property.
@@ -198,7 +198,7 @@ The advantages of "share" are:
  - powerful distributed logic, can solve many problems without custom code.
  - essential to implement ['inheritance'](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-patterns-implementation)  between devices.
  - fast implementation: commands are directly sent via ['fast IN'](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-extensions).
- - used _alone_: the conditional control and the multiple fork function (not availables using _standard commands_) 
+ - used _alone_: the conditional control and the multiple fork function (using _standard commands_ is required an extra property). 
 
 
 Tn the `global.alldvices` structure, any DP can define a 'share' array like this:
