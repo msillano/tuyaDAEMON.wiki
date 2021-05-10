@@ -194,14 +194,11 @@ This mechanism is more flexible than Tuya's 'automations' because the use of 'ev
 
 A _share_ can be used also alone, without a firing _action_ but on the user control, on 'core.share IN' node or '_system._doShare' property.
 
-In this case:
-  - is also defined a 'info' object
-  - else 
 The advantages of "share" are:
  - powerful distributed logic, can solve many problems without custom code.
  - essential to implement ['inheritance'](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-patterns-implementation)  between devices.
  - fast implementation: commands are directly sent via ['fast IN'](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-extensions).
- - used alone: the conditional control and the multiple fork function. 
+ - used _alone_: the conditional control and the multiple fork function (not availables using _standard commands_) 
 
 
 Tn the `global.alldvices` structure, any DP can define a 'share' array like this:
@@ -227,11 +224,11 @@ Tn the `global.alldvices` structure, any DP can define a 'share' array like this
          ]
         }
 ````
-Same, used alone:
+The same, used alone:
 ````
           {
    (4)    "info": {
-                  "device"  : "_system"
+                  "device"  : "_system"      // used later
                   "value"  : "ON"
                   };
    (1)    "share": [{       
@@ -277,7 +274,7 @@ Same, used alone:
       - `eval()` accepts also multiline code, ending with a condition. (e.g. 'let xnow = new Date(); (xnow.getHours() < 10)' => true until 9:59)
       - _'test[]' is optional, the default is `true`. In the case of more than one test, tests are evaluated in `AND` (i.e. all must be `true` to execute the commands)._
 
-5. In the  _alone share_  the `info{}` object can replace the data from the firing event. Required only  if some `action:{device, property, value}` is missed or dynamic,  or if @msg.info.xxx is used in any test.
+5. In the  _alone share_  the `info{}` object can replace the data from the firing event. Required only if some `action:{device, property, value}` is missed or dynamic,  or if @msg.info.xxx is used in any test.
 -------------
 ### stored JSON objects
 
