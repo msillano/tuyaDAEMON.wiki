@@ -260,24 +260,24 @@ Same, used alone:
 
 2. "action[]" is a mandatory array of 1...n tuyaDAEMON commands, defined using the standard extended format: {"remote", "device", "property", "value"}
     - 'static' mode: the definitions are objects or strings not starting with '@'.
-    - 'dynamic' mode: if the definitions is a string begins with '@', the rest must be a js code fragment, processed using `eval()` (e.g. '@4000 + 1000' => 5000) 
+    - 'dynamic' mode: if the definitions is a string begins with '@', the rest must be a js code fragment, processed using `eval()` (e.g. '@4000 + 1000' => eval(4000+1000) => 5000). 
 
 3. `action` rules:
     - 'remote' is optional and static. It is the name of a tuyaDEAMON instance defined in [DEAMONmap](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones). 
-    - `device`(device-name|deviceId) is mandatory if 'remote' is missed.
+    - `device` (none|null|device-name|deviceCid|deviceId), con not be `undefined` if remote is missed.
     - `device`, `property` and `value`:
-      - if any missed, the default is from `info` (`msg.info.device`, `msg.info.property`, `msg.info.value`) or from the _event_, else default is `undefined`.
+      - if any missed (none), the default is from `info` (`msg.info.device`, `msg.info.property`, `msg.info.value`) or from the _event_, else default is `undefined`.
       - if === `null` becomes `undefined`, also if it exists in `info` or _event_ (e.g. 'SCHEMA' from local 'switch' device: { device:'switch', property: null, value:null}).
       - else can be an object or a string (dynamic or static).
    - _All commands in the `action` array are executed, but only if the related `test[]` eval to `true`._
 
 4. optional "test[]" is an array of expressions that can verify some conditions required to fire all commands in `action[]`. Any expression MUST `eval()` to `true|false`, examples:
-      - testing the 'value' of the answer message (decoded in `msg.info.value`, only in `global.alldevices`)
-      - testing any value in `tuyastatus`
+      - testing the 'value' of the answer message (decoded in `msg.info.value`).
+      - testing any value in `tuyastatus`.
       - `eval()` accepts also multiline code, ending with a condition. (e.g. 'let xnow = new Date(); (xnow.getHours() < 10)' => true until 9:59)
       - _'test[]' is optional, the default is `true`. In the case of more than one test, tests are evaluated in `AND` (i.e. all must be `true` to execute the commands)._
 
-5. In the  _alone share_  the `info{}` object can replace the data from the firing event. Required only  if some `action:{device, property, value}` is dynamic or if @msg.info.xxx is used in any test.
+5. In the  _alone share_  the `info{}` object can replace the data from the firing event. Required only  if some `action:{device, property, value}` is missed or dynamic,  or if @msg.info.xxx is used in any test.
 -------------
 ### stored JSON objects
 
