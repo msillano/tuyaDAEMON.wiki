@@ -30,8 +30,7 @@ For 'real' devices (minimal):
         (2)    "name": "tuya_bridge",
                "dps": [
                          {
-        (3)         "dp": "1",
-        (2)         "name": "switch",
+        (3)         "dp": "1"
                          }
                       ]
            }
@@ -106,6 +105,7 @@ Rich optional structure (used by CORE, _system):
            }
 ````
 **notes**
+- Any device handled by tuyaDEAMON MUST be present in  `global.alldvices`. If a DP is missed, tuyaDAEMON emits a warning, but the command is processed with defaults.
 - The `global.alldvices` structure presents 3 branches at the first level: `'real'`, `'virtual'` and `'fake'`, to keep separate the devices.
 
 1) for real and virtual devices: the Tuya `deviceId`, as found using `tuya-cli wizard`, mandatory, used as an index by CORE. 
