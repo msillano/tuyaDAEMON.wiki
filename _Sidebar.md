@@ -37,3 +37,4 @@
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_WiFi_IP_Camera.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/WiFi_IP_Camera/device_WiFi_IP_Camera.pdf) [WiFi_IP_Camera](https://github.com/msillano/tuyaDAEMON/blob/main/devices/WiFi_IP_Camera/device_WiFi_IP_Camera.pdf) 
 
+- [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Wifi_Plug.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Wifi_Plug/device_Wifi_Plug.pdf) [Wifi_Plug](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Wifi_Plug/device_Wifi_Plug.pdf) 
