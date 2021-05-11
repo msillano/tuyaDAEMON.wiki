@@ -275,20 +275,18 @@ Some are for internal use only, but some can be used in standard tuyaDAEMON comm
 | _standby | WO | `true\|false` |yes| sets the device in a hibernate disconnected state, for all real devices|
 
 notes:
- -  **_findTimeout** changes dynamically the timeout (default in `tuya-smart-device` node configuration) in case of disconnected devices. 
-       _It is better to have a fast (2-10 s) timeout when the device is working (to reconnect it soon in case of any problem) and a very slow (60-600 s) timeout when the device is OFF (so DAEMON can poll it, and auto-reconnect when turned on)._
- - `pseudoDP` can be implemented also on 'fake' devices if possible and useful. 
+  - `pseudoDP` can be implemented also on 'fake' devices if possible and useful. 
   
 ### REFRESH operation
 
 With [tuyapi ver. 7.1.0](https://github.com/codetheweb/tuyapi) is introduced a new command, `refresh()`.  This command, in some new devices (e.g. 'AC power meters'), forces a data sample. An application can control the sampling rate of a device by repeating the `refresh()` command.
-_So does `smartLife`, using a 5 sec rate: use it only when required (e.g. UI open) to not waste resources._
+_So does `smartLife`, using sec 5 rate, only when required (e.g. UI open) to not waste resources._
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/refreshdevice.jpg)
 
-From ver 2.0, tuyaDAEMON can handle the refresh of such devices by adding a few nodes.  That adds to the device 2 pseudoDP  "_refresh" (any) and "_refeshCycle" (interval|END) .
-- The "_refresh" sends a single REFRESH, that forces an immediate data sampling.
-- In the 'cycle' mode, many REFRESHs are sent: the sampling rate for the device is set in the command argument interval[seconds]. Two limits exist, max-Loop (hardcoded to 1'000'000) and max-Time, set in node properties. 
+From ver 2.0, tuyaDAEMON can handle the refresh of such devices by adding the 'REFRESH' subflow.  That adds to the device 2 pseudoDP  "_refresh" (any) and "_refeshCycle" (interval|END) .
+- The "_refresh" pseudoDP sends a single REFRESH, that forces an immediate data sampling.
+- In the 'cycle' mode, many REFRESHs are sent: the sampling rate for the device is set in the command argument `interval[seconds]`. Two limits exist, max-Loop (hardcoded to 1'000'000) and max-Time, set in the node properties. 
 - To get a neverending cycle mode, the user can use a 'timer' to refresh the '_refreshCycle' before the max-Time.
 
 _note: Usually after a REFRESH a device sends only the changed values. So it is possible to send a REFRESH and do not get any value._
@@ -301,16 +299,15 @@ From ver. 2.0 tuyaDAEMON uses the new features:
 - **_standby(true|false)**  is a new `pseudoDP` valid for all real devices (and for custom devices that implement this), to enter/exit from the 'standby' status on request.
 - **_findTimeout(time)** is a new `pseudoDP` for all real devices for the user dynamic control of the interval between connections retry.
 
-  _It is better to have a fast (10 s) timeout when the device is working (to reconnect it soon in case of any problem) and a very slow (60-600 s) timeout when the device is OFF (so tuyaDAEMON is polling it, and auto-reconnect when the device is turned on):_ the subflow 'dynamic retry' increments automatically the findTimeout of an unconnected device from Tmin to Tmax defined in node properties. The increments are randomized, tho spread better the connection operations.
+  _It is better to have a fast (2-10 s) timeout when the device is working (to reconnect it soon in case of any problem) and a very slow (60-600 s) timeout when the device is OFF (so tuyaDAEMON is polling it, and auto-reconnect when the device is turned on)._ 
   
-  A new node, 'dynamic retry' can automatically handle the devices often OFF (e.g. power plugs, bulbs, etc). This node has two parameters:
+  A new subflow, 'dynamic retry' can automatically handle the devices often OFF (e.g. power plugs, bulbs, etc). This node has two parameters:
   - MinTimeout: the timeout of fast attempts, in sec (default 1).
   - MaxTimeout: the timeout of slow attempts, in sec (default 60).
 
-  With these default settings, the minimum retry interval is approximately 10 seconds (affected by many factors).
-  If the device is disconnected, the interval increases in random increments to approximately sec. 70 in 9/10 minutes. 
+  With these default settings, the minimum retry connection interval is approximately 10 seconds (affected by many factors). If the device is disconnected, the interval increases to approximately sec. 70 in 9/10 minutes.  The increments are randomized, tho spread better the connection operations. 
 
-  The user can choose, for any new device, the 'dynamic retry' or the 'static retry' (fixed interval defined in the tuya-smart-device node).
+  The user can choose, for any new device, between the 'dynamic retry' or the 'static retry', i.e. a fixed interval defined in the 'tuya-smart-device' node.
 
 ### device '_system' refactoring
 
