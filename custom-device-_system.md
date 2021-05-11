@@ -5,7 +5,7 @@ With **version 2.0** the '_system' device has undergone refactoring and now is a
 ### _laststart
 
 This __system_ property (and the related **start_DEAMON** node) is SET only one time, some seconds after a **node-red** restart.
-Used to do some delayed startup operations on custom devices or check the devices' status.
+Used to do some delayed startup operations on custom devices or to check the devices' status.
 
 ### _proxy
 
@@ -23,17 +23,17 @@ The user doesn't use directly this property, enough to extend the _tuyaDAEMON st
 ```` 
 ### tuyastatus
 The `global.tuyastatus` variable is the storage of all last values got from devices, structured in `device.property.value`, plus some pseudoDP (`_t`, `_connected`).
-The `tuyastatus` is automatically updated any `GET` and `SET`. Some `_system` functions allow more control on it.
+The `tuyastatus` is automatically updated any `GET` and `SET`. Some `_system` functions allow more control over it.
 
-* **_tuyastatus(msg)**
-    Alternative and indirect access to the `global.tuyastatus` structure, regardless of dp capabilities. e.g. via REST. We can get:
-    - the device list (if `msg` is empty `{}`)
-    - the SCHEMA for a device, if `msg.property` is undefined
-    - to GET the last value of a property if `msg.value` is undefined 
-    - do an unconditioned SET (take care: potentially dangerous) if the `msg` is full. 
+* **_tuyastatus(std_cmd)**
+    Alternative and indirect access to the `global.tuyastatus` structure, regardless of dp capabilities. We can get:
+    - the device list (if `std_cmd` is empty `{}`)
+    - the SCHEMA for a device, if `std_cmd.property` is undefined
+    - to GET the last value of a property if `std_cmd.value` is undefined 
+    - an unconditioned SET (take care: potentially dangerous) if the `std_cmd` is full. 
 
 * **_doSCHEMA(device)**
-    Uses native SCHEMA (if available) or does a SCHEMA simulation for any device (real, virtual, fake) sending ALL GETs available (from alldevice definitions), and updating tuyastatus.
+    Uses native SCHEMA (if available) or does a SCHEMA simulation for any device (real, virtual, fake) sending ALL GETs available (from `alldevices` definitions), and updating tuyastatus.
     Returns a list of all DPs tested.
 
 * **_doUPDATE(any)**
@@ -44,19 +44,21 @@ The `tuyastatus` is automatically updated any `GET` and `SET`. Some `_system` fu
 Runs a system command and returns its output.
 
 ### DB functions
-Any used DB can be controlled via `_system`: 
-* **_sqlDBlocal{sql}** allows to send a _sql-string_ to a DB and get the answer (more **_sqlDBxxxx** properties can be user-defined for all DB used). Used for DB maintenance and DB data access.  
+Any used DB can be controlled via `_system`, for DB maintenance and DB data access: 
+* **_sqlDBlocal(SQL)** allows to send a _sql-string_ to a DB and get the answer 
+    - more **_sqlDBxxxx** properties can be user-defined for all DB used. See core.
+
 
 ### Timer functions
 
-The timer functions are build around the ['node-red-contrib-jsontimer'](https://flows.nodered.org/node/node-red-contrib-jsontimer). This implementation allows to _define and a temporized start to any task_ (local or remote tuyaDAEMON standard command) using a _standard command_ or a _share_. The timer itself is simple: it has only one function, _to send a stored message at a specific time_. The time can be defined in three ways: `timeout` (in ms), `time` (as 22:13:36.010), and `datetime` (unixtimestamp).
+The timer functions are build around the ['node-red-contrib-jsontimer'](https://flows.nodered.org/node/node-red-contrib-jsontimer). This implementation allows to _define a temporized start for any task_ (local or remote tuyaDAEMON standard command) using a _standard command_ or a _share_. The timer itself is simple: it has only one function, _to send a stored message at a specific time_. The time can be defined in three ways: `timeout` (in ms), `time` (as 22:13:36.010), and `datetime` (unixtimestamp).
 
 The timer doesn't offer any kind of repetitions. But it can handle many timers, identified by an 'id'. 
-* **_timerON {(id,) timeout:xx|time:yy|datetime:zz, alarmPayload:{&lt;std_cmd&gt;|&lt;share&gt;}}** sets a new timer. 
+* **_timerON ((id,) timeout:xx|time:yy|datetime:zz, alarmPayload:{&lt;std_cmd&gt;|&lt;share&gt;})** sets a new timer. 
     - `alarmPayload` can be a _standard command_ (more simple) or a _share_ (more powerful).
-    - `id` is mandatory only if you use `_timerOFF` else it is auto.
-* **_timerOFF{id}** deletes an existing timer selected by `id`, mandatory. 
-* **_timerList{}** gets the list of all active timers.
+    - `id` is mandatory only if you use `_timerOFF` else `id` is auto.
+* **_timerOFF(id)** deletes an existing timer selected by `id`, mandatory. 
+* **_timerList()** gets the list of all active timers.
 
 A timer can be used also inside a standard share, to have a delay effect on a task triggered by an event, see `_system._beep_loop` implementation in `global.alldevices`.
 
@@ -95,7 +97,7 @@ Some `_system` properties simplify the benchmarks:
 - **_zeroTask**: the fastest SW only task, does nothing, and it is without any logging (no debug pad, no DB).
 - **_zeroLog**: like _zeroTask, but with logging (debug pad and DB).
 - **_benchmark**: to SET/GET the tested task (default _zeroTask) and the benchmark duration (default 10000 ms).
-- **_doBenchmark**: to execute a benchmark.
+- **_doBenchmark**: SET: trigger to execute a benchmark.
 
 To do a benchmark, choose the task (`device` and `property`), then:
 
@@ -129,10 +131,10 @@ To do a benchmark, choose the task (`device` and `property`), then:
 _In my test server (i7-4777, 3.40 GHz, Win 10) I get 15300/20s for `_zeroTask`, 11700/20s for `_zeroLog`, and a good 480/20s for a GET from the tuya_bridge real device. Nevertheless, I have set very conservative limits: 1000/10s for output (and SW tasks), and 30/10s for real devices._
 
 **note on _zeroLog**
-_SET `_zeroLog(value)` returns the `value` encoded (see [alldevices](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)note[8]) using `default` or `_zeroLog.type` rules: this allows tests changing the `_zeroLog.type` in `alldevices`._
+_SET `_zeroLog(value)` returns the `value` encoded (see [alldevices](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)note[8]) using the `default` or `_zeroLog.type` rules: this allows to do tests changing the `_zeroLog.type` in `alldevices`._
 
 **note**
-_Also `_doUPDATE`, with all trace enabled, is a good stress test. If you miss any message on debug pad, reduce limits_
+_Also `_doUPDATE`, with all trace enabled, is a good stress test: if you get any warning, fine-tune `global.alldevices`, if you miss any message on debug pad, reduce limits_
 
 ### User interface
 
