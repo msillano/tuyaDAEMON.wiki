@@ -275,8 +275,9 @@ Some are for internal use only, but some can be used in standard tuyaDAEMON comm
 | _standby | WO | `true\|false` |yes| sets the device in a hibernate disconnected state, for all real devices|
 
 notes:
-     -  **_findTimeout** changes dynamically the timeout (default in `tuya-smart-device` node configuration) in case of disconnected devices. 
+ -  **_findTimeout** changes dynamically the timeout (default in `tuya-smart-device` node configuration) in case of disconnected devices. 
        _It is better to have a fast (2-10 s) timeout when the device is working (to reconnect it soon in case of any problem) and a very slow (60-600 s) timeout when the device is OFF (so DAEMON can poll it, and auto-reconnect when turned on)._
+ - `pseudoDP` can be implemented also on 'fake' devices if possible and useful. 
   
 ### REFRESH operation
 
@@ -298,9 +299,9 @@ From  node-red-contrib-tuya-smart-device ver 4.0.x (modified, see [ISSUE#57](htt
 From ver. 2.0 tuyaDAEMON uses the new features:
 
 - **_standby(true|false)**  is a new `pseudoDP` valid for all real devices (and for custom devices that implement this), to enter/exit from the 'standby' status on request.
-- **_findTimeot(time)** is a new `pseudoDP` for all real devices for the user dynamic control of the interval between connections retry.
+- **_findTimeout(time)** is a new `pseudoDP` for all real devices for the user dynamic control of the interval between connections retry.
 
-  _It is better to have a fast (10 s) timeout when the device is working (to reconnect it soon in case of any problem) and a very slow (60-600 s) timeout when the device is OFF (so tuyaDAEMON is polling it, and auto-reconnect when the device is turned on)._
+  _It is better to have a fast (10 s) timeout when the device is working (to reconnect it soon in case of any problem) and a very slow (60-600 s) timeout when the device is OFF (so tuyaDAEMON is polling it, and auto-reconnect when the device is turned on):_ the subflow 'dynamic retry' increments automatically the findTimeout of an unconnected device from Tmin to Tmax defined in node properties. The increments are randomized, tho spread better the connection operations.
   
   A new node, 'dynamic retry' can automatically handle the devices often OFF (e.g. power plugs, bulbs, etc). This node has two parameters:
   - MinTimeout: the timeout of fast attempts, in sec (default 1).
