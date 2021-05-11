@@ -275,7 +275,7 @@ Some are for internal use only, but some can be used in standard tuyaDAEMON comm
 | _standby | WO | `true\|false` |yes| sets the device in a hibernate disconnected state, for all real devices|
 
 notes:
-  - `pseudoDP` can be implemented also on 'fake' devices if possible and useful. 
+  - Some `pseudoDP` can be implemented also on 'fake' devices, if possible and useful. 
   
 ### REFRESH operation
 
