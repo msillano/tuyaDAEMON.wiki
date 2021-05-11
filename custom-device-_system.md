@@ -49,7 +49,7 @@ Any used DB can be controlled via `_system`:
 
 ### Timer functions
 
-The timer functions are build around the ['node-red-contrib-jsontimer'](https://flows.nodered.org/node/node-red-contrib-jsontimer). This implementation allows to _define and add a temporized start to any task_ (local or remote tuyaDAEMON standard command) using a _standard command_ or a _share_. The timer itself is simple: it has only one function, _to send a stored message at a specific time_. The time can be defined in three ways: `timeout` (in ms), `time` (as 22:13:36.010), and `datetime` (unixtimestamp).
+The timer functions are build around the ['node-red-contrib-jsontimer'](https://flows.nodered.org/node/node-red-contrib-jsontimer). This implementation allows to _define and a temporized start to any task_ (local or remote tuyaDAEMON standard command) using a _standard command_ or a _share_. The timer itself is simple: it has only one function, _to send a stored message at a specific time_. The time can be defined in three ways: `timeout` (in ms), `time` (as 22:13:36.010), and `datetime` (unixtimestamp).
 
 The timer doesn't offer any kind of repetitions. But it can handle many timers, identified by an 'id'. 
 * **_timerON {(id,) timeout:xx|time:yy|datetime:zz, alarmPayload:{&lt;std_cmd&gt;|&lt;share&gt;}}** sets a new timer. 
@@ -58,7 +58,7 @@ The timer doesn't offer any kind of repetitions. But it can handle many timers, 
 * **_timerOFF{id}** deletes an existing timer selected by `id`, mandatory. 
 * **_timerList{}** gets the list of all active timers.
 
-A timer can be used also inside a standard share, to have a delay effect on a task triggered by an event.
+A timer can be used also inside a standard share, to have a delay effect on a task triggered by an event, see `_system._beep_loop` implementation in `global.alldevices`.
 
 Use of **_timerON**: _this command sets a timer to send a TRIGGER5000 to Tuya-cloud, 100 seconds later._
 ````
@@ -71,7 +71,7 @@ Use of **_timerON**: _this command sets a timer to send a TRIGGER5000 to Tuya-cl
                       "device": "_system",
                       "property": "_doTrigger",
                       "value": 5000
-                 }
+               }
          }
    }
 ````
@@ -120,7 +120,7 @@ To do a benchmark, choose the task (`device` and `property`), then:
                             "value" {
                                     "device":"_system",              // the chosen task GET _system._zeroTask
                                     "property":"_zeroTask",
-                                    "value": if_required,            // optional
+                                    "value": if_required,            // GET/SET
                                     "timeout": 20000                 // optional, default 10000 ms
                                 }}
 ````
