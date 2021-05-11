@@ -190,7 +190,7 @@ _Version 2.0 introduces the **device structuration** concept (see [ver.-2.0--Net
 ### SHARE actions
 
 Any _event_ can fire one or many tuyaDAEMON _commands_, and any commands can have one or more conditions to be tested before executing them. The command can be directed also to a [remote tuyaDAERMON instance](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#networking-tuyadaemon).
-This mechanism is more flexible than Tuya's 'automations' because the use of 'eval()' allows dynamic commands and extended conditions.
+This mechanism is more flexible than Tuya's 'automation' because the use of 'eval()' allows dynamic commands and extended conditions.
 
 A _share_ can be used also alone, without a firing _action_ but on the user control, on 'core.share IN' node or '_system._doShare' property.
 
@@ -274,7 +274,7 @@ The same, used alone:
       - `eval()` accepts also multiline code, ending with a condition. (e.g. 'let xnow = new Date(); (xnow.getHours() < 10)' => true until 9:59)
       - _'test[]' is optional, the default is `true`. In the case of more than one test, tests are evaluated in `AND` (i.e. all must be `true` to execute the commands)._
 
-5. In the  _alone share_  the `info{}` object can replace the data from the firing event. Required only if some `action:{device, property, value}` is missed or dynamic,  or if @msg.info.xxx is used in any test.
+5. In the  _alone share_  the `info{}` object can replace the data from the firing event. Required only if some `action:{device|property|value}` is missed or if `msg.info.xxx` is used in any code fragment.
 -------------
 ### stored JSON objects
 
