@@ -59,7 +59,7 @@ REF: native `event` format (defined by ['tuya-smart-device'](https://github.com/
     - GET a single 'dp' value or the full SCHEMA status values from a _device_
     - force the update of one or more 'dp' (REFRESH) 
     - trigger operations in a _device_ (e.g. [WiFi_IP_camera.'start SD format'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/WiFi_IP_Camera/device_WiFi_IP_Camera.pdf)) 
-    - in _fake custom devices: anything you can do programming **node-red**.
+    - in _fake custom devices_: anything you can do programming **node-red**.
 
 >  - A _command_ defines: the tuyaDAEMON server **remote** (default _locale_), the _task_, and, if required, some input data (**value**).
 
