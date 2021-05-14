@@ -19,7 +19,8 @@
     - Edit the properties of the existing _switch node_ `'*device selector'`: 
         - Add a new rule:  `msg.toDev == <device_id>` for a new output.
         - Link the new output of the `switch node` to the input node of the new `tuya-smart-device`. 
-    - ver. 2.0: if you discover during the tests (see 13) that your device accepts the REFRESH operation, move them to the 'refresh_device_selector' and copy the relative nodes: 'REFRESH control' and 'fast rate', setting a good rate in the node properties (> 5 s).
+    - ver. 2.0: To tests (see 13) if your device accepts the REFRESH operation, you must add a 'REFRESH'  node. Set 'id' and max 'Time' in the node properties (you can do it later).
+    - ver. 2.0: if your device is often disconnected, you can use a 'dynamic retry' in place of a 'static retry' node (you can do it later).
     - Select and duplicate a couple of nodes: `'spy status'` and `'connect'` (`connect` is a subflow, you can also find it in _palette:subflows_):
        - Connect the `tuya-smart-device` output.
        - Connect the output of the `'connect'` node with the input of _'all: filter&update'_ function node.
@@ -82,8 +83,8 @@ Example for 'virtual' device in the 'virtual' branch:
 ```` 
 
 6.  _Now you know a  `dps` (<dp-x> = 1, or 2, or 101... ), associated to the command sended via _smartlife_.
-     - You must edit again the node 'Config' and open `alldevices`: edit the list, you must add the new 'dp-x' data point (`dp`).
-     - For 'new-x-value-name' it is better to use the same name used in _smartlife_ if it exists. Use `'unknow'` for data point on study phase. 
+     - You can edit again the node 'Config' and open `alldevices`: edit the list, you must add the new 'dp-x' data point (`dp`).
+     - For 'new-x-value-name' it is better to use the same name used in _smartlife_, if it exists. Use `'unknownXX'` for data point on study phase. 
      - Save, deploy.
  
   ````
@@ -126,7 +127,7 @@ Example for 'real' device with two data points:
      - Using the **toolkit**, do STEP 1 and create the records for the new device and all found `dp`, using all info collected just now. 
      - Create your first 'alldevices' JSON fragment for your device (STEP 3): it must be minimal, with all 'dp' but without any 'capability': for tests, we will use the defaults ('ALL' for device and 'RW' for all 'dp').
      - Use this JSON fragment to update your 'alldevices' on tuyaDAEMON: so you can test the device without warning messages.
-     - Explore the data point capabilities with STEP 2. Looking also to tuyaDEAMON debug pad. You can get many different answers:
+     - Explore the data point capabilities with STEP 2. Looking also to tuyaDEAMON debug pad. You can get many different answers (see also [Tuya device capabilities](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#tuya-devices-capabilities-as-currently-known):
 
      - [test GET/SET] good answer: _boolean, or plain number or string_
          - simplest case: `true`|`false` or a number '7' or a string 'colour'. ok.
@@ -140,7 +141,7 @@ Example for 'real' device with two data points:
 
 ```` 
 Example of binary data coded 'code64': (typefield: 'STRUCTARGETTEMP') 
-from 'temperature day planning' do of 'TRV_Thermostatic_radiator_valve' device:
+from 'temperature day planning', used by 'TRV_Thermostatic_radiator_valve' device:
 
     data: BAAAAKABpADIA94A0gTsAKU=   [base64(Uint8Array[17])]
     
