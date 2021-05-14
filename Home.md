@@ -11,6 +11,7 @@ _TuyaDAEMON is very experimental, the CORE module MUST be modified for every new
 Some **_tuyaDAEMON_** presentation pages: 
 - [Why tuyaDEAMON ?](https://github.com/msillano/tuyaDAEMON/wiki/why-tuyaDAEMON-%3F), introduces to motivations of the tuyaDEAMON project. Anche in italiano: [perché-tuyaDEAMON](https://github.com/msillano/tuyaDAEMON/blob/main/perch%C3%A9-tuyaDEAMON.pdf).
 - [TuyaDAEMON project](https://github.com/msillano/tuyaDAEMON),  the project overview.
+- [tuyaDAEMON as event processor](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-as-event-processor) some more formal definitions for tuyaDAEMON ver. 2.0
 
 In deep the **_tuyaDAEMON CORE_**: 
 - [TuyaDAEMON core](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON) details on the CORE implementation.
@@ -25,7 +26,7 @@ The **_TRIGGER_** technique:
 How to **_add a new device_**? step by step guides:
 - [tuyaDAEMON toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) uses a MySQL database to store all information about the devices and creates some useful artifacts.
 - [case study: smoke alarm](https://github.com/msillano/tuyaDAEMON/wiki/mirror-device-'Smoke_Detector':-case-study) An example of _'mirror' device_. This _case study_ can be used as a model for custom 'mirror' devices.
-- [case study: PM detector](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-'PM-detector':-case-study) An example of _'custom' device_ not Tuya compatible, using USB-serial, handled by an ad hoc flow.
+- [case study: PM detector](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-'PM-detector':-case-study) An example of _'custom' device_, not Tuya compatible, using USB-serial, handled by an ad hoc flow.
 - [case study: watering system](https://github.com/msillano/tuyaDAEMON/wiki/derived-device-'watering_sys':-case-study) An example of specialized _'derived' device_ with UI, developed using the **Object-Oriented** perspective from some 'base' Tuya devices.
 
 Notes on **tuyaDAEMON installation and use**:
