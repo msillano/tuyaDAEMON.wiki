@@ -14,14 +14,13 @@
 2.  _tuyaDAEMON flow modifications_ 
     - Add (or copy) a new `tuya-smart-device` node.
         - Set new node _properties_:  `device id`, `device key` and `device name` (the name can be any, it is not used by tuyaDEAMON).
-        - Set 'interval for retry' and 'interval to find' to big enough unique prime number, until a device can be frozen, this solution reduces the load for devices that are temporarily not connected 
-        - vers. 2.0: you can change dynamically the 'interval to find', so a strategy can be: set 'interval for retry' short to 1000 (1s) and 'interval to find' > 20s. You can also put on `standby` the unconnected devices).
+        - Set 'interval for retry' and 'interval to find' to big enough unique prime number, this solution reduces the load for devices that are temporarily not connected 
+    - ver. 2.0: if your device is often disconnected, you can use a 'dynamic retry' in place of a 'static retry' node (you can do it later, see [device control](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#devices-control)).
     - Edit the properties of the existing _switch node_ `'*device selector'`: 
         - Add a new rule:  `msg.toDev == <device_id>` for a new output.
         - Link the new output of the `switch node` to the input node of the new `tuya-smart-device`. 
-    - ver. 2.0: To tests (see 13) if your device accepts the REFRESH operation, you must add a 'REFRESH'  node. Set 'id' and max 'Time' in the node properties (you can do it later).
-    - ver. 2.0: if your device is often disconnected, you can use a 'dynamic retry' in place of a 'static retry' node (you can do it later).
-    - Select and duplicate a couple of nodes: `'spy status'` and `'connect'` (`connect` is a subflow, you can also find it in _palette:subflows_):
+    - ver. 2.0: To tests (see 13) if your device accepts the REFRESH operation, you must add a 'REFRESH'  node. Set 'id' and max 'Time' in the node properties (you can do it later, see [REFRESH operation](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation)).
+     - Select and duplicate a couple of nodes: `'spy status'` and `'connect'` (`connect` is a subflow, you can also find it in _palette:subflows_):
        - Connect the `tuya-smart-device` output.
        - Connect the output of the `'connect'` node with the input of _'all: filter&update'_ function node.
        - Config the `'spy status'` property: _'Report status from'_ choosing on the list only the new `tuya-smart-device` node.
