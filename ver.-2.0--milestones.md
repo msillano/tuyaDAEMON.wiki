@@ -269,13 +269,13 @@ Some are for internal use only, but some can be used in standard tuyaDAEMON comm
 | multiple| WO  | `{ dp:value,... }` || in cmd and `msg.infodp`, signals a tuya MULTIPLE operation |
 | _connected | PUSH|  `true\|false` || for all devices, also in `tuyastatus` |
 | _t      | PUSH| timestamp [s]|| all devices, time of the last device update, only in `tuyastatus` |
-| _refresh | WO | `any` |yes| trigger, sends a [REFRESH](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation) operation, only for some real devices|
-| _refreshCycle | RW | 1..N\|(false\|OFF\|NONE\|NO) |yes| to auto-repeat the tuya [REFRESH](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation) operation, only for some real devices|
-| _findTimeout | WO| `1000...` [ms] |yes| the interval between re-connection tentatives, for all real devices|
-| _standby | WO | `true\|false` |yes| sets the device in a hibernate disconnected state, for all real devices|
+| _refresh | WO | `any` |yes| trigger, sends a [REFRESH](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation) operation, only for some devices|
+| _refreshCycle | RW | 1..N\|(false\|OFF\|NONE\|NO) |yes| to auto-repeat the tuya [REFRESH](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation) operation, only for some devices|
+| _findTimeout | WO| `1000...` [ms] |yes| the interval between re-connection tentatives, for real/custom devices|
+| _standby | WO | `true\|false` |yes| sets the device in a hibernate disconnected state, for real/custom devices|
 
 notes:
-  - Some `pseudoDP` can be implemented also on 'fake' devices, if possible and useful. 
+  - Some `pseudoDP` can be implemented also on custom 'fake' devices, if possible and useful (e.g.  `_refreshCycle` in PM_detector
   
 ### REFRESH operation
 
