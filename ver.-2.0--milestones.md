@@ -112,7 +112,7 @@ A command SET(1) to "watering_system" is processed by 'do_pre', in the  in the "
                          "property":"1ans" }]}] 
 ````
 Note that the property is "1ans" and not "1": if we send a new command to "1" we will get an infinite loop.
-The shared message is a SET(1ans), processed by 'do_post', also in the "pick" function node, inside the `switch(msg.infodp)`.  Here is built also the answer message, but for dp(1), and not for '1ans'!.
+The shared message is a SET(1ans), processed by 'do_post', also in the "pick" function node, inside the `switch(msg.infodp)`.  Here is built also the answer message, but now for dp(1), and not for '1ans'!.
 ````
             case "1ans":
                 // optional, here more side effects code...
