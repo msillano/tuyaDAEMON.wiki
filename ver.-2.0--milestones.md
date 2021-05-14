@@ -264,10 +264,10 @@ Some are for internal use only, but some can be used in standard tuyaDAEMON comm
 
 |  DP  | capability | value|name| description |
 | --- | :---: | --- | :---: | --- |
-| list| NONE | NONE || internal, only in `msg.infodp`, signals device LIST operation |
-| schema | NONE | NONE || internal, only in `msg.infodp`, signals tuya SCHEMA operation |
-| multiple| WO  | `{ dp:value,... }` || in cmd and `msg.infodp`, signals tuya MULTIPLE operation |
-| _connected | PUSH|  `true\|false` || for real devices, also in `tuyastatus` |
+| list| NONE | NONE || internal, only in `msg.infodp`, signals a device LIST operation |
+| schema | NONE | NONE || internal, only in `msg.infodp`, signals a tuya SCHEMA operation |
+| multiple| WO  | `{ dp:value,... }` || in cmd and `msg.infodp`, signals a tuya MULTIPLE operation |
+| _connected | PUSH|  `true\|false` || for all devices, also in `tuyastatus` |
 | _t      | PUSH| timestamp [s]|| all devices, time of the last device update, only in `tuyastatus` |
 | _refresh | WO | `any` |yes| trigger, sends a [REFRESH](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation) operation, only for some real devices|
 | _refreshCycle | RW | 1..N\|(false\|OFF\|NONE\|NO) |yes| to auto-repeat the tuya [REFRESH](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation) operation, only for some real devices|
