@@ -34,7 +34,7 @@
 
 ### 3. Connecting the device
 
-   - If you are lucky and your device is on the list of [known devices](https://github.com/msillano/tuyaDAEMON/tree/main/devices), nothing to do: jump to [step 17](https://github.com/msillano/tuyaDAEMON/wiki/Howto:-add-a-new-device-to-tuyaDAEMON#17-you-finish-when-all-dp-are-tested-and-doing-a-auto-all-tests-you-get-all-green-buttons).
+   - If you are lucky and your device is on the list of [known devices](https://github.com/msillano/tuyaDAEMON/tree/main/devices), nothing to do: jump to [step 20](https://github.com/msillano/tuyaDAEMON/wiki/Howto:-add-a-new-device-to-tuyaDAEMON#20-you-are-lucky-your-device-is-known-all-you-must-do-is-very-simple).
    - Else you will use the **tuyaDAEMON** messages, and  [_smartLife_](https://play.google.com/store/apps/details?id=com.tuya.smartlife) app to get all useful _data point_ of your new device. 
     - **tuyaDAEMON** is running, all '_info_' and '_trace_ debug' nodes are enabled. 
     - Your new device looks 'connected' on the CORE flow.
