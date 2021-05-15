@@ -36,9 +36,9 @@
 
    - If you are lucky and your device is on the list of [known devices](https://github.com/msillano/tuyaDAEMON/tree/main/devices), nothing to do: jump to [step 17](https://github.com/msillano/tuyaDAEMON/wiki/Howto:-add-a-new-device-to-tuyaDAEMON#17-you-finish-when-all-dp-are-tested-and-doing-a-auto-all-tests-you-get-all-green-buttons).
    - Else you will use the **tuyaDAEMON** messages, and  [_smartLife_](https://play.google.com/store/apps/details?id=com.tuya.smartlife) app to get all useful _data point_ of your new device. 
-  - **tuyaDAEMON** is running, all '_info_' and '_trace_ debug' nodes are enabled. 
-  - Your new device looks 'connected' on the CORE flow.
-  - Clear the debug pad.
+    - **tuyaDAEMON** is running, all '_info_' and '_trace_ debug' nodes are enabled. 
+    - Your new device looks 'connected' on the CORE flow.
+    - Clear the debug pad.
   - Using _smartlife_ send a simple command to the new device.
   - In the debug pad you must see:
 ````
@@ -116,7 +116,7 @@ Example for 'real' device with two data points:
        ["RX: 'power strip'/'Switch1' ", "OFF"]
  ````
 
-### 8. First data point is found and added!. 
+### 8. A first data point is found and added!. 
    - Well: now you must repeat steps 5, 6, 7 for all commands and config options you fund in _smartlife_.
    - Because the device works, it is not necessary to update any time `alldevices`, you can only write them with the dp_nomes on a piece of paper (see next step 9). 
    - _"There is no way to autodetect dpId's and their functions"_ (says [Tasmota](https://tasmota.github.io/docs/TuyaMCU/#dpid-function-tables) about TuyaMCU).
@@ -188,7 +188,7 @@ msg : string[72]
 
 ### 13. [test SCHEMA/MULTIPLE] good answer
    - green button (see also at the debug pad). This is for completeness, you don't really need it using **_tuyaDAEMON_**.
-   - take care to MULTIPLE values: they must be coded, if required.
+   - take care to MULTIPLE values: they must be coded if required.
 
 ### 14. Some devices accept also a **REFRESH** command.
  - Send it and see at the debug pad: the good response is a new data message for every|some `REFRESH`. You can try also (but using ad hoc nodes and 'low_level_IN' input node) the messages: {operation: REFRESH, dps:20} or  {operation: REFRESH, schema: true}, see [ISSUE#407](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/57#issue-863780858).
@@ -198,17 +198,17 @@ note:  Do not use the '"' (double quotation mark) char. In some fields, unallowe
 
 ### 15.  complete other fields for a devices (see [global.alldevices info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)):
     
-    - On a **device** definition, to filter only the allowed requests, is used the _"capabilities"_ value:
-           - Array [ one or more of `('SET','GET','SCHEMA'.'MULTIPLE')|'NONE'|'ALL'`] (default `ALL`)
-   - You can classify the _real devices_ using the type of power supply:
-           - values: `'AC'|'BAT'|'USB'|'USB+BAT'|'AC+BAT'|'UPS'` (default 'BAT').
-           - note: if missed 'power' the device is skipped from '_system' tests.
-    - URLs will be encoded: in case of multiple URL use as separator only comma ',' and no spaces.
+  - On a **device** definition, to filter only the allowed requests, is used the _"capabilities"_ value:
+         - Array [ one or more of `('SET','GET','SCHEMA'.'MULTIPLE')|'NONE'|'ALL'`] (default `ALL`)
+ - You can classify the _real devices_ using the type of power supply:
+         - values: `'AC'|'BAT'|'USB'|'USB+BAT'|'AC+BAT'|'UPS'` (default 'BAT').
+         - note: if missed 'power' the device is skipped from '_system' tests.
+ - URLs will be encoded: in case of multiple URL use as separator only comma ',' and no spaces.
 
     
 ### 16. complete other fields for data points (see [global.alldevices info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)):_
-     - On the single **dp**, you define a _"capability"_ that filters the user access:
-           - values: `'RO' |'WO' | 'GW' |'RW' |'WW' |'PUSH'|'TRG'|'SKIP'` (default `RW`)
+   - On the single **dp**, you define a _"capability"_ that filters the user access:
+       - values: `'RO' |'WO' | 'GW' |'RW' |'WW' |'PUSH'|'TRG'|'SKIP'` (default `RW`)
            - note `WW`: the 'GET' is replaced by 'SET:null'. SET allowed (same as 'RW').
            - note `GW`: the 'GET' is replaced by 'SET:null'. Other SET not allowed (same as 'RO').
            - note `PUSH`: the value is sent autonomously by the device, the user cant do 'GET'/'SET'
@@ -217,12 +217,12 @@ note:  Do not use the '"' (double quotation mark) char. In some fields, unallowe
  ---------------------
 ### 17. You finish when all 'dp' are tested and doing a [auto ALL TESTS] you get all green buttons.
   - Maybe you like now to set some field to a different 'production' value (e.g. 'WW' in place of 'RW').
-     - Create your final 'global.alldevices'  json fragment (STEP 3) and copy-paste it to do the final update of **tuyaDAEMON**.
+     - Create your final 'global.alldevices'  JSON fragment (STEP 3) and copy-paste it to do the final update of **tuyaDAEMON**.
      - Do 'SAVE' in **tuyaDAEMON** to get a backup copy of your compèlete 'global.alldevices' structure.
 
 ### 18. custom device
-    - Do same for your custom devices.
-      - I use tuyaDAEMON.toolkit also in the design phase of a custom device: the documentation is a good help in implementation.
+    - Do the same for your custom devices (see [_system(https://github.com/msillano/tuyaDAEMON/blob/main/devices/_system/device__system.pdf))
+    - I use tuyaDAEMON.toolkit also in the design phase of a custom device: the documentation is a good trace in implementation.
 
 ### 19. Share your results, on [**tuyaDAEMON toolkit**](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit):
      - Do STEP 3, to create the &lt;new-device-name>.json file
@@ -231,7 +231,7 @@ note:  Do not use the '"' (double quotation mark) char. In some fields, unallowe
      - Enjoy your device in **tuyaDAEMON**.
  
 ----------------------   
- 19. You are lucky, your device is known, all you must do is very simple:
+### 20. You are lucky, your device is known, all you must do is very simple:
     - Download the &lt;your-device>.zip file
     - Unzip it and use the ready &lt;your-device>.json file to update your 'global.alldevices' in **tuyaDAEMON**.
     - If you like, use the &lt;your-device>.sql file to update the dB and to use [tuyaDAEMON toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) on your new device.
