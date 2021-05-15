@@ -1,6 +1,5 @@
 # ver. 2.0: Object-Oriented devices and distributed tuyaDAEMON
 
-note: still in development
 
 _With version 2.0 tuyaDAEMON reaches 2 important goals: the ability to model the Tuya and custom devices in an OO perspective, and the ability to create distributed devices on TuyaDAEMON network:_
 * [OO devices](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-devices)
