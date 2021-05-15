@@ -191,7 +191,7 @@ msg : string[72]
    - take care to MULTIPLE values: they must be coded if required.
 
 ### 14. Some devices accept also a **REFRESH** command.
- - Send it and see at the debug pad: the good response is a new data message for every|some `REFRESH`. You can try also (but using ad hoc nodes and 'low_level_IN' input node) the messages: {operation: REFRESH, dps:20} or  {operation: REFRESH, schema: true}, see [ISSUE#407](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/57#issue-863780858).
+ - Send it and see at the debug pad: the good response is a new data message for every|some `REFRESH`. You can try also (but using ad hoc nodes and 'low_level_IN' input node) the messages: `{operation: REFRESH, dps:20}` or  `{operation: REFRESH, schema: true}`, see [ISSUE#407](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/57#issue-863780858) and [ISSUE#469](https://github.com/codetheweb/tuyapi/issues/469#issue-891834622)
 
 ----------------------------------
 note:  Do not use the '"' (double quotation mark) char. In some fields, unallowed chars are replaced automatically.
@@ -233,8 +233,8 @@ note:  Do not use the '"' (double quotation mark) char. In some fields, unallowe
  
 ----------------------   
 ### 20. You are lucky, your device is known, all you must do is very simple:
-    - Download the &lt;your-device>.zip file
-    - Unzip it and use the ready &lt;your-device>.json file to update your 'global.alldevices' in **tuyaDAEMON**.
-    - If you like, use the &lt;your-device>.sql file to update the dB and to use [tuyaDAEMON toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) on your new device.
+  - Download the &lt;your-device>.zip file
+  - Unzip it and use the ready &lt;your-device>.json file to update your 'global.alldevices' in **tuyaDAEMON**.
+  - If you like, use the &lt;your-device>.sql file to update the dB and to use [tuyaDAEMON toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) on your new device.
  
  
