@@ -1,8 +1,8 @@
 # Howto: add a new device to tuyaDAEMON
 
-### _Step-by-step guide for real and virtual devices._
+## _Step-by-step guide for real and virtual devices._
 
-1. _Preconditions:_
+### 1. _Preconditions:_
    - Your new device MUST work in [_smartLife_](https://play.google.com/store/apps/details?id=com.tuya.smartlife) app.
    - You must know the **device ID** and the **device Key** of your new device:
         - See  ['Tuyapi'](https://github.com/codetheweb/tuyapi/blob/master/docs/SETUP.md) for a guide.
@@ -11,28 +11,31 @@
        - If not, you can't connect the device LOW-LEVEL. To use it you must create a [_'mirror' device_](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#tuyadaemon-devices) using [TRIGGERS](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER). See as guide the ['smoke detector' device](https://github.com/msillano/tuyaDAEMON/wiki/mirror-device-'Smoke_Detector':-case-study).
     - On **node-red**, install the last version of [_'node-red-contrib-tuya-smart-device'_](https://github.com/vinodsr/node-red-contrib-tuya-smart-device) module, the simple way is using `'Menage palette'` on main **node-red** menu.
 
-2.  _tuyaDAEMON flow modifications_ 
-    - Add (or copy) a new `tuya-smart-device` node.
-        - Set new node _properties_:  `device id`, `device key` and `device name` (the name can be any, it is not used by tuyaDEAMON).
-        - Set 'interval for retry' and 'interval to find' to big enough unique prime number, this solution reduces the load for devices that are temporarily not connected 
-    - ver. 2.0: if your device is often disconnected, you can use a 'dynamic retry' in place of a 'static retry' node (you can do it later, see [device control](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#devices-control)).
-    - Edit the properties of the existing _switch node_ `'*device selector'`: 
+### 2.  _tuyaDAEMON flow modifications_ 
+
+![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/devices.jpg)
+
+  - Add (or copy) a new `tuya-smart-device` node.
+    - Set new node _properties_:  `device id`, `device key` and `device name` (the name can be any, it is not used by tuyaDEAMON).
+    - Set 'interval for retry' and 'interval to find' to big enough unique prime number, this solution reduces the load for devices that are temporarily not connected 
+  - Edit the properties of the existing _switch node_ `'*device selector'`: 
         - Add a new rule:  `msg.toDev == <device_id>` for a new output.
         - Link the new output of the `switch node` to the input node of the new `tuya-smart-device`. 
-    - ver. 2.0: To tests (see 13) if your device accepts the REFRESH operation, you must add a 'REFRESH'  node. Set 'id' and max 'Time' in the node properties (you can do it later, see [REFRESH operation](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation)).
-     - Select and duplicate a couple of nodes: `'spy status'` and `'connect'` (`connect` is a subflow, you can also find it in _palette:subflows_):
+    -  _To tests (see 13) if your device accepts the 'REFRESH' operation, you must add a 'REFRESH'  node. Set 'id' and 'maxTime' in the node properties (you can do it later, see [REFRESH operation](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation))_.
+     - Select and duplicate a couple of nodes: `'spy status'` and `'static retry'` (`static retry` is a subflow, you can also find it in _palette:subflows_):
        - Connect the `tuya-smart-device` output.
-       - Connect the output of the `'connect'` node with the input of _'all: filter&update'_ function node.
+       - Connect the output of the `'static retry'` node with the input of _'all: filter&update'_ function node.
        - Config the `'spy status'` property: _'Report status from'_ choosing on the list only the new `tuya-smart-device` node.
-       - Config the `'connect'` property: _'deviceId'_ using the new device `'id'`.
+       - Config the `'static retry'` property: _'deviceId'_ using the new device `'id'`.
+       - _If your device is often disconnected, you can use a `'dynamic retry'` in place of a `'static retry'` node (you can also do it later, see [device control](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#devices-control))_.
    - Add the new `tuya-smart-device` node from the list in 'catch device and LAN errors' node, so all useless and not caught messages from devices  (see [tuyaDAEMON CORE](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#implementation)) will not go to debug pad.
  
   _note: All `tuyaDAEMON` nodes having an asterisk on the name (e.g. '*real device selector') CAN/MUST be modified by the user to add devices or for fine-tune **tuyaDEAMON**._
 
-3. _Connecting the device_
+### 3. _Connecting the device_
 
-     - If you are lucky and your device is on the list of [known devices](https://github.com/msillano/tuyaDAEMON/tree/main/devices), nothing to do: jump to step 19.
-     - Else you will use the **tuyaDAEMON** messages, and  [_smartLife_](https://play.google.com/store/apps/details?id=com.tuya.smartlife) app to get all useful _data point_ of your new device. 
+   - If you are lucky and your device is on the list of [known devices](https://github.com/msillano/tuyaDAEMON/tree/main/devices), nothing to do: jump to step 19.
+   - Else you will use the **tuyaDAEMON** messages, and  [_smartLife_](https://play.google.com/store/apps/details?id=com.tuya.smartlife) app to get all useful _data point_ of your new device. 
          - **tuyaDAEMON** is running, all '_info_' and '_trace_ debug' nodes are enabled. 
          - Your new device looks 'connected' on the flow.
          - Clear the debug pad.
@@ -46,9 +49,9 @@
         "ADD to alldevices the virtual device cid: 1234567321abc [gateway:12345678987654321abc]  `
 ````
 
-4.  _Good, now you must add your device to [`global.alldevices`](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices) to advance further:_ 
+### 4.  _Good, now you must add your device to [`global.alldevices`](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices) to advance further:_ 
 
-     - Edit the node _'Config'_ and open `alldevices`.
+   - Edit the node _'Config'_ and open `alldevices`.
          - Don't delete the actual data.
          - For real devices, you must add your device in the 'real' branch.
          - For virtual devices (i.e. using a gateway: the 'gateway' itself must be present in the real section), you must add them in the 'virtual' branch.
@@ -74,17 +77,17 @@ Example for 'virtual' device in the 'virtual' branch:
 ````
   
  
-5. _That is minimal, but enough for now. Writing 'alldevices' you must make attention to commas, use [format ISON] to check your data. Save and Deploy._ 
-
-     - Resend a command using _smartlife_, in the debug pad you will see:
+### 5. _That is minimal, but enough for now. 
+   - Writing 'alldevices' you must make attention to commas, use [format ISON] to check your data. Save and Deploy._ 
+  - Resend a command using _smartlife_, in the debug pad you will see:
 ````
  "In alldevices missed the '<new-device-name>':dps[<dp-x>] definition."`
 ```` 
 
-6.  _Now you know a  `dps` (<dp-x> = 1, or 2, or 101... ), associated to the command sended via _smartlife_.
-     - You can edit again the node 'Config' and open `alldevices`: edit the list, you must add the new 'dp-x' data point (`dp`).
-     - For 'new-x-value-name' it is better to use the same name used in _smartlife_, if it exists. Use `'unknownXX'` for data point on study phase. 
-     - Save, deploy.
+### 6.  _Now you know a  `dps` (<dp-x> = 1, or 2, or 101... ), associated to the command sended via _smartlife_.
+  - You can edit again the node 'Config' and open `alldevices`: edit the list, you must add the new 'dp-x' data point (`dp`).
+  - For 'new-x-value-name' it is better to use the same name used in _smartlife_, if it exists. Use `'unknownXX'` for data point on study phase. 
+  - Save, deploy.
  
   ````
 Example for 'real' device with two data points:
@@ -103,7 +106,7 @@ Example for 'real' device with two data points:
         ]
     },
   ````
-7. Resend the same command using _smartlife_, in the debug pad you can see the standard info from **tuyaDAEMON**:
+### 7. Resend the same command using _smartlife_, in the debug pad you can see the standard info from **tuyaDAEMON**:
     _note: in the case of complex objects, you can expand the result._
 
  ````  
@@ -111,8 +114,8 @@ Example for 'real' device with two data points:
        ["RX: 'power strip'/'Switch1' ", "OFF"]
  ````
 
-8. _First data point is found and added_. 
-     - Well: now you must repeat steps 5, 6, 7 for all commands and config options you fund in _smartlife_.
+### 8. First data point is found and added!. 
+   - Well: now you must repeat steps 5, 6, 7 for all commands and config options you fund in _smartlife_.
      - Because the device works, it is not necessary to update any time `alldevices`, you can only write them with the dp_nomes on a piece of paper (see next step 9). 
      - _"There is no way to autodetect dpId's and their functions"_ (says [Tasmota](https://tasmota.github.io/docs/TuyaMCU/#dpid-function-tables) about TuyaMCU).
      - You must keep calm: I found a _TRV_Thermostatic_radiator_valve_ with 28 data points!
@@ -120,7 +123,8 @@ Example for 'real' device with two data points:
      - The value you get can be more complicated than '7' or 'colour': maybe it is _coded_. Don't care about it for now.
 
 -----------------------------
-9. Now you have a collection of 'dp' and 'dp_nomes' for your device. Time to go further on exploration, with some helps to better profile data points capabilities. Any [Tuya device](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#tuya-devices-capabilities-as-currently-known) is different, they are built by different constructors, so you must expect any strange behavior.  The unique way is the test and reverse-engineering:
+## 9. Now you have a collection of 'dp' and 'dp_nomes' for your device. 
+_Time to go further on exploration, with some helps to better profile data points capabilities. Any [Tuya device](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#tuya-devices-capabilities-as-currently-known) is different, they are built by different constructors, so you must expect any strange behavior.  The unique way is the test and reverse-engineering:_
 
    You can do this by hand, but I make [**tuyaDAEMON toolkit**](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) as a helper for this phase of function discovery and reverse engineering. You can use it.
      - Using the **toolkit**, do STEP 1 and create the records for the new device and all found `dp`, using all info collected just now. 
@@ -156,8 +160,8 @@ from 'temperature day planning', used by 'TRV_Thermostatic_radiator_valve' devic
             }
 ````
 
-10. [test GET/SET] Bad response 1: 'data hex' 
-     - That minds an internal problem: _tuyapi_ library as failed the data decoding to a JSON standard structure. 
+### 10. [test GET/SET] Bad response 1: 'data hex' 
+  - That minds an internal problem: _tuyapi_ library as failed the data decoding to a JSON standard structure. 
      - In all cases that have happened to me, the cause was an incorrect key. This happens also when you disconnect and reconnect a [device to tuya](https://github.com/codetheweb/tuyapi#-notes). Redo  "`tuya-cli wizard`" and update the key in `tuya-smart-device` node. Example: see [ISSUE#407](https://github.com/codetheweb/tuyapi/issues/407#issue-787530319).
      
 ```` 
@@ -165,13 +169,13 @@ from 'temperature day planning', used by 'TRV_Thermostatic_radiator_valve' devic
     function : (warn)`
         "ERROR from <new device name>: data hex:332e330019001efbfb...  (3.3��...)"
 ````      
-11. [test GET/SET] Bad response 2:  'json obj data unvalid'...
-     - You must eval the message as _'command not implemented'_ by the device (see [issue338](https://github.com/codetheweb/tuyapi/issues/338#issuecomment-702932783)).  
+### 11. [test GET/SET] Bad response 2:  'json obj data unvalid'...
+   - You must eval the message as _'command not implemented'_ by the device (see [issue338](https://github.com/codetheweb/tuyapi/issues/338#issuecomment-702932783)).  
      - Usually, it is about 'GET' and 'SCHEMA' commands, and a **tuyaDEAMON** user doesn't need really them: the `global.tuyastatus` structure stores all last information from devices.
      - If this response is caused by a 'GET', try a 'SET' with 'NULL' data. Sometimes it works. If it is ok, you can use 'WW' or 'GW' as the capability for this 'dp': _tuyaDEAMOM_ will replace all 'GET' with 'SET:null'.
 
-12. [test GET/SET] Bad response 3: Null response, or error timeout from the device or the gateway.
-      - Also consider this as _'command not implemented'_, See 11.
+### 12. [test GET/SET] Bad response 3: Null response, or error timeout from the device or the gateway.
+   - Also consider this as _'command not implemented'_, See 11.
 ````
 Example:
 
@@ -180,25 +184,27 @@ msg : string[72]
 "Timeout waiting for status response from device id: 554301602cf4********"
 ````
 
-13. [test SCHEMA/MULTIPLE] good answer: green button (see also at the debug pad). This is for completeness, you don't really need it using **_tuyaDAEMON_**.
+### 13. [test SCHEMA/MULTIPLE] good answer
+   - green button (see also at the debug pad). This is for completeness, you don't really need it using **_tuyaDAEMON_**.
 
-   **Version 2.0** Some devices accept also a **REFRESH** command. Send it and see at the debug pad: the good response is a new data message for every `REFRESH`. You can try also (but using ad hoc flows) the messages: {operation: REFRESH, dps:20} or  {operation: REFRESH, schema: true}, see [ISSUE#407](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/57#issue-863780858).
+### 14. Some devices accept also a **REFRESH** command.
+ - Send it and see at the debug pad: the good response is a new data message for every|some `REFRESH`. You can try also (but using ad hoc nodes and 'low_level_IN' input node) the messages: {operation: REFRESH, dps:20} or  {operation: REFRESH, schema: true}, see [ISSUE#407](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/57#issue-863780858).
 
 ----------------------------------
-14.  Do not use the '"' (double quotation mark) char. In some fields, unallowed chars are replaced automatically.
+note:  Do not use the '"' (double quotation mark) char. In some fields, unallowed chars are replaced automatically.
 
-15. _Notes on other fields for devices (see also [global.alldevices info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)):_
+### 15.  complete other fields for a devices (see [global.alldevices info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)):
     
-      - On a **device** definition, to filter only the allowed requests, is used the _"capabilities"_ value:
+    - On a **device** definition, to filter only the allowed requests, is used the _"capabilities"_ value:
            - Array [ one or more of `('SET','GET','SCHEMA'.'MULTIPLE')|'NONE'|'ALL'`] (default `ALL`)
-      - You can classify the _real devices_ using the type of power supply:
+   - You can classify the _real devices_ using the type of power supply:
            - values: `'AC'|'BAT'|'USB'|'USB+BAT'|'AC+BAT'|'UPS'` (default 'BAT').
            - note: if missed 'power' the device is skipped from '_system' tests.
-      - URLs will be encoded: in case of multiple URL use as separator only comma ',' and no spaces.
+    - URLs will be encoded: in case of multiple URL use as separator only comma ',' and no spaces.
 
     
-16. _Notes on other fields for data points (see also [global.alldevices info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)):_
-      - On the single **dp**, you define a _"capability"_ that filters the user access:
+### 16. complete other fields for data points (see [global.alldevices info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)):_
+     - On the single **dp**, you define a _"capability"_ that filters the user access:
            - values: `'RO' |'WO' | 'GW' |'RW' |'WW' |'PUSH'|'TRG'|'SKIP'` (default `RW`)
            - note `WW`: the 'GET' is replaced by 'SET:null'. SET allowed (same as 'RW').
            - note `GW`: the 'GET' is replaced by 'SET:null'. Other SET not allowed (same as 'RO').
@@ -206,15 +212,19 @@ msg : string[72]
            - note `TRG:` the value is reserved to TRIGGER, user cant do 'GET'/'SET'
            - note `SKIP:` do not send to the device.
  ---------------------
-17. You finish when all 'dp' are tested and doing a [auto ALL TESTS] you get all green buttons.
-     - Maybe you like now to set some field to a different 'production' value (e.g. 'WW' in place of 'RW').
+### 17. You finish when all 'dp' are tested and doing a [auto ALL TESTS] you get all green buttons.
+  - Maybe you like now to set some field to a different 'production' value (e.g. 'WW' in place of 'RW').
      - Create your final 'global.alldevices'  json fragment (STEP 3) and copy-paste it to do the final update of **tuyaDAEMON**.
      - Do 'SAVE' in **tuyaDAEMON** to get a backup copy of your compèlete 'global.alldevices' structure.
 
-18. Share your results, on [**tuyaDAEMON toolkit**](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit):
+### 18. custom device
+    - Do same for your custom devices.
+      - I use tuyaDAEMON.toolkit also in the design phase of a custom device: the documentation is a good help in implementation.
+
+### 19. Share your results, on [**tuyaDAEMON toolkit**](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit):
      - Do STEP 3, to create the &lt;new-device-name>.json file
      - Do STEP 4, then load the  &lt;new-device-name>.odt file in OpenOffice4, and export it as &lt;new-device-name>.pdf file.
-     - Do STEP 5, then send to me the zipped file. I will add it asap.
+     - Do STEP 5, then send the zipped file. I will add it asap.
      - Enjoy your device in **tuyaDAEMON**.
  
 ----------------------   
