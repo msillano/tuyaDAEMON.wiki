@@ -19,9 +19,9 @@
     - Set new node _properties_:  `device id`, `device key` and `device name` (the name can be any, it is not used by tuyaDEAMON).
     - Set 'interval for retry' and 'interval to find' to big enough unique prime number, this solution reduces the load for devices that are temporarily not connected 
   - Edit the properties of the existing _switch node_ `'*device selector'`: 
-        - Add a new rule:  `msg.toDev == <device_id>` for a new output.
-        - Link the new output of the `switch node` to the input node of the new `tuya-smart-device`. 
-        -  _To tests (see 13) if your device accepts the 'REFRESH' operation, you must add a 'REFRESH'  node. Set 'id' and 'maxTime' in the node properties (you can do it later, see [REFRESH operation](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation))_.
+     - Add a new rule:  `msg.toDev == <device_id>` for a new output.
+     - Link the new output of the `switch node` to the input node of the new `tuya-smart-device`. 
+     -  _To tests (see 13) if your device accepts the 'REFRESH' operation, you must add a 'REFRESH'  node. Set 'id' and 'maxTime' in the node properties (you can do it later, see [REFRESH operation](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation))_.
    - Select and duplicate a couple of nodes: `'spy status'` and `'static retry'` (`static retry` is a subflow, you can also find it in _palette:subflows_):
        - Connect the `tuya-smart-device` output.
        - Connect the output of the `'static retry'` node with the input of _'all: filter&update'_ function node.
