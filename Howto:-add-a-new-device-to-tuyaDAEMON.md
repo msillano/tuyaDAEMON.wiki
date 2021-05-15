@@ -221,14 +221,15 @@ note:  Do not use the '"' (double quotation mark) char. In some fields, unallowe
      - Do 'SAVE' in **tuyaDAEMON** to get a backup copy of your compèlete 'global.alldevices' structure.
 
 ### 18. custom device
-    - Do the same for your custom devices (see [_system(https://github.com/msillano/tuyaDAEMON/blob/main/devices/_system/device__system.pdf))
-    - I use tuyaDAEMON.toolkit also in the design phase of a custom device: the documentation is a good trace in implementation.
+ - Do the same for your custom devices (see [_system(https://github.com/msillano/tuyaDAEMON/blob/main/devices/_system/device__system.pdf))
+ - I use tuyaDAEMON.toolkit also in the design phase of a custom device: the documentation is a good trace in implementation.
 
 ### 19. Share your results, on [**tuyaDAEMON toolkit**](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit):
-     - Do STEP 3, to create the &lt;new-device-name>.json file
-     - Do STEP 4, then load the  &lt;new-device-name>.odt file in OpenOffice4, and export it as &lt;new-device-name>.pdf file.
-     - Do STEP 5, then send the zipped file. I will add it asap.
-     - Enjoy your device in **tuyaDAEMON**.
+ - Do STEP 3, to create the &lt;new-device-name>.json file
+ - Do STEP 4, then load the  &lt;new-device-name>.odt file in OpenOffice4, and export it as &lt;new-device-name>.pdf file.
+ - Do STEP 5, then send the zipped file. I will add it asap.
+
+   Enjoy your device in **tuyaDAEMON**.
  
 ----------------------   
 ### 20. You are lucky, your device is known, all you must do is very simple:
