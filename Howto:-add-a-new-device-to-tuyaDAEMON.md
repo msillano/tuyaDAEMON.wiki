@@ -107,9 +107,9 @@ Example for 'real' device with two data points:
     },
   ````
 ### 7. Resend the same command using _smartlife_
-   - in the debug pad you can see the standard info from **tuyaDAEMON**:
+  - in the debug pad you can see the standard info from **tuyaDAEMON**:
 
-    _note: in the case of complex objects, you can expand the result._
+  _note: in the case of complex objects, you can expand the result._
 
  ````  
     27/12/2020, 13:02:09 node: info  
@@ -128,11 +128,11 @@ Example for 'real' device with two data points:
 ## 9. Now you have a collection of 'dp' and 'dp_nomes' for your device. 
 _Time to go further on exploration, with some helps to better profile data points capabilities. Any [Tuya device](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#tuya-devices-capabilities-as-currently-known) is different, they are built by different constructors, so you must expect any strange behavior.  The unique way is the test and reverse-engineering:_
 
-   You can do this by hand, but I make [**tuyaDAEMON toolkit**](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) as a helper for this phase of function discovery and reverse engineering. You can use it.
-     - Using the **toolkit**, do STEP 1 and create the records for the new device and all found `dp`, using all info collected just now. 
-     - Create your first 'alldevices' JSON fragment for your device (STEP 3): it must be minimal, with all 'dp' but without any 'capability': for tests, we will use the defaults ('ALL' for device and 'RW' for all 'dp').
-     - Use this JSON fragment to update your 'alldevices' on tuyaDAEMON: so you can test the device without warning messages.
-     - Explore the data point capabilities with STEP 2. Looking also to tuyaDEAMON debug pad. You can get many different answers (see also [Tuya device capabilities](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#tuya-devices-capabilities-as-currently-known):
+ You can do this by hand, but I make [**tuyaDAEMON toolkit**](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) as a helper for this phase of function discovery and reverse engineering. You can use it.
+  - Using the **toolkit**, do STEP 1 and create the records for the new device and all found `dp`, using all info collected just now. 
+  - Create your first 'alldevices' JSON fragment for your device (STEP 3): it must be minimal, with all 'dp' but without any 'capability': for tests, we will use the defaults ('ALL' for device and 'RW' for all 'dp').
+  - Use this JSON fragment to update your 'alldevices' on tuyaDAEMON: so you can test the device without warning messages.
+  - Explore the data point capabilities with STEP 2. Looking also to tuyaDEAMON debug pad. You can get many different answers (see also [Tuya device capabilities](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#tuya-devices-capabilities-as-currently-known):
 
      - [test GET/SET] good answer: _boolean, or plain number or string_
          - simplest case: `true`|`false` or a number '7' or a string 'colour'. ok.
@@ -164,7 +164,7 @@ from 'temperature day planning', used by 'TRV_Thermostatic_radiator_valve' devic
 
 ### 10. [test GET/SET] Bad response 1: 'data hex' 
   - That minds an internal problem: _tuyapi_ library as failed the data decoding to a JSON standard structure. 
-   - In all cases that have happened to me, the cause was an incorrect key. This happens also when you disconnect and reconnect a [device to tuya](https://github.com/codetheweb/tuyapi#-notes). Redo  "`tuya-cli wizard`" and update the key in `tuya-smart-device` node. Example: see [ISSUE#407](https://github.com/codetheweb/tuyapi/issues/407#issue-787530319).
+  - In all cases that have happened to me, the cause was an incorrect key. This happens also when you disconnect and reconnect a [device to tuya](https://github.com/codetheweb/tuyapi#-notes). Redo  "`tuya-cli wizard`" and update the key in `tuya-smart-device` node. Example: see [ISSUE#407](https://github.com/codetheweb/tuyapi/issues/407#issue-787530319).
      
 ```` 
  Example:
@@ -173,11 +173,11 @@ from 'temperature day planning', used by 'TRV_Thermostatic_radiator_valve' devic
 ````      
 ### 11. [test GET/SET] Bad response 2:  'json obj data unvalid'...
   - You must eval the message as _'command not implemented'_ by the device (see [issue338](https://github.com/codetheweb/tuyapi/issues/338#issuecomment-702932783)).  
-     - Usually, it is about 'GET' and 'SCHEMA' commands, and a **tuyaDEAMON** user doesn't need really them: the `global.tuyastatus` structure stores all last information from devices.
-     - If this response is caused by a 'GET', try a 'SET' with 'NULL' data. Sometimes it works. If it is ok, you can use 'WW' or 'GW' as the capability for this 'dp': _tuyaDEAMOM_ will replace all 'GET' with 'SET:null'.
+  - Usually, it is about 'GET' and 'SCHEMA' commands, and a **tuyaDEAMON** user doesn't need really them: the `global.tuyastatus` structure stores all last information from devices.
+  - If this response is caused by a 'GET', try a 'SET' with 'NULL' data. Sometimes it works. If it is ok, you can use 'WW' or 'GW' as the capability for this 'dp': _tuyaDEAMOM_ will replace all 'GET' with 'SET:null'.
 
 ### 12. [test GET/SET] Bad response 3: Null response, or error timeout from the device or the gateway.
-   - Also consider this as _'command not implemented'_, See 11.
+ - Also consider this as _'command not implemented'_, See 11.
 ````
 Example:
 
@@ -188,6 +188,7 @@ msg : string[72]
 
 ### 13. [test SCHEMA/MULTIPLE] good answer
    - green button (see also at the debug pad). This is for completeness, you don't really need it using **_tuyaDAEMON_**.
+   - take care to MULTIPLE values: they must be coded, if required.
 
 ### 14. Some devices accept also a **REFRESH** command.
  - Send it and see at the debug pad: the good response is a new data message for every|some `REFRESH`. You can try also (but using ad hoc nodes and 'low_level_IN' input node) the messages: {operation: REFRESH, dps:20} or  {operation: REFRESH, schema: true}, see [ISSUE#407](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/57#issue-863780858).
