@@ -11,7 +11,7 @@
        - If not, you can't connect the device LOW-LEVEL. To use it you must create a [_'mirror' device_](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#tuyadaemon-devices) using [TRIGGERS](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER). See as guide the ['smoke detector' device](https://github.com/msillano/tuyaDAEMON/wiki/mirror-device-'Smoke_Detector':-case-study).
     - On **node-red**, install the last version of [_'node-red-contrib-tuya-smart-device'_](https://github.com/vinodsr/node-red-contrib-tuya-smart-device) module, the simple way is using `'Menage palette'` on main **node-red** menu.
 
-### 2.  tuyaDAEMON flow modifications 
+### 2.  tuyaDAEMON.CORE flow modifications 
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/devices.jpg)
 
@@ -36,11 +36,11 @@
 
    - If you are lucky and your device is on the list of [known devices](https://github.com/msillano/tuyaDAEMON/tree/main/devices), nothing to do: jump to [step 17](https://github.com/msillano/tuyaDAEMON/wiki/Howto:-add-a-new-device-to-tuyaDAEMON#17-you-finish-when-all-dp-are-tested-and-doing-a-auto-all-tests-you-get-all-green-buttons).
    - Else you will use the **tuyaDAEMON** messages, and  [_smartLife_](https://play.google.com/store/apps/details?id=com.tuya.smartlife) app to get all useful _data point_ of your new device. 
-         - **tuyaDAEMON** is running, all '_info_' and '_trace_ debug' nodes are enabled. 
-         - Your new device looks 'connected' on the flow.
-         - Clear the debug pad.
-         - Using _smartlife_ send a simple command to the new device.
-         - In the debug pad you must see:
+  - **tuyaDAEMON** is running, all '_info_' and '_trace_ debug' nodes are enabled. 
+  - Your new device looks 'connected' on the CORE flow.
+  - Clear the debug pad.
+  - Using _smartlife_ send a simple command to the new device.
+  - In the debug pad you must see:
 ````
     26/12/2020, 20:09:39node: updates global.tuyastatus, formats SQL'`
       function : (warn)`
@@ -52,13 +52,13 @@
 ### 4.  Good, now you must add your device to [`global.alldevices`](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices) to advance further:
 
    - Edit the node _'Config'_ and open `alldevices`.
-         - Don't delete the actual data.
-         - For real devices, you must add your device in the 'real' branch.
-         - For virtual devices (i.e. using a gateway: the 'gateway' itself must be present in the real section), you must add them in the 'virtual' branch.
-              -    `'Id'` is the _device id_ you get doing "`tuya-cli wizard`".
-              -    `'name'` is your name to identify the device.                    
-              -    `'cid'` is the _id_ used by the gateway. (only for 'virtual devices) 
-              -    `'gateway'` is the id of the associate _gateway real device_. (only for virtual devices)
+   - Don't delete the actual data.
+   - For real devices, you must add your device in the 'real' branch.
+   - For virtual devices (i.e. using a gateway: the 'gateway' itself must be present in the real section), you must add them in the 'virtual' branch.
+       -    `'Id'` is the _device id_ you get doing "`tuya-cli wizard`".
+       -    `'name'` is your name to identify the device.                    
+       -    `'cid'` is the _id_ used by the gateway. (only for 'virtual devices) 
+       -    `'gateway'` is the id of the associate _gateway real device_. (only for virtual devices)
  
  ````
 Example for 'real' device in the 'real' branch:
@@ -118,11 +118,11 @@ Example for 'real' device with two data points:
 
 ### 8. First data point is found and added!. 
    - Well: now you must repeat steps 5, 6, 7 for all commands and config options you fund in _smartlife_.
-     - Because the device works, it is not necessary to update any time `alldevices`, you can only write them with the dp_nomes on a piece of paper (see next step 9). 
-     - _"There is no way to autodetect dpId's and their functions"_ (says [Tasmota](https://tasmota.github.io/docs/TuyaMCU/#dpid-function-tables) about TuyaMCU).
-     - You must keep calm: I found a _TRV_Thermostatic_radiator_valve_ with 28 data points!
-     - You can also keep running **tuyaDAEMON** 24h, then you can explore the DB for all the records with 'undefined' or 'unknown' 'dp': you can find the new push only data points.
-     - The value you get can be more complicated than '7' or 'colour': maybe it is _coded_. Don't care about it for now.
+   - Because the device works, it is not necessary to update any time `alldevices`, you can only write them with the dp_nomes on a piece of paper (see next step 9). 
+   - _"There is no way to autodetect dpId's and their functions"_ (says [Tasmota](https://tasmota.github.io/docs/TuyaMCU/#dpid-function-tables) about TuyaMCU).
+   - You must keep calm: I found a _TRV_Thermostatic_radiator_valve_ with 28 data points!
+   - You can also keep running **tuyaDAEMON** 24h, then you can explore the DB for all the records with 'undefined' or 'unknown' 'dp': you can find the new push only data points.
+   - The value you get can be more complicated than '7' or 'colour': maybe it is _coded_. Don't care about it for now.
 
 -----------------------------
 ## 9. Now you have a collection of 'dp' and 'dp_nomes' for your device. 
