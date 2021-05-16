@@ -15,9 +15,9 @@ The node-red implementation of tuyaDEAMON.core is asynchronous and 'event' drive
 
 >  **tuyaDAEMON** is an _event processor_. It can produce, starting from an _event_: 
 >    - real-time info on node.red UI (debug pad).
->    - storage of last value on 'global.tuyastatus', a node-red structure.
+>    - storage of last value on 'global.tuyastatus', a node-red object.
 >    - historical logging in one or more DB tables. 
->    - new commands.
+>    - new _commands_.
 
 REF: core _internal event format_, used by user only to define some filter nodes (e.g. core.'*info messages filter' node), or to access event data in a ['share'](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions):
 ````
@@ -27,27 +27,27 @@ REF: core _internal event format_, used by user only to define some filter nodes
                  infodp:  <dp>|<pseudoDP>
                  info: {
                        device:   <usr-dev-name>|<deviceCid>|<deviceId>    // user defined name or ID
-                       property: <usr-dp-name>|<pseudoDP>|<dp>          // user defined name or DP
+                       property: <usr-dp-name>|<pseudoDP>|<dp>            // user defined name or DP
                        value:    <decoded-value>
                        }
-                 share: <share-object>                       // optional, a copy from 'alldevices'
+                 share: <share-object>                          // optional, a copy from 'alldevices'
                  }
 ````
 _note: the device's and property's user-names (for internationalization), used in public messages and in `global.tuyastaus`, can be defined in `global.alldevices` by the user. Otherwise, the native "id" and "dp" are used._
 
-_note: [pseudoDPs](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#pseudodp), internally defined, allow the handling of some special operations (e.g. `REFRESH`, or `_standby`) as standard commands._
+_note: [pseudoDPs](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#pseudodp), internally defined, allow the handling of some special operations (e.g. `SCHEMA`, `REFRESH`, `_standby`, ...) as standard commands._
 
 REF: native `event` format (defined by ['tuya-smart-device'](https://github.com/vinodsr/node-red-contrib-tuya-smart-device) node, used by any device, see core.logging node):
 ````
              msg: { 
                  payload:{
-                    deviceId:   <deviceId>|<gatewayId>   // <gatewayId> only for virtual devices 
-                    deviceName: <deviceName>          // from 'tuya-smart-device' node, not used 
+                    deviceId:   <deviceId>|<gatewayId>      // <gatewayId> only for virtual devices 
+                    deviceName: <deviceName>             // from 'tuya-smart-device' node, not used 
                     data: {
-                          t:   <timestamp>                          // timestamp (sec), optional 
-                          cid: <deviceCid>                           // only for virtual devices
+                          t:   <timestamp>                             // timestamp (sec), optional 
+                          cid: <deviceCid>                              // only for virtual devices
                           dps:{
-                             <dp>: <value>           // <value> can be encoded, one or more <dp> 
+                             <dp>: <value>              // <value> can be encoded, one or more <dp> 
                              ... more ...
                               }
                 }}}
@@ -71,7 +71,7 @@ REF: native `event` format (defined by ['tuya-smart-device'](https://github.com/
 
   - or in short declaration form, when the 'device' is defined by the context (e.g. OO methods):
              
-                            command := <property>(<param-type-list>)         
+                            command := <property>(<param-type-list>|<param-name-list>)         
 
 
 REF: Public _standard tuyaDAEMON command_ format (see `core.std_cmd node` for details):
@@ -88,23 +88,24 @@ REF: Public _standard tuyaDAEMON command_ format (see `core.std_cmd node` for de
 REF: Rich _internal `normalized` format_, e.g. sent to 'fake' devices (see `core.fake_cmds node`), to reduce the processing:
 ````
             msg: { 
-                 to:      <deviceCid>|<deviceId>                    // used as key
-                 toDev:   <gatewayId>|<deviceId>                    // to select the core.'tuya-smart-device' node
-                 infodp:  <pseudoDP>|<dp>                           // used as key
+                 to:      <deviceCid>|<deviceId>                                        // used as key
+                 toDev:   <gatewayId>|<deviceId>        // to select the core.'tuya-smart-device' node
+                 infodp:  <pseudoDP>|<dp>                                               // used as key
                  payload:{
-                       device:   <usr-dev-name>|<msg.to>            // used with tuyastats
-                       property: undef|<usr-dp-name>|<msg.infodp>   // used with tuyastats
+                       device:   <usr-dev-name>|<msg.to>                        // used with tuyastats
+                       property: undef|<usr-dp-name>|<msg.infodp>               // used with tuyastats
                        value:    undef|<any>                       
                        }
                  }
 ````
-REF: _Native devices format_, defined by ['tuya-smart-device'](https://github.com/vinodsr/node-red-contrib-tuya-smart-device):
+REF: _Native devices format_, modified from ['tuya-smart-device'](https://github.com/vinodsr/node-red-contrib-tuya-smart-device):
 ````
  single SET command (see `core.low_level_IN node` for all options):
  
              msg: { 
-                 payload:{
-                     devId: <deviceCid>           // only for virtual devices 
+                toDev:   <gatewayId>|<deviceId>        // to select the core.'tuya-smart-device' node
+                payload:{
+                     devId: <deviceCid>                                   // only for virtual devices 
                      dps :  <dp>     
                      set:   <value>     
                      }
@@ -115,15 +116,18 @@ REF: _Native devices format_, defined by ['tuya-smart-device'](https://github.co
 The [share](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions) structure was born to allow the building of derived devices from base devices in [OO style](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-patterns-implementation). 
 But the _share_ is the key of meta-programming in the tuyaDAEMON environment, offering to users the possibility to define any algorithm (_share_ implements _sequences_, _selections_, and _iterations_: hence it satisfies the assumptions of the Böhm-Jacopini theorem).
 
-                                   tuyaDAEMON(share(<event>)) => <commands>
+                                   tuyaDAEMON(share(<event>)) => <commands> 
 
 > The more concise definition: _a 'share' conditionally transforms an 'event' into one or more 'commands'._
+
+                   share := [(test1 && test2 && ...)?[command2(), command3(), ...], ...]
 
                    share(<event1>) := [ if (<test1>(<event1>, tuyastatus) && <test2>(<event1>, tuyastatus) &&...)
                                              do [<command2>(<event1>, tuyastatus), <command3>(<event1>, tuyastatus)...]
                                         if ... more...]
-
-_In a share `test`, `command.property` and `command.value` can be defined using the js 'eval()' on a user defined js code fragment. Because both the `event` and `tuyastatus` are in the visibility of the evalued fragment, we can affirm that `test`, `command.property` and `command.value` are user `function(event, tuyastatus)`_
+        
+   
+_In a share `testX`, `command.property` and `command.value` can be defined using the js 'eval()' on a user defined js code fragment. Because both the `event` and `tuyastatus` are in the visibility of the evalued fragment, we can affirm that `test`, `command.property` and `command.value` are user `function(event, tuyastatus)`_ 
 
 REF: The 'share' format is simple: see [`alldevices` documentation](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions) for details.
 
@@ -138,7 +142,14 @@ EXMP: The `command2.value` can be set from `event.value`, like in the example:
                                     "device":   "<device2>",
                                     "property": "<foo>",
                                     "value":    "@msg.info.value"
-                                     }]}]        // the starting '@' signals the use of `eval()`.
+                                     }]}]        // the starting '@' signals the use of `eval()`
+
+        //   or, using defaults, in shorter form:
+
+                   "share": [{ "action": [{
+                                    "device":   "<device2>",
+                                    "property": "<foo>"                            
+                                     }]}]       
 
 This _share_ acts like a pipe: the `device2.foo` receives as input the previous `event.value` (it is in `msg.info.value`) doing a sequence of filters.
 
@@ -161,7 +172,7 @@ Using recursion it is natural to implement _shares_ that act like 'for(){...}'  
 --------------
 EXMP: _We want a function that repeats a beep N times, with the T [ms] period._
 
-In pseudo-code, it is easy to write a recursive function:_
+In pseudo-code, it is easy to write a recursive function:
 
                               repeatBeep(N,T) := 
                                           if (N <= 0), done
@@ -169,7 +180,9 @@ In pseudo-code, it is easy to write a recursive function:_
                                           delay(T)
                                           call repeatBeep(N-1, T)
 
-To implement it in the tuyaDAEMON environment, using the `_system._beep` _task_, we must define a new _task_ (e.g. `_beep_loop`), for a _device_ (e.g. `_system`), in `global.alldevices`, like so:
+To implement it in the tuyaDAEMON environment, using the `_system._beep` _task_, we must define a new _task_ (e.g. `_beep_loop`, a new 'dp', for a _device_ (e.g. `_system`), without code implementation, in `global.alldevices`. Like so:
+
+                     _beep_loop(count, timeout) := share[(count > 0)?[_beep(), _timerON(timeout, _beep_loop(count -1, timeout)]]
 
                     {
                     "dp":          "_beep_loop",
@@ -198,7 +211,7 @@ To implement it in the tuyaDAEMON environment, using the `_system._beep` _task_,
 
 Warning: because of the `alldevices` implementation, a _task_ can have only one _share_. This reduces the reusability of _tasks_, when a _task_ must be used by more than one _chain_. Workarounds:
 -  using a _test_, in some cases, it is possible to distinguish between the different _chains_, eg. using `msg.from` and `msg.infodp`, that identify the provenience _task_.
-- it is always possible to define an 'alias' _task_ in a custom device: two names for the same code.
+- it is always possible to define an 'alias' _task_ in a custom device: two names for the same implementation code.
 
 -------------------------------
 
