@@ -65,11 +65,11 @@ REF: native `event` format (defined by ['tuya-smart-device'](https://github.com/
 
                             command := {<remote>|(<remote>, )<device>(, <property>(, <value>))}
 
-   - where useful (e.g. methods), a command can also be in functional form:
+   - where useful, a command can also be in functional form:
 
                             command := <device>.<property>(<value>)
 
-  - or in short declaration form, when the 'device' is defined by the context:
+  - or in short declaration form, when the 'device' is defined by the context (e.g. OO methods):
              
                             command := <property>(<param-type-list>)         
 
