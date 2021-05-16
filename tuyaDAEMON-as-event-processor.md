@@ -61,9 +61,18 @@ REF: native `event` format (defined by ['tuya-smart-device'](https://github.com/
     - trigger operations in a _device_ (e.g. [WiFi_IP_camera.'start SD format'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/WiFi_IP_Camera/device_WiFi_IP_Camera.pdf)) 
     - in _fake custom devices_: anything you can do programming **node-red**.
 
->  - A _command_ defines: the tuyaDAEMON server **remote** (default _locale_), the _task_, and, if required, some input data (**value**).
+>  - A _command_ is an object that defines: the tuyaDAEMON server **remote** (default _locale_), the _task_, and, if required, some input data (**value**).
 
-                            command := <remote>|(<remote>)<device>(<property>(<value>))
+                            command := {<remote>|(<remote>, )<device>(, <property>(, <value>))}
+
+      - where useful (e.g. methods), a command can also be in functional form:
+
+                            command := <device>.<property>(<value>)
+
+      - or in short declaration form, when the 'device' is defined by the context:
+             
+                            command := <property>(<param-type-list>)         
+
 
 REF: Public _standard tuyaDAEMON command_ format (see `core.std_cmd node` for details):
 ````
