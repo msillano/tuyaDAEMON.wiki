@@ -196,7 +196,7 @@ To implement it in the tuyaDAEMON environment, using the `_system._beep` _task_,
                                     "value":     any },
                                    {"device":    "_system",                       // fork 2:  `_system._timerON`
                                     "property":  "_timerON",
-                                    "value":     "@ _xy = {
+                                    "value":     "@ _xy = {                                      // a big eval()
                                           timeout: msg.info.value.timeout,                        // timer delay
                                           alarmPayload:{          // after delay, does this 'command' for itself
                                                device:   '_system', 
