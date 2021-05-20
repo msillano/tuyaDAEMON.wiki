@@ -6,18 +6,18 @@
 
 This is a specialized [timer for Ozone generators](https://github.com/msillano/Ozone-coronavirus-sonoff/blob/master/PROJECTS-DIY/timerPDM/timerPDM_sonoff_en.pdf) for domestic sanitation, build starting from Sonoff S20 (power plug) or a Sonoff basic and [esp_MQTT](https://github.com/martin-ger/esp_mqtt). The Sonoff switches are perfects, as price and form factors, for this application, and easy to use. The features of the timer are:
  - PDM power control: 2%-100% to better control the Ozone production.
- - Mode LOOP: for continuous cyclic use, for low concentrations.
+ - Mode LOOP: for continuous cyclic use, for low concentrations. Time ON 1min..6h, time OFF 1min..6h.
  - Mode AUTO: only one cycle for chock sanitation, with a manual or timed start. The manual start is delayed by 1 minute to allow the user to leave.
- - Wifi: AP for setup and use without a router, STA for use with a router, OTA for the software update.
+ - Wifi: AP for the Wifi setup and for use without a router, STA for use with a router, OTA for the software update.
 
-This MQTT timer disposes of two interfaces: _node-red_ or _Android_, this last built using [IoT MQTT Panel](https://play.google.com/store/apps/details?id=snr.lab.iotmqttpanel.prod).
+This MQTT timer disposes of two interfaces: _node-red_ and smartphone (_Android_), this last built using [IoT MQTT Panel](https://play.google.com/store/apps/details?id=snr.lab.iotmqttpanel.prod).
 
 The timer can be used:
 - **Standalone**: the timer is used alone, controlling it with its button. Portable, but the timer must be configured in advance.
-- **SoloAP**: The timer is configured as AP, the client (e.g. smartphone) must have the WiFi connected directly to the timer AP. 
+- **SoloAP**: The timer is configured as AP, the client (e.g. a smartphone) must have the WiFi connected directly to the timer AP. 
 - **LanRouter** The timer is configured as STA and connects to the router's WiFi. The timer uses an NTP server to get the exact time. 
 
-The full project here: [https://github.com/msillano/Ozone-coronavirus-sonoff/blob/master/PROJECTS-DIY/timerPDM/timerPDM_sonoff_en.pdf](https://github.com/msillano/Ozone-coronavirus-sonoff/blob/master/PROJECTS-DIY/timerPDM/timerPDM_sonoff_en.pdf).
+The full 'Ozone_PDMtimer' project here: [https://github.com/msillano/Ozone-coronavirus-sonoff/blob/master/PROJECTS-DIY/timerPDM/timerPDM_sonoff_en.pdf](https://github.com/msillano/Ozone-coronavirus-sonoff/blob/master/PROJECTS-DIY/timerPDM/timerPDM_sonoff_en.pdf).
 
 ### tuyaDAEMON integration
 
@@ -33,5 +33,6 @@ For this simple integration, I make a subflow that replaces the tuya-smart-devic
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ScreenShot_20210520191202.png)
 
-[Defined the DPs]() in _tuyaDAEMON.toolkit_ with the same names used in MQTT, the implementation is a simple protocol change.
-Because the Ozone_PDMtimer sends an `_info` message every second, I implemented  `refreshCycle` in the subflow, mostly to reduce this rate.
+I [defined the DPs](), using _tuyaDAEMON.toolkit_, with the same names used in MQTT, so the implementation is a simple protocol change.
+Because the Ozone_PDMtimer sends an `_info` message every second, I implemented  `refreshCycle` inside the subflow, mostly to reduce the rate.
+
