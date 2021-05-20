@@ -7,7 +7,7 @@
 This is a specialized [timer for Ozone generators](https://github.com/msillano/Ozone-coronavirus-sonoff/blob/master/PROJECTS-DIY/timerPDM/timerPDM_sonoff_en.pdf) for domestic sanitation, build starting from Sonoff S20 (power plug) or a Sonoff basic and [esp_MQTT](https://github.com/martin-ger/esp_mqtt). The Sonoff switches are perfects, as price and form factors, for this application, and easy to use. The features of the timer are:
  - PDM power control: 2%-100% to better control the Ozone production.
  - Mode LOOP: for continuous cyclic use, for low concentrations. Time ON 1min..6h, time OFF 1min..6h.
- - Mode AUTO: only one cycle for chock sanitation, with a manual or timed start. The manual start is delayed by 1 minute to allow the user to leave.
+ - Mode AUTO: only one cycle for chock sanitation, with a manual or remote or timed start. The manual start is delayed by 1 minute to allow the user to leave.
  - Wifi: AP for the Wifi setup and for use without a router, STA for use with a router, OTA for the software update.
 
 This MQTT timer disposes of two interfaces: _node-red_ and smartphone (_Android_), this last built using [IoT MQTT Panel](https://play.google.com/store/apps/details?id=snr.lab.iotmqttpanel.prod).
@@ -17,7 +17,7 @@ The 'MQTT Ozone_PDMtimer' can be used:
 - **SoloAP**: The timer is configured as AP, the client (e.g. a smartphone) must have the WiFi connected directly to the timer AP. 
 - **LanRouter** The timer is configured as STA and connects to the router's WiFi. The timer uses an NTP server to get the exact time. 
 
-The full 'Ozone_PDMtimer' project can be found here: [https://github.com/msillano/Ozone-coronavirus-sonoff/blob/master/PROJECTS-DIY/timerPDM/timerPDM_sonoff_en.pdf](https://github.com/msillano/Ozone-coronavirus-sonoff/blob/master/PROJECTS-DIY/timerPDM/timerPDM_sonoff_en.pdf).
+The details of the full 'Ozone_PDMtimer' project can be found here: [https://github.com/msillano/Ozone-coronavirus-sonoff/blob/master/PROJECTS-DIY/timerPDM/timerPDM_sonoff_en.pdf](https://github.com/msillano/Ozone-coronavirus-sonoff/blob/master/PROJECTS-DIY/timerPDM/timerPDM_sonoff_en.pdf).
 
 ### tuyaDAEMON integration
 
