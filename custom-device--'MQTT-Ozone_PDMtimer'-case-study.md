@@ -12,7 +12,7 @@ This is a specialized [timer for Ozone generators](https://github.com/msillano/O
 
 This MQTT timer disposes of two interfaces: _node-red_ and smartphone (_Android_), this last built using [IoT MQTT Panel](https://play.google.com/store/apps/details?id=snr.lab.iotmqttpanel.prod).
 
-The timer can be used:
+The 'MQTT Ozone_PDMtimer' can be used:
 - **Standalone**: the timer is used alone, controlling it with its button. Portable, but the timer must be configured in advance.
 - **SoloAP**: The timer is configured as AP, the client (e.g. a smartphone) must have the WiFi connected directly to the timer AP. 
 - **LanRouter** The timer is configured as STA and connects to the router's WiFi. The timer uses an NTP server to get the exact time. 
