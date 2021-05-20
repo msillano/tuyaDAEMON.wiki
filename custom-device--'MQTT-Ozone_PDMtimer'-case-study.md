@@ -4,9 +4,9 @@
 
 <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/ozone01.jpg" height=220 /> <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/ozone02.jpg" height=220 /> <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/node-red-oz.jpg" height=220 /> <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/android_oz.jpg" height=220 />
 
-This is a specialized [timer for Ozone generators](https://github.com/msillano/Ozone-coronavirus-sonoff/blob/master/PROJECTS-DIY/timerPDM/timerPDM_sonoff_en.pdf) for domestic sanitation, build starting from Sonoff S20 (power plug) or a Sonoff basic and [esp_MQTT](https://github.com/martin-ger/esp_mqtt). They are perfects, as price and form factors for this application. The features of the timer are:
+This is a specialized [timer for Ozone generators](https://github.com/msillano/Ozone-coronavirus-sonoff/blob/master/PROJECTS-DIY/timerPDM/timerPDM_sonoff_en.pdf) for domestic sanitation, build starting from Sonoff S20 (power plug) or a Sonoff basic and [esp_MQTT](https://github.com/martin-ger/esp_mqtt). The Sonoff switches are perfects, as price and form factors, for this application, and easy to use. The features of the timer are:
  - PDM power control: 2%-100% to better control the Ozone production.
- - Mode LOOP: for continuing cyclic use, for low concentrations.
+ - Mode LOOP: for continuous cyclic use, for low concentrations.
  - Mode AUTO: only one cycle for chock sanitation, with a manual or timed start. The manual start is delayed by 1 minute to allow the user to leave.
  - Wifi: AP for setup and use without a router, STA for use with a router, OTA for the software update.
 
@@ -24,9 +24,13 @@ The full project here: [https://github.com/msillano/Ozone-coronavirus-sonoff/blo
 Why integrate this _MQTT Ozone_PDMtimer_ in **tuyaDAEMON**?
  - With TRIGGER we can control the timer and get notifications from any distance.
  - The DB data logging can enable statistical and commercial extensions.
- - Automations can be build to do sanification in an automatic way (e.g. when the home empty).
+ - Automations can be build to do sanification in an automatic way (e.g. when the home is empty).
  
+![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ScreenShot_20210520191036.png)
+
 For this simple integration, I make a subflow that replaces the tuya-smart-device node, so the MQTT device is 'real'. It can be used as model for other MQTT devices.
+
+![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ScreenShot_20210520191202.png)
 
 Defined the DPs in tuyaDAEMON.toolkit with the same names used in MQTT, the implementation is a simple protocol change.
 Because the Ozone_PDMtimer sends an `_info` message every second, I implemented  `refreshCycle` in the subflow, mostly to reduce this rate.
