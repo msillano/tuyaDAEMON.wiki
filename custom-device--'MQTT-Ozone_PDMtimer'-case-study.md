@@ -1,6 +1,6 @@
 # custom device  'MQTT Ozone_PDMtimer' 
 
-<img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/ozone01.jpg" height=250 /> <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/ozone02.jpg" height=250 /> <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/node-red-oz.jpg" height=250 /> <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/android_oz.jpg" height=250 />
+<img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/ozone01.jpg" height=220 /> <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/ozone02.jpg" height=220 /> <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/node-red-oz.jpg" height=220 /> <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/android_oz.jpg" height=220 />
 
 This custom device is a specialized [timer for Ozone generators](https://github.com/msillano/Ozone-coronavirus-sonoff/blob/master/PROJECTS-DIY/timerPDM/timerPDM_sonoff_en.pdf), build starting from Sonoff S20 (power plug) or a Sonoff basic and [esp_MQTT](https://github.com/martin-ger/esp_mqtt). The features of this timer are:
  - PDM power control: 2%-100% to better control the Ozone production.
