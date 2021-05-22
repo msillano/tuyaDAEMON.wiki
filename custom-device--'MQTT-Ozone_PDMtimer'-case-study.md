@@ -29,10 +29,15 @@ Why integrate this _MQTT Ozone_PDMtimer_ in **tuyaDAEMON**?
  
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ScreenShot_20210520191036.png)
 
-For this simple integration, I make a subflow that replaces the `tuya-smart-device` node, so the MQTT device is, for tuyaDAMON, a 'real' device. It can be used as a model for other MQTT devices. I use the 'dynamic retry' node because the timer and the ozone generator are often unplugged from the power outlet.
+For this simple integration, I make a subflow that replaces the `tuya-smart-device` node, so the MQTT device is, for tuyaDAMON, a 'real' device. I use the 'dynamic retry' node because the timer and the ozone generator are often unplugged from the power outlet.
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ScreenShot_20210520191202.png)
 
-I [defined the DPs](), using _tuyaDAEMON.toolkit_, with the same names used in MQTT, so the implementation is a simple protocol change.
+I [defined the DPs](), using _tuyaDAEMON.toolkit_ and the same names used in MQTT with few exceptions, so the implementation is a simple protocol change.
 Because the Ozone_PDMtimer sends an `_info` message every second, I implemented  `refreshCycle` inside the subflow, mostly to reduce the rate.
+
+### reuse
+The original project was designed without thinking about the Tuya IOT model, but to simplify UI and with the constraint of a limited amount of memory on the device, so the Ozone_PDMtimer behavior is not standard: SET responds with many DPs but not all, SCHEMA is not implemented, some values are JSON, etc.
+
+Despite this, converting to/from MQTT is still straightforward and can be easier in new designs, if they more strictly follow Tuya conventions. So this is a viable way to integrate into tuyaDAEMON custom or third-party MQTT devices.
 
