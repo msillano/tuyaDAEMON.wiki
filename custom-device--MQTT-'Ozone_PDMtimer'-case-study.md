@@ -33,7 +33,7 @@ For the integration, I make a subflow that directly replaces the `tuya-smart-dev
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ScreenShot_20210522105637.png)
 
-I [defined the DPs](), using _tuyaDAEMON.toolkit_ and the same names used in MQTT, with few exceptions, so the implementation is a simple protocol change.
+I [defined the DPs](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Ozone_PDMtimer/device_Ozone_PDMtimer.pdf), using _tuyaDAEMON.toolkit_ and the same names used in MQTT, with few exceptions, so the implementation is a simple protocol change.
 Because the Ozone_PDMtimer sends an `_info` message every second, I implemented  `refreshCycle` inside the subflow, mostly to reduce the rate.
 
 ### reuse
