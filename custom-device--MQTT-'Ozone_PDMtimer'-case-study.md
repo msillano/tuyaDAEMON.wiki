@@ -39,7 +39,7 @@ I [defined the DPs](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Ozo
 Because the Ozone_PDMtimer sends an `_info` message every second, I implemented  `refreshCycle` inside the subflow, mostly to reduce the rate.
 
 ### reuse
-The original project was designed without thinking about the Tuya IoT model, but to simplify the UI and with the constraint of a limited amount of device memory, so the 'Ozone_PDMtimer' behavior is not standard: SET responds with many DPs but not all, SCHEMA is not implemented, etc.
+The original timer project was designed without thinking about the Tuya IoT model, but to simplify the UI and with the constraint of a limited amount of device memory, so the 'Ozone_PDMtimer' behavior is not standard: SET responds with many DPs but not all, SCHEMA is not implemented, etc.
 
-Despite this, the conversion from/to MQTT is still simple and can be easier in new projects, if they more strictly follow Tuya's conventions. So this is a viable way to integrate many custom or third-party MQTT devices into the tuyaDAEMON system.
+Despite this, the conversion from/to MQTT is still simple and can be also simpler in new projects, if they more strictly follow Tuya's conventions. So this is a viable way to integrate many custom or third-party MQTT devices into the **tuyaDAEMON** system.
 
