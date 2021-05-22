@@ -31,7 +31,7 @@ Why integrate this MQTT _Ozone_PDMtimer_ in **tuyaDAEMON**?
  
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ScreenShot_20210520191036.png)
 
-For the integration, I make a subflow that directly replaces the `tuya-smart-device` node, so this MQTT device is, for tuyaDAMON, a 'real' device. I use the 'dynamic retry' node because the timer and the ozone generator are often unplugged from the power outlet.
+For the integration, I make a `subflow` that directly replaces the `tuya-smart-device` node, so this MQTT device is, for tuyaDAMON, a 'real' device. I used the 'dynamic retry' node because the timer and the ozone generator are often unplugged from the power outlet.
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ScreenShot_20210522105637.png)
 
