@@ -5,7 +5,7 @@
 <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/ozone01.jpg" height=220 /> <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/ozone02.jpg" height=220 /> <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/node-red-oz.jpg" height=220 /> <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/android_oz.jpg" height=220 />
 
 This is a DIY specialized [timer for Ozone generators](https://github.com/msillano/Ozone-coronavirus-sonoff/blob/master/PROJECTS-DIY/timerPDM/timerPDM_sonoff_en.pdf) for domestic sanitation, build starting from Sonoff S20 (power plug) or a Sonoff basic and [esp_MQTT](https://github.com/martin-ger/esp_mqtt). The Sonoff switches are perfects, as price and form factors, for this application, and easy to use. The features of the timer are:
- - PDM power control: 2%-100% to better control the Ozone production.
+ - PDM power control: 2%-100% to better control the Ozone production (see 'Strategies in the use of ozone' in [Ozone-coronavirus-sonoff](https://github.com/msillano/Ozone-coronavirus-sonoff/blob/master/Ozono_Coronavirus_Sonoff_en.pdf)).
  - Mode LOOP: for continuous cyclic use, for low concentrations. Time ON 1min..6h, time OFF 1min..6h.
  - Mode AUTO: only one cycle for chock sanitation, with a manual or remote or timed start. The manual start is delayed by 1 minute to allow the user to exit.
  - Wifi: AP for the Wifi setup and for use without a router, STA for use with a router, OTA for the software update.
