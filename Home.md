@@ -32,6 +32,8 @@ How to  **_design a custom device_**? some case study can help you:
 - [case study: smoke alarm](https://github.com/msillano/tuyaDAEMON/wiki/mirror-device-'Smoke_Detector':-case-study) An example of _'mirror' device_. This _case study_ can be used as a model for custom 'mirror' devices.
 - [case study: PM detector](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-'PM-detector':-case-study) An example of _'custom' device_, not Tuya compatible, using USB-serial, handled by an ad hoc flow.
 - [case study: watering system](https://github.com/msillano/tuyaDAEMON/wiki/derived-device-'watering_sys':-case-study) An example of specialized _'derived' device_ with UI, developed using the **Object-Oriented** perspective from some 'base' Tuya devices.
+- [case study: MQTT Ozone PDMtimer](https://github.com/msillano/tuyaDAEMON/wiki/custom-device--MQTT-'Ozone_PDMtimer'-case-study) The integration of an MQTT DIY _specialized timer_ is simple and implemented as a direct replacement for the `tuya-smart-device` node.
+
 
 Notes on **tuyaDAEMON installation and use**:
  - [Standard installation](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#installation).
