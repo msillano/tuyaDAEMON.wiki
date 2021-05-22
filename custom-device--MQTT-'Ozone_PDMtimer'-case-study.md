@@ -1,4 +1,4 @@
-# custom device  'MQTT Ozone_PDMtimer' 
+# custom device MQTT 'Ozone_PDMtimer' 
 
 ### timer features
 
@@ -21,7 +21,7 @@ The details of the full 'Ozone_PDMtimer' project can be found here: [https://git
 
 ### tuyaDAEMON integration
 
-Why integrate this _MQTT Ozone_PDMtimer_ in **tuyaDAEMON**?
+Why integrate this MQTT _Ozone_PDMtimer_ in **tuyaDAEMON**?
  - With TRIGGERs, we can control the timer and get notifications from any distance.
  - The DB data logging can enable statistical and commercial extensions.
  - Automations can be build to do sanification in an automatic way (e.g. when the home is empty).
@@ -29,7 +29,7 @@ Why integrate this _MQTT Ozone_PDMtimer_ in **tuyaDAEMON**?
  
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ScreenShot_20210520191036.png)
 
-For this integration, I make a subflow that directly replaces the `tuya-smart-device` node, so the MQTT device is, for tuyaDAMON, a 'real' device. I use the 'dynamic retry' node because the timer and the ozone generator are often unplugged from the power outlet.
+For the integration, I make a subflow that directly replaces the `tuya-smart-device` node, so this MQTT device is, for tuyaDAMON, a 'real' device. I use the 'dynamic retry' node because the timer and the ozone generator are often unplugged from the power outlet.
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ScreenShot_20210522105637.png)
 
