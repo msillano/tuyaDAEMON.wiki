@@ -23,6 +23,8 @@ The **_TRIGGER_** technique:
 - [tuyaTRIGGER](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER) implementation of the TRIGGER technique.
 - [tuyaTRIGGER info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER-info) notes on TRIGGERs performances and limits.
 
+### new devices
+
 How to **_add a new smart device_** to tuyaDAEMON?
 - Step by step guide [add a new device](https://github.com/msillano/tuyaDAEMON/wiki/Howto:-add-a-new-device-to-tuyaDAEMON)
 - [tuyaDAEMON toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) uses a MySQL database to store all information about the devices and creates some useful artifacts.
@@ -35,13 +37,12 @@ How to  **_design a custom device_**? some case study can help you:
 - [case study: watering system](https://github.com/msillano/tuyaDAEMON/wiki/derived-device-'watering_sys':-case-study) An example of specialized _'derived' device_ with UI, developed using the **Object-Oriented** perspective from some 'base' Tuya devices.
 
 
+An open collection of **_known devices info_**: 
+- [Devices availables](https://github.com/msillano/tuyaDAEMON/tree/main/devices) see also the lateral menu.
+
 Notes on **tuyaDAEMON installation and use**:
  - [Standard installation](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#installation).
  - [Deployement on an Android server](https://github.com/msillano/tuyaDAEMON/wiki/deployment:-android-server): an economical 24/7 solution.
-
-
-An open collection of **_known devices info_**: 
-- [Devices availables](https://github.com/msillano/tuyaDAEMON/tree/main/devices) see also the lateral menu.
 
 
 _All contributions and criticisms are welcome._ Thanks.
