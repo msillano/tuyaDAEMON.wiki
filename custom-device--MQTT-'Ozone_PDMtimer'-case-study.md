@@ -39,7 +39,7 @@ I [defined the DPs](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Ozo
 Because the Ozone_PDMtimer sends an `_info` message every second, I implemented  `refreshCycle` inside the subflow, mostly to reduce the rate.
 
 ### files: 
-- [_MQTT-ozone-1.subflow.json_](https://github.com/msillano/tuyaDAEMON/tree/main/extra/MQTT%20Ozone%20PDMtimer) : Import this subflow in node-red **tuyaDAEMON** to add _'MQTT ozone PMtimer' device_.
+- [_MQTT-ozone-1.subflow.json_](https://github.com/msillano/tuyaDAEMON/tree/main/extra/MQTT%20Ozone%20PDMtimer) : Import this subflow in node-red **tuyaDAEMON** to add the _'MQTT ozone PMtimer' device_.
 - [_IoT-MQTT-Panel.timerPDM#1.json_](https://github.com/msillano/tuyaDAEMON/tree/main/extra/MQTT%20Ozone%20PDMtimer) : Import this file in [**IoT MQTT Panel**](https://play.google.com/store/apps/details?id=snr.lab.iotmqttpanel.prod) (Android) to get the UI for Ozone_PDMdevice.
 
 
