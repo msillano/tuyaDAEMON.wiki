@@ -12,7 +12,7 @@ This is a DIY specialized [timer for Ozone generators](https://github.com/msilla
 
 This Ozone_PDMtimer has two interfaces:
 1) PC _node-red_ interface, more complete: to guide the user, the UI enables or disables the controls according to the current state.
-2) _Android_ smartphone, simpler and more standard, created using [IoT MQTT Panel](https://play.google.com/store/apps/details?id=snr.lab.iotmqttpanel.prod).
+2) _Android_ smartphone, simpler and more standard, created using [IoT MQTT Panel](https://play.google.com/store/apps/details?id=snr.lab.iotmqttpanel.prod), see [files](#files).
 
 The original 'Ozone_PDMtimer' can be used:
 - **Standalone**: the timer is used alone, controlling it with its button. Portable, but the timer must be configured in advance.
