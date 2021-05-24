@@ -38,6 +38,11 @@ For the integration, I make a `subflow` that directly replaces the `tuya-smart-d
 I [defined the DPs](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Ozone_PDMtimer/device_Ozone_PDMtimer.pdf), using _tuyaDAEMON.toolkit_ and the same names used in MQTT, with few exceptions, so the implementation is a simple protocol change.
 Because the Ozone_PDMtimer sends an `_info` message every second, I implemented  `refreshCycle` inside the subflow, mostly to reduce the rate.
 
+### files: 
+- [_MQTT-ozone-1.subflow.json_](https://github.com/msillano/tuyaDAEMON/tree/main/extra/MQTT%20Ozone%20PDMtimer) : Import this subflow in node-red **tuyaDAEMON** to add _'MQTT ozone PMtimer' device_.
+- [_IoT-MQTT-Panel.timerPDM#1.json_](https://github.com/msillano/tuyaDAEMON/tree/main/extra/MQTT%20Ozone%20PDMtimer) : Import this file in [**IoT MQTT Panel**](https://play.google.com/store/apps/details?id=snr.lab.iotmqttpanel.prod) (Android) to get the UI for Ozone_PDMdevice.
+
+
 ### reuse
 The original timer project was designed without thinking about the Tuya IoT model, but to simplify the UI and with the constraint of a limited amount of device memory, so the 'Ozone_PDMtimer' behavior is not standard: SET responds with many DPs but not all, SCHEMA is not implemented, etc.
 
