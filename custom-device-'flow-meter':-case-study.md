@@ -1,0 +1,28 @@
+# Custom device 'flow_meter_MQTT'
+
+### project
+
+To improve the [watering_sys](https://github.com/msillano/tuyaDAEMON/wiki/derived-device-'watering_sys':-case-study) I looked for a flow meter to get a real measure of the water used and not just an estimate. To my surprise, I have not found any suitable Tuya device!
+
+I will make it. First I buy a [Water Hall Flow sensor](https://www.aliexpress.com/item/4000278605943.html), simple and cheap:
+<TABLE><TR><TD><UL>
+<LI> Water pressure resistance:> 1.2MPa
+<LI> Operating voltage range: DC 5 ~ 15V
+<LI> Insulation resistance:> 100MΩ
+<LI> Accuracy: (1 ~ 30L \ MIN) ± 10%
+<LI> Flow pulse characteristics: (6* Q), where Q = L / Min ± 3%
+<LI> High pulse output:> DC 4.7V (input voltage DC 5V)
+<LI> Output pulse low:<DC 0.5V (input voltage DC 5V)
+<LI> Output pulse duty cycle: 50% ± 10%
+</UL></TD><TD>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</TD><TD> <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/flowmeter1.jpg"  width=200 eight=160 /> </TD></TR></TABLE>
+
+For the electronic, we have many options. This will not be a 'native Tuya device' of course, but it can be a device easily integrable in tuyaDAEMON.
+- A natural option is an MQTT device, taking as a model some tuya meters: e.g. the [ACmeter](https://github.com/msillano/tuyaDAEMON/blob/main/devices/ACmeter/device_ACmeter.pdf). The DP definition is [here]().
+- As a processor, my choice falls on a Sonoff-basic + esp-MQTT. Here is required only one digital input and a little code. The Sonoff, with Wifi, case and power supply, offers all required features at a very cheap cost. And esp-MQTT is a good choice for MQTT and data processing.
+
+
+
+
+
+
+
