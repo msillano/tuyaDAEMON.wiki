@@ -35,6 +35,6 @@ Now some bad news:
 
 So when to use this module? I think in medium projects, requiring remote control and limited integration (automation) with other tuya devices, e.g. _greenhouses control_: the logic that is not possible to implement using 'automation' is implemented in an _ad hoc_ controller with 'Tuya IoT interface': it can get the user parameters and sensor data, and execute the required policy. It can control as many actuators as required via 'automation'. The result is an integrated and homogeneous custom Tuya system, but still with the limits of [that ecosystem](https://github.com/msillano/tuyaDAEMON/wiki/why-tuyaDAEMON-%3F#5-integrations-and-customizations). 
 
-Using **tuyaDAEMON** a designer is freer: it is possible to utilize 4 string DPs to send any tuyaDAEMON 'standard command' and one DP to get events: so the full tuyaDAEMON will become a real 'tuya device', with remote control not limited only to TRIGGERs. In this case, the protocol is implemented in js, because now **node-red** is the MCU. 
+Using **tuyaDAEMON** a designer is freer: whit the 'IoT interface module' connect directly to tuyaDAEMON, it is possible to utilize 4 string DPs to send any 'standard command' and one DP to get events: so the full _tuyaDAEMON event processor_ will become a real 'tuya device', with remote control not limited only to TRIGGERs. In this case, the protocol is implemented in js, because now **node-red** is the MCU. 
 
 
