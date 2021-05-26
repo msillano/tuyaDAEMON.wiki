@@ -2,7 +2,7 @@
 
 <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/iot-interface.jpg" width=400 /> 
 
-From manufacturing company ([Whadda](https://whadda.com/product/tuya-iot-interface-wpi354/)) documentation:
+From the manufacturing company ([Whadda](https://whadda.com/product/tuya-iot-interface-wpi354/)) documentation:
 > Control your Arduino projects from anywhere in the world with a free app thanks to the Tuya IoT interface!
 >
 >Plug the Tuya IoT interface module into your Arduino by using the included 4 male wires. Then connect your Arduino with the IoT Tuya cloud by simply installing the Tuyav library, which is compatible with ATmega chipsets (or AVR platforming). This will enable you to connect with the Tuya app over WiFi and lets you control up to 5 outputs.
@@ -25,5 +25,10 @@ This description is correct but limited. As in [Tuya documentation](https://deve
 
 <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/tuya-wifi.png" height=100 />
 
-The MCU can be any thing that can talk via serial protocol to WiFi module. This way it is possible to build 'real' custom Tuya devices!
+The MCU can be anything that can talk via serial protocol to WiFi module. This way it is possible to build 'real' custom Tuya devices!
+And using it we can access the more hidden Tuya features.
+
+Now some bad news: 
+- The demo example is too big to fit in Arduino Uno, requires Arduino Mega.
+- The protocol is the [standard Tuya protocol](), not so simple 
 
