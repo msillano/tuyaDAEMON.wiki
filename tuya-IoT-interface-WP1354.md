@@ -1,4 +1,4 @@
-# gym for
+# tuya IoT interface module
 
 <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/iot-interface.jpg" width=400 /> 
 
