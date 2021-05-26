@@ -30,5 +30,11 @@ And using it we can access the more hidden Tuya features.
 
 Now some bad news: 
 - The demo example is too big to fit in Arduino Uno, requires Arduino Mega.
-- The protocol is the [standard Tuya protocol](), not so simple 
+- The protocol is the [standard Tuya protocol](https://developer.tuya.com/en/docs/iot/tuya-cloud-universal-serial-port-access-protocol?id=K9hhi0xxtn9cb#title-3-Protocol%20details), not so simple (see [also here](https://github.com/Velleman/Tuyav/blob/master/extras/Protocol%20Tuya%20IoT%20interface.pdf)).
+- Of course, the manufacturing companies that produce tuya-enabled devices have a simplified plug-and-play [development environment](https://images.tuyacn.com/smart/aircondition/Guide-to-Interworking-with-the-Tuya-MCU.pdf), not available for DIY users. 
+
+So when to use this module? I think in medium projects, requiring remote control and limited integration (automation) with other tuya devices, e.g. greenhouses control: the logic that is not possible to implement using 'automation' is implemented in a controller: it must get the user parameters and sensor data and execute the required policy. It can control as many actuators as required via 'automation'.
+
+Using **tuyaDAEMON** it must be possible to utilize 4 string DP to send any 'standard command' and one DP to get events: so the full tuyaDAEMON will be a real 'tuya device', with remote control not limited to TRIGGERs. In this case, the protocol must be implemented in js, because now **node-red** becomes the MCU. And this can be a good gym to enter in Tuya protocol.
+
 
