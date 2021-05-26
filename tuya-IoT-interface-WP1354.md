@@ -21,20 +21,20 @@ From the manufacturing company ([Whadda](https://whadda.com/product/tuya-iot-int
 >- typical operating power consumption: 60 mA
 >- max. power consumption: 450 mA
 -------------------
-This description is correct but limited. As in [Tuya documentation](https://developer.tuya.com/en/docs/iot/tuya-cloud-universal-serial-port-access-protocol?id=K9hhi0xxtn9cb), a _Tuya device_ is the union of two modules:
+The description is correct but limited: Arduino is only an option. As in [Tuya documentation](https://developer.tuya.com/en/docs/iot/tuya-cloud-universal-serial-port-access-protocol?id=K9hhi0xxtn9cb), a _Tuya device_ is the union of two modules:
 
 <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/tuya-wifi.png" height=100 />
 
-The MCU can be anything that can talk via serial protocol to WiFi module. This way it is possible to build 'real' custom Tuya devices!
+The MCU can be anything that can talk via serial protocol to WiFi module. This way it is possible to build 'real DIY Tuya devices'!
 And using it we can access the more hidden Tuya features.
 
 Now some bad news: 
 - The demo example is too big to fit in Arduino Uno, requires Arduino Mega.
 - The protocol is the [standard Tuya protocol](https://developer.tuya.com/en/docs/iot/tuya-cloud-universal-serial-port-access-protocol?id=K9hhi0xxtn9cb#title-3-Protocol%20details), not so simple (see [also here](https://github.com/Velleman/Tuyav/blob/master/extras/Protocol%20Tuya%20IoT%20interface.pdf)).
-- Of course, the manufacturing companies that produce tuya-enabled devices have a simplified plug-and-play [development environment](https://images.tuyacn.com/smart/aircondition/Guide-to-Interworking-with-the-Tuya-MCU.pdf), not available for DIY users. 
+- Of course, the manufacturing companies that produce tuya-enabled devices have a simplified plug-and-play [development environment](https://images.tuyacn.com/smart/aircondition/Guide-to-Interworking-with-the-Tuya-MCU.pdf), not available for DIY users, making a DIY device from scratch. 
 
 So when to use this module? I think in medium projects, requiring remote control and limited integration (automation) with other tuya devices, e.g. greenhouses control: the logic that is not possible to implement using 'automation' is implemented in _ad hoc_ controller with 'Tuya IoT interface': it can get the user parameters and sensor data, and execute the required policy. It can control as many actuators as required via 'automation'.
 
-Using **tuyaDAEMON** it must be possible to utilize 4 string DPs to send any 'standard command' and one DP to get events: so the full tuyaDAEMON will be a real 'tuya device', with remote control not limited to TRIGGERs. In this case, the protocol must be implemented in js, because now **node-red** becomes the MCU. And this can be a good gym to enter in Tuya protocol.
+Using **tuyaDAEMON** a designer is freer: it is possible to utilize 4 string DPs to send any tuyaDAEMON 'standard command' and one DP to get events: so the full tuyaDAEMON will become a real 'tuya device', with remote control not limited only to TRIGGERs. In this case, the protocol must be implemented in js, because now **node-red** is the MCU.
 
 
