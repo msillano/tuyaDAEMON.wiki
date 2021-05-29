@@ -109,7 +109,7 @@ Rich optional structure (used by CORE, _system):
 - The `global.alldvices` structure presents 3 branches at the first level: `'real'`, `'virtual'` and `'fake'`, to keep separate the devices.
 
 1) for real and virtual devices: the Tuya `deviceId`, as found using `tuya-cli wizard`, mandatory, used as an index by CORE. 
-2) friendly names, user-defined, used by CORE in public `IN commands` and on `tuyastatus`. Optional but strongly recommended. Any language, utf8. If missed, `id` or `dp` are used instead.
+2) friendly names, user-defined, used by CORE in public `IN commands` and on `tuyastatus`. Optional but strongly recommended. Any language, utf8. If missed, `id` or `dp` are used instead. _note: for MQTT compatibility, avoid the chars '$', '+', '#' in names._
 3) real `dp`: you can find it in `messages` from the device (e.g. capturing status change after a command by _smartlife_), string, mandatory, used by CORE. 
 4) `cid` index: only for virtual devices, you can find it in `messages` from the device (e.g. capturing status change after a command by _smartlife_), mandatory, used by CORE.
 5) `gateway` id of the associated gateway device, only for `virtual devices`, mandatory, used by CORE.
