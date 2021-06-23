@@ -98,3 +98,6 @@ See [extra/custom PM detector](https://github.com/msillano/tuyaDAEMON/tree/main/
  - Initializations with defaults: sendtime, storetime, clock, RT on 
 
 _Manual commands for test._
+
+## more resources
+- [patching in fahrenheit](https://frdmtoplay.com/patching-in-fahrenheit/) by bsilvereagle: how to change the firmware to have temperatures in Fahrenheit instead of Celsius on the UI (thanks to [rhermsen](https://github.com/msillano/tuyaDAEMON/discussions/2)).
