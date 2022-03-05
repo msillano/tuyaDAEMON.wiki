@@ -9,6 +9,12 @@
         - I suggest the download of  [_tuyapi_](https://github.com/codetheweb/tuyapi) and [_tuyapi-cli_ ](https://github.com/TuyaAPI/cli) and use them in _'wizard' mode_: you will get the complete list of `IDs` and `keys` of all your devices (but not the `cid`, see later).
     - _Your device must be a device with the MQTT always ON (['real' devices](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#tuyadaemon-devices), usually WiFi devices with USB power). Or your device must use a gateway (['virtual' devices](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#tuyadaemon-devices): e.g. a battery-powered ZigBee sensor)._ 
        - If not, you can't connect the device LOW-LEVEL. To use it you must create a [_'mirror' device_](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#tuyadaemon-devices) using [TRIGGERS](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER). See as guide the ['smoke detector' device](https://github.com/msillano/tuyaDAEMON/wiki/mirror-device-'Smoke_Detector':-case-study).
+
+    - note: the use of ZigBee devices (and gateways) has several advantages:
+         - Transforms 'virtual' devices to 'real' devices, because the gateway is always active.
+         - Reduces the WiFi requirements, many WiFi AP are limited to 20-30 devices, and this number is reached quickly.
+         - Extends the WiFi coverage, because any ZigBee device acts as a repeater for nearby devices.
+        
     - On **node-red**, install the last version of [_'node-red-contrib-tuya-smart-device'_](https://github.com/vinodsr/node-red-contrib-tuya-smart-device) module, the simple way is using `'Menage palette'` on main **node-red** menu.
 
 ### 2.  tuyaDAEMON.CORE flow modifications 
