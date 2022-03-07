@@ -165,14 +165,16 @@ Rich optional structure (used by CORE, _system):
 
        _note: If there is a  `'typefield'` it is the responsibility of the encode()/decode() functions to return the required type (case 'SET'/'GET').  The value of 'type', if it exists, is ignored. _
 
-13) single `dp` capability, to filter or change the user commands, one of `'RO'|'WO'|'WW'|'GW'|'RW'|'TRG'|'PUSH'|'SKIP'`, optional (default 'RW'), used by _CORE_ and by _tuyaTRIGGERS_ flows:
-    - `'RW`'   == read-write, i.e.  SET and GET are ok. Don't use SET(null): not useful and maybe not allowed.
+13) single `dp` capability, to filter or change the user commands, one of 
+`'RO'|'WO'|'WW'|'GW'|'RW'|'TRG'|'PUSH'|'SKIP'`, optional (default 'RW'), used by _CORE_ and by _tuyaTRIGGERS_ flows:
+    - note: in some devices GET(dp) don't works, but 'SET(dp):null' get the value (like GET(dp)).
+    - `'RW`'   == read-write, i.e.  SET and GET are ok. Don't use SET(dp):null not useful and maybe not allowed.
     - `'WW`'   == SET is ok, `GET(dp)` becomes `SET(dp):null`. This is mandatory if `GET(dp)` has a not standard behavior. SET and GET are ok.
     - `'RO`'   == read-only, i.e. only GET for this dp.
     - `'GW`'   == `GET(dp)` is implemented as `SET(dp):null`. Other SET are not allowed, i.e. only GET is ok.
-    - `'WO`'   == write-only, i.e. only SET for this dps, not GET, not SET(dp):null
+    - `'WO`'   == write-only, i.e. only real SET for this dps, not GET, not SET(dp):null
     - `'TRG`'  == only TRIGGERS, i.e. SET and GET are not allowed (e.g. in some `'mirror devices'`).
-    - `'PUSH`' == only data PUSHed from the device, i.e. SET and GET not allowed. Proactive PUSHed data are compatibles with any other capability.
+    - `'PUSH`' == only data PUSHed from the device, i.e. SET and GET not allowed. note: Proactive PUSHed data are compatibles with any other capability.
     - `'SKIP'` ==  commands are not sent to the device, but transformed as an answer and sent directly 'to logging'. Used to process some pseudoDP, not accepted by the tuya device (e.g. '_connected') or to define 'share'. This is the unique capability checked by 'fast IN' command process. (_since Ver. 2.0_)
 
 
