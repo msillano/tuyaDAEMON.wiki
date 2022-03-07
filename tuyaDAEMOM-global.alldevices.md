@@ -191,7 +191,7 @@ _Version 2.0 introduces the **device structuration** concept (see [ver.-2.0--Net
 
 ### SHARE actions
 
-Any _event_ can fire one or many tuyaDAEMON _commands_, and any commands can have one or more conditions to be tested before executing them. The command can be directed also to a [remote tuyaDAERMON instance](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#networking-tuyadaemon).
+Any _event_ can fire one or many tuyaDAEMON _commands_, and any commands can have one or more conditions to be tested before executing them. The command can be directed also to a [remote tuyaDAEMON instance](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#networking-tuyadaemon).
 This mechanism is more flexible than Tuya's 'automation' because the use of 'eval()' allows dynamic commands and extended conditions.
 
 A _share_ can be used also alone, without a firing _action_ but on the user control, on 'core.share IN' node or '_system._doShare' property.
