@@ -58,6 +58,7 @@ _trgPing: object
        max: 123
        min: 112
 ````
+and also on ANDROID I get similar results.
 ### Old triggers map  
 This is an example. New map in **tuyaDAEMON.trigger.2.2** flow :
 
