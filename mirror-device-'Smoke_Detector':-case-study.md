@@ -18,6 +18,7 @@ From the _smartlife_ interface (using menu 'add automation: tape to run: device 
 ### 'mirror' device capabilities
    _To reduce complexity I chose to implement in the 'mirror' device only an optimized subset of 'smoke alarm' capabilities: my interest is only on dynamic options and security issues: alarm ON/OFF,  the battery status._ 
 -  _For the 'battery status' I choose for now the simplest way: the 'LOW' level._
+-  In version 2.2 TRIGGERS values are changed (more spaced to allow fallback: see flow trigger 2.2): keep this as an example.
 
 _status update_  device => node_red events:
 ````
