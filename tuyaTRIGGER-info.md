@@ -59,7 +59,7 @@ _trgPing: object (to be update)
       min: 145
 ````
 ### Old triggers map  
-This is an example. New map in **tuyaDAEMON.trigger** flow :
+This is an example. New map in **tuyaDAEMON.trigger.2.2** flow :
 
 1) _TUYATRGs (1000-1990) are used to handle 'mirror' devices._
 
