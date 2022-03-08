@@ -44,19 +44,19 @@ An extension of `_system` fake device handles the `_trgPing` property: that is, 
 On my PC at home, with 50Mbps ADSL Internet connection, and using a switch [MOES QS-WIFI-S03](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smart_switch01/device_Smart_Switch01.pdf), I get the following results (2020, Rome/it, in ms) (see also [Tuya access time](https://developer.tuya.com/en/docs/iot/introduction-of-tuya/tuya-smart-cloud-platform-overview#title-9-Network%20acceleration)):
 ````
 _trgPing: object
-    count: 5
-      avg: 209
-      max: 312
-      min: 145
+     count: 5
+       avg: 209
+       max: 312
+       min: 145
 ````
 
 Using my new PC, 1G FTTH router, and the switch TYWR 7-32 as tuya_bridge, I get (2022, Rome/it, in ms):
 ````
-_trgPing: object (to be update)
-    count: 5
-      avg: 209
-      max: 312
-      min: 145
+_trgPing: object
+     count: 5
+       avg: 114
+       max: 123
+       min: 112
 ````
 ### Old triggers map  
 This is an example. New map in **tuyaDAEMON.trigger.2.2** flow :
