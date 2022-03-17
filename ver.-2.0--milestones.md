@@ -174,6 +174,7 @@ This global structure (in the CORE.CONFIG node) maps all instances of tuyaDAEMON
                     "WIN"   : "http://192.168.1.3:1985",
                     "ANDROID" : "http://192.168.1.43:1880"   } }
 ````
+Since ver. 2.2.0: `global.remotemap.itself` is obsolete, the value is now stored in `global.instance_name`.
 
 2.  **New message format** for remote access.
 A new optional field is added to the standard messages: `"remote": "NAMExx"` to access a device in a remote tuyaDAEMON instance.
