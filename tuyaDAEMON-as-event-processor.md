@@ -40,8 +40,8 @@ _note: the device's and property's user-names (for internationalization), used i
 
 _note: [pseudoDPs](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#pseudodp), internally defined, allow the handling of some special operations (e.g. `REFRESH`, `_standby`, ...) as standard commands._
 
-## native event format ##
-REF: native `event` format (defined by ['tuya-smart-device'](https://github.com/vinodsr/node-red-contrib-tuya-smart-device) node, used by any device, real, virtual and fake. `msg` accepted by  core.logging  INPUT node:
+### native event format 
+REF: native `event` format (defined by ['tuya-smart-device'](https://github.com/vinodsr/node-red-contrib-tuya-smart-device) node, used by any device, real, virtual and fake. This `msg` is accepted by  core.logging  INPUT node:
 ````
              msg: { 
                  payload:{
@@ -58,18 +58,18 @@ REF: native `event` format (defined by ['tuya-smart-device'](https://github.com/
 ````
 
 ### commands
-- A **command** fires a _task_ process. The _task_ execution can (see [_tuya-devices_ behavior](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#tuyas-capabilities-as-currently-known)):
-    - SET a single _device status value_ (called also 'Data Points' or **'dp'** in Tuya documentation) 
-    - GET a single 'dp' value or the full SCHEMA status values from a _device_
-    - force the update of one or more 'dp' (REFRESH) 
+- A **command** fires a _task_ process, using an optional <value>. The _task_ execution can (see [_tuya-devices_ behavior](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#tuyas-capabilities-as-currently-known)):
+    - SET a single _device status attribute_ to a <value> (called also 'Data Points' or **'dp'** in Tuya documentation) 
+    - GET a single 'dp' value or the SCHEMA (all dp:value pairs) from a _device_
+    - force the internal update of one or more 'dp' (REFRESH), getting changed values 
     - trigger operations in a _device_ (e.g. [WiFi_IP_camera.'start SD format'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/WiFi_IP_Camera/device_WiFi_IP_Camera.pdf)) 
-    - in _fake custom devices_: anything you can do programming in **node-red**.
+    - in a  _fake custom device_: anything you can do programming in **node-red**.
 
 >  - A _command_ is an object that defines: the tuyaDAEMON server **remote** (default _locale_), the _task_, and, if required, some input data (**value**).
 
                             command := {<remote>|(<remote>, )<device>(, <property>(, <value>))}
 
-   - where useful, a command can also be in functional form:
+   - where useful, a command can also be writed in functional form:
 
                             command := <device>.<property>(<value>)
 
@@ -78,7 +78,8 @@ REF: native `event` format (defined by ['tuya-smart-device'](https://github.com/
                             command := <property>(<param-type-list>|<param-name-list>)         
 
 
-REF: Public _standard tuyaDAEMON command_ format (see `core.std_cmd node` for details):
+### standard tuyaDAEMON command
+REF: Public _standard tuyaDAEMON command_ format. This `msg` is accepted by  core.std_cmds and care.fasr_cmds INPUT nodes:
 ````
            msg: { 
                  payload:{
@@ -89,12 +90,14 @@ REF: Public _standard tuyaDAEMON command_ format (see `core.std_cmd node` for de
                         }
                   }                      
 ````
-REF: Rich _internal `normalized` format_, e.g. sent to 'fake' devices (see `core.fake_cmds node`), to reduce the processing:
+### normalized command
+REF: Rich _internal `normalized` format_. This `msg` is also sended to custom 'fake' devices, via core.Fake_cmds_OUT node.
 ````
             msg: { 
                  to:      <deviceCid>|<deviceId>                                        // used as key
                  toDev:   <gatewayId>|<deviceId>        // to select the core.'tuya-smart-device' node
                  infodp:  <pseudoDP>|<dp>                                               // used as key
+                 hide:    undefined|<codestr>                    // since v.2.2.0, optional visibility
                  payload:{
                        device:   <usr-dev-name>|<msg.to>                        // used with tuyastats
                        property: undef|<usr-dp-name>|<msg.infodp>               // used with tuyastats
@@ -102,7 +105,7 @@ REF: Rich _internal `normalized` format_, e.g. sent to 'fake' devices (see `core
                        }
                  }
 ````
-REF: _Native devices format_, modified from ['tuya-smart-device'](https://github.com/vinodsr/node-red-contrib-tuya-smart-device)
+REF: _Native real devices format_, modified from ['tuya-smart-device'](https://github.com/vinodsr/node-red-contrib-tuya-smart-device)
  ````
  single SET command (see `core.low_level_IN node` for all options):
  
@@ -184,7 +187,7 @@ In pseudo-code, it is easy to write a recursive function:
                                           delay(T)
                                           call repeatBeep(N-1, T)
 
-To implement it in the tuyaDAEMON environment, using the `_system._beep` _task_, we must define a new _task_ (e.g. `_beep_loop`, a new 'dp', for a _device_ (e.g. `_system`), without code implementation, in `global.alldevices`. Like so:
+To implement it in the tuyaDAEMON environment, using the `_system._beep` _task_, we must define in `global.alldevices`: a new _task_ (e.g. `_beep_loop`) for a _device_ (e.g. `_system`), without code implementation. Like so:
 
                      _beep_loop(count, timeout) := share[(count > 0)?[_beep(), _timerON(timeout, _beep_loop(count -1, timeout)]]
 
@@ -197,9 +200,9 @@ To implement it in the tuyaDAEMON environment, using the `_system._beep` _task_,
                             "action": [
                                    {"device":    "_system",                          // fork 1:  `_system._beep`
                                     "property":  "_beep",
-                                    "value":     any },
+                                    "value":     "any" },
                                    {"device":    "_system",                       // fork 2:  `_system._timerON`
-                                    "property":  "_timerON",
+                                    "property":  "_timerON",         //_timerON value is a timeout and a command
                                     "value":     "@ _xy = {                                      // a big eval()
                                           timeout: msg.info.value.timeout,                        // timer delay
                                           alarmPayload:{          // after delay, does this 'command' for itself
@@ -209,13 +212,13 @@ To implement it in the tuyaDAEMON environment, using the `_system._beep` _task_,
                                                     count:   (msg.info.value.count -1),          // with count-1
                                                     timeout: msg.info.value.timeout            // and same delay
                                                     }}}; _xy "  
-                                      }]                     // the "@_xy ={...};_xy" is required by the `eval()`                                    
+                                      }]         // the expression "@_xy ={...};_xy" is required by the `eval()`                                    
                               }]
                      },
 
 Warning: because of the `alldevices` implementation, a _task_ can have only one _share_. This reduces the reusability of _tasks_, when a _task_ must be used by more than one _chain_. Workarounds:
 -  using a _test_, in some cases, it is possible to distinguish between the different _chains_, eg. using `msg.from` and `msg.infodp`, that identify the provenience _task_.
-- it is always possible to define an 'alias' _task_ in a custom device: two names for the same implementation code.
+- it is always possible to define an 'alias' _task_ in a device: two names for the same implementation code.
 
 -------------------------------
 
