@@ -295,6 +295,20 @@ function _callJSONMethod(obj, fname, a, b, c, d) {
 }
 
 ````
+since 2.2.0
+    Functions are now stored in 'json_library', separately from  `global.alldevice`:  less 'OO' but more robust. Also _callJSONMethod() is changed in _call_library(),
+
+````
+function _call_library(obj, fname, a, b, c, d) {
+    var lib = global.get("json_library");                // get function library
+    var wrap = s => "{ return " + lib[fname] + " };"     // return the block having function expression
+    var func = new Function(wrap(lib[fname]));           // ignore the ⚠ node-red warning
+    return func.call(null).call(obj, a, b, c, d);        // invoke the function using arguments
+}
+}
+````
+
+
 From ver. 1.1 I'm using this strategy, solving many problems, the principal is to have only one version of the code! Other advantages:
   - No special operations are required to the user when it imports tuyaDAEMON.
   - Only one file for tuyaDAEMON and libraries, using a 'config' node.
