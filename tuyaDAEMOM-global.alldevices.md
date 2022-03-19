@@ -184,6 +184,40 @@ _This `alldevices` structure is 'expandible additive': if some custom extension 
 [**tuyaDAEMOM toolkit**](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) can help users to manage the global.alldevices structure and to create some useful artifacts in the device [installation process](https://github.com/msillano/tuyaDAEMON/wiki/Howto:-add-a-new-device-to-tuyaDAEMON).
 
 -------------
+## Output control ##
+ _Since ver. 2.2.0_ 
+
+Extension: a 'hide' field is defined to increase user control over tuyaDEAMON outputs (_global.tuyastatus object, node-red debugpad + MQTT, if installed, DB 'tuyathome.messages' table, if enabled_).
+
+The 'hide' strings (optional, default "") are built with 1 or more of the chars:
+
+               "K": Kill, no log, only tuyastatus update
+               "C": no Commands to debugpad + MQTT
+               "E": no Event/response to debugpad + MQTT
+               "T": no TX (commands) records to DB
+               "R": no RX (event/response) records to DB
+
+The 'hide' strings can be added to any device and/or property for fine tuning tuyaDAEMON: the device.hide and property.hide are ORed to route any log.
+
+Example:
+````
+              {
+              id: "_core"
+              name: "core"
+              capability: {"GET"}
+              hide: "T"                   // all '_core' Commands not stored in DB
+              dps: [
+                     {
+                     dp: "_version"
+                     name: "version"
+                     }
+                     {
+                     dp: "_heartbeat"
+                     hide: "R"            // '_heartbeat' Events not stored in DB
+                     }]}
+````
+
+-------------
 ## devices structuration
  _Since ver. 2.0_ 
 
@@ -277,39 +311,6 @@ The same, used alone:
       - _'test[]' is optional, the default is `true`. In the case of more than one test, tests are evaluated in `AND` (i.e. all must be `true` to execute the commands)._
 
 4. In the  _alone share_  the `info{}` object can replace the data from the firing event. Required only if some `action:{device|property|value}` is missed or if `msg.info.xxx` is used in any code fragment.
--------------
-## Output control ##
- _Since ver. 2.2.0_ 
-
-A 'hide' field is defined to increase user control over tuyaDEAMON outputs (_global.tuyastatus object, node-red debugpad + MQTT, if installed, DB 'tuyathome.messages' table, if enabled_).
-
-The 'hide' strings (optional, default "") are built with 1 or more of the chars:
-
-               "K": Kill, no log, only tuyastatus update
-               "C": no Commands to debugpad + MQTT
-               "E": no Event/response to debugpad + MQTT
-               "T": no TX (commands) records to DB
-               "R": no RX (event/response) records to DB
-
-The 'hide' strings can be added to any device and/or property for fine tuning tuyaDAEMON: the device.hide and property.hide are ORed to route any log.
-
-Example:
-````
-              {
-              id: "_core"
-              name: "core"
-              capability: {"GET"}
-              hide: "T"                   // all '_core' Commands not stored in DB
-              dps: [
-                     {
-                     dp: "_version"
-                     name: "version"
-                     }
-                     {
-                     dp: "_heartbeat"
-                     hide: "R"            // '_heartbeat' Events not stored in DB
-                     }]}
-````
 ----------------
 ### stored JSON objects
 _since 2.0.0_
@@ -330,7 +331,7 @@ function _callJSONMethod(obj, fname, a, b, c, d) {
 
 ````
 _since 2.2.0_
-    Functions are now stored in a 'json_library', separately from  `global.alldevice`:  less 'OO' but more robust. Also _callJSONMethod() is changed in _call_library(),
+    Functions are now stored in a 'json_library', separately from  `global.alldevice`:  less 'OO' but more robust solution. Also _callJSONMethod() is changed in _call_library(),
 
 ````
 function _call_library(obj, fname, a, b, c, d) {
