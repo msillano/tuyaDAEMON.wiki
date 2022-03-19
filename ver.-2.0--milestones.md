@@ -221,12 +221,12 @@ Any node-red instance as one and only one dashboard. One solution is to run more
              REM (if required) set DEBUG=*
                start /b cmd /c node-red -p 1984 -u d:/node-red/flow-1984
                ping -n 8 127.0.0.1 > nul
-             REM the dashboard:
+             REM the user dashboard:
                dashboard-1984.html
              REM the node-red interface:
-               start chrome http://localhost:1984
+               start chrome http://localhost:1984  
 ````
-- the UI is fired by this related 'dashboard-1984.html' file, to get a browser window with the right size:
+- the user UI is fired by this related 'dashboard-1984.html' file, to get a browser window with the right size:
 ````
                    <head>
                      <script class="code" type="text/javascript">
@@ -243,14 +243,25 @@ Any node-red instance as one and only one dashboard. One solution is to run more
                       window.close();
                      </script></head><body></body>
 ````
+_since 2.2.0_
+
+Alternative implementation: using the fallowing BAT code, the file `dashboard-1984.html` is no longer required:
+````
+       REM node-red/flow-1984 (TuyaDAEMON project)  user dashboard
+       REM              width="+(7*60)         //Widh  of content window
+       REM              height="+(11*60)+40    //Height of content window
+       Start "" "C:\Program Files\Google\Chrome\Application\chrome.exe" --chrome-frame --user-data-dir=D:\temp --window-size=420,700 --app=http://localhost:1984/ui/#/0
+````
 
 2. **device duplication**
  The same device can be handled by more than one tuyaDAEMON (with the limit of the max number of MQTT connections available per device [see 6](https://github.com/msillano/tuyaDAEMON/blob/main/tuyaDAEMON/README.md#implementation)). This is the case of my 'Zigbee Gateway' device, car I wanna handle the sub-devices (virtual devices) in more than one tuyaDAEMOM instance.
 
-    To hide pushed data by some device in an instance, update the "*check and kill answer" node.
+    To hide pushed data by some device in an instance, you can hide them.
 
-    In the development phase, all my tuyaDAEMON are equals, so it is easy to update the network. One difference is that some `tuya-device-nodes` are disabled, to reduce the 'device duplication' to only really useful cases. Also, some URLs and paths must be updated (in 'remotemap', in 'mySQL' nodes, in 'save path' node, etc.). In production, the fine-tuning will produce more differences.
---------------------------------------------------
+    In the development phase, all my tuyaDAEMON are equals, so it is easy to update the network. One difference is that some `tuya-device-nodes` are disabled, to reduce the 'device duplication' to only really useful cases. Also, some URLs and paths must be updated (in 'remotemap', in 'mySQL' nodes, in 'save path' node, etc.). In production, the fine-tuning will produce more differences. 
+
+    To process remote devices from local, the local `global.alldevice` MUST contain also info about the remote devices, because the response/event is locally processed.
+--------------
 
 ## More ver. 2.0 features
 
@@ -296,7 +307,7 @@ _note: Usually after a REFRESH a device sends only the changed values. So it is 
 From  node-red-contrib-tuya-smart-device ver 4.0.x (modified, see [ISSUE#57](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/57#issue-863780858)) two new device commands are available: 'findTimeout' and 'standby', to have a better control on connected/disconnected devices.
 From ver. 2.0 tuyaDAEMON uses the new features:
 
-- **_standby(true|false)**  is a new `pseudoDP` valid for all real devices (and for custom devices that implement this), to enter/exit from the 'standby' status on request.
+- **_standby(true|false)**  is a new `pseudoDP` valid for all real devices (and for the custom devices that implement this), to enter/exit from the 'standby' status on request.
 - **_findTimeout(time)** is a new `pseudoDP` for all real devices for the user dynamic control of the interval between connections retry.
 
   _It is better to have a fast (2-10 s) timeout when the device is working (to reconnect it soon in case of any problem) and a very slow (60-600 s) timeout when the device is OFF (so tuyaDAEMON is polling it, and auto-reconnect when the device is turned on)._ 
