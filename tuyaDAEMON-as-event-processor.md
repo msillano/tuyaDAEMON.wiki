@@ -45,7 +45,7 @@ REF: native `event` format (from ['tuya-smart-device'](https://github.com/vinods
 ````
              msg: { 
                  payload:{
-                    remote_from: <remote_name>|undefined       // name from core.remotemap, optional
+                    remote_from: <remote_name>|undefined            // from core.remotemap, optional
                     deviceId:    <deviceId>|<gatewayId>      // <gatewayId> only for virtual devices 
                     deviceName:  <deviceName>             // from 'tuya-smart-device' node, not used 
                     data: {
@@ -84,7 +84,7 @@ REF: Public _standard tuyaDAEMON command_ format. This `msg` is accepted by  cor
 ````
            msg: { 
                  payload:{
-                        remote:   undef|<remote-name>           //  tuyaDAEMON name, optional: see global.remotemap
+                        remote:   undef|<remote-name>                            // from global.remotemap, optional
                         device:   undef|<usr-dev-name>|<deviceCid>|<deviceId>       // mandatory if `remote` missed 
                         property: undef|<usr-dp-name>|<pseudoDP>|<dp>           // mandatory if `value` not `undef`
                         value:    undef|<any> 
@@ -106,7 +106,7 @@ REF: Rich _internal `normalized` format_. This `msg` is also sended to custom 'f
                        }
                  }
 ````
-REF: _Native real devices format_, modified from ['tuya-smart-device'](https://github.com/vinodsr/node-red-contrib-tuya-smart-device)
+REF: _Native real devices command format_, modified from ['tuya-smart-device'](https://github.com/vinodsr/node-red-contrib-tuya-smart-device)
  ````
  single SET command (see `core.low_level_IN node` for all options):
  
