@@ -16,8 +16,8 @@ The node-red implementation of tuyaDEAMON.core is asynchronous and 'event' drive
 >  **tuyaDAEMON** is an _event processor_. It can produce, starting from an _event_: 
 >    - storage of last value on 'global.tuyastatus', a node-red object.
 >    - real-time info on node.red UI (debug pad). (\*)
->    - *MQTT messages in own broker. (\*)
->    - *historical logging in the tuyathome.messages DB table. (\*)
+>    - MQTT messages in own broker. (\*)
+>    - historical logging in the `tuyathome.messages` DB table. (\*)
 >    - new _commands_.
 
 note (\*): since 2.2.0 the user can filter the outputs on a [device/property basis](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#output-control).
