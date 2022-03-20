@@ -41,18 +41,19 @@ _note: the device's and property's user-names (for internationalization), used i
 _note: [pseudoDPs](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#pseudodp), internally defined, allow the handling of some special operations (e.g. `REFRESH`, `_standby`, ...) as standard commands._
 
 ### native event format 
-REF: native `event` format (defined by ['tuya-smart-device'](https://github.com/vinodsr/node-red-contrib-tuya-smart-device) node, used by any device, real, virtual and fake. This `msg` is accepted by  core.logging  INPUT node:
+REF: native `event` format (from ['tuya-smart-device'](https://github.com/vinodsr/node-red-contrib-tuya-smart-device) node, modified) used by any device, real, virtual and fake. The default for 'remote_from is 'local', i.e. `global.instance_name`. This `msg` is accepted by `core.logging  INPUT node`:
 ````
              msg: { 
                  payload:{
-                    deviceId:   <deviceId>|<gatewayId>      // <gatewayId> only for virtual devices 
-                    deviceName: <deviceName>             // from 'tuya-smart-device' node, not used 
+                    remote_from: <remote_name>|undefined       // name from core.remotemap, optional
+                    deviceId:    <deviceId>|<gatewayId>      // <gatewayId> only for virtual devices 
+                    deviceName:  <deviceName>             // from 'tuya-smart-device' node, not used 
                     data: {
-                          t:   <timestamp>                             // timestamp (sec), optional 
-                          cid: <deviceCid>                              // only for virtual devices
+                          t:    <timestamp>                             // timestamp (sec), optional 
+                          cid:  <deviceCid>                              // only for virtual devices
                           dps:{
-                             <dp>: <value>                                // <value> can be encoded
-                              ... more ...                                      // one or more <dp>
+                             <dp>: <value>                                 // <value> can be encoded
+                              ... more ...                                       // one or more <dp>
                               }
                 }}}
 ````
