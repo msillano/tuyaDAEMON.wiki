@@ -79,16 +79,8 @@ Use of **_timerON**: _this command sets a timer to send a TRIGGER5000 to Tuya-cl
 ````
 
 ### _trgPing
+  (obsolete, since 2.2.0 moved to [core_TRIGGER]())
 
-_Offers a measure of the [roundtrip time](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER-info#tuyadaemon_system_trgping) for TRIGGERs_: from tuyaDAEMON to tuya-cloud, and back. Can be compared with tuya [official data](https://developer.tuya.com/en/docs/iot/introduction-of-tuya/tuya-smart-cloud-platform-overview?id=K914joiyhhf7r#title-9-Network%20acceleration). Example (times in ms)
-````
-      {
-          count: 5
-          avg: 343
-          max: 481
-          min: 274
-      }
-````
 ### benchmark
 
 Benchmarks can be done by _repeatedly running a task in free-run and counting the number of runs_ performed by tuyaDAEMON in a given time. 
