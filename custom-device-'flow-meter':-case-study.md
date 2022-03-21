@@ -22,7 +22,7 @@ For the electronic, we have many options. This will not be a 'native Tuya device
 
 ### implementation
 
-
+** work in progress **
 
 
 
