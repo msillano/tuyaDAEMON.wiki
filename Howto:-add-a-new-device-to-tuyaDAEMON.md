@@ -28,6 +28,7 @@
      - Link the new output of the `switch node` to the input node of the new `tuya-smart-device`. 
      -  _To tests ([see 14](https://github.com/msillano/tuyaDAEMON/wiki/Howto:-add-a-new-device-to-tuyaDAEMON#14-some-devices-accept-also-a-refresh-command)) if your device accepts the 'REFRESH' operation, you must add a 'REFRESH'  node. Set 'id' and 'maxTime' in the node properties (you can do it later, see [REFRESH operation](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation))_.
    - Select and duplicate a couple of nodes: `'spy status'` and `'static retry'` (`static retry` is a subflow, you can also find it in _palette:subflows_):
+since tuya-smart-device node 
        - Connect the `tuya-smart-device` output.
        - Connect the output of the `'static retry'` node with the input of _'all: filter&update'_ function node.
        - Config the `'spy status'` property: _'Report status from'_ choosing on the list only the new `tuya-smart-device` node.
