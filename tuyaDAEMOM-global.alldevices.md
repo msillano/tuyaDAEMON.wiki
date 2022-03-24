@@ -187,15 +187,16 @@ _This `alldevices` structure is 'expandible additive': if some custom extension 
 ## Output control ##
  _Since ver. 2.2.0_ 
 
-Extension: a 'hide' field is defined to increase user control over tuyaDEAMON outputs (_global.tuyastatus object, node-red debugpad + MQTT, if installed, DB 'tuyathome.messages' table, if enabled_).
+Extension: a 'hide' field is defined to increase user control over tuyaDEAMON outputs (_`global.tuyastatus` object, node-red debugpad + MQTT, if installed, DB 'tuyathome.messages' table, if enabled_).
 
 The 'hide' strings (optional, default "") are built with 1 or more of the chars:
 
-               "K": Kill, no log, only tuyastatus update
                "C": no Commands to debugpad + MQTT
                "E": no Event/response to debugpad + MQTT
                "T": no TX (commands) records to DB
                "R": no RX (event/response) records to DB
+               "K": Kill, like "CERT" + no `global.tuyastatus` update.
+        
 
 The 'hide' strings can be added to any device and/or property for fine tuning tuyaDAEMON: the device.hide and property.hide are ORed to route any log.
 
@@ -203,17 +204,19 @@ Example:
 ````
               {
               id: "_core"
-              name: "core"
-              capability: {"GET"}
-              hide: "T"                   // all '_core' Commands not stored in DB
+              name: "core"                               // example, user defined
+              capability: ["GET", "SET", "SCHEMA"]
+              hide: "T"                  // all '_core' Commands not stored on DB
               dps: [
                      {
                      dp: "_version"
                      name: "version"
+                     capability: "RW"                  // "SET" and "GET" allowed
                      }
                      {
-                     dp: "_heartbeat"
-                     hide: "R"            // '_heartbeat' Events not stored in DB
+                     dp: "_heartbeat"    
+                     capability: "RO"           // 'PUSH' and 'GET' capabilities.
+                     hide: "R"            // '_heartbeat' Events not stored on DB
                      }]}
 ````
 
@@ -264,20 +267,20 @@ The same, used alone:
 ````
           {
    (4)    "info": {
-                  "device"  : "_system"      // used later
-                  "value"  : "ON"
-                  };
+                  "device"  : "_system"                              // user defined: later used
+                  <custom>  : "ON"                               // more user defined (optional)  
+                  },
    (1)    "share": [{       
    (3)        "test": [
-                   "tuyastatus[\"HAL@home\"][\"_ACpower\"] == true",
-                   "msg.info.value === \"ON\"",
+                   "tuyastatus[\"HAL@home\"][\"_ACpower\"] == true", 
+                   "msg.info.value === \"ON\"",                // a string: internal (") escaped
                    "var xnow = new Date(); (xnow.getHours() < 10)"
                          ... more test strings ...
                  ],
-   (2)        "action": [                     // like a standard command
+   (2)        "action": [                                  // any action like a standard command
                     {
-                   "remote" = "NAMEXX",       // optional, send to a remote tuyaDAEMON instance
-                   "property": "_trigger",    // device from info
+                   "remote" = "NAMEXX",        // optional, send to a remote tuyaDAEMON instance
+                   "property": "_trigger",            // here missed 'device': default from info
                    "value": "@4000+1000"
                     } ... more action {}...
                  ]
@@ -299,18 +302,33 @@ The same, used alone:
     - 'remote' is optional and static. It is the name of a tuyaDEAMON instance defined in [DEAMONmap](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones). 
     - `device` (none|null|device-name|deviceCid|deviceId), con not be `undefined` if remote is missed.
     - `device`, `property` and `value`:
-      - if any missed (none), the default is from `info` (`msg.info.device`, `msg.info.property`, `msg.info.value`) or from the _event_, else default is `undefined`.
+      - if any missed (none) or undefined, the default is from `info` (`msg.info.device`, `msg.info.property`, `msg.info.value`) or from the _event_, else default is `undefined`.
       - if === `null` becomes `undefined`, also if it exists in `info` or _event_ (e.g. 'SCHEMA' from local 'switch' device: { device:'switch', property: null, value:null}).
-      - else can be an object or a string (dynamic or static).
-   - _All commands in the `action` array are executed, but only if the related `test[]` eval to `true`._
+      - else can be an object (only value)  or a string (dynamic or static).
+   - _All commands in the `action` array are executed, but only if the related `test[]` eval() to `true`._
 
 3. optional "test[]" is an array of expressions that can verify some conditions required to fire all commands in `action[]`. Any expression MUST `eval()` to `true|false`, examples:
-      - testing the 'value' of the answer message (decoded in `msg.info.value`).
-      - testing any value in `tuyastatus`.
+      - testing the 'value' of the answer message (it is decoded in `msg.info.value`).
+      - testing any value in `tuyastatus`, or in global ot flow environments.
       - `eval()` accepts also multiline code, ending with a condition. (e.g. 'let xnow = new Date(); (xnow.getHours() < 10)' => true until 9:59)
-      - _'test[]' is optional, the default is `true`. In the case of more than one test, tests are evaluated in `AND` (i.e. all must be `true` to execute the commands)._
+      - _'test[]' is optional, the default is `true`. In the case of more than one test, the tests are evaluated in `AND` (i.e. all must be `true` to execute the commands)._
 
-4. In the  _alone share_  the `info{}` object can replace the data from the firing event. Required only if some `action:{device|property|value}` is missed or if `msg.info.xxx` is used in any code fragment.
+4. In the  _alone share_  the `info{}` object can replace the data from the firing event. Required only if some `action:{device|property|value}` is missed or if `msg.info.xxx` is used in any code expression.
+ example:
+````
+       {
+   (4)    "info": {
+                "device":"_core",
+                "start"  : "11:00:00"                              // user defined: later used
+                },
+   (1)    "share": [{ 
+                "test":["tuyastatus.core._heartbeat > msg.info.start"],     // uses info.start
+                "action":[{                      //in action the 'device' is missed: from info
+                       "property":"_info"                              // GET local.core._info
+                       }]
+                }]
+        }
+````
 ----------------
 ### stored JSON objects
 _since 2.0.0_
@@ -359,3 +377,5 @@ From ver. 1.1 I'm using this strategy, solving many problems, the principal is t
 | `__getDpsName` | (ODev, property) | Get a pd name: usr-dp-name &gt; dp |
 | `__normalize` | (msg, ODev, ODps, pseudo =[]) | Normalize the `msg` (see 'core.fake_cmds' node  documentation) |
 | `__encodeValue` | (value, ODps, dataencode = []) | Encodes a value as defined by `ODps.type` and `ODps.typefield`, see [alldevices-note[8]](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices). |
+
+***
