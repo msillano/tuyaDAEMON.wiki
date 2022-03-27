@@ -28,6 +28,7 @@ For 'real' devices (minimal):
            {
         (1)    "id": "123301602cf4325eae00",  
         (2)    "name": "tuya_bridge",
+        (14)   "device": "switch-1CH",
                "dps": [
                          {
         (3)         "dp": "1"
@@ -41,6 +42,7 @@ For 'virtual' devices (minimal)
         (1)    "id": "123910468caab5e75887",
         (4)    "cid": "1233acfffe526223",
         (5)    "gateway": "123093b1b788b5992cro7p",
+        (14)   "device": "LED_700ml_Humidifier",
         (2)    "name": "umidificatore",
                "dps": [
                          {
@@ -55,6 +57,7 @@ For 'mirror' devices (fake)
            {
         (1)    "id": "_PIR_sensor#01",
         (2)    "name": "Sensore di movimento",
+       (14)    "device": "PIR_motion",
                "dps": [
                          {
         (10)        "dp": "1010",
@@ -68,7 +71,8 @@ For `_system` (software fake device)
            {
         (9)    "id": "_system",
         (9)    "name": "HAL@home",
-               "dps": [
+        (14)   "device": "_system",
+                "dps": [
                          {
         (10)        "dp": "_laststart",
         (10)        "name": "start"
@@ -87,6 +91,7 @@ Rich optional structure (used by CORE, _system):
         (1)    "id": "123301602cf4325eae00",  
         (2)    "name": "umidificatore",
         (7)    "capability": ["SET","SCHEMA"],
+        (14)   "device": "LED_700ml_Humidifier",
         (11)   "power":"AC",
                "dps": [
                           {
@@ -176,6 +181,8 @@ Rich optional structure (used by CORE, _system):
     - `'TRG`'  == only TRIGGERS, i.e. SET and GET are not allowed (e.g. in some `'mirror devices'`).
     - `'PUSH`' == only data PUSHed from the device, i.e. SET and GET not allowed. note: Proactive PUSHed data are compatibles with any other capability.
     - `'SKIP'` ==  commands are not sent to the device, but transformed as an answer and sent directly 'to logging'. Used to process some pseudoDP, not accepted by the tuya device (e.g. '_connected') or to define 'share'. This is the unique capability checked by 'fast IN' command process. (_since Ver. 2.0_)
+
+14)  since 2.2.0: added "device", the device class name used [here](https://github.com/msillano/tuyaDAEMON/tree/main/devices).
 
 
 _This `alldevices` structure is 'expandible additive': if some custom extension requires info on a `device/dp` basis, that information can be added to `alldevices`, provided that the pre-existing definitions are not changed._
