@@ -93,7 +93,7 @@ Some `_system` properties simplify the benchmarks:
 
 To do a benchmark, choose the task (`device` and `property`), then:
 
-1. To retrigger in free-run the chosen task, add to `global.alldevice.&lt;device&gr;.&lt;&lt;property&gr;` the `share`:
+1. To retrigger in free-run the chosen task, add to `global.alldevice.<device>.<property>` the `share`:
 
 ````
                     "share": [{
@@ -120,7 +120,7 @@ To do a benchmark, choose the task (`device` and `property`), then:
 ````
 3. Use `_doBenchmark` (SET: trigger) to start the benchmark.
 
-_In my test server (i7-4777, 3.40 GHz, Win 10) I get 15300/20s for `_zeroTask`, 11700/20s for `_zeroLog`, and a good 480/20s for a GET from the tuya_bridge real device. Nevertheless, I have set very conservative limits: 1000/10s for output (and SW tasks), and 30/10s for real devices._
+_In my test server (i7-4777, 3.40 GHz, Win 10) and tuyaDAEMON 2.0 I get 15300/20s for `_zeroTask`, 11700/20s for `_zeroLog`, and a good 480/20s for a GET from the tuya_bridge real device. Nevertheless, I impose very conservative limits: 1000/10s for output (and SW tasks), and 30/10s for real devices._
 
 **note on _zeroLog**
 _SET `_zeroLog(value)` returns the `value` encoded (see [alldevices](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)note[8]) using the `default` or `_zeroLog.type` rules: this allows to do tests changing the `_zeroLog.type` in `alldevices`._
