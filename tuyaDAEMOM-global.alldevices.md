@@ -344,49 +344,25 @@ The same, used alone:
 But libraries of utility functions are very useful: the code maintenance is easier, function nodes are not full of copy/paste sections. In tuyaDAEMON some functions, about the `global.alldevice` data, are used in many places. A nightmare.
 
 _since 2.0_
-So I [found](https://stackoverflow.com/questions/49125059/how-to-pass-parameters-to-an-eval-based-function-injavascript) a  way to use functions stored in a JSON string. 
+So I [found](https://stackoverflow.com/questions/49125059/how-to-pass-parameters-to-an-eval-based-function-injavascript) a  way to use functions stored in a JSON string. Not so easy to use, but working.
 
 _since 2.2.0_
-Found a [better](https://discourse.nodered.org/t/is-it-okay-to-use-global-javascript-functions/1306/2) way to build a singleton object. Using this way we get many advantages:
-   - alldevices still in 'global Config' for easy user updates.
-   - At startup the  construct a singleton 'context.global.alldevices', adding functions (methods) to data.
-````
-// local function:
-function _callJSONMethod(obj, fname, a, b, c, d) {
-    var wrap = s => "{ return " + obj[fname] + " };"    // return the block having function expression
-        var func = new Function(wrap(obj[fname]));      // ignore the node-red ⚠ warning
-    return func.call(null).call(obj, a, b, c, d);       // invoke the function using arguments
-}
+Noe found a different and [simpler](https://discourse.nodered.org/t/is-it-okay-to-use-global-javascript-functions/1306/2) way to build a singleton object. Using this way we get many advantages:
+   - alldevices JSON tree still is in 'global Config' for easy user updates.
+   - At startup the 'objects librarian' node constructs a singleton 'context.global.alldevices', adding all required functions (methods) to data.
+   - The function code is in plain jscript inside the node: easy debug.
+   - Simple standard OO use: `context.global.alldevices.a_method(params)`: use of 'this' in methods, reduced and clean code.
+   - Faster (25s vs 106s) than 2.0 JSON strategy.
+   - implemented inside CORE flow, without chnges of node-red settings file.
 
-````
-_since 2.2.0_
-    Functions are now stored in a 'json_library', separately from  `global.alldevice`:  less 'OO' but more robust solution. Also _callJSONMethod() is changed in _call_library(),
-
-````
-function _call_library(obj, fname, a, b, c, d) {
-    var lib = global.get("json_library");                // get function library
-    var wrap = s => "{ return " + lib[fname] + " };"     // return the block having function expression
-    var func = new Function(wrap(lib[fname]));           // ignore the ⚠ node-red warning
-    return func.call(null).call(obj, a, b, c, d);        // invoke the function using arguments
-}
-}
-````
-
-
-From ver. 1.1 I'm using this strategy, solving many problems, the principal is to have only one version of the code! Other advantages:
-  - No special operations are required to the user when it imports tuyaDAEMON.
-  - Only one file for tuyaDAEMON and libraries, using a 'config' node.
-  - _note: Don't change the code: the debug in the JSON form is quasi impossible. To do changes, extract the code and use it in a standard js function. (`notePad++` can help you)_
-
-| name | parameters | description|
+| method | parameters | description|
 | --- | --- | --- |
-| `__pseododp` | | An array that defines the [pseudoDP](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#pseudodp) used. |
-| `__getODev`  | (id, limit = null) | Find a device object [(ODev)](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#devices-definition-json-globalalldevices) in alldevices. Params: id := usr-dev-name\|cid\|id, limit := real\|virtual\|fake\|null (= all)|
-| `__getDevName` | (ODev) | Get the device name, using the priority: usr-dev-name &gt; cid &gt; id |
-| `__getConnectName` | (ODev) | Get the the gateway\|device usr-name\|id|
-| `__getODps` | (ODev, property) | Get a DP object [(ODps)](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#devices-definition-json-globalalldevices). Params: ODev, property :=  usr-dp-name\|dp |
-| `__getDpsName` | (ODev, property) | Get a pd name: usr-dp-name &gt; dp |
-| `__normalize` | (msg, ODev, ODps, pseudo =[]) | Normalize the `msg` (see 'core.fake_cmds' node  documentation) |
-| `__encodeValue` | (value, ODps, dataencode = []) | Encodes a value as defined by `ODps.type` and `ODps.typefield`, see [alldevices-note[8]](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices). |
+| `getODev`  | (id, limit = null) | Find a device object [(ODev)](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#devices-definition-json-globalalldevices) in alldevices. Params: id := usr-dev-name\|cid\|id, limit := real\|virtual\|fake\|null (= all)|
+| `getDevName` | (ODev) | Get the device name, using the priority: usr-dev-name &gt; cid &gt; id |
+| `getConnectName` | (ODev) | Get the the gateway\|device usr-name\|id|
+| `getODps` | (ODev, property) | Get a DP object [(ODps)](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#devices-definition-json-globalalldevices). Params: ODev, property :=  usr-dp-name\|dp |
+| `getDpsName` | (ODev, property) | Get a pd name: usr-dp-name &gt; dp |
+| `normalize` | (msg, ODev, ODps) | Normalize the `msg` (see 'core.fake_cmds' node  documentation) |
+| `encodeValue` | (value, ODps) | Encodes a value as defined by `ODps.type` and `ODps.typefield`, see [alldevices-note[8]](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices). |
 
 ***
