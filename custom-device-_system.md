@@ -120,13 +120,14 @@ To do a benchmark, choose the task (`device` and `property`), then:
 ````
 3. Use `_doBenchmark` (SET: trigger) to start the benchmark.
 
-_In my test server (i7-4777, 3.40 GHz, Win 10) and tuyaDAEMON 2.0 I get 15300/20s for `_zeroTask`, 11700/20s for `_zeroLog`, and a good 480/20s for a GET from the tuya_bridge real device. Nevertheless, I impose very conservative limits: 1000/10s for output (and SW tasks), and 30/10s for real devices._
+_In my old test server (i7-4777, 3.40 GHz, Win 10) and tuyaDAEMON 2.0 I get 15300/20s for `_zeroTask`, 11700/20s for `_zeroLog`, and a good 480/20s for a GET from the tuya_bridge real device. Now, using ver. tuyaDAEMON 2.2.0 (i9-11900, 2.50 GHz, win 11) zeroTask 41800/20s and zeroLog 28600/20s.
+Nevertheless, I impose the very conservative limit of 30/10s  MQTT messages for real devices._
 
 **note on _zeroLog**
-_SET `_zeroLog(value)` returns the `value` encoded (see [alldevices](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)note[8]) using the `default` or `_zeroLog.type` rules: this allows to do tests changing the `_zeroLog.type` in `alldevices`._
+_SET `_zeroLog(value)` returns the user`value` encoded (see [alldevices](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)note[8]) using the `default` or `_zeroLog.type` or  `_zeroLog.typefield` rules: this allows to do tests changing the `_zeroLog`   definitions in `alldevices`._
 
-**note**
-_Also `_doUPDATE`, with all trace enabled, is a good stress test: if you get any warning, fine-tune `global.alldevices`, if you miss any message on debug pad, reduce limits_
+**about tests**
+_Also `_doUPDATE`, with all trace enabled, is a good stress test: if you get any warning, fine-tune `global.alldevices`.
 
 ### User interface
 
