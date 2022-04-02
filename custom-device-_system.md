@@ -125,6 +125,7 @@ _Using [MQTTExplorer](https://github.com/msillano/tuyaDAEMON#mqtt-interface), th
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/Immagine%202022-04-01%20205330.png?raw=true)
 
+On ANDROID 11 (H96 Max-V11, CPU RK3319 1.5 GHz 4core) I get 448/10s (zeroTask) and 309/10s (zeroLog).
 _Nevertheless, I impose the very conservative limit of 30/10s  MQTT messages for all real devices, to keep low the Tuya-cloud stress._
 
 **note on _zeroLog**
