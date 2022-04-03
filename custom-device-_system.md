@@ -53,7 +53,7 @@ Any used DB can be controlled via `_system`, for DB maintenance and DB data acce
 
 The timer functions are build around the ['node-red-contrib-jsontimer'](https://flows.nodered.org/node/node-red-contrib-jsontimer). This implementation allows to _define a temporized start for any task_ (local or remote tuyaDAEMON standard command) using a _standard command_ or a _share_. The timer itself is simple: it has only one function, _to send a stored message at a specific time_. The time can be defined in three ways: `timeout` (in ms), `time` (as 22:13:36.010), and `datetime` (unixtimestamp).
 
-The timer doesn't offer any kind of repetitions. But it can handle many timers, identified by an 'id'. 
+The timer doesn't offer any kind of repetitions. But it can handle many timers, identified by an 'id'. The running timers are maintained with the 'Deploy' and 'Restart flows' operations.
 * **_timerON ((id,) timeout:xx|time:yy|datetime:zz, alarmPayload:{&lt;std_cmd&gt;|&lt;share&gt;})** sets a new timer. 
     - `alarmPayload` can be a _standard command_ (more simple) or a _share_ (more powerful).
     - `id` is mandatory only if you use `_timerOFF` else `id` is auto.
