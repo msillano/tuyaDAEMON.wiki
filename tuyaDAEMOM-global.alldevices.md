@@ -182,7 +182,7 @@ Rich optional structure (used by CORE, _system):
     - `'PUSH`' == only data PUSHed from the device, i.e. SET and GET not allowed. note: Proactive PUSHed data are compatibles with any other capability.
     - `'SKIP'` ==  commands are not sent to the device, but transformed as an answer and sent directly 'to logging'. Used to process some pseudoDP, not accepted by the tuya device (e.g. '_connected') or to define 'share'. This is the unique capability checked by 'fast IN' command process. (_since Ver. 2.0_)
 
-14)  since 2.2.0: added "device", the device class name used [here](https://github.com/msillano/tuyaDAEMON/tree/main/devices).
+14)  since 2.2.0: added "device", the device class name used [here](https://github.com/msillano/tuyaDAEMON/tree/main/devices). Can be a string or a JSON array.
 
 
 _This `alldevices` structure is 'expandible additive': if some custom extension requires info on a `device/dp` basis, that information can be added to `alldevices`, provided that the pre-existing definitions are not changed._
