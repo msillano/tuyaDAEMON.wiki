@@ -178,8 +178,8 @@ Rich optional structure (used by CORE, _system):
     - `'RO`'   == read-only, i.e. only GET for this dp.
     - `'GW`'   == `GET(dp)` is implemented as `SET(dp):null`. Other SET are not allowed, i.e. only GET is ok.
     - `'WO`'   == write-only, i.e. only real SET for this dps, not GET, not SET(dp):null
-    - `'TRG`'  == only internal TRIGGERS, i.e. user SET and GET are not allowed (e.g. _system._proxy, in some `'mirror devices'`).
     - `'PUSH`' == only data PUSHed from the device, i.e. SET and GET not allowed. note: Proactive PUSHed data are compatibles with any other capability.
+    - `'TRG`'  == only internal TRIGGERS, i.e. user SET and GET are not allowed (e.g. _system._proxy, in some `'mirror devices'`). ´share´ and ´fast_IN´ are allowed.
     - `'SKIP'` ==  commands are not sent to the device, but transformed as an answer and sent directly 'to logging'. Used to process some pseudoDP, not accepted by the tuya device (e.g. '_connected') or to define 'share'. This is the unique capability checked by 'fast IN' command process. (_since Ver. 2.0_)
 
 14)  since 2.2.0: added "device", the device class name used [here](https://github.com/msillano/tuyaDAEMON/tree/main/devices). Can be a string or a JSON array.
