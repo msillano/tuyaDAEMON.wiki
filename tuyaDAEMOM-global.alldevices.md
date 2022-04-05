@@ -166,7 +166,7 @@ Rich optional structure (used by CORE, _system):
   
       _note: If the '`power`' is miss, the device is NOT used in connections statistics done by the `_system` device (see)._
 
-12) identifies the `decode()` and `encode()` functions used to convert data from/to devices. Values are user defined in `'format command'` `'FastFormat'` and `'OUT data process'` nodes (see), optional (default 'no convertion'), used by CORE.
+12) identifies the `decode()` and `encode()` functions used to convert data from/to devices. Values are user defined in `'format command'` `'FastFormat'` and `'OUT data process'` nodes, optional (default 'no convertion'), used by CORE.<br> Since 2.2.0: encode/decode functions are defined in the 'core.*ENCODE/DECODE user library' node.
 
        _note: If there is a  `'typefield'` it is the responsibility of the encode()/decode() functions to return the required type (case 'SET'/'GET').  The value of 'type', if it exists, is ignored. _
 
@@ -298,7 +298,7 @@ The same, used alone:
 
 **notes**
 
-1. "share" (optional) defines one or more commands to be sent. In `global.alldevices` are processed when an event occurs and the answer message is ready. Alone, a _share_ can be send to 'core.'share IN' node or via '_system._doShare'.
+1. "share" (optional) defines one or more commands to be sent. In `global.alldevices` are processed when an event occurs and the answer message is ready. Alone, a _share_ can be send to 'core.'share IN' node or via '_system._toShare'.
  `share[]` is an array of `{(test[],) action[]}` objects plus an optional `info{}` object.
 
 2. "action[]" is a mandatory array of 1...n tuyaDAEMON commands, defined using the standard extended format: {"remote", "device", "property", "value"}
