@@ -31,7 +31,7 @@ Number of homes invited          The maximum number of each App account that can
 The total number of automations is limited (100 + 100) but this limit is on a "home" basis. If we use the classification "home" as "scope" (such as 'safety', 'irrigation', 'climate' ...) this limit can be easily overcome and the interrelationships between 'homes' can be entrusted by tuyaDAEMON.
 
 ###  tuyaDAEMON:_system:_trgPing
-An extension of `_system` fake device handles the `_trgPing` property: that is, a measure of the time taken by a complete _TRIGGER round trip_, to verify the real performance of TRIGGER:
+The `tuya_bridge` fake device handles the `_trgPing` property: that is, a measure of the time taken by a complete _TRIGGER round trip_, to verify the real performance of TRIGGER:
   1) A `TRIGGER1050` command is executed by **tuyaDEAMON** and an MQTT message is sent to the _device_: _SET `tuya_bridge":countdown to 1050`_
   2) The _device_ receives the MQTT message, sets its counter to 1050, then broadcasts an MQTT message: _`tuya_bridge:countdown` changed to 1050_
   3) (_**tuyaDEAMON** receives and processes the message_)
@@ -60,7 +60,7 @@ _trgPing: object
 ````
 and also on ANDROID I get similar results.
 ### Old triggers map  
-This is an example. New map in **tuyaDAEMON.trigger.2.2** flow :
+This is an example. New map in **tuyaDAEMON.core-trigger.2.2.0** flow :
 
 1) _TUYATRGs (1000-1990) are used to handle 'mirror' devices._
 
