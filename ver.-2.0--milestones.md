@@ -52,7 +52,6 @@ New features are added to tuyaDAEMON since ver. 2.0 to handle the OO paradigm.
       - Implements SET, GET, SCHEMA and MULTIPLE
       - It doesn't check the `device` and `dp` capabilities defined in `alldevices` (exception: "WW", "GW", "SKIP" dp capabilities).
       - The request is 'quiet' processed: no info on the debug pad and doesn't store a log on DBs.
-      - 'share' uses allways `fast_cmds`.
 
      _pros:_
      - faster process
@@ -63,7 +62,7 @@ New features are added to tuyaDAEMON since ver. 2.0 to handle the OO paradigm.
  
 2. _**'share'** option in 'global.alldevices'_ JSON structure: it can be added to any `dp`, allowing tuyaDAEMON to send automatically a new command triggered by the answer. The "share" command uses the "fast_IN" entry point. For the syntax details see [alldevices documentation](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices).
 
-3. _**SKIP** new `dp` capability_: _do not send any GET/SET command to the device_. Added to handle extra `dp` (like "_connected") as a standard property. 
+3. _**SKIP** new `dp` capability_: _gosth DP, the cammands are NOT sended to device_. Any command produces an immediate response, and the DP can have a 'share'. Added to handle extra `dp` (like "_connected") as a standard property, or to add derivated DPs without code, but implented only via 'share' (e.g. `trigger._testPing24H`).
 
 ## OO patterns implementation
 
