@@ -80,14 +80,14 @@ You must update 'alldevices' adding to "sensor", dp.name = "temperature", the fo
            "share": [{
                  "action": [{
                        "device": "watering_sys",
-                       "property": "201"
+                       "property": "201"           //value is missed => inherited from input msg.
                  }] }]
   ````
 Implementing the "watering_sys" flow, the "pick" function node does a function of demultiplexer and format changer. In the "pick" node, inside a `switch(msg.infodp)` you must change the `msg` as required by the chart, and send it to the "chart" node:
  ```` 
           case "201":
                 return [null, null, null, {
-                     payload: msg.payload.value,
+                     payload: msg.payload.value,   
                      topic: "Temp." } ];             // out[4] is the output for the chart node.      
  ````
 
