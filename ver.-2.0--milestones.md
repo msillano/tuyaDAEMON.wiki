@@ -214,8 +214,11 @@ The 'remote'  style command can be used in standard tuyaDEAMON inputs ("IN comma
 
 ### Multiple instances of tuyaDAEMON in the same server.
 
-Any node-red instance as one and only one dashboard. One solution is to run more node-red instances to have many separate UI for different purposes (security, climatization, watering, etc.). This can be done this way:
-- You  must use different dirs (e.g. "D:/node-red/flow-1984", "D:/node-red/node-1985"..) and different ports (e.g. 1984, 1985..). 
+Any node-red instance as one and only one dashboard. One solution is to run more node-red instances to have many separate UI for different purposes (security, climatization, watering, etc.). 
+Or you like to test and update a tuyaDEAMON development version while a second stable instance runs your devices.
+
+Once installed node-red, this can be done this way:
+- You  must use different directories (e.g. "D:/node-red/flow-1984", "D:/node-red/node-1985"..) and different ports (e.g. 1984, 1985..)  for each instance. 
 - _To do this easily, I use the following 'start_node1984.bat' (Windows) to start the node-red instance at `d:/node-red/flow-1984`, using the port 1984:_
 ````
             REM nodered/flows-1984: tuyaDEAMON project
@@ -235,11 +238,12 @@ Any node-red instance as one and only one dashboard. One solution is to run more
                            --app=http://localhost:1984/ui/#/0
    ````
 On first run <code>node-red</code> will create the required structures in your working directory.<br>
-The default flowFile is:   <code>d:/nodered/flow-1984/flows&lowbar;&lt;hostname&gt;.json</code>
+The default flowFile is:   <code>d:/nodered/flow-1984/flows&lowbar;&lt;hostname&gt;.json</code><br>
+It is easy to update flows between instances: use the standard flow import-export with the clipboard.
 
-In the development phase, all my tuyaDAEMON are equals, so it is easy to update the network. 
+In the development phase, all my tuyaDAEMON flows are equals, so it is easy to update the network. 
     
- _**Instance installation check list**_ (since 2.2.0):
+ _**Instance installation todo check list**_ (since 2.2.0):
    - in `Global CORE config` node set the `instance_name`
    - in `Global CORE config` node set `alldevice_file_path` to a local value.
    - in `Global TRIGGER config` node set only one `is_master` = true.
@@ -253,9 +257,9 @@ In the development phase, all my tuyaDAEMON are equals, so it is easy to update 
 ### device duplication
  The same device can be handled by more than one tuyaDAEMON instance (with the limit of the max number of MQTT connections available per device [see 6](https://github.com/msillano/tuyaDAEMON/blob/main/tuyaDAEMON/README.md#implementation)). This is the case of my 'Zigbee Gateway' device, car I wanna handle the sub-devices (virtual devices) in more than one tuyaDAEMOM instance.
 
- To cancel the pushed data by some device in an instance, you can use hide in `global.alldevices`.
+ To cancel the pushed data by some device in one instance, you can use hide in `global.alldevices`.
 
-> To process remote devices from local, the local `global.alldevice` MUST contain also info about the remote devices, because the response/event is locally processed. 
+> To process remote devices from local, the local `global.alldevice` MUST also contain info about the remote devices, as the response/event is processed locally. 
 
 --------------
 
