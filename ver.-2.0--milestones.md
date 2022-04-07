@@ -211,56 +211,48 @@ The 'remote'  style command can be used in standard tuyaDEAMON inputs ("IN comma
 
 ## Network patterns implementation
 
-1. **More instances of tuyaDAEMON in the same server.** 
+### Multiple instances of tuyaDAEMON in the same server.
 
 Any node-red instance as one and only one dashboard. One solution is to run more node-red instances to have many separate UI for different purposes (security, climatization, watering, etc.). This can be done this way:
 - You  must use different dirs (e.g. "D:/node-red/flow-1984", "D:/node-red/node-1985"..) and different ports (e.g. 1984, 1985..). 
 - _To do this easily, I use the following 'start_node1984.bat' (Windows) to start the node-red instance at `d:/node-red/flow-1984`, using the port 1984:_
 ````
-             REM node-red/flow-1984 (project tuyaDEAMON security) user interface
-             REM (if required) set DEBUG=*
-               start /b cmd /c node-red -p 1984 -u d:/node-red/flow-1984
-               ping -n 8 127.0.0.1 > nul
-             REM the user dashboard:
-               dashboard-1984.html
-             REM the node-red interface:
-               start chrome http://localhost:1984  
-````
-- the user UI is fired by this related 'dashboard-1984.html' file, to get a browser window with the right size:
-````
-                   <head>
-                     <script class="code" type="text/javascript">
-	             //  creates and sizes a window for node-red/flow-1984,  9x8 interface
-                     var features =  ""  
-                        + "menubar=no,titlebad=no,toolbar=no,location=no,personalbar=no"
-                        + ",status=no,chrome=yes,resizable=no,centerscreen"
-                        + ",width="+(9*56+6)        //Width of content window
-                        + ",height="+(8*56+ 26)     //Height of content window
-                        + ",top=500"
-                        + ",left=600";
-                      window.open("http://localhost:1984/ui/#/0","_blank",features);
-                     //Can only close windows opened by the script.
-                      window.close();
-                     </script></head><body></body>
-````
-_since 2.2.0_
+            REM nodered/flows-1984: tuyaDEAMON project
+            REM (if required) set DEBUG=*
+            start /b cmd /c node-red -p 1984 -u d:/nodered/flow-1984
+            ping -n 6 127.0.0.1 > nul
+            REM  to start the interface:
+            start chrome http://localhost:1984
+            REM to start the dashboard:
+            REM      width=  (7*60)        //Widh  of content window  (7 modules)
+            REM      height= (11*60)+40    //Height of content window (11 modules)
+            REM  all next in a single line!
+            start "" "C:\Program Files\Google\Chrome\Application\chrome.exe" 
+                           --chrome-frame 
+                           --user-data-dir=D:\temp 
+                           --window-size=420,700
+                           --app=http://localhost:1984/ui/#/0
 
-Alternative implementation: using the fallowing BAT code, the file `dashboard-1984.html` is no longer required:
-````
-       REM node-red/flow-1984 (TuyaDAEMON project)  user dashboard
-       REM              width="+(7*60)         //Widh  of content window
-       REM              height="+(11*60)+40    //Height of content window
-       Start "" "C:\Program Files\Google\Chrome\Application\chrome.exe" --chrome-frame --user-data-dir=D:\temp --window-size=420,700 --app=http://localhost:1984/ui/#/0
-````
+   ````
+### device duplication
+ The same device can be handled by more than one tuyaDAEMON instance (with the limit of the max number of MQTT connections available per device [see 6](https://github.com/msillano/tuyaDAEMON/blob/main/tuyaDAEMON/README.md#implementation)). This is the case of my 'Zigbee Gateway' device, car I wanna handle the sub-devices (virtual devices) in more than one tuyaDAEMOM instance.
 
-2. **device duplication**
- The same device can be handled by more than one tuyaDAEMON (with the limit of the max number of MQTT connections available per device [see 6](https://github.com/msillano/tuyaDAEMON/blob/main/tuyaDAEMON/README.md#implementation)). This is the case of my 'Zigbee Gateway' device, car I wanna handle the sub-devices (virtual devices) in more than one tuyaDAEMOM instance.
+    To cancel the pushed data by some device in an instance, you can use hide in `global.alldevices`.
 
-    To hide pushed data by some device in an instance, you can hide them.
+    In the development phase, all my tuyaDAEMON are equals, so it is easy to update the network. 
+    
+    Instance installation check list (since 2.2.0):
+             - in `Global CORE config` node set the `instance_name`
+             - in `Global CORE config` node set `alldevice_file_path` to a local value.
+             - in `Global TRIGGER config` node set only one `is_master` = true.
+             - in all CORE `DB node` verify the correct  associations with DB configuration nodes
+             - in `core_MQTT` enable/disable the broker, and verify clients associations
+             - disable some `tuya-device-nodes`, to reduce the 'device duplication' to only really useful cases.
+             - disable the `mirror` and `fake` device flows not handled by the instance.
 
-    In the development phase, all my tuyaDAEMON are equals, so it is easy to update the network. One difference is that some `tuya-device-nodes` are disabled, to reduce the 'device duplication' to only really useful cases. Also, some URLs and paths must be updated (in 'remotemap', in 'mySQL' nodes, in 'save path' node, etc.). In production, the fine-tuning will produce more differences. 
+    In production, the fine-tuning will produce more differences. 
 
-    To process remote devices from local, the local `global.alldevice` MUST contain also info about the remote devices, because the response/event is locally processed.
+    > To process remote devices from local, the local `global.alldevice` MUST contain also info about the remote devices, because the response/event is locally processed. 
 --------------
 
 ## More ver. 2.0 features
@@ -332,4 +324,6 @@ The _system ver. 2.0 introduces:
 2. **new properties**
    In version 2 are added many new properties to `_system`, so now is present a rich set of utilities: see [details](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system).
 
- 
+### device '_core' and "tuya_bridge" refactoring
+
+Since ver. 2.2.0 also **CORE** and **core-TRIGGER** are implemented as 'fake' devices, to get a better module indeipendence and test facilities. 
