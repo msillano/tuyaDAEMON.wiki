@@ -233,8 +233,10 @@ Any node-red instance as one and only one dashboard. One solution is to run more
                            --user-data-dir=D:\temp 
                            --window-size=420,700
                            --app=http://localhost:1984/ui/#/0
-
    ````
+On first run <code>node-red</code> will create the required structures in your working directory.<br>
+The default flowFile is:   <code>d:/nodered/flow-1984/flows&lowbar;&lt;hostname&gt;.json</code>
+
 In the development phase, all my tuyaDAEMON are equals, so it is easy to update the network. 
     
  _**Instance installation check list**_ (since 2.2.0):
