@@ -312,13 +312,13 @@ From ver. 2.0 tuyaDAEMON uses the new features:
 
   _It is better to have a fast (2-10 s) timeout when the device is working (to reconnect it soon in case of any problem) and a very slow (60-600 s) timeout when the device is OFF (so tuyaDAEMON is polling it, and auto-reconnect when the device is turned on)._ 
   
-  A new subflow, 'dynamic retry' can automatically handle the devices often OFF (e.g. power plugs, bulbs, etc). This node has two parameters:
+A new subflow, **dynamic retry** can automatically handle the devices often OFF (e.g. power plugs, bulbs, etc). This node has two parameters:
   - MinTimeout: the timeout of fast attempts, in sec (default 1).
   - MaxTimeout: the timeout of slow attempts, in sec (default 60).
 
-  With these default settings, the minimum retry connection interval is approximately 10 seconds (affected by many factors). If the device is disconnected, the interval increases to approximately sec. 70 in 9/10 minutes.  The increments are randomized, tho spread better the connection operations. 
+With these default settings, the minimum retry connection interval is approximately 10 seconds (affected by many factors). If the device is disconnected, the interval increases to approximately sec. 70 in 9/10 minutes.  The increments are randomized, tho spread better the connection operations. 
 
-  The user can choose, for any new device, between the 'dynamic retry' or the 'static retry', i.e. a fixed interval defined in the 'tuya-smart-device' node.
+The user can choose, for any new device, between the `dynamic retry` or the `static retry`, i.e. a fixed interval defined in the 'tuya-smart-device' node, and varible with `findTimeout` pseodoDP.
 
 ### device '_system' refactoring
 
