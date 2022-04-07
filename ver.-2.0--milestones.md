@@ -285,7 +285,7 @@ notes:
   
 ### REFRESH operation
 
-With [tuyapi ver. 7.1.0](https://github.com/codetheweb/tuyapi) is introduced a new command, `refresh()`.  This command, in some new devices (e.g. 'AC power meters'), forces a data sample. An application can control the sampling rate of a device by repeating the `refresh()` command.
+With [tuyapi ver. 7.1.0](https://github.com/codetheweb/tuyapi) is introduced a new command, `refresh()`.  This command, in some new devices (e.g. 'AC power meters'), forces a data sample, while a GET retuns the last PUSHed value. An application can control the sampling rate of a device by repeating the `refresh()` command.
 _So does `smartLife`, using sec 5 rate, only when required (e.g. UI open) to not waste resources._
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/refreshdevice.jpg)
