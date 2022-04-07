@@ -117,7 +117,7 @@ manufacturers, the other to users._**
 Tuya offers **_manufacturers_** ready-made firmware, built using predefined modules (similar to how [ESPHome](https://esphome.io/) does for ESP8266/ESP32 based DIY projects). This solution cuts costs and time for new products. Tuya states that 5000+ devices use their platform (see [https://expo.tuya.com](https://expo.tuya.com)).
 The Tuya firmware offers an infinite number of options: connection using various channels: WiFi, ZigBee, and others, OTA (on the air) update, user interface design, integration with Alexa and Google Home, etc... All continuously updated.
 
-It offers **_users_** free use of a very efficient cloud, with 5 centers: [China, East US, West US, Europe, and India](https://developer.tuya.com/en/docs/iot/introduction-of-tuya/tuya-smart-cloud-platform-overview):
+It offers **_users_** free use of a very efficient cloud, with 5 centers: [China, East US, West US, Europe, and India](https://developer.tuya.com/en/docs/iot/tuya-smart-cloud-platform-overview?id=K914joiyhhf7r):
 
 - The response time in metropolitan areas in China is less than 40 ms (0.04 s).
 - The response time in metropolitan areas in Asia is less than 80 ms (0.08 s).
