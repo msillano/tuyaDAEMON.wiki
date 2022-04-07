@@ -13,6 +13,8 @@ _With version 2.0 tuyaDAEMON reaches 2 important goals: the ability to model the
   * [REFRESH devices](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation)
   * [devices control](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#devices-control)
   * [device `_system` refactoring](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#device-_system-refactoring )
+  * [device '_core' and "tuya_bridge" refactoring](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#device-_core-and-tuya_bridge-refactoring)
+
 
 ------------------------------------------
 ## OO devices
@@ -234,25 +236,26 @@ Any node-red instance as one and only one dashboard. One solution is to run more
                            --app=http://localhost:1984/ui/#/0
 
    ````
+In the development phase, all my tuyaDAEMON are equals, so it is easy to update the network. 
+    
+ _**Instance installation check list**_ (since 2.2.0):
+   - in `Global CORE config` node set the `instance_name`
+   - in `Global CORE config` node set `alldevice_file_path` to a local value.
+   - in `Global TRIGGER config` node set only one `is_master` = true.
+   - in all CORE `DB node` verify the correct  associations with DB configuration nodes
+   - in `core_MQTT` enable/disable the broker, and verify clients associations
+   - disable some `tuya-device-nodes`, to reduce the 'device duplication' to only really useful cases.
+   - disable the `mirror` and `fake` device flows not handled by the instance.
+
+ In production, the fine-tuning will produce more differences. 
+
 ### device duplication
  The same device can be handled by more than one tuyaDAEMON instance (with the limit of the max number of MQTT connections available per device [see 6](https://github.com/msillano/tuyaDAEMON/blob/main/tuyaDAEMON/README.md#implementation)). This is the case of my 'Zigbee Gateway' device, car I wanna handle the sub-devices (virtual devices) in more than one tuyaDAEMOM instance.
 
-    To cancel the pushed data by some device in an instance, you can use hide in `global.alldevices`.
+ To cancel the pushed data by some device in an instance, you can use hide in `global.alldevices`.
 
-    In the development phase, all my tuyaDAEMON are equals, so it is easy to update the network. 
-    
-    Instance installation check list (since 2.2.0):
-             - in `Global CORE config` node set the `instance_name`
-             - in `Global CORE config` node set `alldevice_file_path` to a local value.
-             - in `Global TRIGGER config` node set only one `is_master` = true.
-             - in all CORE `DB node` verify the correct  associations with DB configuration nodes
-             - in `core_MQTT` enable/disable the broker, and verify clients associations
-             - disable some `tuya-device-nodes`, to reduce the 'device duplication' to only really useful cases.
-             - disable the `mirror` and `fake` device flows not handled by the instance.
+> To process remote devices from local, the local `global.alldevice` MUST contain also info about the remote devices, because the response/event is locally processed. 
 
-    In production, the fine-tuning will produce more differences. 
-
-    > To process remote devices from local, the local `global.alldevice` MUST contain also info about the remote devices, because the response/event is locally processed. 
 --------------
 
 ## More ver. 2.0 features
