@@ -243,7 +243,7 @@ It is easy to update flows between instances: use the standard flow import-expor
 
 In the development phase, all my tuyaDAEMON flows are equals, so it is easy to update the network. 
     
- _**Instance installation todo check list**_ (since 2.2.0):
+ _**Instance installation checklist**_ (since 2.2.0):
    - in `Global CORE config` node set the `instance_name`
    - in `Global CORE config` node set `alldevice_file_path` to a local value.
    - in `Global TRIGGER config` node set only one `is_master` = true.
