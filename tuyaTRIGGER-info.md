@@ -54,7 +54,7 @@ On ANDROID, using '_trgPing24H',  I get the following results:
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/Immagine%202022-04-07%20184055.png?raw=true)
 
 This show the PING time variations in 24H:<br>
-_The minimum values are in the range [100-250] ms, often even less than 100. The average values rise in the time range [01: 00-14: 00] (local, UTC + 2): further investigation could pinpoint the cause. Some sporadic maximum values can be very high, up to 1450 ms. The slow Android O.S. does not seem to significantly affect the measurements._
+_The minimum values are in the range [100-250] ms, often even less than 100. The average values rise in the time interval [01: 00-14: 00] (local, UTC + 2): further investigation could pinpoint the cause. Some sporadic maximum values can be very high, up to 1450 ms. The slow Android O.S. does not seem to significantly affect the measurements._
 
 ### Old triggers map  
 This is an example. New map in **tuyaDAEMON.core-trigger.2.2.0** flow :
