@@ -41,9 +41,7 @@ The `tuya_bridge` fake device handles the `_trgPing` property: that is, a measur
   7) This MQTT message is captured by **tuyaDEAMON** and decoded.
 
 
-On my PC at home, with 50Mbps ADSL Internet connection, and using a switch [MOES QS-WIFI-S03](https://github.com/msillano/tuyaDAEMON/blob/main/devices/switch-1CH/device_switch-1CH.pdf).
-
-Using my actual PC, 1G FTTH router, and using a switch [MOES QS-WIFI-S03](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smart_switch01/device_Smart_Switch01.pdf) as tuya_bridge, I get (2022, Rome/it, in ms):
+Using my actual PC, 1G FTTH router, and a switch [MOES QS-WIFI-S03](https://github.com/msillano/tuyaDAEMON/blob/main/devices/switch-1CH/device_switch-1CH.pdf) as tuya_bridge, I get (2022, Rome/it, in ms):
 ````
 _trgPing: object
      count: 5
