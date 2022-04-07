@@ -50,15 +50,16 @@ New features are added to tuyaDAEMON since ver. 2.0 to handle the OO paradigm.
 
 1. A _new entry point '**fast_cmds**'_ for fast command processing is defined in _tuyaDAEMON CORE_: it works like the standard '`std_cmd`', but with some differences:
       - Implements SET, GET, SCHEMA and MULTIPLE
-      - It doesn't check the `device` and `dp` capabilities defined in `alldevices` (exception: the 'SKIP' dp capability).
-      - The request is 'quiet' processed: no info on the debug pad and doesn't store a log on DB.
+      - It doesn't check the `device` and `dp` capabilities defined in `alldevices` (exception: "WW", "GW", "SKIP" dp capabilities).
+      - The request is 'quiet' processed: no info on the debug pad and doesn't store a log on DBs.
+      - 'share' uses allways `fast_cmds`.
 
      _pros:_
      - faster process
      - commands are directly sent to any device (also to devices with 'capabilities' = 'NONE'). So a base device can be protected from any direct access, still receiving fast_cmds from a derived device.
  
      _cons:_
-     - the control absence makes the use limited to tested and safe operations.
+     - the control absence makes the use limited to tested and safe operations: essentially for internal use.
  
 2. _**'share'** option in 'global.alldevices'_ JSON structure: it can be added to any `dp`, allowing tuyaDAEMON to send automatically a new command triggered by the answer. The "share" command uses the "fast_IN" entry point. For the syntax details see [alldevices documentation](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices).
 
