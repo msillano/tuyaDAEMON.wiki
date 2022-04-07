@@ -59,8 +59,7 @@ New features are added to tuyaDAEMON since ver. 2.0 to handle the OO paradigm.
  
      _cons:_
      - the control absence makes the use limited to tested and safe operations.
-     - the duplication of the user array `dataencode` in both 'Fastformat' and 'Format commands' nodes.
-
+ 
 2. _**'share'** option in 'global.alldevices'_ JSON structure: it can be added to any `dp`, allowing tuyaDAEMON to send automatically a new command triggered by the answer. The "share" command uses the "fast_IN" entry point. For the syntax details see [alldevices documentation](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices).
 
 3. _**SKIP** new `dp` capability_: _do not send any GET/SET command to the device_. Added to handle extra `dp` (like "_connected") as a standard property. 
@@ -130,7 +129,7 @@ This closes the processing of the initial command SET(1) to the "watering_system
 
 To hide the internals of the `derived` device we can limit the visibility of a `component` device:
  - using 'fast IN' and setting the `device capability` to 'NONE': this will not allow standard commands.
- - setting the '*DB mux-filter' and '*info messages filter' nodes to filter the `component` device.
+ - setting `device hide='K'`  to filter the `component` device logs (since 2.2.0).
     
 
 **remote control**
