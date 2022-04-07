@@ -49,7 +49,7 @@ _trgPing: object
        max: 123
        min: 112
 ````
-On ANDROID, using '_trgPing24H',  I get the following results:
+On ANDROID, using `_testPing24H` (does `_tstPing` every 20 min),  I get the following results:
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/Immagine%202022-04-07%20184055.png?raw=true)
 
