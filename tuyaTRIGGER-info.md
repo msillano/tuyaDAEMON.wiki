@@ -58,7 +58,11 @@ _trgPing: object
        max: 123
        min: 112
 ````
-and also on ANDROID I get similar results.
+On ANDROID, using '_trgPing24H',  I get the following results:
+
+![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/Immagine%202022-04-07%20184055.png?raw=true)
+
+
 ### Old triggers map  
 This is an example. New map in **tuyaDAEMON.core-trigger.2.2.0** flow :
 
