@@ -41,16 +41,9 @@ The `tuya_bridge` fake device handles the `_trgPing` property: that is, a measur
   7) This MQTT message is captured by **tuyaDEAMON** and decoded.
 
 
-On my PC at home, with 50Mbps ADSL Internet connection, and using a switch [MOES QS-WIFI-S03](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smart_switch01/device_Smart_Switch01.pdf), I get the following results (2020, Rome/it, in ms) (see also [Tuya access time](https://developer.tuya.com/en/docs/iot/introduction-of-tuya/tuya-smart-cloud-platform-overview#title-9-Network%20acceleration)):
-````
-_trgPing: object
-     count: 5
-       avg: 209
-       max: 312
-       min: 145
-````
+On my PC at home, with 50Mbps ADSL Internet connection, and using a switch [MOES QS-WIFI-S03](https://github.com/msillano/tuyaDAEMON/blob/main/devices/switch-1CH/device_switch-1CH.pdf).
 
-Using my new PC, 1G FTTH router, and the switch TYWR 7-32 as tuya_bridge, I get (2022, Rome/it, in ms):
+Using my actual PC, 1G FTTH router, and using a switch [MOES QS-WIFI-S03](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smart_switch01/device_Smart_Switch01.pdf) as tuya_bridge, I get (2022, Rome/it, in ms):
 ````
 _trgPing: object
      count: 5
@@ -62,8 +55,8 @@ On ANDROID, using '_trgPing24H',  I get the following results:
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/Immagine%202022-04-07%20184055.png?raw=true)
 
-This show the PING time variations in 24H:
-_The minimum values are in the range [100-250] ms, often even less than 100. The average values rise in the time range [01: 00-14: 00] (local, UTC + 2). Some sporadic maximum values can be very high, up to 1450 ms._
+This show the PING time variations in 24H:<br>
+_The minimum values are in the range [100-250] ms, often even less than 100. The average values rise in the time range [01: 00-14: 00] (local, UTC + 2): further investigation could pinpoint the cause. Some sporadic maximum values can be very high, up to 1450 ms. The slow Android O.S. does not seem to significantly affect the measurements._
 
 ### Old triggers map  
 This is an example. New map in **tuyaDAEMON.core-trigger.2.2.0** flow :
