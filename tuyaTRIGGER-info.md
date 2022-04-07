@@ -57,7 +57,7 @@ This show the PING time variations in 24H:<br>
 _The minimum values are in the range [100-250] ms, often even less than 100. The average values rise in the time interval [01: 00-14: 00] (local, UTC + 2): further investigation could pinpoint the cause. Some sporadic maximum values can be very high, up to 1450 ms. The [slow Android O.S.](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system#benchmark) does not seem to significantly affect the measurements._
 
 ### Old triggers map  
-This is an example. New map in **tuyaDAEMON.core-trigger.2.2.0** flow :
+This is only an example. New actual map is in 'triggerMAP' node in **core-trigger** flow (since 2.2.0):
 
 1) _TUYATRGs (1000-1990) are used to handle 'mirror' devices._
 
