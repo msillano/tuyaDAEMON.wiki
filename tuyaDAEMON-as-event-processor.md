@@ -59,11 +59,11 @@ REF: native `event` format (from ['tuya-smart-device'](https://github.com/vinods
 ````
 
 ### commands
-- A **command** fires a _task_ process, using an optional <value>. The _task_ execution can (see [_tuya-devices_ behavior](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#tuyas-capabilities-as-currently-known)):
+- A **command** fires a _task_ process, using an optional &lt;value>. The _task_ execution can (see [_tuya-devices_ behavior](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#tuyas-capabilities-as-currently-known)):
     - SET a single _device status attribute_ to a <value> (called also 'Data Points' or **'dp'** in Tuya documentation) 
     - GET a single 'dp' value or the SCHEMA (all dp:value pairs) from a _device_
     - force the internal update of one or more 'dp' (REFRESH), getting changed values 
-    - trigger operations in a _device_ (e.g. [WiFi_IP_camera.'start SD format'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/WiFi_IP_Camera/device_WiFi_IP_Camera.pdf)) 
+    - trigger operations in a _device_ (only SET, e.g. [WiFi_IP_camera.'start SD format'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/WiFi_IP_Camera/device_WiFi_IP_Camera.pdf)) 
     - in a  _fake custom device_: anything you can do programming in **node-red**.
 
 >  - A _command_ is an object that defines: the tuyaDAEMON server **remote** (default _locale_), the _task_, and, if required, some input data (**value**).
@@ -188,7 +188,8 @@ In pseudo-code, it is easy to write a recursive function:
                                           delay(T)
                                           call repeatBeep(N-1, T)
 
-To implement it in the tuyaDAEMON environment, using the `_system._beep` _task_, we must define in `global.alldevices`: a new _task_ (e.g. `_beep_loop`) for a _device_ (e.g. `_system`), without code implementation. Like so:
+To implement it in the tuyaDAEMON environment, using the `_system._beep` _task_, we must define in `global.alldevices`: a new _task_ (e.g. `_beep_loop`) for a _device_ (e.g. `_system`), without code implementation. Like so:<br>
+_note: &lowbar;timerON send a command delayed, syntax &lowbar;timerON(delay, command)._
 
                      _beep_loop(count, timeout) := share[(count > 0)?[_beep(), _timerON(timeout, _beep_loop(count -1, timeout)]]
 
