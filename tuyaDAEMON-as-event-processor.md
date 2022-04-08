@@ -122,7 +122,7 @@ REF: _Native real devices command format_, modified from ['tuya-smart-device'](h
 
 ### share and command chains
 The [share](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions) structure was born to allow the building of derived devices from base devices in [OO style](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-patterns-implementation). 
-But the _share_ is the key of meta-programming in the tuyaDAEMON environment, offering to users the possibility to define any algorithm (_share_ implements _sequences_, _selections_, and _iterations_: hence it satisfies the assumptions of the Böhm-Jacopini theorem).
+But the _share_ is the key of meta-programming in the tuyaDAEMON environment, offering to users the possibility to define any algorithm (_share_ implements _sequences_, _selections_, and _iterations_: hence it satisfies the assumptions of the Böhm-Jacopini theorem) without code (**tuyaDAMON chains**).
 
                                    tuyaDAEMON(share(<event>)) => <commands> 
 
@@ -218,10 +218,29 @@ To implement it in the tuyaDAEMON environment, using the `_system._beep` _task_,
                      },
 
 Warning: because of the `alldevices` implementation, a _task_ can have only one _share_. This reduces the reusability of _tasks_, when a _task_ must be used by more than one _chain_. Workarounds:
--  using a _test_, in some cases, it is possible to distinguish between the different _chains_, eg. using `msg.from` and `msg.infodp`, that identify the provenience _task_.
-- it is always possible to define an 'alias' _task_ in a device: two names for the same implementation code.
+-  using a _test_, it is possible to distinguish between the different _chains_, e.g. using `msg.from` and `msg.infodp`, that identify the provenience _task_.
 
 -------------------------------
+## tuyaDEAMON chains and 'custom' devices
+
+1.  User can build a new "custom"|"fake" device by writing a node-red flow to implement device behavior and DPs prosessing, using standard `msg` as input/output.
+
+2.  User can 'merge' a "real" device with a 'custom' flow that implements new properties (DPs), see tuya_bridge.
+  - The flow simply filters incoming messages and processes new ones, sending others to the device. 
+  - In global.alldevices, you need to merge the new DPs definitions to the "real" device DPs.
+
+3. User can also add new 'custom' properties to a device, without an ad-hoc flow, but only using 'tuyaDAEMON chains' defined in global.alldevices. To do this:
+ - Define a new DP like this:
+````
+                    {
+                    "dp": "_testPing24H",
+                    "capability": "SKIP",
+                    "share": [ ... ]
+                    }
+ ````   
+The 'SKIP' capability causes 'share' to execute immediately. <br>
+- Take care to produce an event message at the end, if required.
+- See examples:  `tuya_bridge._testPing24H`, `core._beep_loop`.
 
 ### abstract
 **tuyaDEAMON is a rich framework for IoT, offering to the user-programmer a powerful _event processor_, the CORE, and many ways to implement their own projects:**
