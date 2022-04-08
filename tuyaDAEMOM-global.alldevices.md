@@ -345,19 +345,20 @@ But libraries of utility functions are very useful: the code maintenance is easi
 
 _since 2.0_
 
-As partial solution I [found](https://stackoverflow.com/questions/49125059/how-to-pass-parameters-to-an-eval-based-function-injavascript) a  way to use functions stored in a JSON string. Not so easy to use, but working.
+As partial solution I [found](https://stackoverflow.com/questions/49125059/how-to-pass-parameters-to-an-eval-based-function-injavascript) a  way to use functions stored in a JSON string. Not so easy to use, requires a wrapper function in any node, but it is working.
 
 _since 2.2.0_
 
-Later I found a different and [simpler](https://discourse.nodered.org/t/is-it-okay-to-use-global-javascript-functions/1306/2) way to build a singleton object. Thanks to knolleary, using this way we get many advantages:
+Later I found a different and simpler way to build a singleton object. Thanks to [knolleary](https://discourse.nodered.org/t/is-it-okay-to-use-global-javascript-functions/1306/2), using this way we get many advantages:
    - alldevices JSON tree still is in 'global Config' for easy user updates.
    - At CORE startup, after all 'On Start' global updates, the 'objects librarian' node constructs a singleton 'context.global.alldevices', adding all required functions (methods) to data.
    - The function code is in plain jscript inside the node: easy debug.
+   - Nothing extra to add to function node to use global functions.
    - Simple standard OO use: `context.global.alldevices.a_method(params)` (memory only context access style): use of 'this' in methods, reduced and clean code.
    - Faster than 2.0 JSON strategy:  31s vs 106s in 10000 loop test.
    - implemented inside the CORE flow, without external files or changes to node-red settings file (good).
 
-note: same strategy is used in ver. 2.2.0 to build more singleton objects, e.g. to incapsulate all `decode(value)/encode(value)` functions.
+note: same strategy is used in ver. 2.2.0 to build more singleton objects, e.g. to encapsulate all `decode(device-value)/encode(user-value)` functions.
 
 | method | parameters | description|
 | --- | --- | --- |
