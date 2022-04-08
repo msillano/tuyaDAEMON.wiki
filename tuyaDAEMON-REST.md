@@ -9,7 +9,7 @@ To make **tuyaDEAMON** more useful an optional **REST** interface has been added
 -  Return JSON: data or status.
 -  GET, SCHEMA: solved by global `tuyastatus`, always returns data, so any device accepts GET and SCHEMA requests (*note: these requests are NOT saved in the log*).
 -  SET: sent to _tuyaDEAMON CORE_, immediately returns 'status:sent message' (*note: these requests CAN be saved to the DB log*).
--  REDTRG: to activate a red trigger, send a SET to `_system`, property: `_trigger`, value: the trigger number.
+-  REDTRG: to activate a red trigger, send a SET to `_system`, property: `_doTrigger`, value: the trigger number.
 
 _Examples:_
 
@@ -19,7 +19,7 @@ _Examples:_
      - answer:`"device":"tuya_bridge","property":"switch","value":"OFF"}`
  - _SCHEMA:_ `http://localhost:1984/tuyaDAEMON?device=tuya_bridge` 
      - answer: `{"_connected":true,"_t":1611594148,"reserved (trigger)":0,"switch":"OFF"}`
- - _REDTRG2010:_  `http://localhost:1984/tuyaDAEMON?device=HAL@home&property=_trigger&value=2010`
+ - _REDTRG2010:_  `http://localhost:1984/tuyaDAEMON?device=HAL@home&property=_doTrigger&value=20020`
     - answer: `{"status":"sended"}`
 
 
