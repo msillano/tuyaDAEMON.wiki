@@ -19,7 +19,7 @@ _Examples:_
      - answer:`"device":"tuya_bridge","property":"switch","value":"OFF"}`
  - _SCHEMA:_ `http://localhost:1984/tuyaDAEMON?device=tuya_bridge` 
      - answer: `{"_connected":true,"_t":1611594148,"reserved (trigger)":0,"switch":"OFF"}`
- - _REDTRG2010:_  `http://localhost:1984/tuyaDAEMON?device=HAL@home&property=_doTrigger&value=20020`
+ - _REDTRG20020:_  `http://localhost:1984/tuyaDAEMON?device=HAL@home&property=_doTrigger&value=20020`
     - answer: `{"status":"sent"}`
 
 
@@ -42,7 +42,7 @@ _Examples:_
      - answer: `{"status":"request aborted for timeout"}` (i.e. this device does not accept SCHEMA request - if ok values from global `tuyastatus`)
  - _MULTIPLE:_ `http://localhost:1984/tuyaDAEMONdebug?device=umidificatore&property=MULTIPLE&value={"5":true,"6":"colour","8":"0080800000FFFF"}`
      - answer: `{"device":"umidificatore","property":"led","value":"ON"}` (if ok returns the first property+value)
- - _REDTRG2010:_  `http://localhost:1984/tuyaDEAMONdebug?device=HAL@home&property=_doTrigger&value=20020`
+ - _REDTRG20020:_  `http://localhost:1984/tuyaDEAMONdebug?device=HAL@home&property=_doTrigger&value=20020`
      - answer: `{"device":"HAL@home","property":"_doTrigger","value":20020}`
 
  ### 3) note
