@@ -60,7 +60,7 @@ On ANDROID, using `_testPing24H` (does `_tstPing` every 20 min),  I get the foll
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/Immagine%202022-04-07%20184055.png?raw=true)
 
 This show the PING time variations in 24H:<br>
-_The minimum values are in the range [100-250] ms, often even less than 100. The average values rise in the time interval [01: 00-14: 00] (local, UTC + 2): further investigation could pinpoint the cause. Some sporadic maximum values can be very high, up to 1450 ms. The [slow Android O.S.](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system#benchmark) does not seem to significantly affect the measurements._
+_The minimum values are in the range [100-250] ms, often even less than 100. The average values rise in the time interval [01: 00-14: 00] (local, UTC + 2): further investigation could pinpoint the cause. Some sporadic maximum values can be high, up to 450 ms. The [slow Android O.S.](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system#benchmark) does not seem to significantly affect the measurements._
 
 ### Old triggers map  
 This is only an example. New actual map is in 'triggerMAP' node in **core-trigger** flow (since 2.2.0):
