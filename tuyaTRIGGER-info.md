@@ -40,6 +40,7 @@ The `tuya_bridge` fake device handles the `_trgPing` property: that is, a measur
   6) The _device_ receives the MQTT message, sets its counter to 0, then broadcasts an MQTT message: _`tuya_bridge:countdown` changed to 0_
   7) This MQTT message is captured by **tuyaDEAMON** and decoded.
 
+So tstPing is the sum of <_tuyaDAEMON_ send MQTT> + <_device_ RX + broadcast update> + <_tyua-cloud_ RX + find automation + send MQTT> + <_device_ RX + broadcast update> + <_tuyaDAEMON_ RX MQTT> + <_network_ delays for 4 MQTT links>
 
 Using my actual PC, 1G FTTH router, and a switch [MOES QS-WIFI-S03](https://github.com/msillano/tuyaDAEMON/blob/main/devices/switch-1CH/device_switch-1CH.pdf) as tuya_bridge, I get (2022, Rome/it, in ms):
 ````
@@ -49,7 +50,8 @@ _trgPing: object
        max: 123
        min: 112
 ````
-Compare these values with the tuya [response time](https://github.com/msillano/tuyaDAEMON/wiki/why-tuyaDAEMON-%3F#4-why-tuya).
+Compare these values with the tuya [response time](https://github.com/msillano/tuyaDAEMON/wiki/why-tuyaDAEMON-%3F#4-why-tuya) and with the PING data from  the `smartlife-configuration-network test`.
+
 
 ###  tuyaDAEMON:_testPing24H
 
