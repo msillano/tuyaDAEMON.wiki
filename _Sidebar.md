@@ -1,5 +1,12 @@
 ## devices
 
+- [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico__system.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_core/device__core.pdf) [CORE (SW custom)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_core/device__core.pdf) 
+
+- [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico__system.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_system/device__system.pdf) [SYSTEM (SW custom)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_system/device__system.pdf) 
+
+- [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico__system.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_trigger/device__trigger.pdf) [TRIGGER (SW custom)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_trigger/device__trigger.pdf) 
+
+
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_ACmeter.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/ACmeter/device_ACmeter.pdf) [ACmeter](https://github.com/msillano/tuyaDAEMON/blob/main/devices/ACmeter/device_ACmeter.pdf) 
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Alarm_siren.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Alarm_siren/device_Alarm_siren.pdf) [Alarm_siren](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Alarm_siren/device_Alarm_siren.pdf) 
@@ -20,14 +27,11 @@
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Smart_Switch01.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smart_Switch01/device_Smart_Switch01.pdf) [Smart_Switch01](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smart_Switch01/device_Smart_Switch01.pdf) 
 
-
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Smoke_Detector.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smoke_Detector/device_Smoke_Detector.pdf) [Smoke_Detector](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smoke_Detector/device_Smoke_Detector.pdf) 
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_switch-1CH.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/switch-1CH/device_switch-1CH.pdf) [switch-1CH](https://github.com/msillano/tuyaDAEMON/blob/main/devices/switch-1CH/device_switch-1CH.pdf) 
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_switch-4CH.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/switch-4CH/device_switch-4CH.pdf) [switch-4CH](https://github.com/msillano/tuyaDAEMON/blob/main/devices/switch-4CH/device_switch-4CH.pdf) 
-
-- [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico__system.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_system/device__system.pdf) [_system (SW custom)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_system/device__system.pdf) 
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Temperature_Humidity_Sensor.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Temperature_Humidity_Sensor/device_Temperature_Humidity_Sensor.pdf) [Temperature_Humidity_Sensor](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Temperature_Humidity_Sensor/device_Temperature_Humidity_Sensor.pdf) 
 
