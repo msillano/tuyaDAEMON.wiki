@@ -303,8 +303,18 @@ The same, used alone:
 
 2. "action[]" is a mandatory array of 1...n tuyaDAEMON commands, defined using the standard extended format: {"remote", "device", "property", "value"}
     - 'static' mode: the definitions are objects or strings not starting with '@'.
-    - 'dynamic' mode: if the definitions is a string and begins with '@', the rest must be a js code fragment, processed using `eval()` (e.g. '@4000 + 1000' => eval(4000+1000) => 5000). 
-
+    - 'dynamic' strings: if the definitions is a string and begins with '@', the rest must be a js code fragment, processed using `eval()` (e.g. '@4000 + 1000' => eval(4000+1000) => 5000). 
+    - 'Dynamic' objects: in the case of an object, 'dynamic' is recursive, i.e. any property of an object can have a 'dynamic' string value. Example:
+````
+                   "share": [{
+                              "action": [{
+                                    "device": "_system",
+                                    "property": "_timerON",
+                                    "value": {
+                                        "timeout": "@msg.info.value.timeout",
+                                        "id": "_testPing24H",
+                                        ... more ... }}]}]
+````
    `action` rules:
     - 'remote' is optional and static. It is the name of a tuyaDEAMON instance defined in [DEAMONmap](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones). 
     - `device` (none|null|device-name|deviceCid|deviceId), con not be `undefined` if remote is missed.
@@ -312,12 +322,11 @@ The same, used alone:
       - if any missed (none) or undefined, the default is from `info` (`msg.info.device`, `msg.info.property`, `msg.info.value`) or from the _event_, else default is `undefined`.
       - if === `null` becomes `undefined`, also if it exists in `info` or _event_ (e.g. 'SCHEMA' from local 'switch' device: { device:'switch', property: null, value:null}).
       - else can be an object (only value)  or a string (dynamic or static).
-      - note about value-object: the 'dynamic' option is recoursive, i.e. valid for any child property of the value-object. 
-   - _All commands in the `action` array are executed, but only if the related `test[]` eval() to `true`._
+    - _All commands in the `action` array are executed, but only if the related `test[]` eval() to `true`._
 
 3. optional "test[]" is an array of expressions that can verify some conditions required to fire all commands in `action[]`. Any expression MUST `eval()` to `true|false`, examples:
-      - testing the 'value' of the answer message (it is decoded in `msg.info.value`).
-      - testing any value in `tuyastatus`, or in global ot flow environments.
+      - testing the 'value' of the answer message (it is decoded in `msg.info.value`). (e.g 'msg.info.value.count > 0')
+      - testing any value in `tuyastatus`, or in global or 'core' flow environments.
       - `eval()` accepts also multiline code, ending with a condition. (e.g. 'let xnow = new Date(); (xnow.getHours() < 10)' => true until 9:59)
       - _'test[]' is optional, the default is `true`. In the case of more than one test, the tests are evaluated in `AND` (i.e. all must be `true` to execute the commands)._
 
@@ -359,7 +368,7 @@ Later I found a different and simpler way to build a singleton object. Thanks to
    - Faster than 2.0 JSON strategy:  31s vs 106s in 10000 loop test.
    - implemented inside the CORE flow, without external files or changes to node-red settings file (good).
 
-note: same strategy is used in ver. 2.2.0 to build more singleton objects, e.g. to encapsulate all `decode(device-value)/encode(user-value)` functions.
+note: same strategy is used in ver. 2.2.0 to build more singleton objects, e.g. to encapsulate in a singleton all `decode(device-value)/encode(user-value)` functions.
 
 | method | parameters | description|
 | --- | --- | --- |
