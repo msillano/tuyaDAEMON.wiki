@@ -280,7 +280,7 @@ The same, used alone:
    (1)    "share": [{       
    (3)        "test": [
                    "tuyastatus[\"HAL@home\"][\"_ACpower\"] == true", 
-                   "msg.info.value === \"ON\"",                // a string: internal (") escaped
+                   "msg.info.value.<custom> === \"ON\"",                // a string: internal (") escaped
                    "var xnow = new Date(); (xnow.getHours() < 10)"
                          ... more test strings ...
                  ],
@@ -298,13 +298,13 @@ The same, used alone:
 
 **notes**
 
-1. "share" (optional) defines one or more commands to be sent. In `global.alldevices` are processed when an event occurs and the answer message is ready. Alone, a _share_ can be send to 'core.'share IN' node or via '_system._toShare'.
+1. "share" (optional) defines one or more commands to be sent via 'fast_cmds'. The 'shares' in `global.alldevices` are processed when an event occurs and the answer message is ready. Alone, a _share_ can be send to 'core.'share IN' node or via '_system._toShare'.
  `share[]` is an array of `{(test[],) action[]}` objects plus an optional `info{}` object.
 
 2. "action[]" is a mandatory array of 1...n tuyaDAEMON commands, defined using the standard extended format: {"remote", "device", "property", "value"}
-    - 'static' mode: the definitions are objects or strings not starting with '@'.
+    - 'static' mode: the definitions are const objects or strings not starting with '@'.
     - 'dynamic' strings: if the definitions is a string and begins with '@', the rest must be a js code fragment, processed using `eval()` (e.g. '@4000 + 1000' => eval(4000+1000) => 5000). 
-    - 'Dynamic' objects: in the case of an object, 'dynamic' is recursive, i.e. any property of an object can have a 'dynamic' string value. Example:
+    - 'dynamic' objects: in the case of an object, 'dynamic' is recursive, i.e. any property of an object can have a 'dynamic' string value. Example:
 ````
                    "share": [{
                               "action": [{
@@ -317,20 +317,21 @@ The same, used alone:
 ````
    `action` rules:
     - 'remote' is optional and static. It is the name of a tuyaDEAMON instance defined in [DEAMONmap](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones). 
-    - `device` (none|null|device-name|deviceCid|deviceId), con not be `undefined` if remote is missed.
+    - `device` (none|null|device-name|deviceCid|deviceId), can not be `undefined` if remote is missed.
     - `device`, `property` and `value`:
-      - if any missed (none) or undefined, the default is from `info` (`msg.info.device`, `msg.info.property`, `msg.info.value`) or from the _event_, else default is `undefined`.
-      - if === `null` becomes `undefined`, also if it exists in `info` or _event_ (e.g. 'SCHEMA' from local 'switch' device: { device:'switch', property: null, value:null}).
-      - else can be an object (only value)  or a string (dynamic or static).
+      - if any is missed (none) or undefined, the default is from `info` (`msg.info.device`, `msg.info.property`, `msg.info.value`) or from the _event_, else default is `undefined`.
+      - if any is === `null` becomes `undefined`, also if it exists in `info` or _event_ (e.g. 'SCHEMA' from local 'switch' device: { device:'switch', property: null, value:null}).
+      - else any can be an object (only value)  or a string (dynamic or static).
     - _All commands in the `action` array are executed, but only if the related `test[]` eval() to `true`._
 
 3. optional "test[]" is an array of expressions that can verify some conditions required to fire all commands in `action[]`. Any expression MUST `eval()` to `true|false`, examples:
       - testing the 'value' of the answer message (it is decoded in `msg.info.value`). (e.g 'msg.info.value.count > 0')
-      - testing any value in `tuyastatus`, or in global or 'core' flow environments.
+      - testing any value in `tuyastatus`, or in global or 'core' flow environments. (e.g. "tuyastatus.core._heartbeat > '11.00.00'")
       - `eval()` accepts also multiline code, ending with a condition. (e.g. 'let xnow = new Date(); (xnow.getHours() < 10)' => true until 9:59)
-      - _'test[]' is optional, the default is `true`. In the case of more than one test, the tests are evaluated in `AND` (i.e. all must be `true` to execute the commands)._
+      - _'test[]' is optional, the default is `true`._
+      - _In the case of more than one test, the tests are evaluated in `AND` (i.e. all tests must be `true` to execute the actions)._
 
-4. In the  _alone share_  the `info{}` object can replace the data from the firing event. Required only if some `action:{device|property|value}` is missed or if `msg.info.xxx` is used in any code expression.
+4. In the  _alone share_  the `info{}` object can replace the data from the firing event. Required only if some `action:{device|property|value}` is missed or if `msg.info.xxx` is used in any eval() expression.
  example:
 ````
        {
