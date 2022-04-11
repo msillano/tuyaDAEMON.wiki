@@ -312,6 +312,7 @@ The same, used alone:
       - if any missed (none) or undefined, the default is from `info` (`msg.info.device`, `msg.info.property`, `msg.info.value`) or from the _event_, else default is `undefined`.
       - if === `null` becomes `undefined`, also if it exists in `info` or _event_ (e.g. 'SCHEMA' from local 'switch' device: { device:'switch', property: null, value:null}).
       - else can be an object (only value)  or a string (dynamic or static).
+      - note about value-object: the 'dynamic' option is recoursive, i.e. valid for any child property of the value-object. 
    - _All commands in the `action` array are executed, but only if the related `test[]` eval() to `true`._
 
 3. optional "test[]" is an array of expressions that can verify some conditions required to fire all commands in `action[]`. Any expression MUST `eval()` to `true|false`, examples:
