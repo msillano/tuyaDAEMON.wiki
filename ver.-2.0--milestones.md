@@ -247,8 +247,9 @@ In the development phase, all my tuyaDAEMON flows are equals, so it is easy to u
    - in `Global CORE config` node set the `instance_name`
    - in `Global CORE config` node set `alldevice_file_path` to a local value.
    - in `Global TRIGGER config` node set only one `is_master` = true.
-   - in all CORE `DB node` verify the correct  associations with DB configuration nodes
+   - in all CORE `DB node` verify the correct  associations with the DB configuration nodes
    - in `core_MQTT` enable/disable the broker, and verify clients associations
+   - in 'core.MQTT', update the `client MQTT in: commands` node setting topic:`tuyaDAEMON/<instance_name>/+/command/#`
    - disable some `tuya-device-nodes`, to reduce the 'device duplication' to only really useful cases.
    - disable the `mirror` and `fake` device flows not handled by the instance.
 
