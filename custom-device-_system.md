@@ -90,9 +90,6 @@ Use of **_timerON**: _this command sets a timer to send a TRIGGER5000 to Tuya-cl
    }
 ````
 
-### _trgPing
-  (obsolete, since 2.2.0 moved to [core_TRIGGER]())
-
 ### benchmark
 
 Benchmarks can be done by _repeatedly running a task in free-run and counting the number of runs_ performed by tuyaDAEMON in a given time. 
