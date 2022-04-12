@@ -9,6 +9,7 @@ Since ver 2.2.0 also 'core' and 'trigger' are devices, with few DPs: this increa
 **TRIGGER extra [properties](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_trigger/device__trigger.pdf):**
 
 ### _tstPing, _testPing24H
+  For details [see trigger info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER-info#tuyadaemon_trgping).
 
 # SW custom device: _system
 
