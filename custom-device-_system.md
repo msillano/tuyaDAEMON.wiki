@@ -2,14 +2,14 @@
 
 Since ver 2.2.0 'core' and 'trigger' are devices, with few DPs: this increases independence and test capabilities.
 
-## CORE [properties](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_core/device__core.pdf):**
+## CORE [properties](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_core/device__core.pdf):
 
 * **_name** GET only, returns `global.instance_name`
 * **_DBase**  PUSH and GET, `true` if all DBs connected
 * **_heartbeat** periodical timestamp, decoded as 'HH:MM;SS' (for easy test). PUSH and GET.
 * **_info** SET(any) fills a structure with the enablebed flows and all connected devices. GET returns last value.
 
-## TRIGGER extra [properties](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_trigger/device__trigger.pdf):**
+## TRIGGER extra [properties](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_trigger/device__trigger.pdf):
 
 * **_tstPing**  Roundtrip tuya-cloud time.  For details [see wiki, trigger info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER-info#tuyadaemon_trgping).
 * **_testPing24H**   For details [see wiki, trigger info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER-info#tuyadaemon_testping24h).
