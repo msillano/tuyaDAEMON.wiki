@@ -1,6 +1,6 @@
 # SW custom device: _core, _trigger
 
-Since ver 2.2.0 also 'core' and 'trigger' are devices, with few DPs: this increases independence and test capabilities.
+Since ver 2.2.0 'core' and 'trigger' are devices, with few DPs: this increases independence and test capabilities.
 
 **CORE [properties](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_core/device__core.pdf):**
 
