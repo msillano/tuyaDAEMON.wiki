@@ -152,13 +152,13 @@ _Also `_doUPDATE`, with all trace enabled, is a good stress test: if you get any
 Some `_system` features are about the UI:
 
 - **_toDebug(string|obj)**
-    The `string|obj` is printed on the debug pad by a `debug` node. To share results and info between tuyaDAEMON servers.
+    The `string|obj` is printed on the debug pad by a `node.debug()` call. To share results and info between tuyaDAEMON servers.
 - **_toWarn(string|obj)**
-    The `string|obj` is printed on the debug pad by a `node.warn()` call. To share alarms between tuyaDAEMON servers.
+    The `string|obj` is printed on the debug pad by a `node.warn()` call. To signals problems or share alarms between tuyaDAEMON servers.
 - **_play(WAV|string) **
     Play a sound (WAV) or does text-to-speech function ([browser  dependent](https://flows.nodered.org/node/node-red-contrib-play-audio): set language on interface)
 - **_beep **  
-     Plays the short beep stored in globals.beep64 as WAV code64.
+     Plays the short beep stored in `globals.beep64` as WAV code64.
 - **_beep_loop(count, interval) **
      Example of **tuyaDAEMON-chain** : repeats 'beep' `count` times, with an `interval` in ms.
 
@@ -170,8 +170,8 @@ Random or malicious events can cause serious problems. Here some accident scenar
 1. **_DBase** and **DB_ALARM** node control the MySQL connections (note: this is placed in the CORE flow).
 2. _loss of remote connection:_ tuya-cloud is out. Also the user control from remote. Only tuyaDAEMON works. **_LANnet** 
 (and the related **LAN_ALARM** node) are triggered by this event.
-3. _local WiFi down:_ all devices are offline. Only the cabled LAN and devices (a siren?) can works. **_WiFinet**, **WiFi_ALARM** and **_WiFiunconnected** (a list of unconnected devices, includes 'disabled' devices) can handle this event.
-4. _AC power off:_ blackout or external action? Only the UPS devices are available. Good to provide for the WiFi router, one tuyaDEAMON server, the siren, also the IP cams... **_ACpower**, **AC_ALARM** and **_ACunconnected** are triggered by this event. 
+3. _local WiFi down:_ all devices are offline. Only the cabled LAN and devices (a siren?) can works. **_WiFinet**, **WiFi_ALARM** node and **_WiFiunconnected** (a list of unconnected devices, includes 'disabled' devices) can handle this event.
+4. _AC power off:_ blackout or external action? Only the UPS devices are available. Good to provide for the WiFi router, one tuyaDEAMON server, the siren, also the IP cams... **_ACpower**, **AC_ALARM** node and **_ACunconnected** are triggered by this event. 
 
 _It is now common for apartment thieves to interrupt the AC power and to use a jammer to disrupt communications. If you build your own security alarm think carefully to choose a good solution._
 
@@ -193,4 +193,4 @@ These are some low-level properties that offer access to CORE functions via mess
     The `out_msg` (see 'core.logging' node)  is processed like any device event.
 ------------
 
-This _system v 2.0 is now a collection of heterogeneous and basic utilities. It can be extended to meet the user's application needs. Better, it can be split into many SW-only devices, by application fields, to become specialized user's "libraries".
+This _system v 2.0 is now a collection of heterogeneous and basic utilities. It can be extended to meet the user's application needs. Better, it can be split into many SW-only devices, by application fields, to become specialized user's "task libraries".
