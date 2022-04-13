@@ -204,16 +204,16 @@ note:  Do not use the '"' (double quotation mark) char. In some fields, unallowe
 
 ### 15.  complete other fields for a devices (see [global.alldevices info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)):
     
-  - On a **device** definition, to filter only the allowed requests, is used the _"capabilities"_ value:
-         - Array [ one or more of `('SET','GET','SCHEMA'.'MULTIPLE')|'NONE'|'ALL'`] (default `ALL`)
- - You can classify the _real devices_ using the type of power supply:
-         - values: `'AC'|'BAT'|'USB'|'USB+BAT'|'AC+BAT'|'UPS'` (default 'BAT').
-         - note: if missed 'power' the device is skipped from '_system' tests.
+  - On a **device** definition, to filter only the allowed requests, is used the _"capabilities"_ value (see [alldevices, note#7](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#devices-definition-json-globalalldevices)):
+         - Array [ one or more of `('SET','GET','SCHEMA','MULTIPLE')|'NONE'|'ALL', (REFRESH)`] (default `ALL`)
+ - You can classify the _real devices_ using the type of power supply (see [alldevices, note#7](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#devices-definition-json-globalalldevices)):
+         - values: `'AC'|'BAT'|'UPS'` (default 'BAT') (see [alldevices, note#11](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#devices-definition-json-globalalldevices)):
+         - note: if missed 'power' the device is skipped by '_system' tests.
  - URLs will be encoded: in case of multiple URL use as separator only comma ',' and no spaces.
 
     
 ### 16. complete other fields for data points (see [global.alldevices info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)):_
-   - On the single **dp**, you define a _"capability"_ that filters the user access:
+   - On the single **dp**, you define a _"capability"_ that filters the user access  (see [alldevices, note#13](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#devices-definition-json-globalalldevices)):
        - values: `'RO' |'WO' | 'GW' |'RW' |'WW' |'PUSH'|'TRG'|'SKIP'` (default `RW`)
            - note `WW`: the 'GET' is replaced by 'SET:null'. SET allowed (same as 'RW').
            - note `GW`: the 'GET' is replaced by 'SET:null'. Other SET not allowed (same as 'RO').
