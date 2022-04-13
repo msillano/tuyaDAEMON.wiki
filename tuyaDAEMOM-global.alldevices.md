@@ -147,6 +147,7 @@ Rich optional structure (used by CORE, _system):
    - _`'string'`_ - numbers (6) are converted to strings: ("6"). Note: sometimes you can see defined as 'enum' a limited choice of strings: e.g. "slow"|"fast". For tuyaDEAMON this is a 'string' type.
    - _`'binary'`_ - data is usually a string code64, and data are handled by dedicated `decode()` and `encode()` functions (see `'typefield'`).
    - _`'numeric'`_ like 'string'. Note: not a Tuya type, added for better handling the decimals in any locale.
+   - _`'see note'`_ - other cases, e.g. a structured object. In `tuyadaemontoolkit` use 'DPvalues' field for more info.
 
      _note: For the 'MULTIPLE' command it is the user's responsibility to give the right coded values, as an object or a JSON string.
       
