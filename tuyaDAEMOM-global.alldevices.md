@@ -119,14 +119,14 @@ Rich optional structure (used by CORE, _system):
 4) `cid` index: only for virtual devices, you can find it in `messages` from the device (e.g. capturing status change after a command by _smartlife_), mandatory, used by CORE.
 5) `gateway` id of the associated gateway device, only for `virtual devices`, mandatory, used by CORE.
 6) `free comment`, allowed in any place, for private use. For multiline comments use 'comment01',  'comment02'.., optional.
-7) `device capability`, to filter the user commands. Array [ one or more of (`'SET'`,`'GET'`,`'SCHEMA'`,`'MULTIPLE'`,`'REFRESH'`) or `'NONE'` or `'ALL'`], optional (default ['ALL']), used by CORE.
+7) `device capability`, to filter the user commands. Array [ one or more of (`'SET'`,`'GET'`,`'SCHEMA'`,`'MULTIPLE'`) or `'NONE'` or `'ALL'` plus `'REFRESH'`], optional (default ['ALL']), used by CORE.
    - `'SET'`  == some dp have the SET capability.
    - `'GET'`  == some dp  have the GET capability.
    - `'SCHEMA'`  ==  the device honors SCHEMA command.
    - `'MULTIPLE'`== the device accepts MULTIPLE command.
-   - `'REFRESH'`== the device accepts REFRESH command (since ver. 2.0).
    - `'NONE'`  ==  the device doesn't accept any command.
-   - `'ALL'`== the device accepts all commands.
+   - `'ALL'`== the device accepts all commands (SET,GET,SCHEMA,MULTIPLE: only REFRESH must always be specified)
+   - `'REFRESH'` == the device accepts REFRESH command (since ver. 2.0).
  
 8) the `type` defines what values the dp accepts. The `type` can be: `'boolean'` | `'enum'` | `'int'`| `'string'`| `'binary'`, optional. Used by CORE to force the sent `'set'` data type.
 
@@ -146,8 +146,9 @@ Rich optional structure (used by CORE, _system):
    - _`'int'`_ -  number-strings ("4") are converted to `'int'`.
    - _`'string'`_ - numbers (6) are converted to strings: ("6"). Note: sometimes you can see defined as 'enum' a limited choice of strings: e.g. "slow"|"fast". For tuyaDEAMON this is a 'string' type.
    - _`'binary'`_ - data is usually a string code64, and data are handled by dedicated `decode()` and `encode()` functions (see `'typefield'`).
-   - _`'numeric'`_ like 'string'. Note: not a Tuya type, added for better handling the decimals in any locale.
-   - _`'see note'`_ - other cases, e.g. a structured object. In `tuyadaemontoolkit` use 'DPvalues' field for more info.
+
+   - _`'numeric'`_ like 'string': "5.24" or "5,24". Note: not a Tuya type, added for better handling the decimals in any locale.
+   - _`'see note'`_ - other cases, e.g. a structured object. In `tuyadaemontoolkit` use the 'DPvalues' field for more info.
 
      _note: For the 'MULTIPLE' command it is the user's responsibility to give the right coded values, as an object or a JSON string.
       
