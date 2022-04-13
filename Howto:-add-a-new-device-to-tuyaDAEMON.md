@@ -146,8 +146,8 @@ _Time to go further on exploration, with some helps to better profile data point
          - A string like 'BAAAAKABpADIA94A0gTsAKU=' maybe is coded. Some tests are required to re-engineering the codification used.
          - Copy the string and use the small flow 'TEST UNKNOW RESPONSES' (in `'extra.test'` flow): you can test if data are binary and coded using _'code64'_. 
          - Every coding type is defined by a 'typefield' and by two functions: encode() and decode().
-         - The decode() function is in the  "OUT data process" node and the dual encode() function is in 'format command' and 'FastFormat' nodes.
-         - You can write your own `decode()` and `encode()` functions for a new `typefield`, and place it on the function nodes.
+         - Since 2.2.0, the decode() and decode() functions are in the CORE '*ENCODE/DECODE user library' node.
+         - You can write your own `decode()` and `encode()` functions for a new `typefield`, and place it on the library.
          - Add the new `typefield` also in the DB 'lookupdecode' table (see [tuyaDAEMON.toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit)).
 
 ```` 
@@ -180,7 +180,7 @@ from 'temperature day planning', used by 'TRV_Thermostatic_radiator_valve' devic
 ### 11. [test GET/SET] Bad response 2:  'json obj data unvalid'...
   - You must eval the message as _'command not implemented'_ by the device (see [issue338](https://github.com/codetheweb/tuyapi/issues/338#issuecomment-702932783)).  
   - Usually, it is about 'GET' and 'SCHEMA' commands, and a **tuyaDEAMON** user doesn't need really them: the `global.tuyastatus` structure stores all last information from devices.
-  - If this response is caused by a 'GET', try a 'SET' with 'NULL' data. Sometimes it works. If it is ok, you can use 'WW' or 'GW' as the capability for this 'dp': _tuyaDEAMOM_ will replace all 'GET' with 'SET:null'.
+  - If this response is caused by a 'GET', try a 'SET' with 'NULL' data. Sometimes it works. If it is ok, you can use 'WW' or 'GW' as the capability for this 'dp': _tuyaDEAMOM_ will replace all 'GET' with 'SET:null' (see [alldevices, note#13](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#devices-definition-json-globalalldevices)).
 
 ### 12. [test GET/SET] Bad response 3: Null response, or error timeout from the device or the gateway.
  - Also consider this as _'command not implemented'_, See 11.
