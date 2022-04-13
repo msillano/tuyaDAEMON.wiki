@@ -132,7 +132,7 @@ Example for 'real' device with two data points:
 
 -----------------------------
 ## 9. Now you have a collection of 'dp' and 'dp_nomes' for your device. 
-_Time to go further on exploration, with some helps to better profile data points capabilities. Any [Tuya device](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#tuya-devices-capabilities-as-currently-known) is different, they are built by different constructors, so you must expect any strange behavior.  The unique way is the test and reverse-engineering:_
+_Time to go further on exploration, with some helps to better profile data points capabilities. Any [Tuya device](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#tuya-devices-capabilities-as-currently-known) is different, they are built by different constructors, so you must expect any strange behavior.  The unique way is the test and reverse-engineering (see also [devices capabilities](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#tuya-devices-capabilities-as-currently-known)):_
 
  You can do this by hand, but I make [**tuyaDAEMON toolkit**](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) as a helper for this phase of function discovery and reverse engineering. You can use it.
   - Using the **toolkit**, do STEP 1 and create the records for the new device and all found `dp`, using all info collected just now. 
