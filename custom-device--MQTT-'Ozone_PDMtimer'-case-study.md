@@ -11,7 +11,7 @@ This is a DIY specialized [timer for Ozone generators](https://github.com/msilla
  - Wifi: AP for the Wifi setup and for use without a router, STA for use with a router, OTA for the software update.
  - The features of this timer are not easy implementable with a standard tuya switch, a custom solution is better.
 
-This Ozone_PDMtimer has two interfaces (standalone, not using tuyaDEAMON):
+This Ozone_PDMtimer has two interfaces (not using tuyaDEAMON):
 1) PC _node-red_ interface, more complete: to guide the user, the UI enables or disables the controls according to the current state.
 2) _Android_ smartphone, simpler and more standard, created using [IoT MQTT Panel](https://play.google.com/store/apps/details?id=snr.lab.iotmqttpanel.prod), see [files](#files).
 
