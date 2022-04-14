@@ -52,4 +52,4 @@ Despite this, the conversion from/to MQTT is still simple and can be also simple
 ---------------
 ### version 2.2.0
 
-Update version, REFRESH implementation rewrited.
+Update version, REFRESH implementation rewritten.
