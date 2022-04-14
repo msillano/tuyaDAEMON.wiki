@@ -49,3 +49,7 @@ The original timer project was designed without thinking about the Tuya IoT mode
 
 Despite this, the conversion from/to MQTT is still simple and can be also simpler in new projects, if they more strictly follow Tuya's conventions. So this is a viable way to integrate many custom or third-party MQTT devices into the **tuyaDAEMON** system.
 
+---------------
+### version 2.2.0
+
+Update version, REFRESH implementation rewrited.
