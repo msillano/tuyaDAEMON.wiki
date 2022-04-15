@@ -14,6 +14,8 @@ This is a DIY specialized [timer for Ozone generators](https://github.com/msilla
 This Ozone_PDMtimer has two interfaces (not using tuyaDEAMON):
 1) PC _node-red_ interface, more complete: to guide the user, the UI enables or disables the controls according to the current state.
 2) _Android_ smartphone, simpler and more standard, created using [IoT MQTT Panel](https://play.google.com/store/apps/details?id=snr.lab.iotmqttpanel.prod), see [files](#files).
+<table><tr><td>
+![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ScreenCaptures_2022-04-15-120319.png?raw=true)</td><td>
 
 The original 'Ozone_PDMtimer' can be used:
 - **Standalone**: the timer is used alone, controlling it with its button. Portable, but the timer must be configured in advance.
@@ -21,8 +23,7 @@ The original 'Ozone_PDMtimer' can be used:
 - **LanRouter** The timer is configured as STA and connects to the router's WiFi. The timer uses an NTP server to get the exact time. 
 
 The details of the MQTT 'Ozone_PDMtimer' project can be found here: [https://github.com/msillano/Ozone-coronavirus-sonoff/blob/master/PROJECTS-DIY/timerPDM/timerPDM_sonoff_en.pdf](https://github.com/msillano/Ozone-coronavirus-sonoff/blob/master/PROJECTS-DIY/timerPDM/timerPDM_sonoff_en.pdf).
-
-### tuyaDAEMON integration
+### tuyaDAEMON integration </td> </tr></table>
 
 Why integrate this MQTT _Ozone_PDMtimer_ in **tuyaDAEMON**?
  - With TRIGGERs, we can control the timer and get notifications from any distance.
