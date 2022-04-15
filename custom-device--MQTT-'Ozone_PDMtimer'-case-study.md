@@ -15,15 +15,17 @@ This Ozone_PDMtimer has two interfaces (not using tuyaDEAMON):
 1) PC _node-red_ interface, more complete: to guide the user, the UI enables or disables the controls according to the current state.
 2) _Android_ smartphone, simpler and more standard, created using [IoT MQTT Panel](https://play.google.com/store/apps/details?id=snr.lab.iotmqttpanel.prod), see [files](#files).
 <table><tr><td>
-![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ScreenCaptures_2022-04-15-120319.png?raw=true)
+ <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/ScreenCaptures_2022-04-15-120319.png?raw=true" />
 </td><td>
-The original 'Ozone_PDMtimer' can be used:
-- **Standalone**: the timer is used alone, controlling it with its button. Portable, but the timer must be configured in advance.
-- **SoloAP**: The timer is configured as AP, the client (e.g. a smartphone) must have the WiFi connected directly to the timer AP. 
-- **LanRouter** The timer is configured as STA and connects to the router's WiFi. The timer uses an NTP server to get the exact time. 
+The original 'Ozone_PDMtimer' can be used:<br>
+- **Standalone**: the timer is used alone, controlling it with its button. Portable, but the timer must be configured in advance.<br>
+- **SoloAP**: The timer is configured as AP, the client (e.g. a smartphone) must have the WiFi connected directly to the timer AP.<br> 
+- **LanRouter** The timer is configured as STA and connects to the router's WiFi. The timer uses an NTP server to get the exact time.<br> <br>
 
 The details of the MQTT 'Ozone_PDMtimer' project can be found here: [https://github.com/msillano/Ozone-coronavirus-sonoff/blob/master/PROJECTS-DIY/timerPDM/timerPDM_sonoff_en.pdf](https://github.com/msillano/Ozone-coronavirus-sonoff/blob/master/PROJECTS-DIY/timerPDM/timerPDM_sonoff_en.pdf).
-### tuyaDAEMON integration </td> </tr></table>
+ </td> </tr></table>
+
+### tuyaDAEMON integration
 
 Why integrate this MQTT _Ozone_PDMtimer_ in **tuyaDAEMON**?
  - With TRIGGERs, we can control the timer and get notifications from any distance.
