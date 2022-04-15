@@ -15,8 +15,8 @@ This Ozone_PDMtimer has two interfaces (not using tuyaDEAMON):
 1) PC _node-red_ interface, more complete: to guide the user, the UI enables or disables the controls according to the current state.
 2) _Android_ smartphone, simpler and more standard, created using [IoT MQTT Panel](https://play.google.com/store/apps/details?id=snr.lab.iotmqttpanel.prod), see [files](#files).
 <table><tr><td>
-![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ScreenCaptures_2022-04-15-120319.png?raw=true)</td><td>
-
+![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ScreenCaptures_2022-04-15-120319.png?raw=true)
+</td><td>
 The original 'Ozone_PDMtimer' can be used:
 - **Standalone**: the timer is used alone, controlling it with its button. Portable, but the timer must be configured in advance.
 - **SoloAP**: The timer is configured as AP, the client (e.g. a smartphone) must have the WiFi connected directly to the timer AP. 
