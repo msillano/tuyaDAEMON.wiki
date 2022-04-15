@@ -33,9 +33,9 @@ Why integrate this MQTT _Ozone_PDMtimer_ in **tuyaDAEMON**?
  - Automations can be build to do sanification in an automatic way (e.g. when the home is empty).
  - It is a simple but good example of MQTT devices integration in **tuyaDAEMON**, easily reusable.
  
-![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ScreenShot_20210520191036.png)
+![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/Immagine%202022-04-15%20141238.png?raw=true)
 
-For the integration, I make a `subflow` that directly replaces the `tuya-smart-device` node, so this MQTT device is, for tuyaDAMON, a 'real' device. I used the 'dynamic retry' node because the timer and the ozone generator are often unplugged from the power outlet.
+For the integration, I make a `subflow` that directly replaces the `tuya-smart-device` node, so this MQTT device is, for tuyaDAMON, a 'real' device. I used the 'dynamic retry' node because the timer and the ozone generator are often unplugged from the power outlet. "REFRESH" subflow is not required.
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ScreenShot_20210522105637.png)
 
