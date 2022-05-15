@@ -64,3 +64,5 @@ So this is a fast and easy solution for all 433 MHz (and 868 MHz, 315 MHz, 345 M
 
 
 ## 3. weather station device ##
+
+https://www.rtl-sdr.com/tag/weather-station/
