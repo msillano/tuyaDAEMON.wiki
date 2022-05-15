@@ -37,7 +37,7 @@ To my surprise the plugin has decoded all the weather devices providing this out
 
 <img  src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/Immagine%202022-05-12%20134214.png?raw=true" width=800>
 
-All three channels of the weather station use the same protocol #16, called 'AlectoV1'.
+All three channels of the weather station use the same protocol #16, called 'Alecto V1': see [here](https://github.com/cwesystems/RFLink/blob/master/Plugins/Plugin_030.c) for protocol details.
 
 ## 2. node-red test ##
 
