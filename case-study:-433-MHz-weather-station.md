@@ -2,9 +2,11 @@
 
 For some time I have wanted to include meteorological probes in the [tuyaDAEMON](https://github.com/msillano/tuyaDAEMON) project: in particular the rain gauge data can be integrated with the irrigation system, and the anemometer is useful for wind turbine testing (next project).
 
-The problem is the probes. There are (yet) no weather probes in the Tuya system. The best solution I have found is not to select separate, very expensive probes, but to use a medium quality (433 MHz) standalone wireless weather station: the "Auriol H13726A" weather station ([https://www.manua.ls/auriol/ian-114435/manual](https://www.manua.ls/auriol/ian-114435/manual)) offered by Lidl as "IAN-114435" for € 50. ([https://fandilidl.it/volantino/2019.01.21.caldo.inverno/17080,Stazione-meteorologica](https://fandilidl.it/volantino/2019.01.21.caldo.inverno/17080,Stazione-meteorologica)). Good quality/price factor.
+The problem is the probes. There are (yet) no weather probes in the Tuya system. The best solution I have found is not to select separate, very expensive probes, but to use a medium quality standalone wireless (433 MHz) weather station: the "Auriol IAN-114435"([https://www.manua.ls/auriol/ian-114435/manual](https://www.manua.ls/auriol/ian-114435/manual)) offered by Lidl for € 50. ([https://fandilidl.it/volantino/2019.01.21.caldo.inverno/17080,Stazione-meteorologica](https://fandilidl.it/volantino/2019.01.21.caldo.inverno/17080,Stazione-meteorologica)). Good quality/price factor.
 
  ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/auriol.jpg?raw=true)
+
+The weather station consists of the main interface (H13716a), of a probe (H13716b) which transmits on two channels: one for temperature and humidity, the other for wind and direction, and we also have the rain gauge (H13716c). Googling for comments, it is considered an excellent entry level product, some criticism has been leveled at the position of the temperature probe: alternative DIY solutions can be found.
 
 With this choice, the problem is generalized: *finding a valid connection with tuyaDEAMON for devices using the ISM bands: 433.92 MHz, 868 MHz, 315 MHz, 345 MHz and 915 MHz.* Examples of such devices include weather stations, sensors alarm, utility monitor, tire pressure monitor and more.
 
@@ -35,27 +37,30 @@ To my surprise the plugin has decoded all the weather devices providing this out
 
 <img  src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/Immagine%202022-05-12%20134214.png?raw=true" width=800>
 
+All three channels of the weather station use the same protocol #16, called 'AlectoV1'.
+
 ## node-red test ##
 
-The good result obtained made me change plans: instead of building a DIY gateway, I decided to permanently use RLT\_SDR as receiver and RTL_433 as converter.
+The good result obtained made me change plans: instead of building a DIY gateway, I decided to permanently use the RLT\_SDR as receiver and RTL_433 as converter.
 I need now the `rtl_433.exe` standalone from [https://github.com/merbanan/rtl_433](https://github.com/merbanan/rtl_433)
 The following operations were necessary:
 
 1. I downloaded the `rtl_433-win-msvc-x64-21.12.zip` file from [https://github.com/merbanan/rtl_433/releases](https://github.com/merbanan/rtl_433/releases)
 2. I created a directory (`d:\usrbin`) and permanent added it to the windows PATH (pop-up `system properties` then `environment variables`) and unzipped here `rtl_433-win-msvc-x64- 21.12.zip`.
-3. Using RTL_SDR, i can't use the default `rtl_433.exe`. So I renamed the file "`D:\userbin\rtl_433.exe`" to "`D:\userbin\rtl_433_base.exe`" and i make a copy of the file "`D:\userbin\rtl_433-rtlsdr.exe`" as "D:\userbin\rtl_433.exe".
-4. *note: you can test all `exe` in  `d:\usrbin` simply using a `command line` terminal: the dir is in the PATH, so it works from anywhere.*
+3. Using the RTL_SDR, i can't use the default `rtl_433.exe`. So I renamed the file "`D:\userbin\rtl_433.exe`" to "`D:\userbin\rtl_433_base.exe`" and i make a copy of the file "`D:\userbin\rtl_433-rtlsdr.exe`" as "D:\userbin\rtl_433.exe".
+4. *note: you can test all `exe` in  `d:\usrbin` simply using a `command line` terminal (`cmd.exe`): the dir is in the PATH, so it works from anywhere.*
+
+<img  src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/Immagine%202022-05-15%20091703.png?raw=true" width=800>
 
 Time now to use **node-red**.
 
 1. I installed the [node-red-contrib-rtl_433](https://github.com/dayne/node-red-contrib-rtl_433) then I build a minimal test flow:
 
-
 <img  src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/Immagine%202022-05-13%20185833.png?raw=true" width=800>
 
-Just with the default settings, it worked the first time: as you can see in the debug pad, it returns all data in Json format. Perfect!.
+Just with the default settings, it worked the first time: as you can see in the debug pad, it returns all data in an object. Perfect!.
 
-So this is a fast and easy solution for all 433 MHz (and 868 MHz, 315 MHz, 345 MHz and 915 MHz) RF devices. The decoded devices are now over 200!.
+So this is a fast and easy solution for all 433 MHz (and 868 MHz, 315 MHz, 345 MHz and 915 MHz) RF devices. There are currently over 200 protocols available: it is likely (as in my case) that you will find the one required.
 
 
 ## weather station device ##
