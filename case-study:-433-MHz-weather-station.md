@@ -12,7 +12,7 @@ With this choice, the problem is generalized: *finding a valid connection with t
 
 ## 1. exploring ##
 
-I am not an RF expert, so my first step is to investigate the problem, before starting with RX circuits and Arduino microprocessor to decode the signals and transmit them via WIFI.
+I am not an RF expert, so my first step is to investigate the problem, before starting with RX circuits and Arduino microprocessor to decode the signals and transmit them via WIFI (example: [https://www.instructables.com/Decoding-and-sending-433MHz-RF-codes-with-Arduino-/](https://www.instructables.com/Decoding-and-sending-433MHz-RF-codes-with-Arduino-/)).
 
 Here my experience:
 
