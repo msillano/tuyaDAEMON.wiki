@@ -39,7 +39,7 @@ To my surprise the plugin has decoded all the weather devices providing this out
 
 All three channels of the weather station use the same protocol #16, called 'AlectoV1'.
 
-## node-red test ##
+## 2. node-red test ##
 
 The good result obtained made me change plans: instead of building a DIY gateway, I decided to permanently use the RLT\_SDR as receiver and RTL_433 as converter.
 I need now the `rtl_433.exe` standalone from [https://github.com/merbanan/rtl_433](https://github.com/merbanan/rtl_433)
@@ -63,4 +63,4 @@ Just with the default settings, it worked the first time: as you can see in the 
 So this is a fast and easy solution for all 433 MHz (and 868 MHz, 315 MHz, 345 MHz and 915 MHz) RF devices. There are currently over 200 protocols available: it is likely (as in my case) that you will find the one required.
 
 
-## weather station device ##
+## 3. weather station device ##
