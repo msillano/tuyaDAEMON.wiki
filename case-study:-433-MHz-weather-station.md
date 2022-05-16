@@ -60,9 +60,10 @@ Time now to use **node-red**.
 
 Just with the default settings, it worked the first time: as you can see in the debug pad, it returns all data in an object. Perfect!.
 
-So this is a fast and easy solution for all 433 MHz (and 868 MHz, 315 MHz, 345 MHz and 915 MHz) RF devices. There are currently over 200 protocols available: it is likely (as in my case) that you will find the one required.
+_**So this is a fast and easy solution for all 433 MHz (and 868 MHz, 315 MHz, 345 MHz and 915 MHz) RF devices. There are currently over 200 protocols available: it is likely (as in my case) that you will find the one required.**_
 
+At this point it is possible to continue either by creating your own standalone weather application (example: [https://www.rtl-sdr.com/tag/weather-station/](https://www.rtl-sdr.com/tag/weather-station/), or by integrating the data in 'tuyaDAEMON', creating a 'fake weather station device'.
+Note: the original interface (Auriol H13716a) continues to function as before.
 
 ## 3. weather station device ##
 
-https://www.rtl-sdr.com/tag/weather-station/
