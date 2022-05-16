@@ -68,3 +68,19 @@ Note: the original interface (Auriol H13716a) continues to function as before.
 
 ## 3. weather station device ##
 
+At this point I have to make some choices:
+1) The new flow will be a general purpose ** 433 gateway **, which manages (for now) two devices: "_Auriol_IAN_114435" for the meteo data and "_extra_temperature" for other non-coupled temperature probes.
+
+2) General characteristics
+    - Random ID configuration for all devices (when changing the battery)
+    - Send any extra data captured as a warning message
+
+
+3) the "_Auriol_IAN_114435" follows the rules:
+     - Unit of measurement in SI.
+     - Wind direction calibration (when changing the battery)
+     - Calculation of daily rainfall
+     - The following derivative indices are also calculated:
+         - Heat index (see [https://en.wikipedia.org/wiki/Heat_indexenzie(https://en.wikipedia.org/wiki/Heat_index))
+         - Dew point  (see [https://en.wikipedia.org/wiki/Dew_pointPoint(https://en.wikipedia.org/wiki/Dew_point))
+         - Wind chill (see [https://en.wikipedia.org/wiki/Wind_chillenzie(https://en.wikipedia.org/wiki/Wind_chill))
