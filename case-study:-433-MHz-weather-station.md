@@ -79,10 +79,9 @@ At this point I have to make some choices:
 3) the "_Auriol_IAN_114435" follows the rules:
      - Unit of measurement in SI.
      - Wind direction calibration (when changing the battery)
-     - Calculation of daily rainfall
-     - Calculation of daily gust
-     - Calculation of daily wind avg.
-     - The following derivative indices are also calculated:
+     - In output whe get all the values ​​received by the probes, plus the following values, calculated from the flow:
+         - Daily rainfall
          - Heat index (see [https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml](https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml))
          - Dew point  (see [https://en.wikipedia.org/wiki/Dew_point](https://en.wikipedia.org/wiki/Dew_point))
          - Wind chill (see [https://en.wikipedia.org/wiki/Wind_chill](https://en.wikipedia.org/wiki/Wind_chill))
+  
