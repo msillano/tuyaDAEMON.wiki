@@ -80,6 +80,8 @@ At this point I have to make some choices:
      - Unit of measurement in SI.
      - Wind direction calibration (when changing the battery)
      - Calculation of daily rainfall
+     - Calculation of daily gust
+     - Calculation of daily wind avg.
      - The following derivative indices are also calculated:
          - Heat index (see [https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml](https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml))
          - Dew point  (see [https://en.wikipedia.org/wiki/Dew_point](https://en.wikipedia.org/wiki/Dew_point))
