@@ -81,6 +81,6 @@ At this point I have to make some choices:
      - Wind direction calibration (when changing the battery)
      - Calculation of daily rainfall
      - The following derivative indices are also calculated:
-         - Heat index (see [https://en.wikipedia.org/wiki/Heat_index](https://en.wikipedia.org/wiki/Heat_index))
+         - Heat index (see [https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml](https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml))
          - Dew point  (see [https://en.wikipedia.org/wiki/Dew_point](https://en.wikipedia.org/wiki/Dew_point))
          - Wind chill (see [https://en.wikipedia.org/wiki/Wind_chill](https://en.wikipedia.org/wiki/Wind_chill))
