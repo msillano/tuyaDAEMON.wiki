@@ -47,7 +47,7 @@ The following operations were necessary:
 
 1. I downloaded the `rtl_433-win-msvc-x64-21.12.zip` file from [https://github.com/merbanan/rtl_433/releases](https://github.com/merbanan/rtl_433/releases)
 2. I created a directory (`d:\usrbin`) and permanent added it to the windows PATH (pop-up `system properties` then `environment variables`) and unzipped here `rtl_433-win-msvc-x64- 21.12.zip`.
-3. Using the RTL_SDR, i can't use the default `rtl_433.exe`. So I renamed the file "`D:\userbin\rtl_433.exe`" to "`D:\userbin\rtl_433_base.exe`" and i make a copy of the file "`D:\userbin\rtl_433-rtlsdr.exe`" as "D:\userbin\rtl_433.exe".
+3. Using the RTL_SDR, we can't use the default `rtl_433.exe`. So I renamed the file "`D:\userbin\rtl_433.exe`" to "`D:\userbin\rtl_433_base.exe`" and I make a copy of the file "`D:\userbin\rtl_433-rtlsdr.exe`" as "`D:\userbin\rtl_433.exe`".
 4. *note: you can test all `exe` in  `d:\usrbin` simply using a `command line` terminal (`cmd.exe`): the dir is in the PATH, so it works from anywhere.*
 
 <img  src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/Immagine%202022-05-15%20091703.png?raw=true" width=800>
@@ -91,5 +91,14 @@ At this point I have to make some choices:
          - Dew point  (__dew_point_ see [https://en.wikipedia.org/wiki/Dew_point](https://en.wikipedia.org/wiki/Dew_point))
          - Wind chill (__wind_chill_ see [https://en.wikipedia.org/wiki/Wind_chill](https://en.wikipedia.org/wiki/Wind_chill))
 
-## 4. notes about _RT/AVG filter_ subflow ##
+4) the device "_extra_temperature" simply groups 2 spare temperature probes, from old time+temperature clocks.
+
+![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/exampleauriol.png?raw=true)
+
+
+
+## 4. customization: how to add more 433 devices ##
+
+## 5. notes about _RT/AVG filter_ subflow ##
       This subflow is a generic node that can be used with data messages from any tuyaDAEMON device.
+
