@@ -83,13 +83,13 @@ At this point I have to make some choices:
 
 3) the device "_Auriol_IAN_114435" follows the rules:
      - Unit of measurement in SI.
-     - Wind direction calibration (when changing the battery)
+     - Wind direction calibration feature (when changing the battery)
      - In output we get all the values ​​received by the probes, plus the following values, calculated from the '`data process`' node:
-         - Daily rainfall
-         - Daily gust (the max wind speed, 2 min avg)
-         - Heat index (see [https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml](https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml))
-         - Dew point  (see [https://en.wikipedia.org/wiki/Dew_point](https://en.wikipedia.org/wiki/Dew_point))
-         - Wind chill (see [https://en.wikipedia.org/wiki/Wind_chill](https://en.wikipedia.org/wiki/Wind_chill))
+         - Daily rainfall (__rain_day_mm_)
+         - Daily gust (__wind_daymax_m_s_ the max wind speed, 2 min avg)
+         - Heat index (__heat_index_ see [https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml](https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml))
+         - Dew point  (__dew_point_ see [https://en.wikipedia.org/wiki/Dew_point](https://en.wikipedia.org/wiki/Dew_point))
+         - Wind chill (__wind_chill_ see [https://en.wikipedia.org/wiki/Wind_chill](https://en.wikipedia.org/wiki/Wind_chill))
 
 ## 4. notes about _RT/AVG filter_ subflow ##
       This subflow is a generic node that can be used with data messages from any tuyaDAEMON device.
