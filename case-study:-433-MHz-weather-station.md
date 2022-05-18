@@ -71,6 +71,10 @@ Note: the original interface (Auriol H13716a) continues to function as before.
 At this point I have to make some choices:
 1) The new flow will be a general purpose **433 gateway**, which manages (for now) two devices: `_Auriol_IAN_114435` for the meteo data and `_extra_temperature` for other temperature probes.
 
+
+<img  src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/Immagine%202022-05-18%20125527.png?raw=true" width=800>
+
+
 2) General characteristics
     - Random ID configuration for all handled devices (when changing the battery).
     - Uses the `RT/AVG filter` subflow to group device data (e.g. every 5 min).
