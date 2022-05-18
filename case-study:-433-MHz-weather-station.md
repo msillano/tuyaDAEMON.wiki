@@ -72,16 +72,20 @@ At this point I have to make some choices:
 1) The new flow will be a general purpose **433 gateway**, which manages (for now) two devices: `_Auriol_IAN_114435` for the meteo data and `_extra_temperature` for other temperature probes.
 
 2) General characteristics
-    - Random ID configuration for all handled devices (when changing the battery)
-    - Send any extra data captured as a warning message
+    - Random ID configuration for all handled devices (when changing the battery).
+    - Uses the `RT/AVG filter` subflow to group device data (e.g. every 5 min).
+    - Send any extra data captured as a warning message.
 
 
 3) the "_Auriol_IAN_114435" follows the rules:
      - Unit of measurement in SI.
      - Wind direction calibration (when changing the battery)
-     - In output whe get all the values ​​received by the probes, plus the following values, calculated from the flow:
+     - In output we get all the values ​​received by the probes, plus the following values, calculated from the flow:
          - Daily rainfall
+         - Daily gust (the max wind speed, 2 min avg)
          - Heat index (see [https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml](https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml))
          - Dew point  (see [https://en.wikipedia.org/wiki/Dew_point](https://en.wikipedia.org/wiki/Dew_point))
          - Wind chill (see [https://en.wikipedia.org/wiki/Wind_chill](https://en.wikipedia.org/wiki/Wind_chill))
-  
+
+## 4. the _RT/AVG filter_ subflow ##
+      This subflow is a general pourpose node that can be used with data msg from any device. 
