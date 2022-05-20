@@ -81,15 +81,17 @@ At this point I have to make some choices:
     - Send any extra data captured as a warning message.
 
 
-3) the device "_Auriol_IAN_114435" follows the rules:
-     - Unit of measurement in SI.
+3) the device "_Auriol_IAN_114435"  groups three probes and follows the rules:
+     - Unit of measurement in SI (°C, m/s, etc...)
+     - Meteorological day with user-defined start time (default 09:00:00), compensated for DST.
      - Wind direction calibration feature (when changing the battery)
      - In output we get all the values ​​received by the probes, plus the following values, calculated from the '`data process`' node:
+         - Day of year ( __day_ ) 
          - Daily rainfall (__rain_day_mm_)
          - Daily gust (__wind_daymax_m_s_ the max wind speed, 2 min avg)
-         - Heat index (__heat_index_ see [https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml](https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml))
-         - Dew point  (__dew_point_ see [https://en.wikipedia.org/wiki/Dew_point](https://en.wikipedia.org/wiki/Dew_point))
-         - Wind chill (__wind_chill_ see [https://en.wikipedia.org/wiki/Wind_chill](https://en.wikipedia.org/wiki/Wind_chill))
+         - Heat index (__heat_index_ Celsius, see [https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml](https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml))
+         - Dew point  (__dew_point_ Celsius, see [https://en.wikipedia.org/wiki/Dew_point](https://en.wikipedia.org/wiki/Dew_point))
+         - Wind chill (__wind_chill_ Celsius, see [https://en.wikipedia.org/wiki/Wind_chill](https://en.wikipedia.org/wiki/Wind_chill))
 
 4) the device "_extra_temperature" simply groups 2 spare temperature probes, from old time+temperature clocks.
 
@@ -100,5 +102,56 @@ At this point I have to make some choices:
 ## 4. customization: how to add more 433 devices ##
 
 ## 5. notes about _RT/AVG filter_ subflow ##
-      This subflow is a generic node that can be used with data messages from any tuyaDAEMON device.
 
+This subflow filter for **tuyaDAEMON** allows the processing of individual messages in _real time_, or the creation of an _averaged sampling_. This subflow is a generic node that can be used with data messages from any tuyaDAEMON device.
+
+For devices in `'RT' mode`, all messages go directly to the output (no filter).
+
+For devices in `'AVG' mode`, all messages are stored. A special "trigger" message in input triggers the output for a specific device.
+
+### Parameters
+<dl class="message-properties">
+    <dt>decimal digits <span class="property-type">integer</span> </dt>
+    <dd>  the number of digit used in average results.
+ </dd>
+
+### Input _device msg_
+
+  Any message from any device (real, virtual, custom). For details see CORE.logging link node.
+
+### Input _trigger msg_
+
+This message fires a device ouput message with  averaged data, and causes the reset of the internal storage.
+````
+    message
+        topic  = 'average'           '        (mandatory)
+        device = '<deviceId>'                 (mandatory)
+        dp_max = ['<dp1>', '<dp2>', ...]      (optional)
+        dp_min = ['<dp1>', '<dp2>', ...]      (optional)
+    
+````
+The simplest way to generate trigger messages at fixed time intervals is to use of a standard 'input' node, setting `interval` to the required value. 
+
+![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/Immagine%202022-05-20%20111407.png?raw=true)
+
+### Details
+
+This subflow can handle messages from one or more devices, with a user-defined strategy for each device, and it is designed to allow for a simple upgrade for any existing **tuyaDAEMON** module or device.
+
+**Condition to enable the `AVG mode` for a device**:
+
+In the flow containing this subflow instance must be defined:
+````
+    flow.<deviceid>_AVERAGE = true     (mandatory)
+````
+
+The simplest and user-convenient way to set this value is to add it into the `Global MODULE config` node.
+
+**Processing `dps` rules in `AVG mode`**:
+ - The `dps` full list is keep, for any device, from the `global.alldevices` object (see the `CORE.Global CORE config` node).
+ - In output are present only the `dps` with at least one value in stored inputs.
+ - If the `dp` value '`isNaN()`' (i.e. not numeric) automatically in output is used the last value.
+ - If the `dp` value is `numeric`, in output we get the `average` of all stored input values (default).
+ - If a 'dp' is in `dp_max` or `dp_min` trigger lists, we get the `maximum` or the `minimum` stored value in place of the `average`.
+ - Warning: in `AVG mode` do not mix 'local' and 'remote' messages for the same device.
+ 
