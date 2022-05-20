@@ -6,7 +6,7 @@ The problem is the probes. There are (yet) no weather probes in the Tuya system.
 
  ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/auriol.jpg?raw=true)
 
-The weather station consists of the main interface (H13716a), of a probe (H13716b) which transmits on two channels: one for temperature and humidity, the other for wind and direction, and we also have the rain gauge (H13716c). Googling for comments, it is considered an excellent entry level product, some criticism has been leveled at the position of the temperature probe: alternative DIY solutions can be found.
+The weather station consists of the main interface (H13716a), of a probe (H13716b) which transmits on two channels: one for temperature and humidity, the other for wind and direction, and we also have the rain gauge (H13716c). Googling for comments, it is considered an excellent entry level product, though some criticisms has been leveled at the position of the temperature probe: alternative DIY solutions can be found.
 
 With this choice, the problem is generalized: *finding a valid connection with tuyaDEAMON for devices using the ISM bands: 433.92 MHz, 868 MHz, 315 MHz, 345 MHz and 915 MHz.* Examples of such devices include weather stations, sensors alarm, utility monitor, tire pressure monitor and more.
 
@@ -52,7 +52,6 @@ The following operations were necessary:
 
 <img  src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/Immagine%202022-05-15%20091703.png?raw=true" width=800>
 
-
 Time now to use **node-red**.
 
 1. I installed the [node-red-contrib-rtl_433](https://github.com/dayne/node-red-contrib-rtl_433) then I build a minimal test flow:
@@ -71,15 +70,12 @@ Note: the original interface (Auriol H13716a) continues to function as before.
 At this point I have to make some choices:
 1) The new flow will be a general purpose **433 gateway**, which manages (for now) two devices: `_Auriol_IAN_114435` for the meteo data and `_extra_temperature` for other temperature probes.
 
-
 <img  src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/Immagine%202022-05-18%20125527.png?raw=true" width=800>
-
 
 2) General characteristics
     - Random ID configuration for all handled devices (when changing the battery).
     - Uses the `RT/AVG filter` subflow to group device data (optional, e.g. every 5 min).
     - Send any extra data captured as a warning message.
-
 
 3) the device "_Auriol_IAN_114435"  groups three probes and follows the rules:
      - Unit of measurement in SI (°C, m/s, etc...)
@@ -97,9 +93,12 @@ At this point I have to make some choices:
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/exampleauriol.png?raw=true)
 
-
-
 ## 4. customization: how to add more 433 devices ##
+If you are receiving signals from other probes in a stable way, you can add a custom device to 433 gateways. Here's how to proceed.
+
+1) define the new device in alldevices: with id (e.g. newId) and all the dps received plus other optional dps calculated by the device driver (if you want you can use tuyaDEAMONtool for this phase).
+
+2) add in
 
 ## 5. notes about _RT/AVG filter_ subflow ##
 
