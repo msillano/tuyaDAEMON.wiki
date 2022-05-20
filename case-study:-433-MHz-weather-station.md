@@ -140,7 +140,7 @@ This subflow can handle messages from one or more devices, with a user-defined s
 
 **Condition to enable the `AVG mode` for a device**:
 
-In the flow usung this subflow must be defined:
+In the flow using this subflow must be defined:
 ````
     flow.<deviceid>_AVERAGE = true     (mandatory)
 ````
