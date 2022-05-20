@@ -105,9 +105,9 @@ At this point I have to make some choices:
 
 This subflow filter for **tuyaDAEMON** allows the processing of individual messages in _real time_, or the creation of an _averaged sampling_. This subflow is a generic node that can be used with data messages from any tuyaDAEMON device.
 
-For devices in `'RT' mode`, all messages go directly to the output (no filter).
+For devices in `'RT' mode`, all messages go directly to the output (no filter action).
 
-For devices in `'AVG' mode`, all messages are stored. A special "trigger" message in input triggers the output for a specific device.
+For devices in `'AVG' mode`, all input messages are stored. A special "trigger" message in input provokes the output for a specific device.
 
 ### Parameters
 <dl class="message-properties">
@@ -117,7 +117,7 @@ For devices in `'AVG' mode`, all messages are stored. A special "trigger" messag
 
 ### Input _device msg_
 
-  Any message from any device (real, virtual, custom). For details see CORE.logging link node.
+  Any message from any device (real, virtual, custom). For details see `CORE.logging` link node.
 
 ### Input _trigger msg_
 
@@ -125,7 +125,7 @@ This message fires a device ouput message with  averaged data, and causes the re
 ````
     message
         topic  = 'average'           '        (mandatory)
-        device = '<deviceId>'                 (mandatory)
+        device = '<deviceId>'                 (as in `alldevices`, mandatory)
         dp_max = ['<dp1>', '<dp2>', ...]      (optional)
         dp_min = ['<dp1>', '<dp2>', ...]      (optional)
     
@@ -140,12 +140,12 @@ This subflow can handle messages from one or more devices, with a user-defined s
 
 **Condition to enable the `AVG mode` for a device**:
 
-In the flow containing this subflow instance must be defined:
+In the flow usung this subflow must be defined:
 ````
     flow.<deviceid>_AVERAGE = true     (mandatory)
 ````
 
-The simplest and user-convenient way to set this value is to add it into the `Global MODULE config` node.
+The simplest and user-convenient way to set this value is to add it into the `Global MODULE config` node, present in all tuyaDEAMON modules.
 
 **Processing `dps` rules in `AVG mode`**:
  - The `dps` full list is keep, for any device, from the `global.alldevices` object (see the `CORE.Global CORE config` node).
