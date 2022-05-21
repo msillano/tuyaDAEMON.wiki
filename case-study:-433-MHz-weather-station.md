@@ -2,7 +2,7 @@
 
 For some time I have wanted to include meteorological probes in the [tuyaDAEMON](https://github.com/msillano/tuyaDAEMON) project: in particular the rain gauge data can be integrated with the irrigation system, and the anemometer is useful for wind turbine testing (next project).
 
-The problem is the probes. There are (yet) no weather probes in the Tuya system. The best solution I have found is not to select separate, very expensive probes, but to use a medium quality standalone wireless (433 MHz) weather station: the "Auriol IAN-114435"([https://www.manua.ls/auriol/ian-114435/manual](https://www.manua.ls/auriol/ian-114435/manual)) offered by Lidl for € 50. ([https://fandilidl.it/volantino/2019.01.21.caldo.inverno/17080,Stazione-meteorologica](https://fandilidl.it/volantino/2019.01.21.caldo.inverno/17080,Stazione-meteorologica)). Good quality/price factor.
+The problem is the probes. There are (yet) no weather probes in the Tuya system. The best solution I have found is not to select separate, very expensive probes, but to use a medium quality standalone wireless (433 MHz) weather station: the "Auriol IAN-114435"([https://www.manua.ls/auriol/ian-114435/manual](https://www.manua.ls/auriol/ian-114435/manual)) offered some time ago by Lidl for € 50. ([https://fandilidl.it/volantino/2019.01.21.caldo.inverno/17080,Stazione-meteorologica](https://fandilidl.it/volantino/2019.01.21.caldo.inverno/17080,Stazione-meteorologica)). Good quality/price factor.
 
  ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/auriol.jpg?raw=true)
 
