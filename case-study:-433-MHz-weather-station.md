@@ -42,6 +42,7 @@ All three channels of the weather station use the same protocol #16, called 'Ale
 ## 2. node-red test ##
 
 The good result obtained made me change plans: instead of building a DIY gateway, I decided to permanently use the RLT\_SDR as receiver and RTL_433 as converter.
+Moreover: "<cite>One comment about the cc1101 transceiver module, I have found that the receiver is not as sensitive as a rtl_sdr and I get about 1/2 the range (by [NorthernMan54](https://github.com/NorthernMan54/rtl_433_ESP/blob/master/README.md)) </cite>".
 I need now the `rtl_433.exe` standalone from [https://github.com/merbanan/rtl_433](https://github.com/merbanan/rtl_433)
 The following operations were necessary:
 
