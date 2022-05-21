@@ -48,7 +48,7 @@ I need now the `rtl_433.exe` standalone from [https://github.com/merbanan/rtl_43
 The following operations were necessary:
 
 1. I downloaded the `rtl_433-win-msvc-x64-21.12.zip` file from [https://github.com/merbanan/rtl_433/releases](https://github.com/merbanan/rtl_433/releases)
-2. I created a directory (`d:\usrbin`) and permanent added it to the windows PATH (pop-up `system properties` then `environment variables`) and unzipped here `rtl_433-win-msvc-x64- 21.12.zip`.
+2. I created a directory (`d:\usrbin`) and added it to the windows PATH (pop-up `system properties` then `environment variables`) and unzipped here `rtl_433-win-msvc-x64- 21.12.zip`.
 3. Using the RTL_SDR, we can't use the default `rtl_433.exe`. So I renamed the file "`D:\userbin\rtl_433.exe`" to "`D:\userbin\rtl_433_base.exe`" and I make a copy of the file "`D:\userbin\rtl_433-rtlsdr.exe`" as "`D:\userbin\rtl_433.exe`".
 4. *note: you can test all `exe` in  `d:\usrbin` simply using a `command line` terminal (`cmd.exe`): the dir is in the PATH, so it works from anywhere.*
 
