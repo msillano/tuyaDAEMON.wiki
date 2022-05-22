@@ -94,11 +94,12 @@ Time to make some design choices:
          - Dew point  (__dew_point_ Celsius, see [https://en.wikipedia.org/wiki/Dew_point](https://en.wikipedia.org/wiki/Dew_point))
          - Wind chill (__wind_chill_ Celsius, see [https://en.wikipedia.org/wiki/Wind_chill](https://en.wikipedia.org/wiki/Wind_chill))
 
-4) the device "_extra_temperature" simply groups 2 spare temperature probes, from old time+temperature clocks.
+## 4_extra_temperature device ##
+This device simply groups 2 spare temperature probes, from old time+temperature clocks.
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/exampleauriol.png?raw=true)
 
-## 4. customization: how to add more 433 devices ##
+## 5. customization: how to add more 433 devices ##
 If you are receiving signals from other probes in a stable way, you can add a custom tuyaDAEMON device to the '433 gateway'. Here's how to proceed:
 
 1) Define a new fake device in alldevices: with the device id (e.g. _newDevice) and all the dps received plus other optional dps calculated by the device driver (you can use [tuyaDAEMON-toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) for this phase).
@@ -113,7 +114,7 @@ If you are receiving signals from other probes in a stable way, you can add a cu
 
 In production, you can reduce the computational load by selecting only the useful protocols in the 'rtl_a33' node.
 
-## 5. notes about _RT/AVG filter_ subflow ##
+## 6. notes about _RT/AVG filter_ subflow ##
 
 This subflow filter for **tuyaDAEMON** allows the processing of individual messages in _real time_, or the creation of an _averaged sampling_. This subflow is a generic node that can be used with data messages from any tuyaDAEMON device.
 
