@@ -69,8 +69,8 @@ Note: the original interface (Auriol H13716a) continues to function as before.
 
 ## 3. weather station device ##
 
-At this point I have to make some choices:
-1) The new flow will be a general purpose **433 gateway**, which manages (for now) two devices: `_Auriol_IAN_114435` for the meteo data and `_extra_temperature` for other temperature probes.
+Time to make some design choices:
+1) The new flow will be a general purpose **433 gateway**, which manages (for now) two devices: `_Auriol_IAN_114435` for the meteo data and `_extra_temperature` for other temperature probes, using device nodes.
 
 <img  src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/Immagine%202022-05-18%20125527.png?raw=true" width=800>
 
@@ -78,10 +78,12 @@ At this point I have to make some choices:
     - `Random ID` user configuration for all handled devices (when changing the battery).
     - Uses the `RT/AVG filter` subflow to everage device data (optional, e.g. every 5 min).
     - Send any extra data captured as a warning message.
+    - As usual, user runtime configuraton data are grouped for easy access in a `Global 433 gateway config` node.
+    - Some useful meteorological functions are implemented in a singleton object `context.global.meteoUtils` to allow easy reuse in any flow/node.
 
 3) the custom device "_Auriol_IAN_114435"  groups three probes (temperature, wind, rain) and follows the rules:
      - Unit of measurement in SI (°C, m/s, etc...)
-     - Meteorological day with user-defined start time (default 09:00:00), compensated for DST.
+     - Uses a meteorological day with user-defined start time (default 09:00:00), compensated for DST.
      - Wind direction calibration feature (when changing the battery)
      - In output we get all the values ​​received by the probes, plus the following values, calculated from the '`data process`' node:
          - Meteorological 'Day of year' ( __day_ ) 
