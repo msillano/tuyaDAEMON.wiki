@@ -77,6 +77,7 @@ Time to make some design choices:
 2) General characteristics
     - `Random ID` user configuration for all handled devices (when changing the battery).
     - Uses the `RT/AVG filter` subflow to everage device data (optional, e.g. every 5 min).
+      _note: the user can select which `dp` to record in the `toyathome` DB for subsequent processing (see [`hide`](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#output-control))._
     - Send any extra data captured as a warning message.
     - As usual, user runtime configuraton data are grouped for easy access in a `Global 433 gateway config` node.
     - Some useful meteorological functions are implemented in a singleton object `context.global.meteoUtils` to allow easy reuse in any flow/node.
