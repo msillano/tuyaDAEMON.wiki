@@ -108,6 +108,8 @@ If you are receiving signals from other probes in a stable way, you can add a cu
      -  calculate the added 'dps' (optional).
 5) If required, add also an 'AVG _newDevice' input node with average definitions.
 
+In production, you can reduce the computational load by selecting only the useful protocols in the 'rtl_a33' node.
+
 ## 5. notes about _RT/AVG filter_ subflow ##
 
 This subflow filter for **tuyaDAEMON** allows the processing of individual messages in _real time_, or the creation of an _averaged sampling_. This subflow is a generic node that can be used with data messages from any tuyaDAEMON device.
