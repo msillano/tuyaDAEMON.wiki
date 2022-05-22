@@ -169,3 +169,15 @@ The simplest and user-convenient way to set this value is to add it into the `Gl
  - If a 'dp' is in `dp_max` or `dp_min` trigger lists, we get the `maximum` or the `minimum` stored value in place of the `average`.
  - Warning: in `AVG mode` do not mix 'local' and 'remote' messages for the same device.
  
+###  context.global.meteoUtils 
+
+| method | parameters | description|
+| --- | --- | --- |
+| `getDOY`  | (`aDate`= null) | returns the meteorological day-of-year. If `aDate` missed or null, uses now|
+|`isDayChanged` | (`nowDay`) | returns true if meteorological day is changed, else false. param `(flow.)nowDay` an unique name used to store DOY|
+|`toFahrenheit`| (_tc_)| converts a temperature from [°Celsius] to [°Fahrenheit] |
+|`toCelsius`| (`tf`)| converts a temperature from [°Fahrenheit] to [°Celsius]|
+|`toKmHr`| (`v`)| converts a speed from [m/s] to [Km/h]|
+|`evalHeatIndex `| (tc, RH)| Returns the NOAA Heat Index [°C] (see [here](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3801457/)) |
+|`evalDewPoint`| (tc, RH)| Returns the Dew Point [°C] (see [here](https://en.wikipedia.org/wiki/Dew_point)) |
+|`evalWindChill`| (tc, RH, hi)| Returns the Wind Chill [°C] (see [here](https://en.wikipedia.org/wiki/Wind_chill)) |
