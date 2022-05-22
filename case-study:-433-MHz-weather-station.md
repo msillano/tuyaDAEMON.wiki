@@ -75,16 +75,16 @@ At this point I have to make some choices:
 <img  src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/Immagine%202022-05-18%20125527.png?raw=true" width=800>
 
 2) General characteristics
-    - Random ID configuration for all handled devices (when changing the battery).
-    - Uses the `RT/AVG filter` subflow to group device data (optional, e.g. every 5 min).
+    - `Random ID` user configuration for all handled devices (when changing the battery).
+    - Uses the `RT/AVG filter` subflow to everage device data (optional, e.g. every 5 min).
     - Send any extra data captured as a warning message.
 
-3) the device "_Auriol_IAN_114435"  groups three probes and follows the rules:
+3) the custom device "_Auriol_IAN_114435"  groups three probes (temperature, wind, rain) and follows the rules:
      - Unit of measurement in SI (°C, m/s, etc...)
      - Meteorological day with user-defined start time (default 09:00:00), compensated for DST.
      - Wind direction calibration feature (when changing the battery)
      - In output we get all the values ​​received by the probes, plus the following values, calculated from the '`data process`' node:
-         - Day of year ( __day_ ) 
+         - Meteorological 'Day of year' ( __day_ ) 
          - Daily rainfall (__rain_day_mm_)
          - Daily gust (__wind_daymax_m_s_ the max wind speed, 2 min avg)
          - Heat index (__heat_index_ Celsius, see [https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml](https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml))
@@ -96,11 +96,17 @@ At this point I have to make some choices:
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/exampleauriol.png?raw=true)
 
 ## 4. customization: how to add more 433 devices ##
-If you are receiving signals from other probes in a stable way, you can add a custom device to 433 gateways. Here's how to proceed.
+If you are receiving signals from other probes in a stable way, you can add a custom tuyaDAEMON device to the '433 gateway'. Here's how to proceed:
 
-1) define the new device in alldevices: with id (e.g. newId) and all the dps received plus other optional dps calculated by the device driver (if you want you can use tuyaDEAMONtool for this phase).
-
-2) add in
+1) Define a new fake device in alldevices: with the device id (e.g. _newDevice) and all the dps received plus other optional dps calculated by the device driver (you can use [tuyaDAEMON-toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) for this phase).
+2) In 'global 433 gateway config' node add
+   -  flow.RND_XXX   the probe random ID (if used by probe)
+   -  flow._newDevice_AVERAGE = true to use the average feature (optional)
+3) Add a new output to 'RX data selector' node, update the code to select only the new device data objects.
+4) Add a new function node 'newDevice process' to
+     -  map probe data to  defined tuyaDAEMON dps.
+     -  calculate the added 'dps' (optional).
+5) If required, add also an 'AVG _newDevice' input node with average definitions.
 
 ## 5. notes about _RT/AVG filter_ subflow ##
 
