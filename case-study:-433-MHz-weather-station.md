@@ -83,7 +83,7 @@ Time to make some design choices:
 
 3) the custom device "_Auriol_IAN_114435"  groups three probes (temperature, wind, rain) and follows the rules:
      - Unit of measurement in SI (°C, m/s, etc...)
-     - Uses a meteorological day with user-defined start time (default 09:00:00), compensated for DST.
+     - Uses a meteorological day with user-defined rollover time (default 09:00:00), compensated for DST (see [here](https://cumuluswiki.org/a/Meteorological_day).
      - Wind direction calibration feature (when changing the battery)
      - In output we get all the values ​​received by the probes, plus the following values, calculated from the '`data process`' node:
          - Meteorological 'Day of year' ( __day_ ) 
