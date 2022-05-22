@@ -127,21 +127,34 @@ For devices in `'AVG' mode`, all input messages are stored. A special "trigger" 
     <dd>  the number of digit used in average results.
  </dd>
 
-### Input _device msg_
+### Input: _device msg_
 
   Any message from any device (real, virtual, custom). For details see `CORE.logging` link node.
 
+````
+   msg.payload:{     
+         "deviceId": gatewayID|deviceid,             // from virtual devices => "deviceId": gatewayId
+          ...                                        // more 
+         "data": {
+            "cid": deviceid,                         // only from virtual devices
+            "dps": {
+                  "dp": value,    
+                  ...                                // more dps (optional)
+                 }
+             ...                                     // more
+             }} 
+````
 ### Input _trigger msg_
 
 This message fires a device ouput message with  averaged data, and causes the reset of the internal storage.
 ````
-    message
+    msg:{
         topic    = 'average'           '        (mandatory)
         device   = '<deviceId>'                 (as in `alldevices`, mandatory)
         dp_max   = ['<dp1>', '<dp2>', ...]      (optional)
         dp_min   = ['<dp1>', '<dp2>', ...]      (optional)
         dp_round = ['<dp1>', '<dp2>', ...]      (optional)
-    
+        }
 ````
 The simplest way to generate trigger messages at fixed time intervals is to use of a standard 'input' node, setting `interval` to the required value. 
 
