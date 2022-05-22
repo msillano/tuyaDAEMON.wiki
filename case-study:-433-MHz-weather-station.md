@@ -125,10 +125,11 @@ For devices in `'AVG' mode`, all input messages are stored. A special "trigger" 
 This message fires a device ouput message with  averaged data, and causes the reset of the internal storage.
 ````
     message
-        topic  = 'average'           '        (mandatory)
-        device = '<deviceId>'                 (as in `alldevices`, mandatory)
-        dp_max = ['<dp1>', '<dp2>', ...]      (optional)
-        dp_min = ['<dp1>', '<dp2>', ...]      (optional)
+        topic    = 'average'           '        (mandatory)
+        device   = '<deviceId>'                 (as in `alldevices`, mandatory)
+        dp_max   = ['<dp1>', '<dp2>', ...]      (optional)
+        dp_min   = ['<dp1>', '<dp2>', ...]      (optional)
+        dp_round = ['<dp1>', '<dp2>', ...]      (optional)
     
 ````
 The simplest way to generate trigger messages at fixed time intervals is to use of a standard 'input' node, setting `interval` to the required value. 
@@ -137,7 +138,7 @@ The simplest way to generate trigger messages at fixed time intervals is to use 
 
 ### Details
 
-This subflow can handle messages from one or more devices, with a user-defined strategy for each device, and it is designed to allow for a simple upgrade for any existing **tuyaDAEMON** module or device.
+This subflow can handle messages from one or more devices, with a user-defined strategy for each device, and it is designed to allow for a simple upgrade of any existing **tuyaDAEMON** module or device.
 
 **Condition to enable the `AVG mode` for a device**:
 
@@ -149,10 +150,11 @@ In the flow using this subflow must be defined:
 The simplest and user-convenient way to set this value is to add it into the `Global MODULE config` node, present in all tuyaDEAMON modules.
 
 **Processing `dps` rules in `AVG mode`**:
- - The `dps` full list is keep, for any device, from the `global.alldevices` object (see the `CORE.Global CORE config` node).
- - In output are present only the `dps` with at least one value in stored inputs.
- - If the `dp` value '`isNaN()`' (i.e. not numeric) automatically in output is used the last value.
- - If the `dp` value is `numeric`, in output we get the `average` of all stored input values (default).
+ - The `dps` full list is taken, for any device, from the `global.alldevices` object (see the `CORE.Global CORE config` node).
+ - In the output are only the `dps` with at least one value in the stored inputs.
+ - If the `dp` value '`isNaN()`' (i.e. not numeric) automatically the last value is used in output.
+ - If the `dp` value is `numeric`, we get the `average` of all stored input values as output (default).
+ - The `average` is rounded to an integer if 'dp' is in the `dp_round` trigger list,  else it is with user-defined `decimal digits`. 
  - If a 'dp' is in `dp_max` or `dp_min` trigger lists, we get the `maximum` or the `minimum` stored value in place of the `average`.
  - Warning: in `AVG mode` do not mix 'local' and 'remote' messages for the same device.
  
