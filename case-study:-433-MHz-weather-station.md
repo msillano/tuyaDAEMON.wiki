@@ -174,7 +174,7 @@ The simplest and user-convenient way to set this value is to add it into the `Gl
 | method | parameters | description|
 | --- | --- | --- |
 | `getDOY`  | (`aDate`= null) | returns the meteorological day-of-year. If `aDate` missed or null, uses now|
-|`isDayChanged` | (`nowDay`) | returns true if meteorological day is changed, else false. param `(flow.)nowDay`: a local unique name used to store DOY|
+|`isDayChanged` | (`nowDay`) | returns `true` first time and if the meteorological day is changed, else `false`; param `(flow.)nowDay`: a local unique name where it store DOY|
 |`toFahrenheit`| (_tc_)| converts a temperature from [°Celsius] to [°Fahrenheit] |
 |`toCelsius`| (`tf`)| converts a temperature from [°Fahrenheit] to [°Celsius]|
 |`toKmHr`| (`v`)| converts a speed from [m/s] to [Km/h]|
