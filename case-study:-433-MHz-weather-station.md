@@ -138,7 +138,7 @@ For devices in `'AVG' mode`, all input messages are stored. A special "trigger" 
          "data": {
             "cid": deviceid,                         // only from virtual devices
             "dps": {
-                  "dp": value,    
+                  <dp>: value,    
                   ...                                // more dps (optional)
                  }
              ...                                     // more
