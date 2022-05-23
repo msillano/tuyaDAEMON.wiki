@@ -114,9 +114,12 @@ If you are receiving signals from other probes in a stable way, you can add a cu
 
 In production, you can reduce the computational load by selecting only the useful protocols in the 'rtl_a33' node.
 
-## 6. last version of 433 gateway + weather statio + extra_temperature
-The last version of 433 gateway(+ weather statio + extra_temperature) can be download from [https://github.com/msillano/tuyaDAEMON/tree/main/extra/433_gateway](https://github.com/msillano/tuyaDAEMON/tree/main/extra/433_gateway).
+## 6. last version
+The last version of 433 gatewaycan be download from [https://github.com/msillano/tuyaDAEMON/tree/main/extra/433_gateway](https://github.com/msillano/tuyaDAEMON/tree/main/extra/433_gateway).
 
+Code includes also the devices:
+    - [weather_station](https://github.com/msillano/tuyaDAEMON/blob/main/devices/433%20gateway/device_Auriol_IAN_114435.pdf) 
+    - extra_temperature 
 
 ## 7. notes about _RT/AVG filter_ subflow ##
 
