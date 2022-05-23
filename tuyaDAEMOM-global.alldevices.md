@@ -159,7 +159,7 @@ Rich optional structure (used by CORE, _system):
        _note: the same device can exist as a `'real'` (or `'virtual'`) device (id from Tuya) for test purposes,  and as a `'mirror'` device (id from code) in production._
 
 10) a `fake device` can use any `dp`. Suggestions:
-    - `'mirror' devices`: equal to TUYATRG number (I chose 1000-1999),  used by **tuyaTRIGGERS** extension, defined in code so cannot be changed. 
+    - `'mirror' devices`: equal to TUYATRG number (1 - 86500, see `core_TRIGGER.triggerMAP` node for details),  used by **tuyaTRIGGER** extension, defined in code so cannot be changed. 
     - `'software' and 'custom' devices`: uses numbers or a string starting with an underscore ("_mode"),  defined in code, the user can't change it.
 11) classifies the `real devices` using the type of power supply, values: `'BAT'` | `'AC'` | `'UPS'`, optional (default 'BAT'), used by SYSTEM.
     - `'BAT'` == Battery powered.
