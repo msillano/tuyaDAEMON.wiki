@@ -9,8 +9,6 @@
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_ACmeter.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/ACmeter/device_ACmeter.pdf) [ACmeter](https://github.com/msillano/tuyaDAEMON/blob/main/devices/ACmeter/device_ACmeter.pdf) 
 
-- [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Auriol_IAN_114435.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/433%20gateway/device_Auriol_IAN_114435.pdf) [Weather station](https://github.com/msillano/tuyaDAEMON/blob/main/devices/433%20gateway/device_Auriol_IAN_114435.pdf) 
-
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Alarm_siren.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Alarm_siren/device_Alarm_siren.pdf) [Alarm_siren](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Alarm_siren/device_Alarm_siren.pdf) 
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Door_Sensor.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Door_Sensor/device_Door_Sensor.pdf) [Door_Sensor](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Door_Sensor/device_Door_Sensor.pdf) 
@@ -42,6 +40,8 @@
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Water_leak_sensor.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Water_leak_sensor/device_Water_leak_sensor.pdf) [Water_leak_sensor](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Water_leak_sensor/device_Water_leak_sensor.pdf) 
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_watering_sys.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/watering_sys/device_watering_sys.pdf) [watering_sys (custom)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/watering_sys/device_watering_sys.pdf) 
+
+- [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Auriol_IAN_114435.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/433%20gateway/device_Auriol_IAN_114435.pdf) [Weather station](https://github.com/msillano/tuyaDAEMON/blob/main/devices/433%20gateway/device_Auriol_IAN_114435.pdf) 
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_WiFi_IP_Camera.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/WiFi_IP_Camera/device_WiFi_IP_Camera.pdf) [WiFi_IP_Camera](https://github.com/msillano/tuyaDAEMON/blob/main/devices/WiFi_IP_Camera/device_WiFi_IP_Camera.pdf) 
 
