@@ -114,7 +114,11 @@ If you are receiving signals from other probes in a stable way, you can add a cu
 
 In production, you can reduce the computational load by selecting only the useful protocols in the 'rtl_a33' node.
 
-## 6. notes about _RT/AVG filter_ subflow ##
+## 6. last version of 433 gateway + weather statio + extra_temperature
+The last version of 433 gateway(+ weather statio + extra_temperature) can be download from [https://github.com/msillano/tuyaDAEMON/tree/main/extra/433_gateway](https://github.com/msillano/tuyaDAEMON/tree/main/extra/433_gateway).
+
+
+## 7. notes about _RT/AVG filter_ subflow ##
 
 This subflow filter for **tuyaDAEMON** allows the processing of individual messages in _real time_, or the creation of an _averaged sampling_. This subflow is a generic node that can be used with data messages from any tuyaDAEMON device.
 
@@ -183,7 +187,7 @@ The simplest and user-convenient way to set this value is to add it into the `Gl
  - If a 'dp' is in `dp_max` or `dp_min` trigger lists, we get the `maximum` or the `minimum` stored value in place of the `average`.
  - Warning: in `AVG mode` do not mix 'local' and 'remote' messages for the same device.
  
-###  context.global.meteoUtils 
+## 8. functions in  context.global.meteoUtils 
 
 | method | parameters | description|
 | --- | --- | --- |
