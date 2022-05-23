@@ -99,7 +99,15 @@ This device simply groups 2 spare temperature probes, from old time+temperature 
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/exampleauriol.png?raw=true)
 
-## 5. customization: how to add more 433 devices ##
+## 5. last version
+The last version of 433 gatewaycan be download from [https://github.com/msillano/tuyaDAEMON/tree/main/extra/433_gateway](https://github.com/msillano/tuyaDAEMON/tree/main/extra/433_gateway).
+
+Code includes also the devices:
+ 
+ - [weather_station](https://github.com/msillano/tuyaDAEMON/blob/main/devices/433%20gateway/device_Auriol_IAN_114435.pdf) 
+ - extra_temperature 
+
+## 6. customization: how to add more 433 devices ##
 If you are receiving signals from other probes in a stable way, you can add a custom tuyaDAEMON device to the '433 gateway'. Here's how to proceed:
 
 1) Define a new fake device in alldevices: with the device id (e.g. _newDevice) and all the dps received plus other optional dps calculated by the device driver (you can use [tuyaDAEMON-toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) for this phase).
@@ -113,13 +121,6 @@ If you are receiving signals from other probes in a stable way, you can add a cu
 5) If required, add also an 'AVG _newDevice' input node with average definitions.
 
 In production, you can reduce the computational load by selecting only the useful protocols in the 'rtl_a33' node.
-
-## 6. last version
-The last version of 433 gatewaycan be download from [https://github.com/msillano/tuyaDAEMON/tree/main/extra/433_gateway](https://github.com/msillano/tuyaDAEMON/tree/main/extra/433_gateway).
-
-Code includes also the devices:
-    - [weather_station](https://github.com/msillano/tuyaDAEMON/blob/main/devices/433%20gateway/device_Auriol_IAN_114435.pdf) 
-    - extra_temperature 
 
 ## 7. notes about _RT/AVG filter_ subflow ##
 
