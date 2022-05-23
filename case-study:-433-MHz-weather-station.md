@@ -86,7 +86,7 @@ Time to make some design choices:
      - Unit of measurement in SI (°C, m/s, etc...)
      - Uses a meteorological day with user-defined rollover time (default 09:00:00), compensated for DST (see [here](https://cumuluswiki.org/a/Meteorological_day)).
      - Wind direction calibration feature (when changing the battery)
-     - In output we get all the values ​​received by the probes, plus the following values, calculated from the '`data process`' node:
+     - In [output we get](https://github.com/msillano/tuyaDAEMON/blob/main/devices/433%20gateway/device_Auriol_IAN_114435.pdf)  all the values ​​received by the sensors, plus the following values, calculated from the '`data process`' node:
          - Meteorological 'Day of year' ( __day_ ) 
          - Daily rainfall (__rain_day_mm_)
          - Daily gust (__wind_daymax_m_s_ the max wind speed, 2 min avg)
