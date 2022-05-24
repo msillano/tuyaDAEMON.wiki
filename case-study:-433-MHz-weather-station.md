@@ -193,6 +193,8 @@ The simplest and user-convenient way to set this value is to add it into the `Gl
  
 ## 8. functions in  context.global.meteoUtils 
 
+  This global singleton is build by the code 'On Start' in '433 gateway startup' node, [see details](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#implementation-notes).
+
 | method | parameters | description|
 | --- | --- | --- |
 | `getDOY`  | (`aDate`= null) | returns the meteorological day-of-year. If `aDate` missed or null, uses now|
