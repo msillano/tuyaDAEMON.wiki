@@ -369,9 +369,9 @@ Later I found a different and [simpler way](https://discourse.nodered.org/t/mete
    - Nothing extra to add to function nodes to use global methods.
    - Simple standard OO use: `context.global.alldevices.a_method(params)` (memory only context access style); use of 'this' in methods, reduced and clean code.
    - Faster than 2.0 JSON strategy:  31s vs 106s in 10000 loop test.
-   - implemented inside the CORE flow, without external files or changes to node-red [settings file](https://discourse.nodered.org/t/global-function-for-multiple-function-nodes/42394/6?u=msillano) (good).
+   - implemented inside the CORE flow, without external files or changes to node-red [settings file](https://discourse.nodered.org/t/global-function-for-multiple-function-nodes/42394/6) (good).
 
-note: same strategy is used in ver. 2.2.0 to build more singleton objects, e.g. to encapsulate in a singleton all `decode(device-value)/encode(user-value)` functions.
+note: same strategy is used in ver. 2.2.0 to build more singleton objects, e.g. to encapsulate in a singleton all `decode(device-value)/encode(user-value)` functions, or for [public libraries](https://discourse.nodered.org/t/meteo-utils-functions-library-meteoutils-constructor/62977).
 
 | method | parameters | description|
 | --- | --- | --- |
