@@ -80,7 +80,7 @@ Time to make some design choices:
       _note: the user can select which `dp` to record in the `toyathome` DB for subsequent processing (see [`hide`](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#output-control))._
     - Send any extra data captured as a warning message.
     - As usual, user runtime configuraton data are grouped for easy access in a `Global 433 gateway config` node.
-    - Some useful meteorological functions are implemented in a singleton object `context.global.meteoUtils` to allow easy reuse in any flow/node.
+    - Some useful meteorological functions are implemented in a [singleton object](https://discourse.nodered.org/t/meteo-utils-library-meteoutils-constructor/62977) `context.global.meteoUtils` to allow easy reuse in any flow/node.
 
 3) the custom device "_Auriol_IAN_114435"  groups three probes (temperature, wind, rain) and follows the rules:
      - Unit of measurement in SI (°C, m/s, etc...)
