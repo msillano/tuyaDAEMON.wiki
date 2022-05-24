@@ -358,7 +358,7 @@ But libraries of utility functions are very useful: the code maintenance is easi
 
 _since 2.0_
 
-As partial solution I [found](https://discourse.nodered.org/t/include-functions-file-in-function-node-possible/36981/17) a  way to use functions stored in a JSON string. Not so easy to use, requires a [wrapper function](https://stackoverflow.com/questions/49125059/how-to-pass-parameters-to-an-eval-based-function-injavascript) in any node, but it is working.
+As partial solution I [found](https://discourse.nodered.org/t/include-functions-file-in-function-node-possible/36981/17) a  way to use functions stored in a JSON string. Not so easy to use, it requires JSON stringification (hard debug) and a [wrapper function](https://stackoverflow.com/questions/49125059/how-to-pass-parameters-to-an-eval-based-function-injavascript) in any node, but it is working.
 
 _since 2.2.0_
 
