@@ -190,6 +190,16 @@ The simplest and user-convenient way to set this value is to add it into the `Gl
  - The `average` is rounded to an integer if 'dp' is in the `dp_round` trigger list,  else it is with user-defined `decimal digits`. 
  - If a 'dp' is in `dp_max` or `dp_min` trigger lists, we get the `maximum` or the `minimum` stored value in place of the `average`.
  - Warning: in `AVG mode` do not mix 'local' and 'remote' messages for the same device.
+
+## 8. 'Weather station' view
+   To extract weather data from the 'messages' table in a more useful format you can create a 'view':
+
+
+
+
+ using this SQL query:
+
+
  
 ## 8. functions in  context.global.meteoUtils 
 
