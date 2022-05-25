@@ -114,7 +114,7 @@ _Tuya is a WiFi solution that occupies a particular place in the current commerc
 does NOT produce its own devices, but offers 2 services, one dedicated to hardware
 manufacturers, the other to users._**
 
-Tuya offers **_manufacturers_** ready-made firmware, built using predefined modules (similar to how [ESPHome](https://esphome.io/) does for ESP8266/ESP32 based DIY projects). This solution cuts costs and time for new products. Tuya states that 5000+ devices use their platform (see [https://expo.tuya.com](https://expo.tuya.com)).
+Tuya offers **_manufacturers_** ready-made HW modules and firmware, built using predefined modules (similar to how [ESPHome](https://esphome.io/) does for ESP8266/ESP32 based DIY projects). This solution cuts costs and time for new products. Tuya states that 5000+ devices use their platform (see [https://expo.tuya.com](https://expo.tuya.com)).
 The Tuya firmware offers an infinite number of options: connection using various channels: WiFi, ZigBee, and others, OTA (on the air) update, user interface design, integration with Alexa and Google Home, etc... All continuously updated.
 
 It offers **_users_** free use of a very efficient cloud, with 5 centers: [China, East US, West US, Europe, and India](https://developer.tuya.com/en/docs/iot/tuya-smart-cloud-platform-overview?id=K914joiyhhf7r):
