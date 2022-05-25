@@ -122,7 +122,30 @@ If you are receiving signals from other probes in a stable way, you can add a cu
 
 In production, you can reduce the computational load by selecting only the useful protocols in the 'rtl_a33' node.
 
-## 7. notes about _RT/AVG filter_ subflow ##
+## 7. 'Weather station' view
+   To extract weather data from the 'messages' table in a more useful format you can create a 'view' with a record every 5 minutes:
+
+<img  src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/Immagine%202022-05-25%20082425.png?raw=true" width=800>
+
+ using this MYSQL query:
+````
+SELECT `timestamp`,
+MAX(CASE WHEN messages.dps ="_day" THEN messages.value END) "day",
+MAX(CASE WHEN messages.dps ="_temperature" THEN messages.value END) "temp",
+MAX(CASE WHEN messages.dps ="_humidity" THEN messages.value END) "hum",
+MAX(CASE WHEN messages.dps ="_rain_day_mm" THEN messages.value END) "rain",
+MAX(CASE WHEN messages.dps ="_wind_avg_m_s" THEN messages.value END) "wind",
+MAX(CASE WHEN messages.dps ="_heat_index" THEN messages.value END) "HI",
+MAX(CASE WHEN messages.dps ="_dew_point" THEN messages.value END) "DP",
+MAX(CASE WHEN messages.dps ="_wind_chill" THEN messages.value END) "WC",
+MAX(CASE WHEN messages.dps ="_wind_max_m_s" THEN messages.value END) "WM",
+MAX(CASE WHEN messages.dps ="_wind_dir_deg" THEN messages.value END) "dir"
+FROM messages
+WHERE `device-id`='_Auriol_IAN_114435' 
+GROUP BY `timestamp`
+ORDER BY `timestamp` ASC
+````
+## 8. notes about _RT/AVG filter_ subflow ##
 
 This subflow filter for **tuyaDAEMON** allows the processing of individual messages in _real time_, or the creation of an _averaged sampling_. This subflow is a generic node that can be used with data messages from any tuyaDAEMON device.
 
@@ -190,30 +213,6 @@ The simplest and user-convenient way to set this value is to add it into the `Gl
  - The `average` is rounded to an integer if 'dp' is in the `dp_round` trigger list,  else it is with user-defined `decimal digits`. 
  - If a 'dp' is in `dp_max` or `dp_min` trigger lists, we get the `maximum` or the `minimum` stored value in place of the `average`.
  - Warning: in `AVG mode` do not mix 'local' and 'remote' messages for the same device.
-
-## 8. 'Weather station' view
-   To extract weather data from the 'messages' table in a more useful format you can create a 'view' with a record every 5 minutes:
-
-<img  src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/Immagine%202022-05-25%20082425.png?raw=true" width=800>
-
- using this MYSQL query:
-````
-SELECT `timestamp`,
-MAX(CASE WHEN messages.dps ="_day" THEN messages.value END) "day",
-MAX(CASE WHEN messages.dps ="_temperature" THEN messages.value END) "temp",
-MAX(CASE WHEN messages.dps ="_humidity" THEN messages.value END) "hum",
-MAX(CASE WHEN messages.dps ="_rain_day_mm" THEN messages.value END) "rain",
-MAX(CASE WHEN messages.dps ="_wind_avg_m_s" THEN messages.value END) "wind",
-MAX(CASE WHEN messages.dps ="_heat_index" THEN messages.value END) "HI",
-MAX(CASE WHEN messages.dps ="_dew_point" THEN messages.value END) "DP",
-MAX(CASE WHEN messages.dps ="_wind_chill" THEN messages.value END) "WC",
-MAX(CASE WHEN messages.dps ="_wind_max_m_s" THEN messages.value END) "WM",
-MAX(CASE WHEN messages.dps ="_wind_dir_deg" THEN messages.value END) "dir"
-FROM messages
-WHERE `device-id`='_Auriol_IAN_114435' 
-GROUP BY `timestamp`
-ORDER BY `timestamp` ASC
-````
  
 ## 9. functions in  context.global.meteoUtils 
 
