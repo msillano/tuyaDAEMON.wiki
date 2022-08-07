@@ -203,7 +203,7 @@ In the flow using this subflow must be defined:
     flow.<deviceid>_AVERAGE = true     (mandatory)
 ````
 
-The simplest and user-convenient way to set this value is to add it into the `Global MODULE config` node, present in all tuyaDEAMON modules.
+The simplest and user-convenient way to set this value is to add it into the `Global MODULE config` node, present in all tuyaDEAMON modules: it acts as a switch to enable or disable the 'average' function.
 
 **Processing `dps` rules in `AVG mode`**:
  - The `dps` full list is taken, for any device, from the `global.alldevices` object (see the `CORE.Global CORE config` node).
@@ -214,6 +214,16 @@ The simplest and user-convenient way to set this value is to add it into the `Gl
  - If a 'dp' is in `dp_max` or `dp_min` trigger lists, we get the `maximum` or the `minimum` stored value in place of the `average`.
  - Warning: in `AVG mode` do not mix 'local' and 'remote' messages for the same device.
  
+
+### the subflow 'explode'
+   Using the _RT/AVG filter_ subflow alone do not get the expected result in case of Objects (structures). _Example: see [BreakerDIN](https://github.com/msillano/tuyaDAEMON/blob/main/devices/BreakerDIN/device_BreakerDIN.pdf) where a `dP` (6) uses a structure to send 4 RT values._
+   
+The subflow **Explode** early decodes (using a decode user function) one data structure and adds the atomic values to the payload.
+It is recursive, and, of course, the new values must be defined also in alldevices, as `_<dp>.<path>` (e.g. `_6.V` or `_6.Leack` ), as `PUSH` (user can't GET/SET them).
+
+![use sample](https://github.com/msillano/tuyaDAEMON/blob/main/pics/explode01.jpg?raw=true)
+
+
 ## 9. functions in  context.global.meteoUtils 
 
   This global singleton is build by the code 'On Start' in '433 gateway startup' node, [see details](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#implementation-notes).
