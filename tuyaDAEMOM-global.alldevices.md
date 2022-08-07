@@ -317,14 +317,17 @@ The same, used alone:
                                         "id": "_testPing24H",
                                         ... more ... }}]}]
 ````
-   `action` rules:
-    - 'remote' is optional and static. It is the name of a tuyaDEAMON instance defined in [DEAMONmap](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones). 
-    - `device` (none|null|device-name|deviceCid|deviceId), can not be `undefined` if remote is missed.
-    - `device`, `property` and `value`:
-      - if any is missed (none) or undefined, the default is from `info` (`msg.info.device`, `msg.info.property`, `msg.info.value`) or from the _event_, else default is `undefined`.
-      - if any is === `null` becomes `undefined`, also if it exists in `info` or _event_ (e.g. 'SCHEMA' from local 'switch' device: { device:'switch', property: null, value:null}).
-      - else any can be an object (only value)  or a string (dynamic or static).
-    - _All commands in the `action` array are executed, but only if the related `test[]` eval() to `true`._
+`action` rules:
+  - 'remote' is optional and static. It is the name of a tuyaDEAMON instance defined in [DEAMONmap](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones). 
+  - `device` (none|null|device-name|deviceCid|deviceId), can not be `undefined` if remote is missed.
+   
+
+For `device`, `property` and `value`:
+   - if any is missed (none) or undefined, the default is from `info` (`msg.info.device`, `msg.info.property`, `msg.info.value`) or from the _event_, else default is `undefined`.
+   - if any is === `null` becomes `undefined`, also if it exists in `info` or _event_ (e.g. 'SCHEMA' from local 'switch' device: { device:'switch', property: null, value:null}).
+   - else any can be an object (only value)  or a string (dynamic or static).
+    
+ _All commands in the `action` array are executed, but only if the related `test[]` eval() to `true`._
 
 3. optional "test[]" is an array of expressions that can verify some conditions required to fire all commands in `action[]`. Any expression MUST `eval()` to `true|false`, examples:
       - testing the 'value' of the answer message (it is decoded in `msg.info.value`). (e.g 'msg.info.value.count > 0')
