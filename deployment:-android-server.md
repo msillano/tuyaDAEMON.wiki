@@ -35,3 +35,15 @@ The goal is to get a professional look, as I will use the TV screen in the livin
 The starting HW is an X88 PRO [Android 11, 4GB RAM 32GB ROM](https://www.amazon.it/gp/product/B08CN5376F/ref=ppx_yo_dt_b_asin_title_o02_s00) with a mini keyboard included (€ 43.99) .
 
 <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/android02.jpg?raw=true" width=400, heigth=500 />
+
+First of all I installed some generic utilities: **Opera Mini**, **APKPure**, **F-Droid**.
+Then I installed, after some research and trying:
+- **Termux 118** (Android 7+) from F-Droid. The next 119 version should be compatible from Android 5+.
+- **FTP Server Ultimate** (starts automatically)
+- **KickWeb Server**. (you need to act on a button :() with web server, PHP, MySQL, phaMyAdmin.
+These programs should start automatically on boot. I also installed:
+- **MacroDroid** to try to make the start automatic (I have not succeeded completely yet), and for the management of shortcuts. As an alternative there is also Automate.
+More:
+- **PAW Server**, a web server with extensions for Android ... it might be useful.
+- a simple launcher (Apex) to manage the overall look and feel in production.
+
