@@ -26,3 +26,11 @@ Continue the installation as [usual.](https://github.com/msillano/tuyaDAEMON/blo
 Of course, I use my main Windows PC as a development environment. Updating the remote is easy: I open 2 node-red windows on the screen (local and remote) and  export the flows to the clipboard from the PC then import them on the server.
 
 Enjoy.
+
+# 2022 update
+
+I found myself in the position of needing another 24/7 TuyaDAEMOIN server for the beach house, for a typically domotic application: control of energy consumption and management of solar panels, management of air conditioners and garden watering.
+The goal is to get a professional look, as I will use the TV screen in the living room, with small applications on the phone for the most frequent commands. Graphs and statistics via cloud or via WEB server with dynamic DSN (no_ip).
+
+The starting HW is an X88 PRO [Android 11, 4GB RAM 32GB ROM] (https://www.amazon.it/gp/product/B08CN5376F/ref=ppx_yo_dt_b_asin_title_o02_s00) with a mini keyboard included (€ 43.99) .
+
