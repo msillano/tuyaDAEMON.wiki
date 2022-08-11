@@ -32,5 +32,6 @@ Enjoy.
 I found myself in the position of needing another 24/7 TuyaDAEMOIN server for the beach house, for a typically domotic application: control of energy consumption and management of solar panels, management of air conditioners and garden watering.
 The goal is to get a professional look, as I will use the TV screen in the living room, with small applications on the phone for the most frequent commands. Graphs and statistics via cloud or via WEB server with dynamic DSN (no_ip).
 
-The starting HW is an X88 PRO [Android 11, 4GB RAM 32GB ROM] (https://www.amazon.it/gp/product/B08CN5376F/ref=ppx_yo_dt_b_asin_title_o02_s00) with a mini keyboard included (€ 43.99) .
+The starting HW is an X88 PRO [Android 11, 4GB RAM 32GB ROM](https://www.amazon.it/gp/product/B08CN5376F/ref=ppx_yo_dt_b_asin_title_o02_s00) with a mini keyboard included (€ 43.99) .
 
+<img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/android02.jpg?raw=true" width=400, heigth=500 />
