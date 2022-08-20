@@ -59,7 +59,7 @@ and I made the file executable: I use this to run _node-red_  (`> ./daemon.sh`).
 Then I opened, on the development PC, two node-red windows: one local, the other connected to the Android server (in my case: `http://192.168.1.23:2022`):
 1. Looking at the local list of installed nodes (`manage palette|Nodes`) I installed the same nodes in node-red on Android (`manage palette|Install`).
 2. Locally I opened the 'CORE' flow, then the I done the `Export|current flow|Copy to clipboard` command.
-3. In _node-red on Android_ I used `Import Nodes|Paste flow json`, executed `paste`, chose new `flow`.
+3. In _node-red on Android_ I used `Import Nodes|Paste flow json`, executed `paste`, chose `new flow`.
 
 Last I used the `Deploy` command and **tuyaDAEMON** started working !. Driven by the error messages I had to:
 1. Update `GLOBAL.remotemap` (Node '`* Global CORE config`' with the URLs of the new server.
