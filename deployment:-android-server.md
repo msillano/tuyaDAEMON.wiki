@@ -62,8 +62,8 @@ Then I opened, on the development PC, two node-red windows: one local, the other
 3. In _node-red on Android_ I used `Import Nodes|Paste flow json`, executed `paste`, chose `new flow`.
 
 Last I used the `Deploy` command and **tuyaDAEMON** started working !. Driven by the error messages I had to:
-1. Update `GLOBAL.remotemap` (Node '`* Global CORE config`' with the URLs of the new server.
+1. Update `GLOBAL.remotemap` (Node '`* Global CORE config`') with the URLs of the new server.
 2. Change `GLOBAL.instance_name` to the new name.
-3. Update name/password for access to Android MySql (values are not copied for security) in '`MySQLdatabase configuration nodes`'.
+3. Update name/password for access to Android MySql (values are not copied from local by node-red for security) in '`MySQLdatabase configuration nodes`'.
 
 Now I can continue the custom configuration of the **tuyaDEAMON server** by eliminating the devices that are not needed in the new server, copying other modules, etc...
