@@ -45,5 +45,25 @@ These programs should start automatically on boot. I also installed:
 - **MacroDroid** to try to make the start automatic (I have not succeeded completely yet), and for the management of shortcuts. As an alternative there is also Automate.
 More:
 - **PAW Server**, a web server with extensions for Android ... it might be useful.
-- a simple launcher (Apex) to manage the overall look and feel in production.
+- a simple launcher (**Apex**) to manage the overall look and feel in production.
 
+ _The instruction to install node-red on Android can be found in the [node-red site](https://nodered.org/docs/getting-started/android)._
+
+I adedd also a little script (using nano) in `~` (aka `/data/data/com.termux/files/home`):
+
+`go-red.sh:`
+   `node-red -p:2022`
+
+and I made the file executable: I use this to run _node-red_  (`> ./go-red.sh`).
+
+Then I opened, on the development PC, two node-red windows: one local, the other connected to the Android server (in my case: `http://192.168.1.23:2022`):
+1. Looking at the local list of installed nodes (`manage palette|Nodes`) I installed the same nodes in node-red on Android (`manage palette|Install`).
+2. Locally I opened the 'CORE' flow, then the I done the `Export|current flow|Copy to clipboard` command.
+3. In _node-red on Android_ I used `Import Nodes|Paste flow json`, executed `paste`, chose new `flow`.
+
+Last I used the `Deploy` command and **tuyaDAEMON** started working !. Driven by the error messages I had to:
+1. Update `GLOBAL.remotemap` (Node '`* Global CORE config`' with the URLs of the new server.
+2. Change `GLOBAL.instance_name` to the new name.
+3. Update name/password for access to Android MySql (values are not copied for security) in '`MySQLdatabase configuration nodes`'.
+
+Now I can continue the custom configuration of the **tuyaDEAMON server** by eliminating the devices that are not needed in the new server, copying other modules, etc...
