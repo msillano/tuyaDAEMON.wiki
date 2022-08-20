@@ -51,10 +51,10 @@ More:
 
 I adedd also a little script (using nano) in `~` (aka `/data/data/com.termux/files/home`):
 
-`go-red.sh:`
+`daemon.sh:`
    `node-red -p:2022`
 
-and I made the file executable: I use this to run _node-red_  (`> ./go-red.sh`).
+and I made the file executable: I use this to run _node-red_  (`> ./daemon.sh`).
 
 Then I opened, on the development PC, two node-red windows: one local, the other connected to the Android server (in my case: `http://192.168.1.23:2022`):
 1. Looking at the local list of installed nodes (`manage palette|Nodes`) I installed the same nodes in node-red on Android (`manage palette|Install`).
