@@ -40,8 +40,9 @@ First of all I installed some generic utilities: **Opera Mini**, **APKPure**, **
 Then I installed, after some research and trying:
 - **Termux 118** (Android 7+) from F-Droid. The next 119 version should be compatible from Android 5+.
 - **FTP Server Ultimate** (starts automatically)
-- **KickWeb Server**. (you need to act on a button :() with web server, PHP, MySQL, phaMyAdmin.
-These programs should start automatically on boot. I also installed:
+- **KickWeb Server**. (you need to act on a button :() with web server, PHP, MySQL, phaMyAdmin. See also this [article](https://ramtechtips.com/run-amp-stack-on-android).
+
+These programs should start automatically on boot. I also installed some extras:
 - **MacroDroid** to try to make the start automatic (I have not succeeded completely yet), and for the management of shortcuts. As an alternative there is also Automate.
 More:
 - **PAW Server**, a web server with extensions for Android ... it might be useful.
