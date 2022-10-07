@@ -59,8 +59,8 @@ In summary:
 
 I adedd also a little script (using nano) in `~` (aka `/data/data/com.termux/files/home`):
 
-                `daemon.sh:`
-                   `node-red -p:2022`
+                daemon.sh
+                   node-red -p:2022
 
 and I made the file executable: I use this to run _node-red_  (`> ./daemon.sh`).
 
