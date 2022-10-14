@@ -36,7 +36,18 @@ The starting HW is an X88 PRO [Android 11, 4GB RAM 32GB ROM](https://www.amazon.
 
 <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/android02.jpg?raw=true" width=400, heigth=500 />
 
-First of all I installed some generic utilities: **Opera Mini**, **Aptoide**, **APKPure**, **F-Droid**.
+First of all I installed (first download the `APK` file, then open the `file` APP, goto `Download` dir and click and install the `APK` file):
+- **MacroDroid** from [APKpure](https://apkpure.com/macrodroid-device-automation/com.arlosoft.macrodroid/download), to make the start automatic and for the management of shortcuts.
+- **Termux 118** (Android 7+) from [f-droid](https://f-droid.org/en/packages/com.termux/). The next 119 version should be compatible from Android 5+. For more info see [Termux-installazione](https://github.com/termux/termux-app#Installation).
+
+Now, inside Termux, using the [instructions](https://wiki.termux.com/wiki/Remote_Access) install FTP. In short:
+
+              pkg install busybox termux-services   
+                - restart (long-click on console, then `more...` and 
+              sv-enable ftpd
+              sv up ftpd
+
+some generic utilities: **Opera Mini**, **Aptoide**, **APKPure**, **F-Droid**.
 Then I installed, after some research and trying:
 - **Termux 118** (Android 7+) from F-Droid. The next 119 version should be compatible from Android 5+.
 - **FTP Server Ultimate** from APKpure (starts automatically)
