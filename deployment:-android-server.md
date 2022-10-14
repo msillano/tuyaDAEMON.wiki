@@ -70,10 +70,11 @@ This will install:
              - PHPMyAdmin v. 5.1.3
 
 and the utility `lamp`.  Run `lamp` to start/stop the services.
-Follow the [instructions](https://github.com/mayTermux/lampTermux#troubleshooting) to activate the first user in `MariaDB` (the following ones can be managed with PHPMyAdmin).
+Follow the [instructions](https://github.com/mayTermux/lampTermux#troubleshooting) to activate the first user with password (as required by PHPMyAdmin) in `MariaDB` (the following ones can be managed with PHPMyAdmin).
+
 Verify that everything is working: I had to edit the `phpmyadmin/config.inc.ph` file, see the instructions.
  
-**f)** install now node-red: see [here](https://nodered.org/docs/getting-started/android).
+**f)** install now `node-red`: see [here](https://nodered.org/docs/getting-started/android).
 The following are suggested by 'node-red' installation:
 
                 pkg install clang make python pkg-config 
@@ -85,11 +86,11 @@ In summary:
                  npm i -g --unsafe-perm node-red
                  node-red -p:<port>  
 
-**g)** I added also a little script (using nano) in `~` (aka `/data/data/com.termux/files/home`), `gored.sh`:
+**g)** I added also a little script (using nano) in `~/` (aka `/data/data/com.termux/files/home`), `gored.sh`:
 
-                   node-red -p:2022
+                 node-red -p:2022
 
-and I made the file executable: I use this to run _node-red_  (`> ./daemon.sh`).
+and I made the file executable: I use this to run _node-red_  (`> ./gored.sh`).
 
 
 **h)** More (optional):
