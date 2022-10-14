@@ -37,45 +37,70 @@ The starting HW is an X88 PRO [Android 11, 4GB RAM 32GB ROM](https://www.amazon.
 <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/android02.jpg?raw=true" width=400, heigth=500 />
 
 First of all I installed (first download the `APK` file, then open the `file` APP, goto `Download` dir and click and install the `APK` file):
-- **MacroDroid** from [APKpure](https://apkpure.com/macrodroid-device-automation/com.arlosoft.macrodroid/download), to make the start automatic and for the management of shortcuts.
-- **Termux 118** (Android 7+) from [f-droid](https://f-droid.org/en/packages/com.termux/). The next 119 version should be compatible from Android 5+. For more info see [Termux-installazione](https://github.com/termux/termux-app#Installation).
 
-Now, inside Termux, using the [instructions](https://wiki.termux.com/wiki/Remote_Access) install FTP. In short:
+**a)** **MacroDroid** from [APKpure](https://apkpure.com/macrodroid-device-automation/com.arlosoft.macrodroid/download), to make the start automatic and for the management of shortcuts.
 
+**b)** **Termux 118** (Android 7+) from [f-droid](https://f-droid.org/en/packages/com.termux/). The next 119 version should be compatible from Android 5+. For more info see [Termux-installazione](https://github.com/termux/termux-app#Installation).
+
+**c)** **ftpd** inside Termux, using the [instructions](https://wiki.termux.com/wiki/Remote_Access) I installed the FTP as service. In short:
+
+              pkg update
+              pkg upgrade
               pkg install busybox termux-services   
                 - restart (long-click on console, then `more...` and 
               sv-enable ftpd
               sv up ftpd
 
-some generic utilities: **Opera Mini**, **Aptoide**, **APKPure**, **F-Droid**.
-Then I installed, after some research and trying:
-- **Termux 118** (Android 7+) from F-Droid. The next 119 version should be compatible from Android 5+.
-- **FTP Server Ultimate** from APKpure (starts automatically)
-- **KickWeb Server** from Aptoide (you need to act on a button :() with web server, PHP, MySQL, phaMyAdmin. See also this [article](https://ramtechtips.com/run-amp-stack-on-android).
+Test with a FTP client at port: 8022, name: root, password: none, dir: `/data/data/com.termux`.
 
-These programs should start automatically on boot. I also installed some extras:
-- **MacroDroid** from APKpure, to try to make the start automatic (I have not succeeded completely yet), and for the management of shortcuts. As an alternative there is also Automate.
-More:
-- **PAW Server** from _paw-android.fun2code.de_, a web server with extensions for Android ... it might be useful.
-- a simple launcher (**Apex** from APKpure) to manage the overall look and feel in production.
+**d)** before LAMP, install the utils:
+
+              pkg install git bc  ncurses-utils
+
+**e)** The complete LAMP instructions are [here](https://github.com/mayTermux/lampTermux). In short:
+             
+              git clone https://github.com/mayTermux/lampTermux
+              cd lampTermux
+              ./install.sh
+This will install:
+
+             - Apache     v. 8.1
+             - MariaDB    v. 2:10.9
+             - PHP        v. 8.1
+             - PHPMyAdmin v. 5.1.3
+
+and the utility `lamp`.  Run `lamp` to start/stop the services.
+Follow the [instructions](https://github.com/mayTermux/lampTermux#troubleshooting) to activate the first user in `MariaDB` (the following ones can be managed with PHPMyAdmin).
+Verify that everything is working: I had to edit the `phpmyadmin/config.inc.ph` file, see the instructions.
+ 
+**f)** install now node-red: see [here](https://nodered.org/docs/getting-started/android).
+The following are suggested by 'node-red' installation:
+
+                pkg install clang make python pkg-config 
 
  _The instruction to install node-red on Android can be found in the [node-red site](https://nodered.org/docs/getting-started/android)._
 In summary:
 
-                 apt update
-                 apt upgrade
-                 apt install coreutils nano nodejs
+                 pkg install coreutils nano nodejs
                  npm i -g --unsafe-perm node-red
                  node-red -p:<port>  
 
-I adedd also a little script (using nano) in `~` (aka `/data/data/com.termux/files/home`):
+**g)** I added also a little script (using nano) in `~` (aka `/data/data/com.termux/files/home`), `gored.sh`:
 
-                daemon.sh
                    node-red -p:2022
 
 and I made the file executable: I use this to run _node-red_  (`> ./daemon.sh`).
 
-Then I opened, on the development PC, two node-red windows: one local, the other connected to the Android server (in my case: `http://192.168.1.23:2022`):
+
+**g)** 
+some generic utilities: **Opera Mini**, **Aptoide**, **APKPure**, **F-Droid**.
+
+More (optional):
+- **PAW Server** from _paw-android.fun2code.de_, a web server with extensions for Android ... it might be useful.
+- a simple launcher (**Apex** from APKpure) to manage the overall look and feel in production.
+
+
+Then I opened, on the development PC, two node-red windows: one local, the other connected to the Android server (in my case: `http://192.168.100.100:2022`):
 1. Looking at the local list of installed nodes (`manage palette|Nodes`) I installed the same nodes in node-red on Android (`manage palette|Install`).
 2. Locally I opened the 'CORE' flow, then the I done the `Export|current flow|Copy to clipboard` command.
 3. In _node-red on Android_ I used `Import Nodes|Paste flow json`, executed `paste`, chose `new flow`.
@@ -83,6 +108,7 @@ Then I opened, on the development PC, two node-red windows: one local, the other
 Last I used the `Deploy` command and **tuyaDAEMON** started working !. Driven by the error messages I had to:
 1. Update `GLOBAL.remotemap` (Node '`* Global CORE config`') with the URLs of the new server.
 2. Change `GLOBAL.instance_name` to the new name.
-3. Update name/password for access to Android MySql (values are not copied from local by node-red for security) in '`MySQLdatabase configuration nodes`'.
+3. Update name/password for access to MariaDB (values are not copied from local by node-red for security) in '`MySQLdatabase configuration nodes`'. 
+4. Used a `sql` file to create the required tables.
 
 Now I can continue the custom configuration of the **tuyaDEAMON server** by eliminating the devices that are not needed in the new server, copying other modules, etc...
