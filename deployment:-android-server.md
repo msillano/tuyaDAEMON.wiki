@@ -92,16 +92,13 @@ In summary:
 and I made the file executable: I use this to run _node-red_  (`> ./daemon.sh`).
 
 
-**g)** 
-some generic utilities: **Opera Mini**, **Aptoide**, **APKPure**, **F-Droid**.
-
-More (optional):
+**h)** More (optional):
 - **PAW Server** from _paw-android.fun2code.de_, a web server with extensions for Android ... it might be useful.
 - a simple launcher (**Apex** from APKpure) to manage the overall look and feel in production.
 
 
 Then I opened, on the development PC, two node-red windows: one local, the other connected to the Android server (in my case: `http://192.168.100.100:2022`):
-1. Looking at the local list of installed nodes (`manage palette|Nodes`) I installed the same nodes in node-red on Android (`manage palette|Install`).
+1. Looking at the local list of installed nodes (`manage palette|Nodes`) I installed the same nodes in `node-red` on Android (`manage palette|Install`).
 2. Locally I opened the 'CORE' flow, then the I done the `Export|current flow|Copy to clipboard` command.
 3. In _node-red on Android_ I used `Import Nodes|Paste flow json`, executed `paste`, chose `new flow`.
 
