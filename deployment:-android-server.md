@@ -27,21 +27,21 @@ Of course, I use my main Windows PC as a development environment. Updating the r
 
 # 2022 update
 
-I found myself in the position of needing another 24/7 TuyaDAEMOIN server for the beach house, for a typically domotic application: control of energy consumption and management of solar panels, management of air conditioners and garden watering.
+I found myself in the position of needing another 24/7 TuyaDAEMON server for the beach house, for a typically domotic application: control of energy consumption and management of solar panels, management of air conditioners and garden watering.
 The goal is to get a professional look, as I will use the TV screen in the living room, with small applications on the phone for the most frequent commands. Graphs and statistics via cloud or via WEB server with dynamic DSN [no_ip](https://www.noip.com).
-The tujaDAEMON autostart is mandatory for this server.
+The tuyaDAEMON autostart is mandatory for this server.
 
 The starting HW is an X88 PRO [Android 11, 4GB RAM 32GB ROM](https://www.amazon.it/gp/product/B08CN5376F/ref=ppx_yo_dt_b_asin_title_o02_s00) with a mini keyboard included (€ 43.99) .
 
 <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/android02.jpg?raw=true" width=400, heigth=500 />
 
-First of all I installed (download the `APK` file, then open the `file` APP, and go to `Download` dir and click and install the `APK` file):
+First of all I installed (download the `APK` file, then open the `FilesBrowser` APP, and go to `Download` dir and click and install the `APK` file):
 
 **a)** **MacroDroid** from [APKpure](https://apkpure.com/macrodroid-device-automation/com.arlosoft.macrodroid/download), to make the start automatic and for the management of shortcuts.
 
 **b)** **Termux 118** (Android 7+) from [f-droid](https://f-droid.org/en/packages/com.termux/). The next 119 version should be compatible from Android 5+. For more info see [Termux-installazione](https://github.com/termux/termux-app#Installation).
 
-**c)** **ftpd** inside Termux, using the [instructions](https://wiki.termux.com/wiki/Remote_Access) I installed the FTP as service. In short:
+**c)** **ftpd** installed inside Termux. Using the [instructions](https://wiki.termux.com/wiki/Remote_Access) I installed the FTP as service. In short:
 
               pkg update
               pkg upgrade
@@ -51,7 +51,7 @@ First of all I installed (download the `APK` file, then open the `file` APP, and
               sv-enable ftpd
               sv up ftpd
 
-Test with a FTP client at port: 8021, name: root, password: none, dir: `/data/data/com.termux` (on Windows I use WinSCP), you get access to internal storage (see [here](https://wiki.termux.com/wiki/Internal_and_external_storage)) and you can remote edit any file.
+Test with a FTP client at port: 8021, name: root, password: none, dir: `/data/data/com.termux` (on Windows I use WinSCP). You get access to internal storage (see [here](https://wiki.termux.com/wiki/Internal_and_external_storage)) and you can remote edit any Termux file, setup the WEB applications, etc.
 
 To enable Shared and External storage, do:
           
@@ -77,7 +77,7 @@ This will install:
 
 and the utility `lamp`.  Run `lamp` to enable the services.
 
-Follow the [instructions](https://github.com/mayTermux/lampTermux#troubleshooting) to activate the first user with password (e,g, root/root, as required by PHPMyAdmin) in `MariaDB` (after more users can be managed with PHPMyAdmin). In short
+Follow the [instructions](https://github.com/mayTermux/lampTermux#troubleshooting) to activate the first user with password (e,g, root/root, as required by PHPMyAdmin) in `MariaDB` (after more users can be managed with PHPMyAdmin). In short:
   
                 mysql -u $(whoami)
                 MariaDB [(none)]> use mysql;
@@ -86,7 +86,7 @@ Follow the [instructions](https://github.com/mayTermux/lampTermux#troubleshootin
 
 Verify that everything is working: I had to edit the `phpmyadmin/config.inc.ph` file, see the instructions.
  
-**f)** **node-red**  before installation, the following are suggested:
+**f)** **node-red**:  before installation, the following packages are suggested:
 
                 pkg install clang make python pkg-config 
 
@@ -97,7 +97,7 @@ In summary:
                  npm i -g --unsafe-perm node-red
                  node-red -p:<port>  
 
-**g)** I added also a little script (using nano) in `~/` (aka `/data/data/com.termux/files/home`), `gored.sh`:
+**g)** I added also a little script (using nano) in `~/` (aka `/data/data/com.termux/files/home`): `gored.sh`, only one line
 
                  node-red -p:2022
 
@@ -108,14 +108,14 @@ and I made the file executable: I use this to run _node-red_  from terminal
 
 **h) Autostart**
 
- h.1) At device boot, to start Termux: I make a macro ('gotermux') in MacroDroid:
+ h.1) At _device boot_, to start `Termux`: I make a macro ('gotermux') in MacroDroid:
                 
                  Trigger: 'Device Boot'
                  Actions:
                          - Wait 1 second
                          - Launch Termux
 
- h.2) The services `ftpd, httpd, mysqld` if enabled, will start automatically.
+ h.2) The services `ftpd, httpd, mysqld`, if enabled, will start automatically.
 
  h.3) To start `node-red`:
 
@@ -130,15 +130,15 @@ and I made the file executable: I use this to run _node-red_  from terminal
 
 **h.4)** More (optional):
 
- - **PAW Server** from _paw-android.fun2code.de_, a web server with extensions for Android ... (see also [termux-API](https://wiki.termux.com/wiki/Termux:API)) it might be useful.
+ - **PAW Server** from _paw-android.fun2code.de_, a web server with extensions for Android ... (see also [termux-API](https://wiki.termux.com/wiki/Termux:API)): it might be useful.
 
  - A simple Android launcher (**Apex** from APKpure) to manage the overall look and feel in production.
 
- - The backup can be done via FTP, or see [here](https://wiki.termux.com/wiki/Backing_up_Termux).
+ - A backup can be done via FTP, or see [here](https://wiki.termux.com/wiki/Backing_up_Termux).
 
 ### TuyaDEAMON installation
 
-Then I opened, on the development PC, two node-red windows: one local, the other connected to the Android server (in my case: `http://192.168.100.100:2022`):
+Then I opened, on the development PC, two `node-red` windows: one local, the other connected to the Android server (in my case: `http://192.168.100.100:2022`):
 
 1. Looking at the local list of installed nodes (`manage palette|Nodes`) I installed the same nodes in `node-red` on Android (`manage palette|Install`). Here my actual list for the full tuyaDAEMON:
 
@@ -164,7 +164,7 @@ Last I used the `Deploy` command and **tuyaDAEMON** started working on Android s
 1. Update `GLOBAL.remotemap` (Node '`* Global CORE config`') with the URLs of the new server.
 2. Change `GLOBAL.instance_name` to the new name.
 3. Update name/password for access to MariaDB (values are not copied from local by node-red for security) in '`MySQLdatabase configuration nodes`'. 
-4. Used a `sql` file to create the required tables.
+4. Used a `sql` file to create the required DataBase tables.
 
 Now I can continue the custom configuration of the **tuyaDEAMON server** by eliminating the devices that are not needed in the new server, updating `alldevices`, copying other modules (core_TRIGGER, core_MQTT...).
 
