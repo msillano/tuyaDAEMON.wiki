@@ -25,8 +25,6 @@ Continue the installation as [usual.](https://github.com/msillano/tuyaDAEMON/blo
 
 Of course, I use my main Windows PC as a development environment. Updating the remote is easy: I open 2 node-red windows on the screen (local and remote) and  export the flows to the clipboard from the PC then import them on the server.
 
-Enjoy.
-
 # 2022 update
 
 I found myself in the position of needing another 24/7 TuyaDAEMOIN server for the beach house, for a typically domotic application: control of energy consumption and management of solar panels, management of air conditioners and garden watering.
@@ -36,7 +34,7 @@ The starting HW is an X88 PRO [Android 11, 4GB RAM 32GB ROM](https://www.amazon.
 
 <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/android02.jpg?raw=true" width=400, heigth=500 />
 
-First of all I installed (first download the `APK` file, then open the `file` APP, and go to `Download` dir and click and install the `APK` file):
+First of all I installed (download the `APK` file, then open the `file` APP, and go to `Download` dir and click and install the `APK` file):
 
 **a)** **MacroDroid** from [APKpure](https://apkpure.com/macrodroid-device-automation/com.arlosoft.macrodroid/download), to make the start automatic and for the management of shortcuts.
 
@@ -109,16 +107,16 @@ and I made the file executable: I use this to run _node-red_  from terminal
 
 **h) Autostart**
 
- a) At device boot, to start Termux: I make a macro ('gotermux') in MacroDroid:
+ h.1) At device boot, to start Termux: I make a macro ('gotermux') in MacroDroid:
                 
                  Trigger: 'Device Boot'
                  Actions:
                          - Wait 1 second
                          - Launch Termux
 
- b) The services `ftpd, httpd, mysqld` if enabled, will start automatically.
+ h.2) The services `ftpd, httpd, mysqld` if enabled, will start automatically.
 
- c) To start `node-red`:
+ h.3) To start `node-red`:
 
    - I created a file `~/.profile` that contains one line (see [here](https://wiki.termux.com/wiki/Termux-wake-lock)):
                        
@@ -129,7 +127,7 @@ and I made the file executable: I use this to run _node-red_  from terminal
                 #!/data/data/com.termux/files/usr/bin/sh
                 node-red  -p 2022
 
-**i)** More (optional):
+**h.4)** More (optional):
 
  - **PAW Server** from _paw-android.fun2code.de_, a web server with extensions for Android ... (see also [termux-API](https://wiki.termux.com/wiki/Termux:API)) it might be useful.
 
@@ -141,7 +139,7 @@ and I made the file executable: I use this to run _node-red_  from terminal
 
 Then I opened, on the development PC, two node-red windows: one local, the other connected to the Android server (in my case: `http://192.168.100.100:2022`):
 
-1. Looking at the local list of installed nodes (`manage palette|Nodes`) I installed the same nodes in `node-red` on Android (`manage palette|Install`). Here my actual list for tuyaDAEMON full:
+1. Looking at the local list of installed nodes (`manage palette|Nodes`) I installed the same nodes in `node-red` on Android (`manage palette|Install`). Here my actual list for the full tuyaDAEMON:
 
              node-red-contrib-aedes
              node-red-contrib-config      
@@ -167,4 +165,6 @@ Last I used the `Deploy` command and **tuyaDAEMON** started working on Android s
 3. Update name/password for access to MariaDB (values are not copied from local by node-red for security) in '`MySQLdatabase configuration nodes`'. 
 4. Used a `sql` file to create the required tables.
 
-Now I can continue the custom configuration of the **tuyaDEAMON server** by eliminating the devices that are not needed in the new server, updating `alldevices`, copying other modules (core_TRIGGER, core_MQTT server...) etc...
+Now I can continue the custom configuration of the **tuyaDEAMON server** by eliminating the devices that are not needed in the new server, updating `alldevices`, copying other modules (core_TRIGGER, core_MQTT...).
+
+Enjoy.
