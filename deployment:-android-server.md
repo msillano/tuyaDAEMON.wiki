@@ -51,12 +51,16 @@ First of all I installed (download the `APK` file, then open the `FilesBrowser` 
               sv-enable ftpd
               sv up ftpd
 
+Note on the keyboard: _The small keyboard works well, except for some keys (CR, '/' , '-' etc.) in some contexts. Instead of trying to fix it, I used a mix of HW keyboard and on-screen virtual keyboard, smooth and quick enough to accomplish the required task._
+
 Test with a FTP client at port: 8021, name: root, password: none, dir: `/data/data/com.termux` (on Windows I use WinSCP). You get access to internal storage (see [here](https://wiki.termux.com/wiki/Internal_and_external_storage)) and you can remote edit any Termux file, setup the WEB applications, etc.
 
 To enable Shared and External storage, do:
-          
+
               termux-setup-storage
-             
+
+Verify that you can access shared storage `ls ~/storage/shared`. If the test fails, see the workaround for Android 11  [here](https://wiki.termux.com/wiki/Internal_and_external_storage).
+
 
 **d)** **utils** required by LAMP installation:
 
@@ -99,6 +103,7 @@ In summary:
 
 **g)** I added also a little script (using nano) in `~/` (aka `/data/data/com.termux/files/home`): `gored.sh`, only one line
 
+                 #!/data/data/com.termux/files/usr/bin/sh
                  node-red -p:2022
 
 and I made the file executable: I use this to run _node-red_  from terminal
@@ -106,9 +111,11 @@ and I made the file executable: I use this to run _node-red_  from terminal
                  chmod 700 gored.sh
                  ./gored.sh
 
+Note for Windows users: _take care to use 'Unix' line terminator (only 'LF') when you edit remote script files, else you get garbled messages 'File not found' etc... I use, on Windows, `WinSCP` + external editor `Notepad++`._
+
 **h) Autostart**
 
- h.1) At _device boot_, to start `Termux`: I make a macro ('gotermux') in MacroDroid:
+ h.1) At _device boot_, to start `Termux`: I make a macro ('gotermux') in `MacroDroid`:
                 
                  Trigger: 'Device Boot'
                  Actions:
@@ -134,7 +141,17 @@ and I made the file executable: I use this to run _node-red_  from terminal
 
  - A simple Android launcher (**Apex** from APKpure) to manage the overall look and feel in production.
 
- - A backup can be done via FTP, or see [here](https://wiki.termux.com/wiki/Backing_up_Termux).
+ - A backup can be done via FTP, or see [here](https://wiki.termux.com/wiki/Backing_up_Termux):
+this is mine `backup,sh` file:
+              
+             #!/data/data/com.termux/files/usr/bin/sh
+             tar -czf ~/storage/dcim/termux-backup.tar.gz -C /data/data/com.termux/files ./home ./usr
+
+
+and this is `restore.sh`:
+
+             #!/data/data/com.termux/files/usr/bin/sh
+             tar -xzf  ~/storage/dcim/termux-backup.tar.gz -C /data/data/com.termux/files --recursive-unlink --preserve-permissions
 
 ### TuyaDEAMON installation
 
