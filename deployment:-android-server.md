@@ -35,7 +35,7 @@ The starting HW is an X88 PRO [Android 11, 4GB RAM 32GB ROM](https://www.amazon.
 
 <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/android02.jpg?raw=true" width=400, heigth=500 />
 
-First of all I installed (download the `APK` file, then open the `FilesBrowser` APP, and go to `Download` dir and click and install the `APK` file):
+First of all I installed (download the `APK` file, then open the `FileBrowse` APP, and go to `Download` dir and click and install the `APK` file):
 
 **a)** **MacroDroid** from [APKpure](https://apkpure.com/macrodroid-device-automation/com.arlosoft.macrodroid/download), to make the start automatic and for the management of shortcuts.
 
