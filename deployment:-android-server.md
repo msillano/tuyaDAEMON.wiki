@@ -88,7 +88,7 @@ Follow the [instructions](https://github.com/mayTermux/lampTermux#troubleshootin
                 MariaDB [(mysql)]> set password for 'root'@'localhost' = password('root');
                 MariaDB [(mysql)]> exit;
 
-Verify that everything is working: I had to edit the `phpmyadmin/config.inc.ph` file, see the instructions.
+Verify that everything is working: I had to edit the `phpmyadmin/config.inc.ph` file, see the [Troubleshooting](https://github.com/mayTermux/lampTermux#troubleshooting).
  
 **f)** **node-red**:  before installation, the following packages are suggested:
 
