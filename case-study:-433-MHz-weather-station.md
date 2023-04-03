@@ -1,8 +1,8 @@
 # 433 MHz Weather station #
 
-For some time I have wanted to include meteorological probes in the [tuyaDAEMON](https://github.com/msillano/tuyaDAEMON) project: in particular the rain gauge data can be integrated with the irrigation system, and the anemometer is useful for wind turbine testing (next project).
+For some time I have wanted to include meteorological probes in the [tuyaDAEMON](https://github.com/msillano/tuyaDAEMON) project: in particular, the rain gauge data can be integrated with the irrigation system, and the anemometer is useful for wind turbine testing (next project).
 
-The problem is the probes. There are (yet) no weather probes in the Tuya system. The best solution I have found is not to select separate, very expensive probes, but to use a medium quality standalone wireless (433 MHz) weather station: the "Auriol IAN-114435"([https://www.manua.ls/auriol/ian-114435/manual](https://www.manua.ls/auriol/ian-114435/manual)) offered some time ago by Lidl for € 50. ([https://fandilidl.it/volantino/2019.01.21.caldo.inverno/17080,Stazione-meteorologica](https://fandilidl.it/volantino/2019.01.21.caldo.inverno/17080,Stazione-meteorologica)). Good quality/price factor.
+The problem is the probes. There are (yet) no weather probes in the Tuya system. The best solution I have found is not to select separate, very expensive probes, but to use a medium-quality standalone wireless (433 MHz) weather station: the "Auriol IAN-114435"([https://www.manua.ls/auriol/ian-114435/manual](https://www.manua.ls/auriol/ian-114435/manual)) offered some time ago by Lidl for € 50. ([https://fandilidl.it/volantino/2019.01.21.caldo.inverno/17080,Stazione-meteorologica](https://fandilidl.it/volantino/2019.01.21.caldo.inverno/17080,Stazione-meteorologica)). Good quality/price factor.
 
  ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/auriol.jpg?raw=true)
 
@@ -16,7 +16,7 @@ I am not an RF expert, so my first step is to investigate the problem, before st
 
 Here my experience:
 
-As HW, I used the `RTL-SDR`, a very cheap USB dongle, around $ 30 with antenna, that can be used as a computer-based radio scanner to receive live radio signals on Pc, Raspberry, Android. [more...](https://www.rtl-sdr.com)
+As HW, I used the `RTL-SDR`, a very cheap USB dongle, around $ 30 with an antenna, that can be used as a computer-based radio scanner to receive live radio signals on Pc, Raspberry, and Android. [more...](https://www.rtl-sdr.com)
 
  ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/rtl-sdr01.jpg?raw=true)
 
@@ -27,7 +27,7 @@ As software there is the brink of choice,  [see list](https://www.rtl-sdr.com/bi
 2. Then I followed these instructions [https://www.rtl-sdr.com/rtl433-plugin-for-sdr-now-available/](https://www.rtl-sdr.com/rtl433-plugin-for-sdr-now-available/) to install in `SRD#` the `RTL_433 plugin` from [https://github.com/marco402/Rtl_433_dll-for-plugin-SdrSharp](https://github.com/marco402/Rtl_433_dll-for-plugin-SdrSharp).
 3. Finally I installed the driver as indicated in  [https//www.rtl-sdr.com/getting-the-rtl-sdr-to-work-on-windows-10/](https//www.rtl-sdr.com/getting-the-rtl-sdr-to-work-on-windows-10/). The `Zadig.exe` file is present in the `bin`  dir of `SRD#`.
 
-For the analysis of signals you can refer to: [https://www.sigidwiki.com/wiki/SignalIdentificationGuide](https://www.sigidwiki.com/wiki/SignalIdentificationGuide).
+For the analysis of signals, you can refer to: [https://www.sigidwiki.com/wiki/SignalIdentificationGuide](https://www.sigidwiki.com/wiki/SignalIdentificationGuide).
 
 This is a signal:
 
@@ -67,6 +67,8 @@ _**So this is a fast and easy solution for all 433 MHz (and 868 MHz, 315 MHz, 34
 At this point it is possible to continue either by creating your own standalone weather application (example: [https://www.rtl-sdr.com/tag/weather-station/](https://www.rtl-sdr.com/tag/weather-station/), or by integrating the data in 'tuyaDAEMON', creating a 'fake weather station device'.
 Note: the original interface (Auriol H13716a) continues to function as before.
 
+note (04/04/2023): If you get 'error -12' in the console, re-install the driver using Zadig as in 1.3 up. (see  [https://www.rtl-sdr.com/forum/viewtopic.php?f=7&t=1797]( https://www.rtl-sdr.com/forum/viewtopic.php?f=7&t=1797)).
+
 ## 3. weather station device ##
 
 Time to make some design choices:
@@ -76,10 +78,10 @@ Time to make some design choices:
 
 2) General characteristics
     - `Random ID` user configuration for all handled devices (when changing the battery).
-    - Uses the `RT/AVG filter` subflow to everage device data (optional, e.g. every 5 min).
+    - Uses the `RT/AVG filter` subflow to average device data (optional, e.g. every 5 min).
       _note: the user can select which `dp` to record in the `toyathome` DB for subsequent processing (see [`hide`](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#output-control))._
     - Send any extra data captured as a warning message.
-    - As usual, user runtime configuraton data are grouped for easy access in a `Global 433 gateway config` node.
+    - As usual, user runtime configuration data are grouped for easy access in a `Global 433 gateway config` node.
     - Some useful meteorological functions are implemented in a [singleton object](https://discourse.nodered.org/t/meteo-utils-library-meteoutils-constructor/62977) `context.global.meteoUtils` to allow easy reuse in any flow/node.
 
 3) the custom device "_Auriol_IAN_114435"  groups three probes (temperature, wind, rain) and follows the rules:
@@ -100,7 +102,7 @@ This device simply groups 2 spare temperature probes, from old time+temperature 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/exampleauriol.png?raw=true)
 
 ## 5. last version
-The last version of 433 gatewaycan be download from [https://github.com/msillano/tuyaDAEMON/tree/main/extra/433_gateway](https://github.com/msillano/tuyaDAEMON/tree/main/extra/433_gateway).
+The last version of 433 gateway can be downloaded from [https://github.com/msillano/tuyaDAEMON/tree/main/extra/433_gateway](https://github.com/msillano/tuyaDAEMON/tree/main/extra/433_gateway).
 
 Code includes also the devices:
  
@@ -111,12 +113,12 @@ Code includes also the devices:
 If you are receiving signals from other probes in a stable way, you can add a custom tuyaDAEMON device to the '433 gateway'. Here's how to proceed:
 
 1) Define a new fake device in alldevices: with the device id (e.g. _newDevice) and all the dps received plus other optional dps calculated by the device driver (you can use [tuyaDAEMON-toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) for this phase).
-2) In 'global 433 gateway config' node add
+2) In the 'global 433 gateway config' node add
    -  flow.RND_XXX   the probe random ID (if used by probe)
    -  flow._newDevice_AVERAGE = true to use the average feature (optional)
-3) Add a new output to 'RX data selector' node, update the code to select only the new device data objects.
+3) Add a new output to the 'RX data selector' node, and update the code to select only the new device data objects.
 4) Add a new function node 'newDevice process' to
-     -  map probe data to  defined tuyaDAEMON dps.
+     -  map probe data to defined tuyaDAEMON dps.
      -  calculate the added 'dps' (optional).
 5) If required, add also an 'AVG _newDevice' input node with average definitions.
 
@@ -178,7 +180,7 @@ For devices in `'AVG' mode`, all input messages are stored. A special "trigger" 
 ````
 ### Input _trigger msg_
 
-This message fires a device ouput message with  averaged data, and causes the reset of the internal storage.
+This message fires a device output message with averaged data and causes the reset of the internal storage.
 ````
     msg:{
         topic    = 'average'           '        (mandatory)
@@ -216,7 +218,7 @@ The simplest and user-convenient way to set this value is to add it into the `Gl
  
 
 ### the subflow 'explode'
-   Using the _RT/AVG filter_ subflow alone do not get the expected result in case of Objects (structures). _Example: see [BreakerDIN](https://github.com/msillano/tuyaDAEMON/blob/main/devices/BreakerDIN/device_BreakerDIN.pdf) where a `dP` (6) uses a structure to send 4 RT values._
+   Using the _RT/AVG filter_ subflow alone do not get the expected result in the case of Objects (structures). _Example: see [BreakerDIN](https://github.com/msillano/tuyaDAEMON/blob/main/devices/BreakerDIN/device_BreakerDIN.pdf) where a `dP` (6) uses a structure to send 4 RT values._
    
 The subflow **Explode** early decodes (using a decode user function) one data structure and adds the atomic values to the payload.
 It is recursive, and, of course, the new values must be defined also in alldevices, as `_<dp>.<path>` (e.g. `_6.V` or `_6.Leack` ), as `PUSH` (user can't GET/SET them).
@@ -230,8 +232,8 @@ It is recursive, and, of course, the new values must be defined also in alldevic
 
 | method | parameters | description|
 | --- | --- | --- |
-| `getDOY`  | (`aDate`= null) | returns the meteorological day-of-year. If `aDate` missed or null, uses now|
-|`isDayChanged` | (`nowDay`) | returns `true` first time and if the meteorological day is changed, else `false`; param `(flow.)nowDay`: a local unique name where it store DOY|
+| `getDOY`  | (`aDate`= null) | returns the meteorological day-of-year. If `aDate` is missed or null, use now|
+|`isDayChanged` | (`nowDay`) | returns `true` the first time and if the meteorological day is changed, else `false`; param `(flow.)nowDay`: a local unique name where it stores DOY|
 |`toFahrenheit`| (_tc_)| converts a temperature from [°Celsius] to [°Fahrenheit] |
 |`toCelsius`| (`tf`)| converts a temperature from [°Fahrenheit] to [°Celsius]|
 |`toKmHr`| (`v`)| converts a speed from [m/s] to [Km/h]|
