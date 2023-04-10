@@ -27,6 +27,11 @@ On Windows is required a [driver for CH340](https://www.driverscape.com/download
 10) Click the Equipment > Config menu and set the COM Port from that in the device manager and the baud rate to 115200 
 11) SAVE.
 
+## installation notes (Android + Termux)
+
+Due to an issue in node-serialport this device doesn't work in Android, only in Windows.
+See also [node-serialport on Termux (Linux on Android)](https://github.com/serialport/node-serialport/issues/2620) .
+
 ## protocol reverse engeenering
 
 Using the basic application 'PM2.5' and 'SerialMon', (by [DuNovo](https://www.dunovo.com/)) I captured the following 'functions': 
