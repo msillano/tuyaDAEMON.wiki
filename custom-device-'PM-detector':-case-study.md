@@ -112,7 +112,7 @@ _Manual commands for test._
 In Android, the [node-serialport](https://www.reddit.com/r/termux/comments/12gq6lt/nodered_the_nodeserialport_does_not_work_on_termux/) does not work.
 
 After testing some APP (ServerBridgeX, ArduinoMQTT, etc...) I found a workaround to use the serial devices in Android + Termux:
-The "USB telnet server" from apkpure. Download the APK file and install it.
+The [USB telnet server](https://github.com/ClusterM/usb-serial-telnet-server) from [apkpure](https://apkpure.com/usb-serial-telnet-server/com.clusterrr.usbserialtelnetserver). Download the APK file and install it.
 limits: works with only one serial device.
 
 A simple test flow works very well:
