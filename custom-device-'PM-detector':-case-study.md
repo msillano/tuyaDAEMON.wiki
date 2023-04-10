@@ -106,3 +106,16 @@ _Manual commands for test._
 
 ## more resources
 - [patching in fahrenheit](https://frdmtoplay.com/patching-in-fahrenheit/) by bsilvereagle: how to change the firmware to have temperatures in Fahrenheit instead of Celsius on the UI (thanks to [rhermsen](https://github.com/msillano/tuyaDAEMON/discussions/2)).
+
+## implementation (Android)
+
+In Android, the [node-serialport](https://www.reddit.com/r/termux/comments/12gq6lt/nodered_the_nodeserialport_does_not_work_on_termux/) does not work.
+
+After testing some APP (ServerBridgeX, ArduinoMQTT, etc...) I found a workaround to use the serial devices in Android + Termux:
+The "USB telnet server" from apkpure. Download the APK file and install it.
+limits: works with only one serial device.
+
+A simple test flow works very well:
+
+ ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/node-test-com.png?raw=true)
+
