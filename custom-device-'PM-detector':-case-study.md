@@ -27,11 +27,6 @@ On Windows is required a [driver for CH340](https://www.driverscape.com/download
 10) Click the Equipment > Config menu and set the COM Port from that in the device manager and the baud rate to 115200 
 11) SAVE.
 
-## installation notes (Android + Termux)
-
-Due to an issue in node-serialport this device doesn't work in Android, only in Windows.
-See also [node-serialport on Termux (Linux on Android)](https://github.com/serialport/node-serialport/issues/2620) .
-
 ## protocol reverse engeenering
 
 Using the basic application 'PM2.5' and 'SerialMon', (by [DuNovo](https://www.dunovo.com/)) I captured the following 'functions': 
@@ -107,9 +102,9 @@ _Manual commands for test._
 ## more resources
 - [patching in fahrenheit](https://frdmtoplay.com/patching-in-fahrenheit/) by bsilvereagle: how to change the firmware to have temperatures in Fahrenheit instead of Celsius on the UI (thanks to [rhermsen](https://github.com/msillano/tuyaDAEMON/discussions/2)).
 
-## implementation (Android)
+## 2023 implementation (Android)
 
-In Android, the [node-serialport](https://www.reddit.com/r/termux/comments/12gq6lt/nodered_the_nodeserialport_does_not_work_on_termux/) does not work.
+In Android, the [node-serialport](https://www.reddit.com/r/termux/comments/12gq6lt/nodered_the_nodeserialport_does_not_work_on_termux/) does not work. See also [node-serialport on Termux (Linux on Android)](https://github.com/serialport/node-serialport/issues/2620).
 
 After testing some APP (ServerBridgeX, ArduinoMQTT, etc...) I found a workaround to use the serial devices in Android + Termux:
 The [USB telnet server](https://github.com/ClusterM/usb-serial-telnet-server) from [apkpure](https://apkpure.com/usb-serial-telnet-server/com.clusterrr.usbserialtelnetserver). Download the APK file and install it.
