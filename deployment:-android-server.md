@@ -171,7 +171,9 @@ Then I opened, on the development PC, two `node-red` windows: one local, the oth
              node-red-dashboard
              node-red-node-base64
              node-red-node-mysql
-             node-red-node-serialport
+             node-red-node-serialport (*)
+
+_(*) note: Due to an issue in **node-serialport** this device doesn't work in Android, only in Windows and Linux. See also [node-serialport on Termux (Linux on Android)](https://github.com/serialport/node-serialport/issues/2620)._
 
 2. Locally I opened the 'CORE' flow, then the I done the `Export|current flow|Copy to clipboard` command.
 3. In _node-red on Android_ I used `Import Nodes|Paste flow json`, executed `paste`, chose `new flow`.
