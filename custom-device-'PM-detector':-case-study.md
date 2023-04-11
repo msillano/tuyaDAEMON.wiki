@@ -11,7 +11,7 @@ This device has a double-colored screen and can exchange data via USB. It shows,
 
 The protocol is USB-serial, 115200:8N1. 
 
-## installation notes (Windows)
+## Installation notes (Windows)
 
 The basic application is ['PM2.5'](https://myosuploads3.banggood.com/products/20191218/20191218210409MR-pm2.5.rar).
 On Windows is required a [driver for CH340](https://www.driverscape.com/download/usb-serial-ch340). 
@@ -43,7 +43,8 @@ Using the basic application 'PM2.5' and 'SerialMon', (by [DuNovo](https://www.du
                                         "apm2.5":"0036","apm1.0":"0023","apm10":"0037",   (apm: Ambient Particulate Matter)
                                         "aqi":"033","t":"19.6","r":"45"}  ...             (aqi: Air Quality Index) 
                                                 {"res":"0"}                     (end historical data)
-     {"fun":"05","flag":"1"}}                   {"res":"5"}                     (start(1)/stop(0) push RT data)
+     {"fun":"05","flag":"1"}}                   {"res":"5"}                     (start to push RT data)
+     {"fun":"05","flag":"0"}}                   none                            (stop push RT data)                                                                             
      {"fun":"06"}}                              {"res":"6"}                     (clear internal memory)
      {"fun":"80"}}                              {"res":"80","SendInteralTime":"000002","StoreInteralTime":"000005", 
                                          "WritePoint":"000046","ReadPoint":"000000","SendInteralFlag":"000000",}
@@ -53,12 +54,14 @@ Using the basic application 'PM2.5' and 'SerialMon', (by [DuNovo](https://www.du
     
 notes 
 
-- Data is like JSON data, but with some exceptions. The extra ending '}' is from 'PM23.5' app and not mandatory.
+- Data is like JSON data, but with some exceptions:
+            The extra ending '}' is from 'PM23.5' app and is not mandatory (a bug)
+            The extra ending ',' in "res":"80" is a bug.
 - The display is updated every second, the data is sent every "sendtime" sec, and stored every "storetime" sec.
-- The "particle number" is shown on the display but not sent.
-- The data shown on the display as PM is APM (total). Sent also CPM (Condensable PM).
+- The "particle number" is shown on display but not sent.
+- The data shown on display as PM is APM (total). Sent also CPM (Condensable PM).
 
-## custom device definitions
+## Custom device definitions
 
 In a custom device, we can choose the DPs as we want. I used the following criteria:
 - This custom device, like many tuya devices, will use atomic data points.
@@ -71,16 +74,16 @@ See [extra/custom PM detector](https://github.com/msillano/tuyaDAEMON/tree/main/
 ![node-red](https://github.com/msillano/tuyaDAEMON/blob/main/pics/PM_detector05.png)
 
 **pick and execute**
- - Format standard input commands from tuyaDAEMON  `device/capability/value` to required serial command. 
-      note: _The input 'fake' commands have 2 extra fields: `msg.to:<deviceId>` and `msg.infodp:<dp>` added by CORE to speedup the process._
+ - Format standard input commands from tuyaDAEMON  `device/capability/value` to the required serial command. 
+      note: _The input 'fake' commands have 2 extra fields: `msg.to:<deviceId>` and `msg.infodp:<dp>` added by CORE to speed up the process._
  - Setup: initializes the `'tuyastatus'` structure.
  
 **RT data processing**
- - Convert serial responses to standard tuya answer object with multiple DPs.
+ - Convert serial responses to standard Tuya answer object with multiple DPs.
  - The answer {"res":"10"...} enter the 'skipdata' mode (historical processing) and stop RT
   
 **start dump**
- - Inizialize required data structures
+ - Initialize required data structures
  - Sends the command {"fun":"04"} (start dump data)
 
 **historical data processing** (only in the 'skipdata' mode)
@@ -100,9 +103,9 @@ See [extra/custom PM detector](https://github.com/msillano/tuyaDAEMON/tree/main/
 _Manual commands for test._
 
 ## more resources
-- [patching in fahrenheit](https://frdmtoplay.com/patching-in-fahrenheit/) by bsilvereagle: how to change the firmware to have temperatures in Fahrenheit instead of Celsius on the UI (thanks to [rhermsen](https://github.com/msillano/tuyaDAEMON/discussions/2)).
+- [patching in Fahrenheit](https://frdmtoplay.com/patching-in-fahrenheit/) by bsilvereagle: how to change the firmware to have temperatures in Fahrenheit instead of Celsius on the UI (thanks to [rhermsen](https://github.com/msillano/tuyaDAEMON/discussions/2)).
 
-## 2023 implementation (Android)
+## 2023: implementation (Android)
 
 In Android, the [node-serialport](https://www.reddit.com/r/termux/comments/12gq6lt/nodered_the_nodeserialport_does_not_work_on_termux/) does not work. See also [node-serialport on Termux (Linux on Android)](https://github.com/serialport/node-serialport/issues/2620).
 
