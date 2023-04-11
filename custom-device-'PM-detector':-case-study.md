@@ -114,8 +114,10 @@ The [USB telnet server](https://github.com/ClusterM/usb-serial-telnet-server) fr
 
 This application maintains a bridge between a serial COM and a Telnet port in the background. Node-red just interacts only with Telnet. Actual limit: works with only one serial device.
 
+note: since we use "usb telnet server" as a proxy, the corresponding node-red flow can be in any TuyaDEAMON server, not necessarily in the same Android server where the HW is.
+
 This simple test flow works very well:
 
  ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/node-test-com.png?raw=true)
 
-I updated the device flow, so it can work on Windows and Android.
+I updated the device flow (ver. 2.2.2), so it can work on Windows and Android.
