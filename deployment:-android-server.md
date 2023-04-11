@@ -14,7 +14,7 @@ For less than USD 35, you get the [model 4GB/32GB](https://it.aliexpress.com/ite
 In setup, I use a  mouse and keyboard via USB dongle, then I control it from my main PC.
 
 The required SW:
-- [Termux](https://termux.com/), linux 4.4 for node-red (a free version on [F-Droid](https://f-droid.org/en/packages/com.termux/)).
+- [Termux](https://termux.com/), Linux 4.4 for node-red (a free version on [F-Droid](https://f-droid.org/en/packages/com.termux/)).
     _The instruction to install node-red on Android can be found in the [node-red site](https://nodered.org/docs/getting-started/android)._
 - [Daily Update Server 2.4.2](https://android-apk.org/com.andi.serverweb/17942751-bit-web-server), a 'AAMP': LIGHTTPD as Web Server, PHP, MYSQL, PhpMyAdmin, MSMTP. 
 - For remote file management we have two options:
@@ -23,15 +23,15 @@ The required SW:
 
 Continue the installation as [usual.](https://github.com/msillano/tuyaDAEMON/blob/main/tuyaDAEMON/README.md#installation).
 
-Of course, I use my main Windows PC as a development environment. Updating the remote is easy: I open 2 node-red windows on the screen (local and remote) and  export the flows to the clipboard from the PC then import them on the server.
+Of course, I use my main Windows PC as a development environment. Updating the remote is easy: I open 2 node-red windows on the screen (local and remote) and export the flows to the clipboard from the PC then import them on the server.
 
 # 2022 update
 
-I found myself in the position of needing another 24/7 TuyaDAEMON server for the beach house, for a typically domotic application: control of energy consumption and management of solar panels, management of air conditioners and garden watering.
-The goal is to get a professional look, as I will use the TV screen in the living room, with small applications on the phone for the most frequent commands. Graphs and statistics via cloud or via WEB server with dynamic DSN [no_ip](https://www.noip.com).
+I found myself in the position of needing another 24/7 TuyaDAEMON server for the beach house, for a typically domotic application: control of energy consumption and management of solar panels, management of air conditioners, and garden watering.
+The goal is to get a professional look, as I will use the TV screen in the living room, with small applications on the phone for the most frequent commands. Graphs and statistics via a cloud or via WEB server with dynamic DSN [no_ip](https://www.noip.com).
 The tuyaDAEMON autostart is mandatory for this server.
 
-The starting HW is an X88 PRO [Android 11, 4GB RAM 32GB ROM](https://www.amazon.it/gp/product/B08CN5376F/ref=ppx_yo_dt_b_asin_title_o02_s00) with a mini keyboard included (€ 43.99) .
+The starting HW is an X88 PRO [Android 11, 4GB RAM 32GB ROM](https://www.amazon.it/gp/product/B08CN5376F/ref=ppx_yo_dt_b_asin_title_o02_s00) with a mini keyboard included (€ 43.99).
 
 <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/android02.jpg?raw=true" width=400, heigth=500 />
 
@@ -51,9 +51,12 @@ First of all I installed (download the `APK` file, then open the `FileBrowse` AP
               sv-enable ftpd
               sv up ftpd
 
-Note on the keyboard: _The small keyboard works well, except for some keys (CR, '/' , '-' etc.) in some contexts. Instead of trying to fix it, I used a mix of HW keyboard and on-screen virtual keyboard, smooth and quick enough to accomplish the required task._
+Note on the keyboard: _The small keyboard works well, except for some keys (CR, '/', '-' etc.) in some contexts. Instead of trying to fix it, I used a mix of HW keyboard and the on-screen virtual keyboard, smooth and quick enough to accomplish the required task._
 
-Test with a FTP client at port: 8021, name: root, password: none, dir: `/data/data/com.termux` (on Windows I use WinSCP). You get access to internal storage (see [here](https://wiki.termux.com/wiki/Internal_and_external_storage)) and you can remote edit any Termux file, setup the WEB applications, etc.
+Test with an FTP client at port: 8021, name: `root`, password: none, dir: `/data/data/com.termux` (on Windows I use [WinSCP](https://winscp.net)). 
+
+You can get access to internal storage (see [here](https://wiki.termux.com/wiki/Internal_and_external_storage)) and you can remotely edit any Termux file, setup a WEB application, create scripts, etc. as if everything were local.
+Note for Windows users: _take care to use the 'Unix' line terminator (only 'LF') when you edit remote script files, else you get garbled messages 'File not found' etc... I use, on Windows, `WinSCP` + external editor `Notepad++`._
 
 To enable Shared and External storage, do:
 
@@ -81,7 +84,7 @@ This will install:
 
 and the utility `lamp`.  Run `lamp` to enable the services.
 
-Follow the [instructions](https://github.com/mayTermux/lampTermux#troubleshooting) to activate the first user with password (e.g. 'root'/'root', as required by `PHPMyAdmin`) in `MariaDB` (after more users can be managed with PHPMyAdmin). In short:
+Follow the [instructions](https://github.com/mayTermux/lampTermux#troubleshooting) to activate the first user with a password (e.g. 'root'/'root', as required by `PHPMyAdmin`) in `MariaDB` (after more users can be managed with PHPMyAdmin). In short:
   
                 mysql -u $(whoami)
                 MariaDB [(none)]> use mysql;
@@ -111,15 +114,13 @@ and I made the file executable: I use this to run _node-red_  from terminal
                  chmod 700 gored.sh
                  ./gored.sh
 
-Note for Windows users: _take care to use 'Unix' line terminator (only 'LF') when you edit remote script files, else you get garbled messages 'File not found' etc... I use, on Windows, `WinSCP` + external editor `Notepad++`._
-
 **h) Autostart**
 
  h.1) At _device boot_, to start `Termux`: I make a macro ('gotermux') in `MacroDroid`:
                 
                  Trigger: 'Device Boot'
                  Actions:
-                         - Wait 1 second
+                         - Wait for 1 second
                          - Launch Termux
 
  h.2) The services `ftpd, httpd, mysqld`, if enabled, will start automatically.
@@ -142,7 +143,7 @@ Note for Windows users: _take care to use 'Unix' line terminator (only 'LF') whe
  - A simple Android launcher (**Apex** from APKpure) to manage the overall look and feel in production.
 
  - A backup can be done via FTP, or see [here](https://wiki.termux.com/wiki/Backing_up_Termux):
-this is mine `backup,sh` file:
+this is my `backup.sh` file:
               
              #!/data/data/com.termux/files/usr/bin/sh
              tar -czf ~/storage/dcim/termux-backup.tar.gz -C /data/data/com.termux/files ./home ./usr
@@ -173,18 +174,18 @@ Then I opened, on the development PC, two `node-red` windows: one local, the oth
              node-red-node-mysql
              node-red-node-serialport (*)
 
-_(*) note: Due to an issue in **node-serialport** this device doesn't work in Android, only in Windows and Linux. See also [node-serialport on Termux (Linux on Android)](https://github.com/serialport/node-serialport/issues/2620)._
+_(*) note: Due to an issue in **node-serialport** this node doesn't work in Android, only in Windows and Linux. See also [node-serialport on Termux (Linux on Android)](https://github.com/serialport/node-serialport/issues/2620)._
 
-2. Locally I opened the 'CORE' flow, then the I done the `Export|current flow|Copy to clipboard` command.
-3. In _node-red on Android_ I used `Import Nodes|Paste flow json`, executed `paste`, chose `new flow`.
+2. Locally I opened the 'CORE' flow, then I did the `Export|current flow|Copy to clipboard` command.
+3. In _node-red on Android_ I used `Import Nodes|Paste flow json`, executed `paste`, and chose `new flow`.
 
-Last I used the `Deploy` command and **tuyaDAEMON** started working on Android server. Driven by the error messages I had to:
+Last I used the `Deploy` command and **tuyaDAEMON** started working on the Android server. Driven by the error messages I had to:
 
 1. Update `GLOBAL.remotemap` (Node '`* Global CORE config`') with the URLs of the new server.
 2. Change `GLOBAL.instance_name` to the new name.
 3. Update name/password for access to MariaDB (values are not copied from local by node-red for security) in '`MySQLdatabase configuration nodes`'. 
-4. Used a `sql` file to create the required DataBase tables.
+4. Used a `sql` file and PHPMyAdmin to create the required DataBase tables.
 
-Now I can continue the custom configuration of the **tuyaDEAMON server** by eliminating the devices that are not needed in the new server, updating `alldevices`, copying other modules (core_TRIGGER, core_MQTT...).
+Now I can continue the custom configuration of the **tuyaDEAMON server** by eliminating the devices that are not needed in the new server, updating `alldevices`, and copying other modules (core_TRIGGER, core_MQTT...).
 
 Enjoy.
