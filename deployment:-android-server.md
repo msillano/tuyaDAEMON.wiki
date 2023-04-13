@@ -146,10 +146,10 @@ and I made the file executable: I use this to run _node-red_  from terminal
  - A simple Android launcher (**Apex** from APKpure) to manage the overall look and feel in production.
 
  - A backup can be done via FTP, or see [here](https://wiki.termux.com/wiki/Backing_up_Termux):
-this is my `backup.sh` file:
+this is my `backup.sh` file (very slow):
               
              #!/data/data/com.termux/files/usr/bin/sh
-             tar -czf ~/storage/dcim/termux-backup.tar.gz -C /data/data/com.termux/files ./home ./usr
+             tar -czfv ~/storage/dcim/termux-backup.tar.gz -C /data/data/com.termux/files ./home ./usr
 
 
 and this is `restore.sh`:
