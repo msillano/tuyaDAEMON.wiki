@@ -86,7 +86,8 @@ and the utility `lamp`.  Run `lamp` to enable the services.
 
 Follow the [instructions](https://github.com/mayTermux/lampTermux#troubleshooting) to activate the first user with a password (e.g. 'root'/'root', as required by `PHPMyAdmin`) in `MariaDB` (after more users can be managed with PHPMyAdmin). In short:
   
-                mysql -u $(whoami)
+                mysql -u $(whoami)  
+                   // try also:  mysql -u root
                 MariaDB [(none)]> use mysql;
                 MariaDB [(mysql)]> set password for 'root'@'localhost' = password('root');
                 MariaDB [(mysql)]> exit;
