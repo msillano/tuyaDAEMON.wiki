@@ -53,12 +53,14 @@ First of all I installed (download the `APK` file, then open the `FileBrowse` AP
 
 Note on the keyboard: _The small keyboard works well, except for some keys (CR, '/', '-' etc.) in some contexts. Instead of trying to fix it, I used a mix of HW keyboard and the on-screen virtual keyboard, smooth and quick enough to accomplish the required task._
 
+SFPT: _You can install also a safer SFTP, I don't install it because I use FTP only in the development phase._
+
 Test with an FTP client at port: 8021, name: `root`, password: none, dir: `/data/data/com.termux` (on Windows I use [WinSCP](https://winscp.net)). 
 
 You can get access to internal storage (see [here](https://wiki.termux.com/wiki/Internal_and_external_storage)) and you can remotely edit any Termux file, setup a WEB application, create scripts, etc. as if everything were local.
 Note for Windows users: _take care to use the 'Unix' line terminator (only 'LF') when you edit remote script files, else you get garbled messages 'File not found' etc... I use, on Windows, `WinSCP` + external editor `Notepad++`._
 
-To enable Shared and External storage, do:
+To enable Shared and External storage (sdcard, download, etc...), do:
 
               termux-setup-storage
 
