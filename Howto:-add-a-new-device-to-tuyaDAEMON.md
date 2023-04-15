@@ -229,7 +229,7 @@ note:  Do not use the '"' (double quotation mark) char. In some fields, unallowe
      - Do 'SAVE' in **tuyaDAEMON** to get a backup copy of your compèlete 'global.alldevices' structure.
 
 ### 18. custom device
- - Do the same for your custom devices (see [_system(https://github.com/msillano/tuyaDAEMON/blob/main/devices/_system/device__system.pdf))
+ - Do the same for your custom devices (see as an example [_system](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_system/device__system.pdf))
  - I use tuyaDAEMON.toolkit also in the design phase of a custom device: the documentation is a good trace in implementation.
 
 ### 19. Share your results, on [**tuyaDAEMON toolkit**](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit):
