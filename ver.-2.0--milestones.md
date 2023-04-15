@@ -319,7 +319,19 @@ A new subflow, **dynamic retry** can automatically handle the devices often OFF 
 
 With these default settings, the minimum retry connection interval is approximately 10 seconds (affected by many factors). If the device is disconnected, the interval increases to approximately sec. 70 in 9/10 minutes.  The increments are randomized, tho spread better the connection operations. 
 
-The user can choose, for any new device, between the `dynamic retry` or the `static retry`, i.e. a fixed interval defined in the 'tuya-smart-device' node, and varible with `findTimeout` pseodoDP.
+The user can choose, for any new device, between the `dynamic retry` or the `static retry`, i.e. a fixed interval defined in the 'tuya-smart-device' node, and varible with `findTimeout` pseudoDP.
+
+### output control
+
+Tuya devices normally use atomic data points (`dP`), which return values of simple types: `number` or `string` (e.g. '7', 'OFF').
+Some dP provide strings that actually represent encoded structures (usually base64). The `encode()` and `decode()` functions are in the `CORE.'*ENCODE/DECODE user library'` node, and in `global.alldevices` a decoding function can be associated with a `dP`.
+But the use of structures is undesirable in some cases:
+1) It is preferable to have atomic values in the DB for subsequent processing, and not structures.
+2) Maybe you want to use the `'RT/AVG filter'` node, which only processes atomic values.
+
+In these cases, the `'explode'` subflow can be used.
+This subflow is a filter that decodes the data structures of any deep and pushes the atomic data as new `dP`s.
+
 
 ### device '_system' refactoring
 
