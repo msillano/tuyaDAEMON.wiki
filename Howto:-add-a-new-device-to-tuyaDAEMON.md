@@ -2,6 +2,8 @@
 
 ## Step-by-step guide for real and virtual devices.
 
+_The process of discovering the dP (data points) of a Tuya device is presented here. Although we refer to [TuyaDAEMON](https://github.com/msillano/tuyaDAEMON) and [tuyaDAEMON toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit), which simplify things a lot, the sequence of necessary steps can also be done using just `node-red` and the `tuya-smart-device` node, in a small test flow: these instructions are also useful in other contexts._
+
 ### 1. _Preconditions:_
    - Your new device MUST work in [_smartLife_](https://play.google.com/store/apps/details?id=com.tuya.smartlife) app.
    - You must know the **device ID** and the **device Key** of your new device:
@@ -92,9 +94,9 @@ Example for a 'virtual' device in the 'virtual' branch:
  "In alldevices missed the '<new-device-name>':dps[<dp-x>] definition."`
 ```` 
 
-### 6. Now you know a  `dps` (<dp-x> = 1, or 2, or 101... ), associated to the command sended via _smartlife_.
+### 6. Now you know a  `dps` (<dp-x> = 1, or 2, or 101... ), associated with the command sent via _smartlife_.
   - You can edit again the node 'Config' and open `alldevices`: edit the list, you must add the new 'dp-x' data point (`dp`).
-  - For 'new-x-value-name' it is better to use the same name used in _smartlife_, if it exists. Use `'unknownXX'` for data point on study phase. 
+  - For 'new-x-value-name' it is better to use the same name used in _smartlife_, if it exists. Use `'unknownXX'` for data-point in study phase. 
   - Save, deploy.
  
   ````
