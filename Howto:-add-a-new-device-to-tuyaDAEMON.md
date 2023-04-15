@@ -93,7 +93,7 @@ Example for a 'virtual' device in the 'virtual' branch:
  "In alldevices missed the '<new-device-name>':dps[<dp-x>] definition."`
 ```` 
 
-### 6. Now you know a  `dps` (<dp-x> = 1, or 2, or 101... ), associated with the command sent via _smartlife_.
+### 6. Now you know a  `dp` (<dp-x> = 1, or 2, or 101... ), associated with the command sent via _smartlife_.
   - You can edit again the node 'Config' and open `alldevices`: edit the list, you must add the new 'dp-x' data point (`dp`).
   - For 'new-x-value-name' it is better to use the same name used in _smartlife_, if it exists. Use `'unknownXX'` for data-point in study phase. 
   - Save, deploy.
