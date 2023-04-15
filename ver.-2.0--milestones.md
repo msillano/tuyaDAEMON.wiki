@@ -291,12 +291,12 @@ notes:
   
 ### REFRESH operation
 
-With [tuyapi ver. 7.1.0](https://github.com/codetheweb/tuyapi) is introduced a new command, `refresh()`.  This command, in some new devices (e.g. 'AC power meters'), forces a data sample, while a GET retuns the last PUSHed value. An application can control the sampling rate of a device by repeating the `refresh()` command.
+With [tuyapi ver. 7.1.0](https://github.com/codetheweb/tuyapi) is introduced a new command, `refresh()`.  This command, in some new devices (e.g. 'AC power meters'), forces a data sample, while a GET returns the last PUSHed value. An application can control the sampling rate of a device by repeating the `refresh()` command.
 _So does `smartLife`, using sec 5 rate, only when required (e.g. UI open) to not waste resources._
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/refreshdevice.jpg)
 
-From ver 2.0, tuyaDAEMON can handle the refresh of such devices by adding the 'REFRESH' subflow.  That adds to the device 2 pseudoDP  "_refresh" (any) and "_refeshCycle" (interval|END) .
+From ver 2.0, tuyaDAEMON can handle the refresh of such devices by adding the 'REFRESH' subflow.  That adds to the device 2 pseudoDP  "_refresh" (any) and "_refeshCycle" (interval|END).
 - The "_refresh" pseudoDP sends a single REFRESH, that forces an immediate data sampling.
 - In the 'cycle' mode, many REFRESHs are sent: the sampling rate for the device is set in the command argument `interval[seconds]`. Two limits exist, max-Loop (hardcoded to 1'000'000) and max-Time, set in the node properties. 
 - To get a neverending cycle mode, the user can use a 'timer' to refresh the '_refreshCycle' before the max-Time.
@@ -305,7 +305,7 @@ _note: Usually after a REFRESH a device sends only the changed values. So it is 
 
 ### devices control
 
-From  node-red-contrib-tuya-smart-device ver 4.0.x (modified, see [ISSUE#57](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/57#issue-863780858)) two new device commands are available: 'findTimeout' and 'standby', to have a better control on connected/disconnected devices.
+From  `node-red-contrib-tuya-smart-device ver 4.0.x` (modified, see [ISSUE#57](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/57#issue-863780858)) two new device commands are available: `'findTimeout'` and `'standby'`, to have better control on connected/disconnected devices.
 From ver. 2.0 tuyaDAEMON uses the new features:
 
 - **_standby(true|false)**  is a new `pseudoDP` valid for all real devices (and for the custom devices that implement this), to enter/exit from the 'standby' status on request.
@@ -319,9 +319,9 @@ A new subflow, **dynamic retry** can automatically handle the devices often OFF 
 
 With these default settings, the minimum retry connection interval is approximately 10 seconds (affected by many factors). If the device is disconnected, the interval increases to approximately sec. 70 in 9/10 minutes.  The increments are randomized, tho spread better the connection operations. 
 
-The user can choose, for any new device, between the `dynamic retry` or the `static retry`, i.e. a fixed interval defined in the 'tuya-smart-device' node, and varible with `findTimeout` pseudoDP.
+The user can choose, for any new device, between the `dynamic retry` or the `static retry`, i.e. a fixed interval defined in the 'tuya-smart-device' node, or a variable delay using `findTimeout` pseudoDP.
 
-### output control
+### early data process
 
 Tuya devices normally use atomic data points (`dP`), which return values of simple types: `number` or `string` (e.g. '7', 'OFF').
 Some dP provide strings that actually represent encoded structures (usually base64). The `encode()` and `decode()` functions are in the `CORE.'*ENCODE/DECODE user library'` node, and in `global.alldevices` a decoding function can be associated with a `dP`.
@@ -329,9 +329,8 @@ But the use of structures is undesirable in some cases:
 1) It is preferable to have atomic values in the DB for subsequent processing, and not structures.
 2) Maybe you want to use the `'RT/AVG filter'` node, which only processes atomic values.
 
-In these cases, the `'explode'` subflow can be used.
+In these cases, the `'explode'` subflow can be used to process a device output.
 This subflow is a filter that decodes the data structures of any deep and pushes the atomic data as new `dP`s.
-
 
 ### device '_system' refactoring
 
@@ -347,4 +346,4 @@ The _system ver. 2.0 introduces:
 
 ### device '_core' and "tuya_bridge" refactoring
 
-Since ver. 2.2.0 also **CORE** and **core-TRIGGER** are implemented as 'fake' devices, to get a better module indeipendence and test facilities. 
+Since ver. 2.2.0 also **CORE** and **core-TRIGGER** are implemented as 'fake' devices, to get a better module independence and test facilities. 
