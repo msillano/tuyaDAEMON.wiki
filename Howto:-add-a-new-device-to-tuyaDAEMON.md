@@ -78,7 +78,6 @@ Example for 'real' device in the 'real' branch:
 
 Example for a 'virtual' device in the 'virtual' branch:
     {
-        "id": "12345678987654321abc",
         "name": "<new-device-name>",
         "cid": "bcdef9876543",
         "gateway": "987654321012346789ab"
