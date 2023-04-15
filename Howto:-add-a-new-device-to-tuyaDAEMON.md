@@ -8,11 +8,11 @@
         - See  ['Tuyapi'](https://github.com/codetheweb/tuyapi/blob/master/docs/SETUP.md) for a guide (see also [Issue#547](https://github.com/codetheweb/tuyapi/issues/547#issuecomment-1020675821)).
         - I suggest the download of  [_tuyapi_](https://github.com/codetheweb/tuyapi) and [_tuyapi-cli_ ](https://github.com/TuyaAPI/cli) and use them in _'wizard' mode_: you will get the complete list of `IDs` and `keys` of all your devices (but not the `cid`, see later).
     - _Your device must be a device with the MQTT always ON (['real' devices](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#tuyadaemon-devices), usually WiFi devices with USB power).
-    - Or your device uses a gateway: e.g. a battery-powered ZigBee sensor: The devices becomes a 'subdevice' (or [_'virtual' device_](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#tuyadaemon-devices) of the gateway._ 
-    - If not, you can't connect the device LOW-LEVEL. With TuyaDAEMON you can use it, you  can create a [_'mirror' device_](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#tuyadaemon-devices) using [TRIGGERS](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER). See as guide the ['smoke detector' device](https://github.com/msillano/tuyaDAEMON/wiki/mirror-device-'Smoke_Detector':-case-study).
+    - Or your device uses a gateway: e.g. a battery-powered ZigBee sensor: The device becomes a 'subdevice' (or [_'virtual' device_](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#tuyadaemon-devices)) of the gateway._ 
+    - If not, you can't connect the device LOW-LEVEL. With TuyaDAEMON you can use it, you can create a [_'mirror' device_](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#tuyadaemon-devices) using [TRIGGERS](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER). See as a guide the ['smoke detector' device](https://github.com/msillano/tuyaDAEMON/wiki/mirror-device-'Smoke_Detector':-case-study).
   - note: the use of ZigBee devices (and gateways) has several advantages:
       - Transforms 'mirror' devices to 'virtual' devices, because the gateway is always active.
-      - Reduces the WiFi requirements: many WiFi AP are limited to 20-30 devices, and this number is reached quickly (ZigBee gateway limits: 30..100).
+      - Reduces the WiFi requirements: many WiFi AP is limited to 20-30 devices, and this number is reached quickly (ZigBee gateway limits: 30..100).
       - Extends the WiFi coverage, because any ZigBee device acts as a repeater for nearby devices (see [ZigBee and Wi-Fi Coexistence](https://support.metageek.com/hc/en-us/articles/203845040-ZigBee-and-WiFi-Coexistence)).
   - On **node-red**, install the last version of [_'node-red-contrib-tuya-smart-device'_](https://github.com/vinodsr/node-red-contrib-tuya-smart-device) module, the simple way is using `'Menage palette'` on main **node-red** menu. For ver. 4.1.1 see also [ISSUE#83](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/83).
 
@@ -21,11 +21,12 @@
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/devices.jpg)
 
   - Add (or copy) a new `tuya-smart-device` node.
-    - Set new node _properties_:  `device id`, `device key` and `device name` (the name can be any, it is not used by tuyaDEAMON).
-    - Set 'interval for retry' and 'interval to find' to big enough unique prime number, this solution reduces the load for devices that are temporarily not connected 
+    - Set new node _properties_:  `device id`, `device key`, and `device name` (the name can be any, it is not used by tuyaDEAMON).
+    - Set 'interval for retry' and 'interval to find' to a big enough unique prime number, this solution reduces the load for devices that are temporarily not connected 
   - Edit the properties of the existing _switch node_ `'*device selector'`: 
-     - Add a new rule:  `msg.toDev == <device_id>` for a new output.
-     - Link the new output of the `switch node` to the input node of the new `tuya-smart-device`. 
+     - Add a new rule:  `msg.toDev == <device_id>` for the new output.<br>
+      _note: the `<device_id>|<device_cid>` is used as the **primary key** to access the devices. For this reason, it is used in several nodes, where possible in fields of type 'credentials', unfortunately not in the `'*device selector'` node_
+     - Link the new output of the `switch node` to the input node of the new `tuya-smart-device`.  
      -  _To tests ([see 14](https://github.com/msillano/tuyaDAEMON/wiki/Howto:-add-a-new-device-to-tuyaDAEMON#14-some-devices-accept-also-a-refresh-command)) if your device accepts the 'REFRESH' operation, you must add a 'REFRESH'  node. Set 'id' and 'maxTime' in the node properties (you can do it later, see [REFRESH operation](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation))_.
    - Select and duplicate a couple of nodes: `'spy status'` and `'static retry'` (`static retry` is a subflow, you can also find it in _palette:subflows_):
 since tuya-smart-device node 
@@ -33,8 +34,8 @@ since tuya-smart-device node
        - Connect the output of the `'static retry'` node with the input of _'all: filter&update'_ function node.
        - Config the `'spy status'` property: _'Report status from'_ choosing on the list only the new `tuya-smart-device` node.
        - Config the `'static retry'` property: _'deviceId'_ using the new device `'id'`.
-       - _If your device is often disconnected, you can use a `'dynamic retry'` in place of a `'static retry'` node (you can also do it later, see [device control](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#devices-control))_.
-   - Add the new `tuya-smart-device` node from the list in 'catch device and LAN errors' node, so all useless and not caught messages from devices  (see [tuyaDAEMON CORE](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#implementation)) will not go to debug pad.
+       - _You can refine the device later with the use of subflows like: `explode`, `RT/AVG filter`, `REFRESH`, `dynamic retry`, see [device control](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#devices-control)_.
+   - Add the new `tuya-smart-device` node from the list in the `'catch device and LAN errors'` node, so all useless and not caught messages from devices  (see [tuyaDAEMON CORE](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#implementation)) will not go to debug pad.
  
   _note: All `tuyaDAEMON` nodes having an asterisk on the name (e.g. '*real device selector') CAN/MUST be modified by the user to add devices or for fine-tune **tuyaDEAMON**._
 
@@ -73,7 +74,7 @@ Example for 'real' device in the 'real' branch:
         "name": "<new-device-name>"
     },
 
-Example for 'virtual' device in the 'virtual' branch:
+Example for a 'virtual' device in the 'virtual' branch:
     {
         "id": "12345678987654321abc",
         "name": "<new-device-name>",
@@ -84,7 +85,8 @@ Example for 'virtual' device in the 'virtual' branch:
   
  
 ### 5. That is minimal, but enough for now. 
-  - Writing 'alldevices' you must make attention to commas, use [format ISON] to check your data. Save and Deploy._ 
+  
+  - Writing 'alldevices' you must make attention to commas, and use [format ISON] to check your data. Save and Deploy._ 
   - Resend a command using _smartlife_, in the debug pad you will see:
 ````
  "In alldevices missed the '<new-device-name>':dps[<dp-x>] definition."`
