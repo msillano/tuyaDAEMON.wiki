@@ -36,7 +36,7 @@ _The process of discovering the dP (data points) of a Tuya device is presented h
 since tuya-smart-device node 
        - Connect the `tuya-smart-device` output.
        - Connect the output of the `'static retry'` node with the input of _'all: filter&update'_ function node.
-       - Config the `'spy status'` property: _'Report status from'_ choosing on the list only the new `tuya-smart-device` node.
+       - Config the `'*catch device and LAN errors'` property: _'Report status from'_ choosing on the list only the new `tuya-smart-device` node.
        - Config the `'static retry'` property: _'deviceId'_ using the new device `'id'`.
        - _You can refine the device later with the use of subflows like: `explode`, `RT/AVG filter`, `REFRESH`, `dynamic retry`, see [More ver. 2.0 features](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#pseudodp)_.
    - Add the new `tuya-smart-device` node from the list in the `'catch device and LAN errors'` node, so all useless and not caught messages from devices  (see [tuyaDAEMON CORE](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#implementation)) will not go to debug pad.
