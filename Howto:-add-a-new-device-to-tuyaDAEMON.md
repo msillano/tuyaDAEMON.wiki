@@ -23,25 +23,24 @@ _The process of discovering the dP (data points) of a Tuya device is presented h
 ### 2.  tuyaDAEMON.CORE flow modifications 
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/add-device.png)
+   - _A new node is added using the **BASIC** wiring. You can fine-tuning the device behavior later with the use of subflows like: `explode`, `RT/AVG filter`, `REFRESH`, and `dynamic retry`_.
 
-  - Add (or copy) a new `tuya-smart-device` node.
-    - Set new node _properties_:  `device id`, `device key`, and `device name` (the name can be any, it is not used by tuyaDEAMON).
-    - Set 'interval for retry' and 'interval to find' to a big enough unique prime number, this solution reduces the load for devices that are temporarily not connected 
-  - Edit the properties of the existing _switch node_ `'*device selector'`: 
-     - Add a new rule:  `msg.toDev == <device_id>` for the new output.<br>
-      _note: the `<device_id>|<device_cid>` is used as the **primary key** to access the devices. For this reason, it is used in several nodes, where possible in fields of type 'credentials', unfortunately not in the `'*device selector'` node_
-     - Link the new output of the `switch node` to the input node of the new `tuya-smart-device`.  
-     -  _To tests ([see 14](https://github.com/msillano/tuyaDAEMON/wiki/Howto:-add-a-new-device-to-tuyaDAEMON#14-some-devices-accept-also-a-refresh-command)) if your device accepts the 'REFRESH' operation, you must add a 'REFRESH'  node. Set 'id' and 'maxTime' in the node properties (you can do it later, see [REFRESH operation](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation))_.
-   - Select and duplicate a couple of nodes: `'spy status'` and `'static retry'` (`static retry` is a subflow, you can also find it in _palette:subflows_):
-since tuya-smart-device node 
-       - Connect the `tuya-smart-device` output.
-       - Connect the output of the `'static retry'` node with the input of _'all: filter&update'_ function node.
-       - Config the `'*catch device and LAN errors'` property: _'Report status from'_ choosing on the list only the new `tuya-smart-device` node.
+ - Add (or copy) a new `tuya-smart-device` node.
+    - Set new node _properties_:  
+       - set `device id`, `device key`, and `device name` (the name can be any, it is not used by tuyaDEAMON).
+       - set 'interval for retry' and 'interval to find' to a big enough unique prime number, this solution reduces the load for devices that are temporarily not connected 
+ - Select or duplicate the node `'static retry'` (`static retry` is a subflow, you can find it in _palette:subflows_):
        - Config the `'static retry'` property: _'deviceId'_ using the new device `'id'`.
-       - _You can refine the device later with the use of subflows like: `explode`, `RT/AVG filter`, `REFRESH`, `dynamic retry`, see [More ver. 2.0 features](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#pseudodp)_.
+ - Edit the properties of the existing _switch node_ `'*device selector'`: 
+       - Add a new rule:  `msg.toDev == <device_id>` for the new output.<be>
+       -  _note: the `<device_id>|<device_cid>` is used as the **primary key** to access the devices. For this reason, it is used in several nodes, where possible in fields of type 'credentials', unfortunately not in the `'*device selector'` node_
+
+ - Connect the `'*device selector'`, `tuya-smart-device`, and `'static retry'` nodes as shown in the figure (**BASIC** case).
+ -  _To tests if your device accepts the 'REFRESH' operation  ([see 14](https://github.com/msillano/tuyaDAEMON/wiki/Howto:-add-a-new-device-to-tuyaDAEMON#14-some-devices-accept-also-a-refresh-command)), you must add a 'REFRESH'  node, see [REFRESH operation](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation)_.
+          - Config the `'REFRESH` property: _'deviceID'_ using the new device `'id'`.
    - Add the new `tuya-smart-device` node from the list in the `'catch device and LAN errors'` node, so all useless and not caught messages from devices  (see [tuyaDAEMON CORE](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#implementation)) will not go to debug pad.
- 
-  _note: All `tuyaDAEMON` nodes having an asterisk on the name (e.g. '*real device selector') CAN/MUST be modified by the user to add devices or for fine-tune **tuyaDEAMON**._
+
+  _note: All `tuyaDAEMON` nodes having an asterisk on the name (e.g. '*real device selector') CAN/MUST be modified by the user in configuration, to add devices or for fine-tune **tuyaDEAMON**._
 
 ### 3. Connecting the device
 
