@@ -9,7 +9,49 @@ _The process of discovering the dP (data points) of a Tuya device is presented h
    - You must know the **device ID** and the **device Key** of your new device:
         - See  ['Tuyapi'](https://github.com/codetheweb/tuyapi/blob/master/docs/SETUP.md) for a guide (see also [Issue#547](https://github.com/codetheweb/tuyapi/issues/547#issuecomment-1020675821)).
        - See also [here](https://github.com/iRayanKhan/homebridge-tuya/wiki/Get-Local-Keys-for-your-devices) for an alternative method (from [Issuye#104](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/104)).
-       - I suggest the download of  [_tuyapi_](https://github.com/codetheweb/tuyapi) and [_tuyapi-cli_ ](https://github.com/TuyaAPI/cli) and use them in _'wizard' mode_: you will get the complete list of `IDs` and `keys` of all your devices (but not the `cid`, see later).
+       - I suggest the download of  [_tuyapi_](https://github.com/codetheweb/tuyapi) and [_tuyapi-cli_ ](https://github.com/TuyaAPI/cli) and use them in _'wizard' mode_: you will get the complete list of `IDs` and `key`s and `cid`s of all your devices. Example:
+```
+PS D:\USER\documenti\_PROGETTI\2022\tuya> tuya-cli wizard
+? Do you want to use these saved API credentials? 123456789abcdef 123456789abcdef eu Yes
+? Provide a 'virtual ID' of a device currently registered in the app: 123456789abcdef 
+[
+  {
+    name: 'Zigbee Gateway',
+    id: '123456789abcdef',
+    key: '123456789abcdef',
+    subDevices: [
+      {
+        name: '3 Gang ZigBee Remote',
+        id: '123456789abcdef',
+        cid: '123456789abcdef'
+      },
+. ...more...
+      {
+        name: 'Temperatura studio',
+        id: '123456789abcdef',
+        cid: '123456789abcdef'
+      }    ]
+  },
+  {
+    name: 'Smart IR 2',
+    id: '56685573d8bfc0508488',
+    key: '95e44e12dec93db9',
+    subDevices: [
+      {
+        name: 'Screen pc',
+        id: 'bf8b4b343edcf68869otv0',
+        cid: 'b77a9d87fd94a8b3'
+      }
+    ]
+  },
+... more ...
+  {
+    name: 'Switch Watering main',
+    id: '123456789abcdef',
+    key: '123456789abcdef'
+  }
+]
+```
        - _Your device must be a device with the MQTT always ON (['real' devices](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#tuyadaemon-devices), usually WiFi devices with USB power).
        - Or your device uses a gateway: e.g. a battery-powered ZigBee sensor: The device becomes a 'subdevice' (or [_'virtual' device_](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#tuyadaemon-devices)) of the gateway._ 
        - If not, you can't connect the device LOW-LEVEL. With TuyaDAEMON you can use it, you can create a [_'mirror' device_](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#tuyadaemon-devices) using [TRIGGERS](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER). See as a guide the ['smoke detector' device](https://github.com/msillano/tuyaDAEMON/wiki/mirror-device-'Smoke_Detector':-case-study).
