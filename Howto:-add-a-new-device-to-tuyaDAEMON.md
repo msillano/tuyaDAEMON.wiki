@@ -121,6 +121,7 @@ Example for 'real' device in the 'real' branch:
 
 Example for a 'virtual' device in the 'virtual' branch:
     {
+        "id": "12345678987654321abc",
         "name": "<new-device-name>",
         "cid": "bcdef9876543",
         "gateway": "987654321012346789ab"
@@ -138,7 +139,7 @@ Example for a 'virtual' device in the 'virtual' branch:
 
 ### 6. Now you know a  `dp` (<dp-x> = 1, or 2, or 101... ), associated with the command sent via _smartlife_.
   - You can edit again the node 'Config' and open `alldevices`: edit the list, you must add the new 'dp-x' data point (`dp`).
-  - For 'new-x-value-name' it is better to use the same name used in _smartlife_, if it exists. Use `'unknownXX'` for data-point in study phase. 
+  - For 'new-x-value-name' it is better to use the same name used in _smartlife_, if it exists. Use `'unknownXX'` for data-point in the study phase. 
   - Save, deploy.
  
   ````
