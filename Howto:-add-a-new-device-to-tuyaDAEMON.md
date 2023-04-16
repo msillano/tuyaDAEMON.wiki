@@ -86,6 +86,15 @@ PS D:\USER\documenti\_PROGETTI\2022\tuya> tuya-cli wizard
   
   _note: All `tuyaDAEMON` nodes having an asterisk on the name (e.g. '*real device selector') CAN/MUST be modified by the user in configuration, to add devices or for fine-tune **tuyaDEAMON**._
 
+_note: a device has multiple names, used in different contexts (by default they can also be the same):_
+ 1. The _SmartLife_ name, is used in the APP, and returned by `tuya_cli wizard`. Not used in TuyaDEAMON.
+ 2. The _node-red node_ name, is used only by node-red to identify the `node-red-contrib-tuya-smart-device` node.
+ 3. The _**TuyaDAEMON**_ user-defined name, in `global.alldevices`. Rules:
+    - used in external outputs: global.tuyastatus, debug pad, etc..
+    - used in commands, shares, etc, in place of the `ID` (the "ID" is not portable, the "name" is portable only if predefined).
+    - can almost always be changed by the user at any time (any language accepted).
+    - if a name cannot be changed (predefined or for whatever reason) that name starts with an underscore (e.g. "_system")
+
 ### 3. Connecting the device
 
  - If you are lucky and your device is on the list of [known devices](https://github.com/msillano/tuyaDAEMON/tree/main/devices), nothing to do: jump to [step 20](https://github.com/msillano/tuyaDAEMON/wiki/Howto:-add-a-new-device-to-tuyaDAEMON#20-you-are-lucky-your-device-is-known-all-you-must-do-is-very-simple).
@@ -112,7 +121,7 @@ You will use the **tuyaDAEMON** messages, and  [_smartLife_](https://play.google
    - For real devices, you must add your device in the 'real' branch.
    - For virtual devices (i.e. using a gateway: the 'gateway' itself must be present in the real section), you must add them in the 'virtual' branch.
        -    `'Id'` is the _device id_ you get doing "`tuya-cli wizard`".
-       -    `'name'` is your name to identify the device.                    
+       -    `'name'` is your name to identify the device in TuyaDAEMON (note: the `tuya-cli wizard` returns the name from the SmartLife APP, not used).                    
        -    `'cid'` is the _id_ used by the gateway. (only for 'virtual devices) 
        -    `'gateway'` is the id of the associate _gateway real device_. (only for virtual devices)
  
