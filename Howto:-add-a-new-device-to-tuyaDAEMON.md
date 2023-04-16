@@ -22,7 +22,7 @@ _The process of discovering the dP (data points) of a Tuya device is presented h
 
 ### 2.  tuyaDAEMON.CORE flow modifications 
 
-![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/add-device.jpg)
+![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/add-device.png)
 
   - Add (or copy) a new `tuya-smart-device` node.
     - Set new node _properties_:  `device id`, `device key`, and `device name` (the name can be any, it is not used by tuyaDEAMON).
