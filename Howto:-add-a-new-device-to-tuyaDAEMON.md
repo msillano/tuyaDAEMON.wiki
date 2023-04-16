@@ -10,7 +10,7 @@ _The process of discovering the dP (data points) of a Tuya device is presented h
         - See  ['Tuyapi'](https://github.com/codetheweb/tuyapi/blob/master/docs/SETUP.md) for a guide (see also [Issue#547](https://github.com/codetheweb/tuyapi/issues/547#issuecomment-1020675821)).
        - See also [here](https://github.com/iRayanKhan/homebridge-tuya/wiki/Get-Local-Keys-for-your-devices) for an alternative method (from [Issuye#104](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/104)).
        - I suggest the download of  [_tuyapi_](https://github.com/codetheweb/tuyapi) and [_tuyapi-cli_ ](https://github.com/TuyaAPI/cli) and use them in _'wizard' mode_: you will get the complete list of `IDs` and `key`s and `cid`s of all your devices. Example:
-```
+````
 PS D:\USER\documenti\_PROGETTI\2022\tuya> tuya-cli wizard
 ? Do you want to use these saved API credentials? 123456789abcdef 123456789abcdef eu Yes
 ? Provide a 'virtual ID' of a device currently registered in the app: 123456789abcdef 
@@ -51,16 +51,19 @@ PS D:\USER\documenti\_PROGETTI\2022\tuya> tuya-cli wizard
     key: '123456789abcdef'
   }
 ]
-```
-       - _Your device must be a device with the MQTT always ON (['real' devices](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#tuyadaemon-devices), usually WiFi devices with USB power).
-       - Or your device uses a gateway: e.g. a battery-powered ZigBee sensor: The device becomes a 'subdevice' (or [_'virtual' device_](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#tuyadaemon-devices)) of the gateway._ 
-       - If not, you can't connect the device LOW-LEVEL. With TuyaDAEMON you can use it, you can create a [_'mirror' device_](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#tuyadaemon-devices) using [TRIGGERS](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER). See as a guide the ['smoke detector' device](https://github.com/msillano/tuyaDAEMON/wiki/mirror-device-'Smoke_Detector':-case-study).
-      - _note: the use of ZigBee devices (and gateways) has several advantages:_
-        - _Transforms 'mirror' devices to 'virtual' devices, because the gateway is always active._
-        - _Reduces the WiFi requirements: many WiFi APs are limited to 20-30 devices, and this number is reached quickly (ZigBee gateway limits: 30..100)._
-        - Extends the WiFi coverage, because any ZigBee device acts as a repeater for nearby devices (see [ZigBee and Wi-Fi Coexistence](https://support.metageek.com/hc/en-us/articles/203845040-ZigBee-and-WiFi-Coexistence)).
-  - On **node-red**, install the last version of [_'node-red-contrib-tuya-smart-device'_](https://github.com/vinodsr/node-red-contrib-tuya-smart-device) module, the simple way is using `'Menage palette'` on main **node-red** menu. 
-      - I recommend using a slightly modified version of `node-red-contrib-tuya-smart-device`: for ver. 4.1.1 see [ISSUE#83](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/83), for ver. 5.0.1 see [ISSUE#113](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/113). Replace only the file `<nodered>\node_modules\node-red-contrib-tuya-smart-device\src\tuya-smart-device.js`.
+````
+- devices in **tuyaDAEMON**:
+    - _Your device must be a device with the MQTT always ON (['real' devices](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#tuyadaemon-devices), usually WiFi devices with USB power).
+    - Or your device uses a gateway: e.g. a battery-powered ZigBee sensor: The device becomes a 'subdevice' (or [_'virtual' device_](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#tuyadaemon-devices)) of the gateway._ 
+    - If not, you can't connect the device LOW-LEVEL. 
+        - With TuyaDAEMON you can use it, you must create a [_'mirror' device_](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#tuyadaemon-devices) using [TRIGGERS](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER). 
+        - See as a guide the ['smoke detector' device](https://github.com/msillano/tuyaDAEMON/wiki/mirror-device-'Smoke_Detector':-case-study).
+  - _note: the use of ZigBee devices (and gateways) has several advantages:_
+    - _Transforms 'mirror' devices to 'virtual' devices, because the gateway is always active._
+    - _Reduces the WiFi requirements: many WiFi APs are limited to 20-30 devices, and this number is reached quickly (ZigBee gateway limits: 30..100)._
+    - Extends the WiFi coverage, because any ZigBee device acts as a repeater for nearby devices (see [ZigBee and Wi-Fi Coexistence](https://support.metageek.com/hc/en-us/articles/203845040-ZigBee-and-WiFi-Coexistence)).
+ - On **node-red**, install the last version of [_'node-red-contrib-tuya-smart-device'_](https://github.com/vinodsr/node-red-contrib-tuya-smart-device) module, the simple way is using `'Menage palette'` on main **node-red** menu. 
+    - I recommend using a slightly modified version of `node-red-contrib-tuya-smart-device`: for ver. 4.1.1 see [ISSUE#83](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/83), for ver. 5.0.1 see [ISSUE#113](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/113). Replace only the file `<nodered>\node_modules\node-red-contrib-tuya-smart-device\src\tuya-smart-device.js`.
 
 ### 2.  tuyaDAEMON.CORE flow modifications 
 
