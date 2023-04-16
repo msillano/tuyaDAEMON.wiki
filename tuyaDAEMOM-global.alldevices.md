@@ -114,7 +114,17 @@ Rich optional structure (used by CORE, _system):
 - The `global.alldvices` structure presents 3 branches at the first level: `'real'`, `'virtual'` and `'fake'`, to keep separate the devices.
 
 1) for real and virtual devices: the Tuya `deviceId`, as found using `tuya-cli wizard`, mandatory, used as an index by CORE. 
-2) friendly names, user-defined, used by CORE in public `IN commands` and on `tuyastatus`. Optional but strongly recommended. Any language, utf8. If missed, `id` or `dp` are used instead. _note: for MQTT compatibility, avoid the chars '%', '$', '+', '#' in names._
+2) friendly names, user-defined. Optional but strongly recommended. Any language, utf8. If missed, `id` or `dp` are used instead.<br>
+_note: a device has multiple names, used in different contexts (by default they can also be the same):_
+   - The _SmartLife_ name, is used in the APP, and returned by `tuya_cli wizard`. Not used in TuyaDEAMON.
+   - The _node-red node_ name, is used only by node-red to identify the `node-red-contrib-tuya-smart-device` node.
+   - The _**TuyaDAEMON**_ user-defined name, in `global.alldevices`. Rules:
+      - used by CORE in external outputs: global.tuyastatus, debug pad, etc..
+      - used by CORE in commands, shares, etc, in place of the `ID` (the "ID" is not portable, the "name" is portable only if predefined).
+      - can almost always be changed by the user at any time (any language accepted).
+      - if a name cannot be changed (predefined or for whatever reason) that name starts with an underscore (e.g. "_system")
+      - for MQTT compatibility, avoid the chars '%', '$', '+', '#' in names.
+
 3) real `dp`: you can find it in `messages` from the device (e.g. capturing status change after a command by _smartlife_), string, mandatory, used by CORE. 
 4) `cid` index: only for virtual devices, you can find it in `messages` from the device (e.g. capturing status change after a command by _smartlife_), mandatory, used by CORE.
 5) `gateway` id of the associated gateway device, only for `virtual devices`, mandatory, used by CORE.
@@ -166,7 +176,7 @@ Rich optional structure (used by CORE, _system):
     - `'AC'`  == AC grid powererd.
     - `'UPS'` == Uninterruptible Power Source, e.g.  AC power with buffer battery or power bank.
   
-      _note: If the '`power`' is miss, the device is NOT used in connections statistics done by the `_system` device (see)._
+      _note: If the '`power`' is missing, the device is NOT used in connections statistics done by the `_system` device (see)._
 
 12) identifies the `decode()` and `encode()` functions used to convert data from/to devices. Values are user defined in `'format command'` `'FastFormat'` and `'OUT data process'` nodes, optional (default 'no convertion'), used by CORE.<br> Since 2.2.0: encode/decode functions are defined in the 'core.*ENCODE/DECODE user library' node.
 
