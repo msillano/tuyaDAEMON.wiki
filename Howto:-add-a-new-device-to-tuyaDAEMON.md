@@ -90,7 +90,8 @@ PS D:\USER\documenti\_PROGETTI\2022\tuya> tuya-cli wizard
 
  - If you are lucky and your device is on the list of [known devices](https://github.com/msillano/tuyaDAEMON/tree/main/devices), nothing to do: jump to [step 20](https://github.com/msillano/tuyaDAEMON/wiki/Howto:-add-a-new-device-to-tuyaDAEMON#20-you-are-lucky-your-device-is-known-all-you-must-do-is-very-simple).
 
- - Else you will use the **tuyaDAEMON** messages, and  [_smartLife_](https://play.google.com/store/apps/details?id=com.tuya.smartlife) app to get all useful _data point_ of your new device 
+ - Else you must start a long discovering process of the new device (see [tuya devices capabilities as currently known](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#tuya-devices-capabilities-as-currently-known) for all options).
+You will use the **tuyaDAEMON** messages, and  [_smartLife_](https://play.google.com/store/apps/details?id=com.tuya.smartlife) app, and, optionally, [tuyadaemon-toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) to get all useful _data point_ of your new device:
     - **tuyaDAEMON** is running, all '_info_' and '_trace_ debug' nodes are enabled. 
     - Your new device looks 'connected' on the CORE flow.
     - Clear the debug pad.
