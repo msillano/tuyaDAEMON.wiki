@@ -94,6 +94,7 @@ _note: a device has multiple names, used in different contexts (by default they 
     - used in commands, shares, etc, in place of the `ID` (the "ID" is not portable, the "name" is portable only if predefined).
     - can almost always be changed by the user at any time (any language accepted).
     - if a name cannot be changed (predefined or for whatever reason) that name starts with an underscore (e.g. "_system")
+    - for MQTT compatibility, avoid the chars '%', '$', '+', '#' in names.
 
 ### 3. Connecting the device
 
