@@ -43,13 +43,14 @@ _The process of discovering the dP (data points) of a Tuya device is presented h
 
 ### 3. Connecting the device
 
-   - If you are lucky and your device is on the list of [known devices](https://github.com/msillano/tuyaDAEMON/tree/main/devices), nothing to do: jump to [step 20](https://github.com/msillano/tuyaDAEMON/wiki/Howto:-add-a-new-device-to-tuyaDAEMON#20-you-are-lucky-your-device-is-known-all-you-must-do-is-very-simple).
-   - Else you will use the **tuyaDAEMON** messages, and  [_smartLife_](https://play.google.com/store/apps/details?id=com.tuya.smartlife) app to get all useful _data point_ of your new device. 
+ - If you are lucky and your device is on the list of [known devices](https://github.com/msillano/tuyaDAEMON/tree/main/devices), nothing to do: jump to [step 20](https://github.com/msillano/tuyaDAEMON/wiki/Howto:-add-a-new-device-to-tuyaDAEMON#20-you-are-lucky-your-device-is-known-all-you-must-do-is-very-simple).
+
+ - Else you will use the **tuyaDAEMON** messages, and  [_smartLife_](https://play.google.com/store/apps/details?id=com.tuya.smartlife) app to get all useful _data point_ of your new device 
     - **tuyaDAEMON** is running, all '_info_' and '_trace_ debug' nodes are enabled. 
     - Your new device looks 'connected' on the CORE flow.
     - Clear the debug pad.
-  - Using _smartlife_ send a simple command to the new device.
-  - In the debug pad you must see:
+ - Using _smartlife_ send a simple command to the new device.
+ - In the debug pad you must see:
 ````
     26/12/2020, 20:09:39node: updates global.tuyastatus, formats SQL'`
       function : (warn)`
