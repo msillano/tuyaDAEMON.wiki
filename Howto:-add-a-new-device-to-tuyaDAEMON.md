@@ -15,7 +15,7 @@ _The process of discovering the dP (data points) of a Tuya device is presented h
     - If not, you can't connect the device LOW-LEVEL. With TuyaDAEMON you can use it, you can create a [_'mirror' device_](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#tuyadaemon-devices) using [TRIGGERS](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER). See as a guide the ['smoke detector' device](https://github.com/msillano/tuyaDAEMON/wiki/mirror-device-'Smoke_Detector':-case-study).
   - note: the use of ZigBee devices (and gateways) has several advantages:
       - Transforms 'mirror' devices to 'virtual' devices, because the gateway is always active.
-      - Reduces the WiFi requirements: many WiFi AP is limited to 20-30 devices, and this number is reached quickly (ZigBee gateway limits: 30..100).
+      - Reduces the WiFi requirements: many WiFi APs are limited to 20-30 devices, and this number is reached quickly (ZigBee gateway limits: 30..100).
       - Extends the WiFi coverage, because any ZigBee device acts as a repeater for nearby devices (see [ZigBee and Wi-Fi Coexistence](https://support.metageek.com/hc/en-us/articles/203845040-ZigBee-and-WiFi-Coexistence)).
   - On **node-red**, install the last version of [_'node-red-contrib-tuya-smart-device'_](https://github.com/vinodsr/node-red-contrib-tuya-smart-device) module, the simple way is using `'Menage palette'` on main **node-red** menu. For ver. 4.1.1 see also [ISSUE#83](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/83).
 
