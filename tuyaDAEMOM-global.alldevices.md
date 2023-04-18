@@ -126,7 +126,7 @@ _note: a device has multiple names, used in different contexts (by default they 
       - for MQTT compatibility, avoid the chars '%', '$', '+', '#' in names.
 
 3) real `dp`: you can find it in `messages` from the device (e.g. capturing status change after a command by _smartlife_), string, mandatory, used by CORE. 
-4) `cid` index: only for virtual devices, you can find it in `messages` from the device (e.g. capturing status change after a command by _smartlife_), mandatory, used by CORE.
+4) `cid` index: only for virtual devices, in  `tuya-cli wizard` output and in all `messages` from the device (e.g. capturing status change after a command by _smartlife_), mandatory, used by CORE.
 5) `gateway` id of the associated gateway device, only for `virtual devices`, mandatory, used by CORE.
 6) `free comment`, allowed in any place, for private use. For multiline comments use 'comment01',  'comment02'.., optional.
 7) `device capability`, to filter the user commands. Array [ one or more of (`'SET'`,`'GET'`,`'SCHEMA'`,`'MULTIPLE'`) or `'NONE'` or `'ALL'` plus `'REFRESH'`], optional (default ['ALL']), used by CORE.
