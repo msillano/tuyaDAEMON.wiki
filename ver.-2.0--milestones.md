@@ -260,10 +260,10 @@ In the development phase, all my tuyaDAEMON flows are equals, so it is easy to u
 
  To cancel the pushed data by some device in one instance, you can use hide in `global.alldevices`.
 
-> To process remote devices from local, the local `global.alldevice` MUST also contain info about the remote devices, as the response/event is processed locally. 
+ To process remote devices from local, the local `global.alldevice` MUST also contain info about the remote devices, as the response/event is processed locally. 
+
 
 --------------
-
 ## More ver. 2.0 features
 
 ### pseudoDP
