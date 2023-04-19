@@ -288,6 +288,10 @@ Some are for internal use only, but some can be used in standard tuyaDAEMON comm
 
 notes:
   - Some `pseudoDP` can be implemented also on custom 'fake' devices, if possible and useful (e.g.  `_refreshCycle` in [PM_detector](https://github.com/msillano/tuyaDAEMON/blob/main/devices/PM_detector/device_PM_detector.pdf))
+  - Some new features are implemented as subflow, that the user can use on-device basis, as in figure:
+
+![](https://github.com/msillano/tuyaDAEMON/raw/main/pics/add-device.png)
+
   
 ### REFRESH operation
 
@@ -306,9 +310,6 @@ _note: Usually after a REFRESH a device sends only the changed values. So it is 
 ### devices control
 
 From  `node-red-contrib-tuya-smart-device ver 4.0.x` (modified, see [ISSUE#57](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/57#issue-863780858)) two new device commands are available: `'findTimeout'` and `'standby'`, to have better control on connected/disconnected devices.
-
-![](https://github.com/msillano/tuyaDAEMON/raw/main/pics/add-device.png)
-
 
 From ver. 2.0 tuyaDAEMON uses the new features:
 
