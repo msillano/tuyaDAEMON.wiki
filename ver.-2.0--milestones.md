@@ -318,17 +318,21 @@ From ver. 2.0 tuyaDAEMON uses the new features:
 
   _It is better to have a fast (2-10 s) timeout when the device is working (to reconnect it soon in case of any problem) and a very slow (60-600 s) timeout when the device is OFF (so tuyaDAEMON is polling it, and auto-reconnect when the device is turned on)._ 
   
-A new subflow, **dynamic retry** can automatically handle the devices often OFF (e.g. power plugs, bulbs, etc). This node has two parameters:
+A new subflow, **dynamic retry** can automatically handle the devices often OFF (e.g. power plugs, bulbs, etc), using `_findTimeout` without user intervention. This subflow has two parameters:
   - MinTimeout: the timeout of fast attempts, in sec (default 1).
   - MaxTimeout: the timeout of slow attempts, in sec (default 60).
 
 With these default settings, the minimum retry connection interval is approximately 10 seconds (affected by many factors). If the device is disconnected, the interval increases to approximately sec. 70 in 9/10 minutes.  The increments are randomized, tho spread better the connection operations. 
 
-The user can choose, for any new device, between the `dynamic retry` or the `static retry`, i.e. a fixed interval defined in the 'tuya-smart-device' node, or a variable delay using `findTimeout` pseudoDP.
+The user can choose, for any device, between the `static retry` or the  `dynamic retry`, i.e. a fixed interval defined in the 'tuya-smart-device' node, or a variable delay using `findTimeout` pseudoDP.
 
-### early data process
+### early data process: RT/AVG, explode
 
-Tuya devices normally use atomic data points (`dP`), which return values of simple types: `number` or `string` (e.g. '7', 'OFF').
+Tuya devices normally use atomic data points (`dP`), with values of simple types: `number` or `string` (e.g. '7', 'OFF').
+
+There may be devices that push too much data, causing problems for both TuyaDAEMON and the database.
+In these cases, the `RT/AVG` filter can be used, which can be transparent, or which accumulates the data arriving from some dPs and presents them in output only on request, as average, maximum, or minimum.
+
 Some dP provide strings that actually represent encoded structures (usually base64). The `encode()` and `decode()` functions are in the `CORE.'*ENCODE/DECODE user library'` node, and in `global.alldevices` a decoding function can be associated with a `dP`.
 But the use of structures is undesirable in some cases:
 1) It is preferable to have atomic values in the DB for subsequent processing, and not structures.
@@ -337,18 +341,18 @@ But the use of structures is undesirable in some cases:
 In these cases, the `'explode'` subflow can be used to process a device output.
 This subflow is a filter that decodes the data structures of any deep and pushes the atomic data as new `dP`s.
 
-### device '_system' refactoring
+## device '_system' refactoring
 
  The fake device '_system' has been updated to be more performant in a multi-server environment, and to work with a super-system general app. Since ver. 2.0 '_system' is implemented in a dedicated flow. See ['_system' intro.](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system) and, for details, the standard [device documentation.](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_system/device__system.pdf)
 
 The _system ver. 2.0 introduces:
 
- 1. **timers for tasks**
+1. **timers for tasks**
    Now it is possible to schedule any tuyaDAEMON command (local or remote) using the [_timerON](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system#timer-functions) property. More, because there is used a ['share' structure](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions), any timer can handle many tasks, and any task can be conditioned and parametrized.
 
 2. **new properties**
    In version 2 are added many new properties to `_system`, so now is present a rich set of utilities: see [details](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system).
 
-### device '_core' and "tuya_bridge" refactoring
+## device '_core' and "tuya_bridge" refactoring
 
-Since ver. 2.2.0 also **CORE** and **core-TRIGGER** are implemented as 'fake' devices, to get a better module independence and test facilities. 
+Since ver. 2.2.0 also **CORE** and **core-TRIGGER** are implemented as 'fake' devices, to get better module independence and test facilities. 
