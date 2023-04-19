@@ -288,7 +288,7 @@ Some are for internal use only, but some can be used in standard tuyaDAEMON comm
 
 notes:
   - Some `pseudoDP` can be implemented also on custom 'fake' devices, if possible and useful (e.g.  `_refreshCycle` in [PM_detector](https://github.com/msillano/tuyaDAEMON/blob/main/devices/PM_detector/device_PM_detector.pdf))
-  - Some new features are implemented as subflow, that the user can use on-device basis, as in figure:
+  - Some new features are implemented as subflows, that the user can use on-device basis, as in the figure:
 
 ![](https://github.com/msillano/tuyaDAEMON/raw/main/pics/add-device.png)
 
