@@ -356,6 +356,6 @@ The _system ver. 2.0 introduces:
 2. **new properties**
    In version 2 are added many new properties to `_system`, so now is present a rich set of utilities: see [details](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system).
 
-## refactoring the COR and core_TRIGGER device
+## refactoring the CORE and core_TRIGGER device
 
 Since ver. 2.2.0 also **CORE** and **core-TRIGGER** are implemented as 'fake' devices, to get better module independence and test facilities. 
