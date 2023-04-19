@@ -324,7 +324,7 @@ A new subflow, **dynamic retry** can automatically handle the devices often OFF 
 
 With these default settings, the minimum retry connection interval is approximately 10 seconds (affected by many factors). If the device is disconnected, the interval increases to approximately sec. 70 in 9/10 minutes.  The increments are randomized, tho spread better the connection operations. 
 
-The user must never use the `_findTimeout` pseudoDP; it must choose, for any device, between the `static retry` or the  `dynamic retry` subflow, i.e. a fixed interval defined in the `'tuya-smart-device'` node, or a variable delay.
+The user can never use the `_findTimeout` pseudoDP; it must choose, for any device, between the `static retry` or the  `dynamic retry` subflow, i.e. a fixed interval defined in the `'tuya-smart-device'` node, or a variable delay.
 
 ### early data process: RT/AVG, explode
 
