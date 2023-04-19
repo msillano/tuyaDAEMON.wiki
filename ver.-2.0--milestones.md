@@ -12,8 +12,8 @@ _With version 2.0 tuyaDAEMON reaches 2 important goals: the ability to model the
   * [pseudoDP](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#pseudodp)
   * [REFRESH devices](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation)
   * [devices control](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#devices-control)
-  * [device `_system` refactoring](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#device-_system-refactoring )
-  * [device '_core' and "tuya_bridge" refactoring](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#device-_core-and-tuya_bridge-refactoring)
+  * [device SYSTEM refactoring](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#device-system-refactoring)
+  * [device CORE and TRIGGER refactoring](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#devices-core-and-core_trigger-refactoring)
 
 
 ------------------------------------------
