@@ -12,8 +12,8 @@ _With version 2.0 tuyaDAEMON reaches 2 important goals: the ability to model the
   * [pseudoDP](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#pseudodp)
   * [REFRESH devices](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation)
   * [devices control](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#devices-control)
-  * [device SYSTEM refactoring](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#device-system-refactoring)
-  * [device CORE and TRIGGER refactoring](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#devices-core-and-core_trigger-refactoring)
+  * [refactoring the SYSTEM device](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refactoring-the-system-device)
+  * [refactoring the CORE and core_TRIGGER devices](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refactoring-the-core-and-core_trigger-devices)
 
 
 ------------------------------------------
@@ -356,6 +356,6 @@ The _system ver. 2.0 introduces:
 2. **new properties**
    In version 2 are added many new properties to `_system`, so now is present a rich set of utilities: see [details](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system).
 
-## refactoring the CORE and core_TRIGGER device
+## refactoring the CORE and core_TRIGGER devices
 
 Since ver. 2.2.0 also **CORE** and **core-TRIGGER** are implemented as 'fake' devices, to get better module independence and test facilities. 
