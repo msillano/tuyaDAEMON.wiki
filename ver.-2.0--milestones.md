@@ -331,7 +331,7 @@ The user can choose, for any device, between the `static retry` or the  `dynamic
 Tuya devices normally use atomic data points (`dP`), with values of simple types: `number` or `string` (e.g. '7', 'OFF').
 
 There may be devices that push too much data, causing problems for both TuyaDAEMON and the database.
-In these cases, the `RT/AVG` filter can be used, which can be transparent, or which accumulates the data arriving from some dPs and presents them in output only on request, as average, maximum, or minimum.
+In these cases, the [RT/AVG filter](https://github.com/msillano/tuyaDAEMON/wiki/case-study:-433-MHz-weather-station#8-notes-about-rtavg-filter-subflow) can be used, which can be transparent, or which accumulates the data arriving from some dPs and presents them in output only on request, as average, maximum, or minimum.
 
 Some dP provide strings that actually represent encoded structures (usually base64). The `encode()` and `decode()` functions are in the `CORE.'*ENCODE/DECODE user library'` node, and in `global.alldevices` a decoding function can be associated with a `dP`.
 But the use of structures is undesirable in some cases:
