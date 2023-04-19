@@ -324,14 +324,16 @@ A new subflow, **dynamic retry** can automatically handle the devices often OFF 
 
 With these default settings, the minimum retry connection interval is approximately 10 seconds (affected by many factors). If the device is disconnected, the interval increases to approximately sec. 70 in 9/10 minutes.  The increments are randomized, tho spread better the connection operations. 
 
-The user can choose, for any device, between the `static retry` or the  `dynamic retry`, i.e. a fixed interval defined in the 'tuya-smart-device' node, or a variable delay using `findTimeout` pseudoDP.
+The user must never use the `_findTimeout` pseudoDP; it must choose, for any device, between the `static retry` or the  `dynamic retry` subflow, i.e. a fixed interval defined in the `'tuya-smart-device'` node, or a variable delay.
 
 ### early data process: RT/AVG, explode
 
 Tuya devices normally use atomic data points (`dP`), with values of simple types: `number` or `string` (e.g. '7', 'OFF').
 
 There may be devices that push too much data, causing problems for both TuyaDAEMON and the database.
-In these cases, the [RT/AVG filter](https://github.com/msillano/tuyaDAEMON/wiki/case-study:-433-MHz-weather-station#8-notes-about-rtavg-filter-subflow) can be used, which can be transparent, or which accumulates the data arriving from some dPs and presents them in output only on request, as average, maximum, or minimum.
+In these cases, the [RT/AVG filter](https://github.com/msillano/tuyaDAEMON/wiki/case-study:-433-MHz-weather-station#8-notes-about-rtavg-filter-subflow) can be used, which can be transparent, or which accumulates the data arriving from some dPs and presents them in output only on request, as average, maximum, or minimum (example: weather, sampled every 10 s (for the UI interface) but averaged every 280 s).<br>
+note: the modal control is done by a `global.deviceID_AVERAGE` variable.
+
 
 Some dP provide strings that actually represent encoded structures (usually base64). The `encode()` and `decode()` functions are in the `CORE.'*ENCODE/DECODE user library'` node, and in `global.alldevices` a decoding function can be associated with a `dP`.
 But the use of structures is undesirable in some cases:
