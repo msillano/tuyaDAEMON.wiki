@@ -309,7 +309,7 @@ _note: Usually after a REFRESH a device sends only the changed values. So it is 
 
 ### devices control
 
-From  `node-red-contrib-tuya-smart-device ver 4.0.x` (modified, see [ISSUE#57](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/57#issue-863780858)) two new device commands are available: `'findTimeout'` and `'standby'`, to have better control on connected/disconnected devices.
+From  `node-red-contrib-tuya-smart-device ver 4.0.x` two new device commands are available: `'findTimeout'` and `'standby'`, to have better control on connected/disconnected devices.
 
 From ver. 2.0 tuyaDAEMON uses the new features:
 
