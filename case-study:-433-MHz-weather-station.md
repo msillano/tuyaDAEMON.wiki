@@ -74,7 +74,7 @@ note (04/04/2023): If you get 'error -12' in the console, re-install the driver 
 Time to make some design choices:
 1) The new flow will be a general purpose **433 gateway**, which manages (for now) two devices: `_Auriol_IAN_114435` for the meteo data and `_extra_temperature` for other temperature probes, using device nodes.
 
-<img  src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/Immagine%202022-05-18%20125527.png?raw=true" width=800>
+<img  src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/auriol.jpg?raw=true" width=800>
 
 2) General characteristics
     - `Random ID` user configuration for all handled devices (when changing the battery).
