@@ -153,78 +153,79 @@ This subflow filter for **tuyaDAEMON** allows the processing of individual messa
 
 For devices in `'RT' mode`, all messages go directly to the output (no filter action).
 
-For devices in `'AVG' mode`, all input messages are stored. A special "trigger" message in input provokes the output for a specific device.
+For devices in `'AVG' mode`, all input messages are stored. A special "trigger" message in input provokes the output.
 
-### Parameters
-<dl class="message-properties">
-    <dt>decimal digits <span class="property-type">integer</span> </dt>
-    <dd>  the number of digit used in average results.
- </dd>
-
-### Input: _device msg_
-
-  Any message from any device (real, virtual, custom). For details see `CORE.logging` link node.
-
-````
-   msg.payload:{     
-         "deviceId": gatewayID|deviceid,             // from virtual devices => "deviceId": gatewayId
-          ...                                        // more 
-         "data": {
-            "cid": deviceid,                         // only from virtual devices
-            "dps": {
-                  <dp>: value,    
-                  ...                                // more dps (optional)
-                 }
-             ...                                     // more
-             }} 
-````
 ### Input _trigger msg_
 
-This message fires a device output message with averaged data and causes the reset of the internal storage.
+This message fires the output message with averaged data and causes the reset of the internal storage.
 ````
     msg:{
         topic    = 'average'           '        (mandatory)
-        device   = '<deviceId>'                 (as in `alldevices`, mandatory)
-        dp_max   = ['<dp1>', '<dp2>', ...]      (optional)
-        dp_min   = ['<dp1>', '<dp2>', ...]      (optional)
-        dp_round = ['<dp1>', '<dp2>', ...]      (optional)
         }
 ````
-The simplest way to generate trigger messages at fixed time intervals is to use of a standard 'input' node, setting `interval` to the required value. 
+The simplest way to generate trigger messages at fixed time intervals is to use a standard 'input' node, setting `interval` to the required value. 
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/Immagine%202022-05-20%20111407.png?raw=true)
 
 ### Details
 
-This subflow can handle messages from one or more devices, with a user-defined strategy for each device, and it is designed to allow for a simple upgrade of any existing **tuyaDAEMON** module or device.
+This subflow can handle messages from one device, with a user-defined strategy, and it is designed to allow for a simple upgrade of any existing **tuyaDAEMON** module or device.
 
 **Condition to enable the `AVG mode` for a device**:
 
-In the flow using this subflow must be defined:
+This global variable is used as flag:
 ````
-    flow.<deviceid>_AVERAGE = true     (mandatory)
+    global.<deviceid>_AVERAGE = true|false     (mandatory)
 ````
 
-The simplest and user-convenient way to set this value is to add it into the `Global MODULE config` node, present in all tuyaDEAMON modules: it acts as a switch to enable or disable the 'average' function.
+The simplest and user-convenient way to set this value is to add it to the `Global MODULE config` node, present in all tuyaDEAMON modules: it acts as a switch to enable or disable the 'average' function.
 
-**Processing `dps` rules in `AVG mode`**:
+**Processing `dps` rules in `AVG mode`**
  - The `dps` full list is taken, for any device, from the `global.alldevices` object (see the `CORE.Global CORE config` node).
  - In the output are only the `dps` with at least one value in the stored inputs.
  - If the `dp` value '`isNaN()`' (i.e. not numeric) automatically the last value is used in output.
  - If the `dp` value is `numeric`, we get the `average` of all stored input values as output (default).
  - The `average` is rounded to an integer if 'dp' is in the `dp_round` trigger list,  else it is with user-defined `decimal digits`. 
- - If a 'dp' is in `dp_max` or `dp_min` trigger lists, we get the `maximum` or the `minimum` stored value in place of the `average`.
- - Warning: in `AVG mode` do not mix 'local' and 'remote' messages for the same device.
+ - If a 'dp' is in `dp_max` or `dp_min` trigger lists, we get the `maximum` or the `minimum` stored value instead of the `average`.
+
+**Limits**<br>
+ This node only works with atomic values. In the case of `dp` whose value is a data structure, the user can:
+  - default: the last value is used in triggered output.
+  - put the `dp` in the `dp_exclude` list, it is sent as-is immediately.
+  - add an `explode` node in input to generate atomic values from the structure.
  
 
-### the subflow 'explode'
-   Using the _RT/AVG filter_ subflow alone do not get the expected result in the case of Objects (structures). _Example: see [BreakerDIN](https://github.com/msillano/tuyaDAEMON/blob/main/devices/BreakerDIN/device_BreakerDIN.pdf) where a `dP` (6) uses a structure to send 4 RT values._
+## the subflow 'explode'
+   Using the _RT/AVG filter_ subflow alone does not get the expected result in the case of Objects (structures). _Example: see [BreakerDIN](https://github.com/msillano/tuyaDAEMON/blob/main/devices/BreakerDIN/device_BreakerDIN.pdf) where a `dP` (6) uses a structure to send 4 RT values._
    
 The subflow **Explode** early decodes (using a decode user function) one data structure and adds the atomic values to the payload.
 It is recursive, and, of course, the new values must be defined also in alldevices, as `_<dp>.<path>` (e.g. `_6.V` or `_6.Leack` ), as `PUSH` (user can't GET/SET them).
 
 ![use sample](https://github.com/msillano/tuyaDAEMON/blob/main/pics/explode01.jpg?raw=true)
 
+### Details
+Not all JSON structures are handled as expected by 'explode'. It does not work with arrays. <br> The following structures will not be exploded correctly (from [TRV](https://github.com/msillano/tuyaDAEMON/blob/main/devices/TRV_Thermostatic_Radiator_Valve/device_TRV_Thermostatic_Radiator_Valve.pdf)):
+````
+      dp 110 = [18,18,18,18,0,0,0]                      // fixed size, week data
+
+      dp 123 = {"count":4,
+                "changes": [                            // variable size
+                       {"time":"06:00","temp":16},
+                       {"time":"10:00","temp":21},
+                       {"time":"13:00","temp":21},
+                       {"time":"23:00","temp":16}  ] }
+````
+Workaround: If it is required an 'explode' for such data, make a custom version of 'explode', or change the DECODE/ENCODE functions to avoid the arrays. Example:
+```` 
+   dp 110 = {
+            "Mon":18,
+            "Tue":18,
+            "Wed":18,
+            "Thu":18,
+            "Fri":0,
+            "Sat":0,
+            "Sun":0 }
+ ```
 
 ## 9. functions in  context.global.meteoUtils 
 
@@ -240,3 +241,4 @@ It is recursive, and, of course, the new values must be defined also in alldevic
 |`evalHeatIndex `| (`tc`, `RH`)| Returns the NOAA Heat Index [°C] (see [here](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3801457/)) |
 |`evalDewPoint`| (`tc`, `RH`)| Returns the Dew Point [°C] (see [here](https://en.wikipedia.org/wiki/Dew_point)) |
 |`evalWindChill`| (`tc`, `v`, `hi`)| Returns the Wind Chill [°C] (see [here](https://en.wikipedia.org/wiki/Wind_chill)) |
+z
