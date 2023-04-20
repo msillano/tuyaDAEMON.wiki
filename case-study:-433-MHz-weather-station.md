@@ -228,7 +228,7 @@ Workaround: If it is required an 'explode' for such data, make a custom version 
 ## 10. functions in  _context.global.meteoUtils_ 
 
   This global singleton is built by the code 'On Start' in the `433 gateway startup` node, [see details](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#implementation-notes).<br>
-In code, you can use it like so:
+In code, you can use it like so (from `weather station process` node):
 ````
          ...
          if (context.global.meteoUtils.isDayChanged(RAINDAY)){
