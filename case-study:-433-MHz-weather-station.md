@@ -225,10 +225,11 @@ Workaround: If it is required an 'explode' for such data, make a custom version 
             "Sun":0 }
  ````
 
-## 10. functions in  _context.global.meteoUtils_ 
+## 10. Functions library meteoUtils
 
-  This global singleton is built by the code 'On Start' in the `433 gateway startup` node, [see details](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#implementation-notes).<br>
-In code, you can use it like so (from `weather station process` node):
+This collection of functions is general enough to be useful in other weather projects as well.
+In node-red, in order to use it in every flow/node, it is implemented as a global singleton, built by the code 'On Start' in the `433 gateway startup` node, [see details](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#implementation-notes).<br>
+In your function nodes, you can use it like so (from `weather station process` function node):
 ````
          ...
          if (context.global.meteoUtils.isDayChanged(RAINDAY)){
