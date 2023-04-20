@@ -356,3 +356,35 @@ The _system ver. 2.0 introduces:
 ## refactoring the CORE and core_TRIGGER devices
 
 Since ver. 2.2.0 also **CORE** and **core-TRIGGER** are implemented as 'fake' devices, to get better module independence and test facilities. 
+
+### the tuyaDAEMON _three-step STARTUP process_
+
+Since ver. 2.2.0 TuyaDAEMON's main data structure, `alldevices`, and all shared libraries are implemented as
+`global singletons` objects, accessible by any flow and node (see [Implemention notes](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#implementation-notes)).
+
+The TuyaDAMON STARTUP is a three-step process, to grant:
+   - Execution of all `On-start` functions and all `config` nodes, in any flow.
+   - CORE builds all `global singleton` objects/libraries.
+   - The `xxxx flow startup` nodes must do initialization using `global singletons`.
+   - Easy user access for updates to: `global xxx config` nodes, `CORE.ENCODE/DECODE user library` node.
+
+More in detail:
+
+  **On-start**:
+  - All `Global MODULE config` nodes update `global/flow values`
+  - `On Start function` in any flow/node (usually in `modulex flow startup` node): can do init tasks, and set
+       `global|flow|context values`, but **CAN NOT** use  `global singletons`.
+ 
+ _`node-red` grants that all 'On-start' code is executed before the flow start, but none is defined about the order of execution in different flows_.
+
+  **CORE setup (first)**
+  - builds libraries and singleton objects in `context.global`
+  - runs in sequence `core flow setup` function node (can use `global singletons`)
+
+  **other MODULES setup (delayed)**
+  - _note: after `CORE setup`_
+  - run a `modulex flow setup` function node from any module (can use `global singletons`)
+  - ERROR msg if `CORE setup` not finish (to fine-tune the 'start delay')
+  -  _note: the execution order is undefined_
+
+
