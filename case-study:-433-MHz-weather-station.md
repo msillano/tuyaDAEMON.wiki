@@ -180,7 +180,7 @@ The simplest and user-convenient way to set this value is to add it to the `Glob
 
 **Processing `dps` rules in `AVG mode`**
  - The `dps` full list is taken, for any device, from the `global.alldevices` object (see the `CORE.Global CORE config` node).
- - In the output are only the `dps` with at least one value in the stored inputs.
+ - Only `dps` with at least one value in stored inputs are in the output.
  - If the `dp` value '`isNaN()`' (i.e. not numeric) automatically the last value is used in output.
  - If the `dp` value is `numeric`, we get the `average` of all stored input values as output (default).
  - The `average` is rounded to an integer if 'dp' is in the `dp_round` trigger list,  else it is with user-defined `decimal digits`. 
