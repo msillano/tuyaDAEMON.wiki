@@ -1,7 +1,7 @@
 With version 2, tuyaDAEMON reaches its maturity and now it is possible to try to come up with some more formal definitions.
 
 ### devices, tasks, events
-- Any IOT **device** (tuya-smart or fake) can execute one or many **tasks**, defined by design and described in [alldevices structure](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices). A _task_ is identified using two names or IDs:
+- Any IOT **device** (tuya-smart or custom) can execute one or many **tasks**, defined by design and described in [alldevices structure](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices). A _task_ is identified using two names or IDs:
 
                                     thask := <device>.<property>
                    
@@ -11,7 +11,7 @@ With version 2, tuyaDAEMON reaches its maturity and now it is possible to try to
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/tuyadaemon02.jpg)
 
-The node-red implementation of tuyaDEAMON.core is asynchronous and 'event' driven. In summary:
+The node-red implementation of `tuyaDEAMON.core` is asynchronous and 'event' driven. In summary:
 
 >  **tuyaDAEMON** is an _event processor_. It can produce, starting from an _event_: 
 >    - storage of last value on 'global.tuyastatus', a node-red object.
@@ -41,7 +41,7 @@ _note: the device's and property's user-names (for internationalization), used i
 _note: [pseudoDPs](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#pseudodp), internally defined, allow the handling of some special operations (e.g. `REFRESH`, `_standby`, ...) as standard commands._
 
 ### native event format 
-REF: native `event` format (from ['tuya-smart-device'](https://github.com/vinodsr/node-red-contrib-tuya-smart-device) node, modified) used by any device, real, virtual and fake. The default for 'remote_from is 'local', i.e. `global.instance_name`. This `msg` is accepted by `core.logging  INPUT node`:
+REF: native `event` format (from ['tuya-smart-device'](https://github.com/vinodsr/node-red-contrib-tuya-smart-device) node, modified) used by any device, real, virtual and custom. The default for `remote_from` is 'local', i.e. the `global.instance_name`. This `msg` is accepted by `core.logging  INPUT node`:
 ````
              msg: { 
                  payload:{
@@ -74,7 +74,7 @@ REF: native `event` format (from ['tuya-smart-device'](https://github.com/vinods
 
                             command := <device>.<property>(<value>)
 
-  - or in short declaration form, when the 'device' is defined by the context (e.g. OO methods):
+  - or in short declaration form, when the 'device' is defined by the context (e.g. in OO methods):
              
                             command := <property>(<param-type-list>|<param-name-list>)         
 
@@ -91,8 +91,20 @@ REF: Public _standard tuyaDAEMON command_ format. This `msg` is accepted by  cor
                         }
                   }                      
 ````
+_TuyaDAEMON command mapping to device_
+````
+   if device = undef (or NULL) and remote valid => GET remote device list
+      elseif property = undef (or NULL)  => GET device SCHEMA
+         elseif value = undef (or NULL)  => GET property
+           else  => SET property
+````
+_note:_ 
+  1. _if remote = undef (or NULL) => local instance._
+  2. _`GET` is always without side effects, `SET` can have side effects (trigger)._
+
+
 ### normalized command
-REF: Rich _internal `normalized` format_. This `msg` is also sended to custom 'fake' devices, via core.Fake_cmds_OUT node.
+REF: Rich _internal `normalized` format_. This `msg` is also sended to custom 'fake' devices, via `core.Fake_cmds_OUT` node.
 ````
             msg: { 
                  to:      <deviceCid>|<deviceId>                                        // used as key
@@ -119,14 +131,15 @@ REF: _Native real devices command format_, modified from ['tuya-smart-device'](h
                      }
                  }  
 ````
+For native GET, SCHEMA, MULTIPLE, etc. see `CORE.low_lev_IN` node info.
 
 ### share and command chains
 The [share](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions) structure was born to allow the building of derived devices from base devices in [OO style](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-patterns-implementation). 
 But the _share_ is the key of meta-programming in the tuyaDAEMON environment, offering to users the possibility to define any algorithm (_share_ implements _sequences_, _selections_, and _iterations_: hence it satisfies the assumptions of the Böhm-Jacopini theorem) without code (**tuyaDAMON chains**).
 
-                                   tuyaDAEMON(share(<event>)) => <commands> 
+                       tuyaDAEMON(share(<event>)) => <commands> 
 
-> The more concise definition: _a 'share' conditionally transforms an 'event' into one or more 'commands'._
+> A more concise definition: _a 'share' conditionally transforms an 'event' into one or more 'commands'._
 
                    share := [(test1 && test2 && ...)?[command2(), command3(), ...], ...]
 
@@ -192,6 +205,8 @@ To implement it in the tuyaDAEMON environment, using the `_system._beep` _task_,
 _note: &lowbar;timerON send a command delayed, syntax &lowbar;timerON(delay, command)._
 
                      _beep_loop(count, timeout) := share[(count > 0)?[_beep(), _timerON(timeout, _beep_loop(count -1, timeout)]]
+
+In alldevices:
 
                     {
                     "dp":          "_beep_loop",
