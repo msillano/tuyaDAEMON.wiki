@@ -157,8 +157,6 @@ For devices in `'RT' mode`, all messages go directly to the output (no filter ac
 
 For devices in `'AVG' mode`, all input messages are stored. A special "trigger" message in input provokes the output.
 
-### Input _trigger msg_
-
 This message fires the output message with averaged data and causes the reset of the internal storage.
 ````
     msg:{
@@ -204,10 +202,10 @@ It is recursive, and, of course, the new values must be defined also in alldevic
 ### Details
 Not all JSON structures are handled as expected by 'explode'. It does not work with arrays. <br> The following structures will not be exploded correctly (from [TRV](https://github.com/msillano/tuyaDAEMON/blob/main/devices/TRV_Thermostatic_Radiator_Valve/device_TRV_Thermostatic_Radiator_Valve.pdf) device):
 ````
-      dp 110 = [18,18,18,18,0,0,0]                      // fixed size, week data
+      dp 110 = [18,18,18,18,0,0,0]            // fixed size, week data
 
       dp 123 = {"count":4,
-                "changes": [                            // variable size
+                "changes": [                          // variable size
                        {"time":"06:00","temp":16},
                        {"time":"10:00","temp":21},
                        {"time":"13:00","temp":21},
