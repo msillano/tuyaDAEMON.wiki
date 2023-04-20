@@ -225,7 +225,7 @@ Workaround: If it is required an 'explode' for such data, make a custom version 
             "Sun":0 }
  ````
 
-## 10. Functions library meteoUtils
+## 10. Functions library _meteoUtils_
 
 This collection of functions is general enough to be useful in other weather projects as well.
 In node-red, in order to use it in every flow/node, it is implemented as a global singleton, built by the code 'On Start' in the `433 gateway startup` node, [see details](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#implementation-notes).<br>
