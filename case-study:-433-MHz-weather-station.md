@@ -149,6 +149,8 @@ ORDER BY `timestamp` ASC
 ````
 ## 8. notes about _RT/AVG filter_ subflow ##
 
+![use sample](https://github.com/msillano/tuyaDAEMON/blob/main/pics/explode01.jpg?raw=true)
+
 This subflow filter for **tuyaDAEMON** allows the processing of individual messages in _real time_, or the creation of an _averaged sampling_. This subflow is a generic node that can be used with data messages from any tuyaDAEMON device.
 
 For devices in `'RT' mode`, all messages go directly to the output (no filter action).
@@ -164,8 +166,6 @@ This message fires the output message with averaged data and causes the reset of
         }
 ````
 The simplest way to generate trigger messages at fixed time intervals is to use a standard 'input' node, setting `interval` to the required value. 
-
-![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/Immagine%202022-05-20%20111407.png?raw=true)
 
 ### Details
 
@@ -201,8 +201,6 @@ The simplest and user-convenient way to set this value is to add it to the `Glob
 The subflow **Explode** early decodes (using a decode user function) one data structure and adds the atomic values to the payload.
 It is recursive, and, of course, the new values must be defined also in alldevices, as `_<dp>.<path>` (e.g. `_6.V` or `_6.Leack` ), as `PUSH` (user can't GET/SET them).
 
-![use sample](https://github.com/msillano/tuyaDAEMON/blob/main/pics/explode01.jpg?raw=true)
-
 ### Details
 Not all JSON structures are handled as expected by 'explode'. It does not work with arrays. <br> The following structures will not be exploded correctly (from [TRV](https://github.com/msillano/tuyaDAEMON/blob/main/devices/TRV_Thermostatic_Radiator_Valve/device_TRV_Thermostatic_Radiator_Valve.pdf)):
 ````
@@ -229,7 +227,13 @@ Workaround: If it is required an 'explode' for such data, make a custom version 
 
 ## 10. functions in  _context.global.meteoUtils_ 
 
-  This global singleton is built by the code 'On Start' in the `433 gateway startup` node, [see details](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#implementation-notes).
+  This global singleton is built by the code 'On Start' in the `433 gateway startup` node, [see details](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#implementation-notes).<br>
+In code, you can use it like so:
+````
+         ...
+         if (context.global.meteoUtils.isDayChanged(RAINDAY)){
+         ...
+````
 
 | method | parameters | description|
 | --- | --- | --- |
@@ -241,4 +245,3 @@ Workaround: If it is required an 'explode' for such data, make a custom version 
 |`evalHeatIndex `| (`tc`, `RH`)| Returns the NOAA Heat Index [°C] (see [here](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3801457/)) |
 |`evalDewPoint`| (`tc`, `RH`)| Returns the Dew Point [°C] (see [here](https://en.wikipedia.org/wiki/Dew_point)) |
 |`evalWindChill`| (`tc`, `v`, `hi`)| Returns the Wind Chill [°C] (see [here](https://en.wikipedia.org/wiki/Wind_chill)) |
-z
