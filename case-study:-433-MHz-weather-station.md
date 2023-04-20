@@ -195,7 +195,7 @@ The simplest and user-convenient way to set this value is to add it to the `Glob
   - add an `explode` node in input to generate atomic values from the structure.
  
 
-## the subflow 'explode'
+## 9. notes about _explode_ subflow ##
    Using the _RT/AVG filter_ subflow alone does not get the expected result in the case of Objects (structures). _Example: see [BreakerDIN](https://github.com/msillano/tuyaDAEMON/blob/main/devices/BreakerDIN/device_BreakerDIN.pdf) where a `dP` (6) uses a structure to send 4 RT values._
    
 The subflow **Explode** early decodes (using a decode user function) one data structure and adds the atomic values to the payload.
@@ -225,11 +225,11 @@ Workaround: If it is required an 'explode' for such data, make a custom version 
             "Fri":0,
             "Sat":0,
             "Sun":0 }
- ```
+ ````
 
-## 9. functions in  context.global.meteoUtils 
+## 10. functions in  _context.global.meteoUtils_ 
 
-  This global singleton is build by the code 'On Start' in '433 gateway startup' node, [see details](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#implementation-notes).
+  This global singleton is built by the code 'On Start' in the `433 gateway startup` node, [see details](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#implementation-notes).
 
 | method | parameters | description|
 | --- | --- | --- |
