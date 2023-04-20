@@ -202,7 +202,7 @@ The subflow **Explode** early decodes (using a decode user function) one data st
 It is recursive, and, of course, the new values must be defined also in alldevices, as `_<dp>.<path>` (e.g. `_6.V` or `_6.Leack` ), as `PUSH` (user can't GET/SET them).
 
 ### Details
-Not all JSON structures are handled as expected by 'explode'. It does not work with arrays. <br> The following structures will not be exploded correctly (from [TRV](https://github.com/msillano/tuyaDAEMON/blob/main/devices/TRV_Thermostatic_Radiator_Valve/device_TRV_Thermostatic_Radiator_Valve.pdf)):
+Not all JSON structures are handled as expected by 'explode'. It does not work with arrays. <br> The following structures will not be exploded correctly (from [TRV](https://github.com/msillano/tuyaDAEMON/blob/main/devices/TRV_Thermostatic_Radiator_Valve/device_TRV_Thermostatic_Radiator_Valve.pdf) device):
 ````
       dp 110 = [18,18,18,18,0,0,0]                      // fixed size, week data
 
