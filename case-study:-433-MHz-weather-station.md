@@ -58,7 +58,7 @@ Time now to use **node-red**.
 
 1. I installed the [node-red-contrib-rtl_433](https://github.com/dayne/node-red-contrib-rtl_433) then I build a minimal test flow:
 
-<img  src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/auriol.jpg?raw=true" width=800>
+<img  src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/Immagine%202022-05-13%20185833.png?raw=true" width=800>
 
 Just with the default settings, it worked the first time: as you can see in the debug pad, it returns all data in an object. Perfect!.
 
