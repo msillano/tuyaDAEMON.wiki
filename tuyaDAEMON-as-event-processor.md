@@ -47,15 +47,15 @@ REF: native `event` format (from ['tuya-smart-device'](https://github.com/vinods
 ````
              msg: { 
                  payload:{
-                    remote_from: <remote_name>|undefined            // from core.remotemap, optional
+                    remote_from: <remote_name>|undef               // TuyaDEAMON extension, optional
                     deviceId:    <deviceId>|<gatewayId>      // <gatewayId> only for virtual devices 
-                    deviceName:  <deviceName>|undefined   // from 'tuya-smart-device' node, not used 
+                    deviceName:  <deviceName>|undef       // from 'tuya-smart-device' node, not used 
                     data: {
-                          t:    <timestamp>|undefined                   // timestamp (sec), optional 
-                          cid:  <deviceCid>|undefined                    // only for virtual devices
+                          t:    <timestamp>|undef                       // timestamp (sec), optional 
+                          cid:  <deviceCid>|undef                        // only for virtual devices
                           dps:{
                              <dp>: <value>                  // <value> can be encoded (Tuya devices)
-                              ... more ...                                       // one or more <dp>
+                              ... more ...                               // one or more <dp>:<value>
                               }
                 }}}
 ````
@@ -140,7 +140,8 @@ For native GET, SCHEMA, MULTIPLE, etc. see `CORE.low_lev_IN` node info.
 
 ### share and command chains
 The [share](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions) structure was born to allow the building of derived devices from base devices in [OO style](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-patterns-implementation). 
-But the _share_ has proven so powerful that it has become the key to meta-programming in the tuyaDAEMON environment, offering to users the possibility to define any algorithm (_share_ implements _sequences_, _selections_, and _iterations_: hence it satisfies the assumptions of the Böhm-Jacopini theorem) without node-red (**tuyaDAMON chains**).
+
+But the _share_ has proven so powerful that it has become the key to meta-programming in the tuyaDAEMON environment, offering to users the possibility to define any algorithm (_share_ implements _sequences_, _selections_, and _iterations_: hence it satisfies the assumptions of the Böhm-Jacopini theorem) without node-red use (**tuyaDAMON chains**).
 
                        tuyaDAEMON(share(<event>)) => <commands> 
 
@@ -153,7 +154,7 @@ But the _share_ has proven so powerful that it has become the key to meta-progra
                                         if ... more...]
         
    
-_In a share `testX`, `command.property` and `command.value` can be defined using the js 'eval()' on a user-defined code fragment. Because both the `event` and `tuyastatus` are in the visibility of the evaluated fragment, we can affirm that `test`, `command.property` and `command.value` are user `function(event, tuyastatus)`_ 
+_In a share: `testX`, `command.property` and `command.value` can be defined using the js 'eval()' on a user-defined js code fragment. Because both the `event` and `tuyastatus` are in the visibility of the evaluated fragment, we can affirm that `test`, `command.property` and `command.value` are user `function(event, tuyastatus)`_ 
 
 REF: The 'share' format is simple: see [`alldevices` documentation](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions) for details.
 
