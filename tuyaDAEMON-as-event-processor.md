@@ -72,7 +72,7 @@ REF: native `event` format (from ['tuya-smart-device'](https://github.com/vinods
 
                             command := {<remote>|(<remote>, )<device>(, <property>(, <value>))}
 
-   - where useful, a command can also be writed in functional form:
+   - where useful, a command can also be written in functional form:
 
                             command := <device>.<property>(<value>)
 
@@ -82,39 +82,40 @@ REF: native `event` format (from ['tuya-smart-device'](https://github.com/vinods
 
 
 ### standard tuyaDAEMON command
-REF: Public _standard tuyaDAEMON command_ format. This `msg` is accepted by  `core.std_cmds` and `core.fast_cmds` INPUT nodes:
+REF: Public _standard tuyaDAEMON command_ message format. This `command_msg` is accepted by  `core.std_cmds` and `core.fast_cmds` INPUT nodes:
 ````
-           msg: { 
+           command_msg: { 
                  payload:{
                         remote:   undef|<remote-name>                            // from global.remotemap, optional
                         device:   undef|<usr-dev-name>|<deviceCid>|<deviceId>       // mandatory if `remote` missed 
                         property: undef|<usr-dp-name>|<pseudoDP>|<dp>           // mandatory if `value` not `undef`
                         value:    undef|<any> 
                         }
-                  }                      
-````
+                  } 
+ ````
 _TuyaDAEMON command mapping to device_
-````
-   if device = undef (or NULL) and remote = undef (or NULL) => not allowed (ERROR)
-      elseif device = undef (or NULL) and remote valid => GET remote device list (tuyaDAEMON extension)
-         elseif property = undef (or NULL)  => GET device SCHEMA
-            elseif value = undef (or NULL)  => GET property
-               else  => SET property
+```
+   if device = undef and remote = undef  => _not allowed (ERROR)_
+      elseif device = undef  and remote valid => _GET remote devices list_ (tuyaDAEMON extension)
+         elseif property = undef  => _GET device SCHEMA_
+            elseif value = undef  => _GET device property_
+               else  => _SET device property_
 ````
 _note:_ 
-  0.  missed in 3 cases: value === 'undefined', or value === null, or attribute missed.
-  1. _if remote = undef (or NULL) => local instance._
-  2. _`GET` is always without side effects, `SET` can have side effects (trigger)._
+  1.  _undef meets 2 cases: `value === undefined`, or attribute `missed`._ 
+  2.  _In some user's input (`do_command`, `do_logging` subflow) 'NULL' => undef._
+  3.  _if `remote` undef => local instance, else requires the `core_SYSTEM` module installed.
+  4.  _`GET` is always without side effects, `SET` can have side effects (trigger) and dummy value (any)._
 
 
 ### normalized command
-REF: Rich _internal `normalized` format_. This `msg` is also sended to custom 'fake' devices, via `core.Fake_cmds_OUT` node.
+REF: Rich _internal `normalized` format_. This `msg` is also sent to custom 'fake' devices, via `core.Fake_cmds_OUT` node.
 ````
             msg: { 
                  to:      <deviceCid>|<deviceId>                                        // used as key
                  toDev:   <gatewayId>|<deviceId>        // to select the core.'tuya-smart-device' node
                  infodp:  <pseudoDP>|<dp>                                               // used as key
-                 hide:    undefined|<codestr>                    // since v.2.2.0, optional visibility
+                 hide:    undef|<codestr>                        // since v.2.2.0, optional visibility
                  payload:{
                        device:   <usr-dev-name>|<msg.to>                        // used with tuyastats
                        property: undef|<usr-dp-name>|<msg.infodp>               // used with tuyastats
@@ -124,10 +125,10 @@ REF: Rich _internal `normalized` format_. This `msg` is also sended to custom 'f
 ````
 REF: _Native real devices command format_, modified from ['tuya-smart-device'](https://github.com/vinodsr/node-red-contrib-tuya-smart-device)
  ````
- single SET command (see `core.low_level_IN node` for all options):
+ single SET command:
  
              msg: { 
-                toDev:   <gatewayId>|<deviceId>        // to select the core.'tuya-smart-device' node
+                toDev:   <gatewayId>|<deviceId>        // to select the device (tuyaDAEMON extension)
                 payload:{
                      devId: <deviceCid>                                   // only for virtual devices 
                      dps :  <dp>     
@@ -139,7 +140,7 @@ For native GET, SCHEMA, MULTIPLE, etc. see `CORE.low_lev_IN` node info.
 
 ### share and command chains
 The [share](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions) structure was born to allow the building of derived devices from base devices in [OO style](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-patterns-implementation). 
-But the _share_ is the key of meta-programming in the tuyaDAEMON environment, offering to users the possibility to define any algorithm (_share_ implements _sequences_, _selections_, and _iterations_: hence it satisfies the assumptions of the Böhm-Jacopini theorem) without code (**tuyaDAMON chains**).
+But the _share_ has proven so powerful that it has become the key to meta-programming in the tuyaDAEMON environment, offering to users the possibility to define any algorithm (_share_ implements _sequences_, _selections_, and _iterations_: hence it satisfies the assumptions of the Böhm-Jacopini theorem) without node-red (**tuyaDAMON chains**).
 
                        tuyaDAEMON(share(<event>)) => <commands> 
 
@@ -152,12 +153,14 @@ But the _share_ is the key of meta-programming in the tuyaDAEMON environment, of
                                         if ... more...]
         
    
-_In a share `testX`, `command.property` and `command.value` can be defined using the js 'eval()' on a user defined js code fragment. Because both the `event` and `tuyastatus` are in the visibility of the evalued fragment, we can affirm that `test`, `command.property` and `command.value` are user `function(event, tuyastatus)`_ 
+_In a share `testX`, `command.property` and `command.value` can be defined using the js 'eval()' on a user-defined code fragment. Because both the `event` and `tuyastatus` are in the visibility of the evaluated fragment, we can affirm that `test`, `command.property` and `command.value` are user `function(event, tuyastatus)`_ 
 
 REF: The 'share' format is simple: see [`alldevices` documentation](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions) for details.
 
+note: in a `share`, if command.device, command.property, command.value are `undef` the value comes from the caller event (i.e. `msg.info.xxxx`), to simplify the share's code. To force `undef`, you have to explicitly set it to `null`.
+
 ### sequences and fork
-The default for undefined or null _test_ is `true`, i.e. 'do command'. The following _share_ will start unconditionally 'command2' after 'event1':
+The default for `undef` or null _test_ is `true`, i.e. 'do command'. The following _share_ will start unconditionally 'command2' after 'event1':
                   
                    share(<event1>) := (if (empty)) do <command2>(<event1>, tuyastatus)
 
@@ -233,7 +236,7 @@ In alldevices:
                                                     count:   (msg.info.value.count -1),          // with count-1
                                                     timeout: msg.info.value.timeout            // and same delay
                                                     }}}; _xy "  
-                                      }]         // the expression "@_xy ={...};_xy" is required by the `eval()`                                    
+                                      }]         // the construct "@_xy ={...};_xy" is required by the `eval()`                                    
                               }]
                      },
 
