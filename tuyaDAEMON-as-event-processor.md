@@ -40,6 +40,8 @@ _note: the device's and property's user-names (for internationalization), used i
 
 _note: [pseudoDPs](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#pseudodp), internally defined, allow the handling of some special operations (e.g. `REFRESH`, `_standby`, ...) as standard commands._
 
+_note: 'remote' requires the core_SYSTEM module installed._
+
 ### native event format 
 REF: native `event` format (from ['tuya-smart-device'](https://github.com/vinodsr/node-red-contrib-tuya-smart-device) node, modified) used by any device, real, virtual and fake. The default for `remote_from` is 'local', i.e. the `global.instance_name`. This `msg` is accepted by `core.logging  INPUT node`:
 ````
@@ -100,7 +102,7 @@ _TuyaDAEMON command mapping to device_
                else  => SET property
 ````
 _note:_ 
-  0 'undef' in 3 cases: value == 'undefined', or value == 'NULL', or attribute missed.
+  0.  missed in 3 cases: value === 'undefined', or value === null, or attribute missed.
   1. _if remote = undef (or NULL) => local instance._
   2. _`GET` is always without side effects, `SET` can have side effects (trigger)._
 
