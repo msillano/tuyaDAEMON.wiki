@@ -41,18 +41,18 @@ _note: the device's and property's user-names (for internationalization), used i
 _note: [pseudoDPs](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#pseudodp), internally defined, allow the handling of some special operations (e.g. `REFRESH`, `_standby`, ...) as standard commands._
 
 ### native event format 
-REF: native `event` format (from ['tuya-smart-device'](https://github.com/vinodsr/node-red-contrib-tuya-smart-device) node, modified) used by any device, real, virtual and custom. The default for `remote_from` is 'local', i.e. the `global.instance_name`. This `msg` is accepted by `core.logging  INPUT node`:
+REF: native `event` format (from ['tuya-smart-device'](https://github.com/vinodsr/node-red-contrib-tuya-smart-device) node, modified) used by any device, real, virtual and fake. The default for `remote_from` is 'local', i.e. the `global.instance_name`. This `msg` is accepted by `core.logging  INPUT node`:
 ````
              msg: { 
                  payload:{
                     remote_from: <remote_name>|undefined            // from core.remotemap, optional
                     deviceId:    <deviceId>|<gatewayId>      // <gatewayId> only for virtual devices 
-                    deviceName:  <deviceName>             // from 'tuya-smart-device' node, not used 
+                    deviceName:  <deviceName>|undefined   // from 'tuya-smart-device' node, not used 
                     data: {
-                          t:    <timestamp>                             // timestamp (sec), optional 
-                          cid:  <deviceCid>                              // only for virtual devices
+                          t:    <timestamp>|undefined                   // timestamp (sec), optional 
+                          cid:  <deviceCid>|undefined                    // only for virtual devices
                           dps:{
-                             <dp>: <value>                                 // <value> can be encoded
+                             <dp>: <value>                  // <value> can be encoded (Tuya devices)
                               ... more ...                                       // one or more <dp>
                               }
                 }}}
@@ -80,7 +80,7 @@ REF: native `event` format (from ['tuya-smart-device'](https://github.com/vinods
 
 
 ### standard tuyaDAEMON command
-REF: Public _standard tuyaDAEMON command_ format. This `msg` is accepted by  core.std_cmds and care.fasr_cmds INPUT nodes:
+REF: Public _standard tuyaDAEMON command_ format. This `msg` is accepted by  `core.std_cmds` and `core.fast_cmds` INPUT nodes:
 ````
            msg: { 
                  payload:{
@@ -93,12 +93,14 @@ REF: Public _standard tuyaDAEMON command_ format. This `msg` is accepted by  cor
 ````
 _TuyaDAEMON command mapping to device_
 ````
-   if device = undef (or NULL) and remote valid => GET remote device list
-      elseif property = undef (or NULL)  => GET device SCHEMA
-         elseif value = undef (or NULL)  => GET property
-           else  => SET property
+   if device = undef (or NULL) and remote = undef (or NULL) => not allowed (ERROR)
+      elseif device = undef (or NULL) and remote valid => GET remote device list (tuyaDAEMON extension)
+         elseif property = undef (or NULL)  => GET device SCHEMA
+            elseif value = undef (or NULL)  => GET property
+               else  => SET property
 ````
 _note:_ 
+  0 'undef' in 3 cases: value == 'undefined', or value == 'NULL', or attribute missed.
   1. _if remote = undef (or NULL) => local instance._
   2. _`GET` is always without side effects, `SET` can have side effects (trigger)._
 
