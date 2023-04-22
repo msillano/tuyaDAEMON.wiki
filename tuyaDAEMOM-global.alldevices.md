@@ -357,8 +357,8 @@ For `device`, `property` and `value`:
    (1)    "share": [{ 
                 "test":["tuyastatus.core._heartbeat > msg.info.start"],     // uses info.start
                 "action":[{                      // in action the 'device' is missed => default from info
-                       "property":"_info"        // 'value' not in 'info' => undefined
-                                                 // := GET local.core._info (using defaults in info)
+                       "property":"_info"        // 'value' missed and not in 'info' => undefined
+                                                 // action := GET(local.core._info) (using defaults in info)
                        }]
                 }]
         }
@@ -377,15 +377,15 @@ As partial solution I [found](https://discourse.nodered.org/t/include-functions-
 _since 2.2.0_
 
 Later I found a different and [simpler way](https://discourse.nodered.org/t/meteo-utils-library-meteoutils-constructor/62977) to build a singleton object. Thanks to [knolleary](https://discourse.nodered.org/t/is-it-okay-to-use-global-javascript-functions/1306/2), using this way we get many advantages:
-   - alldevices JSON tree still is in 'global Config' for easy user updates.
-   - At CORE startup, after all 'On Start' global updates, the 'Global Objects constructor' node constructs a singleton 'context.global.alldevices', adding all required functions (methods) to data.
+   - `alldevices` JSON tree (data) still is in 'global Config' node for easy user updates.
+   - At CORE startup, after all 'On Start' global updates, the 'CORE.Global Objects constructor' node constructs a singleton 'context.global.alldevices', adding all required functions (methods) to data.
    - The function code is in plain jscript inside the 'Global Objects constructor' node: easy debug.
    - Nothing extra to add to function nodes to use global methods.
-   - Simple standard OO use: `context.global.alldevices.a_method(params)` (memory only context access style); use of 'this' in methods, reduced and clean code.
+   - Simple standard OO use: `context.global.alldevices.a_method(params)` (memory only context access style); you can use 'this' in methods, getting reduced and clean code.
    - Faster than 2.0 JSON strategy:  31s vs 106s in 10000 loop test.
    - implemented inside the CORE flow, without external files or changes to node-red [settings file](https://discourse.nodered.org/t/global-function-for-multiple-function-nodes/42394/6) (good).
 
-note: same strategy is used in ver. 2.2.0 to build more singleton objects, e.g. to encapsulate in a singleton all `decode(device-value)/encode(user-value)` functions, or for [public libraries](https://discourse.nodered.org/t/meteo-utils-functions-library-meteoutils-constructor/62977).
+note: the same strategy is used in ver. 2.2.0 to build more singleton objects, e.g. to encapsulate in a singleton all `decode(device-value)/encode(user-value)` functions, or for [public libraries](https://discourse.nodered.org/t/meteo-utils-functions-library-meteoutils-constructor/62977).
 
 | method | parameters | description|
 | --- | --- | --- |
@@ -394,7 +394,7 @@ note: same strategy is used in ver. 2.2.0 to build more singleton objects, e.g. 
 | `getConnectName` | (ODev) | Get the the gateway\|device usr-name\|id|
 | `getODps` | (ODev, property) | Get a DP object [(ODps)](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#devices-definition-json-globalalldevices). Params: ODev, property :=  usr-dp-name\|dp |
 | `getDpsName` | (ODev, property) | Get a pd name: usr-dp-name &gt; dp |
-| `normalize` | (msg, ODev, ODps) | Normalize the `msg` (see 'core.fake_cmds' node  documentation) |
+| `normalize` | (msg, ODev, ODps) | [Normalize](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-as-event-processor#normalized-command) the `msg` (see also 'core.fake_cmds' node  documentation) |
 | `encodeValue` | (value, ODps) | Encodes a value as defined by `ODps.type` and `ODps.typefield`, see [alldevices-note[8]](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices). |
 
 ***
