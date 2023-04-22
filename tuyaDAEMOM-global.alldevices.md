@@ -256,8 +256,13 @@ The advantages of "share" are:
  - powerful distributed logic, can solve many problems without custom code.
  - essential to implement ['inheritance'](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-patterns-implementation)  between devices.
  - fast implementation: commands are directly sent via ['fast IN'](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-extensions).
- - used _alone_: the conditional control and the multiple fork function (using _standard commands_ is required an extra property). 
+ - Easy creation and maintenance, without node-red changes ("share" are user-defined by JSON in `'*Global CORE config'.alldevices` node).
+ - used _alone_: the user gets the conditional control and the fork function (using _standard commands_  new extra properties are required). 
 
+The drawbacks of the current "share" implementation are:
+ - `global.alldevices` greatly increases in size.
+ - greater complexity of `global.alldevices`, mixing device features with user extensions.
+ - loss of portability of `global.alldevices`; 'shares' are very context-sensitive.
 
 In the `global.alldvices` structure, any DP can define a 'share' array like this:
 
