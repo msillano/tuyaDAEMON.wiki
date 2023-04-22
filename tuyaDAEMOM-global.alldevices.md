@@ -366,26 +366,28 @@ For `device`, `property` and `value`:
 ----------------
 ### Implementation notes
 
-'There is no built-in way to store your Function node code in external files.', says [knolleary](https://discourse.nodered.org/t/include-functions-file-in-function-node-possible/36981). Really, the [unique built-in](https://flows.nodered.org/flow/195773d3b493d81c9bf012f64da02ea3) way to include a library requires from the user the update of the `settings.js` file and spread a project on many files. Very bad.
+'There is no built-in way to store your Function node code in external files.', says [knolleary](https://discourse.nodered.org/t/include-functions-file-in-function-node-possible/36981). Really, the [unique built-in](https://flows.nodered.org/flow/195773d3b493d81c9bf012f64da02ea3) way to include a library requires from the user the update of the `settings.js` file and spread a project on many files. [Very bad](https://flows.nodered.org/flow/195773d3b493d81c9bf012f64da02ea3). <br> Recent Node-red adds some [facilities](https://nodered.org/docs/user-guide/writing-functions#loading-additional-modules) but the problems remain.
 
-But libraries of utility functions are very useful: the code maintenance is easier, function nodes are not full of copy/paste sections. In tuyaDAEMON some getter functions, for the `global.alldevice` data, are used in many places. A nightmare.
+Libraries of utility functions are very useful: the code maintenance is easier, and function nodes are not full of copy/paste sections. In tuyaDAEMON some getter functions, for the `global.alldevices` data, are used in many places. A nightmare.
 
 _since 2.0_
 
-As partial solution I [found](https://discourse.nodered.org/t/include-functions-file-in-function-node-possible/36981/17) a  way to use functions stored in a JSON string. Not so easy to use, it requires JSON stringification (hard debug) and a [wrapper function](https://stackoverflow.com/questions/49125059/how-to-pass-parameters-to-an-eval-based-function-injavascript) in any node, but it is working.
+As a partial solution I [found](https://discourse.nodered.org/t/include-functions-file-in-function-node-possible/36981/17) a  way to use functions stored in a JSON string. Not so easy to use, it requires JSON stringification (hard debug) and a [wrapper function](https://stackoverflow.com/questions/49125059/how-to-pass-parameters-to-an-eval-based-function-injavascript) in any node, but it is working.
 
 _since 2.2.0_
 
-Later I found a different and [simpler way](https://discourse.nodered.org/t/meteo-utils-library-meteoutils-constructor/62977) to build a singleton object. Thanks to [knolleary](https://discourse.nodered.org/t/is-it-okay-to-use-global-javascript-functions/1306/2), using this way we get many advantages:
-   - `alldevices` JSON tree (data) still is in 'global Config' node for easy user updates.
-   - At CORE startup, after all 'On Start' global updates, the 'CORE.Global Objects constructor' node constructs a singleton 'context.global.alldevices', adding all required functions (methods) to data.
-   - The function code is in plain jscript inside the 'Global Objects constructor' node: easy debug.
-   - Nothing extra to add to function nodes to use global methods.
+Later I found a different and [simpler way](https://discourse.nodered.org/t/meteo-utils-library-meteoutils-constructor/62977) to build a `singleton object`. Thanks to [knolleary](https://discourse.nodered.org/t/is-it-okay-to-use-global-javascript-functions/1306/2), using this way we get many advantages:
+   - `alldevices` JSON tree (_data_) still is in the 'global Config' node for easy user updates.
+   - At CORE startup, after all 'On Start' global updates, the 'CORE.Global Objects constructor' node constructs a singleton `'context.global.alldevices'`, adding all required functions (_methods_) to data.
+   - The function code is in plain JScript inside the 'Global Objects constructor' function node: easy debug.
+   - Nothing extra to add to function nodes to use singleton objects.
    - Simple standard OO use: `context.global.alldevices.a_method(params)` (memory only context access style); you can use 'this' in methods, getting reduced and clean code.
    - Faster than 2.0 JSON strategy:  31s vs 106s in 10000 loop test.
-   - implemented inside the CORE flow, without external files or changes to node-red [settings file](https://discourse.nodered.org/t/global-function-for-multiple-function-nodes/42394/6) (good).
+   - implemented inside the CORE flow, without external files or changes to node-red [settings file](https://discourse.nodered.org/t/global-function-for-multiple-function-nodes/42394/6) (very good).
 
 note: the same strategy is used in ver. 2.2.0 to build more singleton objects, e.g. to encapsulate in a singleton all `decode(device-value)/encode(user-value)` functions, or for [public libraries](https://discourse.nodered.org/t/meteo-utils-functions-library-meteoutils-constructor/62977).
+
+### _context.global.alldevices_ methods
 
 | method | parameters | description|
 | --- | --- | --- |
