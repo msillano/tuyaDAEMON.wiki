@@ -267,7 +267,7 @@ The 'SKIP' capability causes 'share' to execute immediately. <br>
 - See examples:  `tuya_bridge._testPing24H`, `core._beep_loop`.
 
 ### abstract
-**tuyaDEAMON is a rich framework for IoT, offering to the user-programmer a powerful _event processor_, the CORE, and many ways to implement their own projects:**
+**tuyaDEAMON 2.X is a rich framework for IoT, offering to the user-programmer a powerful _event processor_, the CORE, and many ways to implement their own projects:**
 
 1. all devices: tuya-smart, virtual, custom, SW-only,... are handled in the same uniform way by [tuyaDEAMON.core](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON).
 2. users can build a _chain_ from the existing _tasks_ to get the required complex behavior (meta-programming).
