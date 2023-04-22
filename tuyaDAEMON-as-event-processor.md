@@ -274,6 +274,6 @@ The 'SKIP' capability causes 'share' to execute immediately. <br>
 3. users can add new functionalities, i.e. new _tasks_, building more js SW only _devices_, to cover the sector of interest ([_system](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system) is an example).
 4. User can build new apps and UI, using `node-red` (see the [watering_sys](https://github.com/msillano/tuyaDAEMON/wiki/derived-device-'watering_sys':-case-study) UI), or the REST interface (see the PHP app [tuyaDAEMON.toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) that uses REST to test new devices), or accessing the DB.
 5. users can design and build new _devices_ from existing ones, in OO style (see example: [watering_sys](https://github.com/msillano/tuyaDAEMON/wiki/derived-device-'watering_sys':-case-study))
-6. users can add an _HW not-tuya device_, with a simple node-red interface flow (example: [PM_detector](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-'PM-detector':-case-study))
+6. users can add any _HW not-tuya device_, with a simple node-red interface flow (example: [PM_detector](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-'PM-detector':-case-study))
 
 
