@@ -259,7 +259,7 @@ The advantages of "share" are:
  - used _alone_: the conditional control and the multiple fork function (using _standard commands_ is required an extra property). 
 
 
-Tn the `global.alldvices` structure, any DP can define a 'share' array like this:
+In the `global.alldvices` structure, any DP can define a 'share' array like this:
 
 ````
          {
@@ -310,7 +310,7 @@ The same, used alone:
 
 **notes**
 
-1. "share" (optional) defines one or more commands to be sent via 'fast_cmds'. The 'shares' in `global.alldevices` are processed when an event occurs and the answer message is ready. Alone, a _share_ can be send to 'core.'share IN' node or via '_system._toShare'.
+1. "share" (optional) defines one or more commands to be sent via 'fast_cmds'. The 'shares' in `global.alldevices` are processed when an event occurs and the answer message is ready. Alone, a _share_ can be send to 'core.'share IN' node or via '_system._toShare'.<br>
  `share[]` is an array of `{(test[],) action[]}` objects plus an optional `info{}` object.
 
 2. "action[]" is a mandatory array of 1...n tuyaDAEMON commands, defined using the standard extended format: {"remote", "device", "property", "value"}
@@ -346,8 +346,8 @@ For `device`, `property` and `value`:
       - _'test[]' is optional, the default is `true`._
       - _In the case of more than one test, the tests are evaluated in `AND` (i.e. all tests must be `true` to execute the actions)._
 
-4. In the  _alone share_  the `info{}` object can replace the data from the firing event. Required only if some `action:{device|property|value}` is missed or if `msg.info.xxx` is used in any eval() expression.
- example:
+4. In the  _alone share_  the `info{}` object can replace the data from the firing event. Required only if some `action:{device|property|value}` is missed or if `msg.info.xxx` is used in any eval() expression. You can think of them as 'parameters' for the 'share'. <br>
+ Example:
 ````
        {
    (4)    "info": {
@@ -356,8 +356,9 @@ For `device`, `property` and `value`:
                 },
    (1)    "share": [{ 
                 "test":["tuyastatus.core._heartbeat > msg.info.start"],     // uses info.start
-                "action":[{                      //in action the 'device' is missed: from info
-                       "property":"_info"                              // GET local.core._info
+                "action":[{                      // in action the 'device' is missed => default from info
+                       "property":"_info"        // 'value' not in 'info' => undefined
+                                                 // := GET local.core._info (using defaults in info)
                        }]
                 }]
         }
