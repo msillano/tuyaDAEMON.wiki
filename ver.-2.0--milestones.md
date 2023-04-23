@@ -303,9 +303,10 @@ _So does `smartLife`, using sec 5 rate, only when required (e.g. UI open) to not
 From ver 2.0, tuyaDAEMON can handle the refresh of such devices by adding the 'REFRESH' subflow.  That adds to the device 2 pseudoDP  "_refresh" (any) and "_refeshCycle" (interval|END).
 - The "_refresh" pseudoDP sends a single REFRESH, that forces an immediate data sampling.
 - In the 'cycle' mode, many REFRESHs are sent: the sampling rate for the device is set in the command argument `interval[seconds]`. Two limits exist, max-Loop (hardcoded to 1'000'000) and max-Time, set in the node properties. 
-- To get a neverending cycle mode, the user can use a 'timer' to refresh the '_refreshCycle' before the max-Time.
+- To get a neverending cycle mode, the user can use a 'timer' to send a '_refreshCycle' before the max-Time.
+- `REFRESH` device command can take many forms and the REFRESH subflow takes this into account: you can try `{operation: REFRESH, dps:20}` or  `{operation: REFRESH, schema: true}` or `{operation: REFRESH, requestedDPS:[1,18,19,20]}`, see [ISSUE#407](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/57#issue-863780858) and [ISSUE#469](https://github.com/codetheweb/tuyapi/issues/469#issue-891834622).
 
-_note: Usually after a REFRESH a device sends only the changed values. So it is possible to send a REFRESH and do not get any value._
+_note: Usually a device sends only the changed values after a REFRESH. So it is possible to send a REFRESH and not get any value._
 
 ### devices control
 
