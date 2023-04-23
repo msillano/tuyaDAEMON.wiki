@@ -329,12 +329,12 @@ The user can never use the `_findTimeout` pseudoDP; it must choose, for any devi
 
 ### early data process: RT/AVG, explode
 
-Tuya devices normally use atomic data points (`dP`), with values of simple types: `number` or `string` (e.g. '7', 'OFF').
+Tuya devices normally use atomic data points (`dP`), with values of simple types:  `boolean` or `number` or `string` (e.g. '7', 'OFF').
 
 There may be devices that push too much data, causing problems for both TuyaDAEMON and the database.
 In these cases, the [RT/AVG filter](https://github.com/msillano/tuyaDAEMON/wiki/case-study:-433-MHz-weather-station#8-notes-about-rtavg-filter-subflow) can be used, which can be transparent, or which accumulates the data arriving from some dPs and presents them in output only on request, as average, maximum, or minimum (example: weather, sampled every 10 s (for the UI interface) but averaged every 280 s).<br>
 
-Some dP provide strings that actually represent encoded structures (usually base64). The `encode()` and `decode()` functions are in the `CORE.'*ENCODE/DECODE user library'` node, and in `global.alldevices` a decoding function can be associated with a `dP`. <br>
+Some dP provide strings that actually represent encoded data structures (usually base64). The `encode()` and `decode()` functions are in the `CORE.'*ENCODE/DECODE user library'` node, and in `global.alldevices` a decoding function can be associated with a `dP`. <br>
 But the use of structures is undesirable in some cases:
 1) It is preferable to have atomic values in the DB for subsequent processing.
 2) Maybe you want to use the `'RT/AVG filter'` node, which only processes atomic values.
@@ -344,7 +344,7 @@ This subflow is a filter that decodes the data structures of any deep and pushes
 
 ## refactoring the SYSTEM device
 
- The fake device '_system' has been updated to be more performant in a multi-server environment, and to work with a super-system general app. Since ver. 2.0 '_system' is implemented in a dedicated flow. See ['_system' intro.](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system) and, for details, the standard [device documentation.](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_system/device__system.pdf)
+ The fake device '_system' has been updated to be more performant in a multi-server environment, and to work with a super-system general app. Since ver. 2.0 '_system' is implemented in a dedicated flow. See ['_system' intro.](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system) and, for details, the standard [device documentation](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_system/device__system.pdf).
 
 The _system ver. 2.0 introduces:
 
@@ -366,7 +366,7 @@ Since ver. 2.2.0 TuyaDAEMON's main data structure, `alldevices`, and all shared 
 The TuyaDAMON STARTUP is a three-step process, to grant:
    - Execution of all `On-start` functions and all `config` nodes, in any flow.
    - CORE builds all `global singleton` objects/libraries.
-   - The `xxxx flow startup` nodes must do initialization using `global singletons`.
+   - The `xxxx flow startup` nodes must do initialization, also using `global singletons`.
    - Easy user access for updates to: `global xxx config` nodes, `CORE.ENCODE/DECODE user library` node.
 
 More in detail:
