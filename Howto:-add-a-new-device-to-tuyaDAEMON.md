@@ -231,7 +231,7 @@ from 'temperature day planning', used by 'TRV_Thermostatic_radiator_valve' devic
 
 ### 10. [test GET/SET] Bad response 1: 'data hex' 
   - That minds an internal problem: _tuyapi_ library as failed the data decoding to a JSON standard structure. 
-  - In all cases that have happened to me, the cause was an incorrect key. This happens also when you disconnect and reconnect a [device to tuya](https://github.com/codetheweb/tuyapi#-notes). Redo  "`tuya-cli wizard`" and update the key in `tuya-smart-device` node. Example: see [ISSUE#407](https://github.com/codetheweb/tuyapi/issues/407#issue-787530319).
+  - In all cases that have happened to me, the cause was an incorrect key. This happens also when you disconnect and reconnect a [device in SmartLife app](https://github.com/codetheweb/tuyapi#-notes). Redo  "`tuya-cli wizard`" and update the key in `tuya-smart-device` node. Example: see [ISSUE#407](https://github.com/codetheweb/tuyapi/issues/407#issue-787530319).
      
 ```` 
  Example:
@@ -243,7 +243,7 @@ from 'temperature day planning', used by 'TRV_Thermostatic_radiator_valve' devic
   - Usually, it is about 'GET' and 'SCHEMA' commands, and a **tuyaDEAMON** user doesn't need really them: the `global.tuyastatus` structure stores all last information from devices.
   - If this response is caused by a 'GET', try a 'SET' with 'NULL' data. Sometimes it works. If it is ok, you can use 'WW' or 'GW' as the capability for this 'dp': _tuyaDEAMOM_ will replace all 'GET' with 'SET:null' (see [alldevices, note#13](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#devices-definition-json-globalalldevices)).
 
-### 12. [test GET/SET] Bad response 3: Null response, or error timeout from the device or the gateway.
+### 12. [test GET/SET] Bad response 3: Null response, or error timeout from the device or the gateway (see [Tuya device capabilities](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#tuya-devices-capabilities-as-currently-known)):
  - Also consider this as _'command not implemented'_, See 11.
 ````
 Example:
@@ -253,9 +253,9 @@ msg : string[72]
 "Timeout waiting for status response from device id: 554301602cf4********"
 ````
 
-### 13. [test SCHEMA/MULTIPLE] good answer
+### 13. [test SCHEMA/MULTIPLE] good answer:
    - green button (see also at the debug pad). This is for completeness, you don't really need it using **_tuyaDAEMON_**.
-   - take care to MULTIPLE values: they must be coded if required.
+   - take care of MULTIPLE values: they must be coded if required.
 
 ### 14. Some devices accept also a **REFRESH** command.
  - Send it and see at the debug pad: the good response is a new data message for every|some `REFRESH`. You can try also (but using ad hoc nodes and 'low_level_IN' input node) the messages: `{operation: REFRESH, dps:20}` or  `{operation: REFRESH, schema: true}`, see [ISSUE#407](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/57#issue-863780858) and [ISSUE#469](https://github.com/codetheweb/tuyapi/issues/469#issue-891834622)
