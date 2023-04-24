@@ -1,4 +1,4 @@
-# SW custom devices: _core, _trigger
+# SW devices: _core, _trigger, _system
 
 Since ver 2.2.0 'core' and 'trigger' are devices, with few DPs: this increases independence and test capabilities.
 
