@@ -240,14 +240,29 @@ from 'temperature day planning', used by 'TRV_Thermostatic_radiator_valve' devic
 ````      
 ### 11. [test GET/SET] Bad response 2:  'json obj data unvalid'...
   - You must eval the message as _'command not implemented'_ by the device (see [issue338](https://github.com/codetheweb/tuyapi/issues/338#issuecomment-702932783)).  
-  - Usually, it is about 'GET' and 'SCHEMA' commands, and a **tuyaDEAMON** user doesn't need really them: the `global.tuyastatus` structure stores all last information from devices.
+  - Usually, it is about 'GET' and 'SCHEMA' commands, and a **tuyaDEAMON** user doesn't need really them: the `global.tuyastatus` structure stores all the last information from devices.
   - If this response is caused by a 'GET', try a 'SET' with 'NULL' data. Sometimes it works. If it is ok, you can use 'WW' or 'GW' as the capability for this 'dp': _tuyaDEAMOM_ will replace all 'GET' with 'SET:null' (see [alldevices, note#13](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#devices-definition-json-globalalldevices)).
 
 ### 12. [test GET/SET] Bad response 3: Null response, or error timeout from the device or the gateway (see [Tuya device capabilities](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#tuya-devices-capabilities-as-currently-known)):
  - Also consider this as _'command not implemented'_, See 11.
+ - Using TuyaDAEMON, CORE is responsible for msg correctness, but doing tests with ad-hoc node-red flows, check the `msg` JSON format several times, and check that the `dps` is always a string, while the `set` value can be boolean, number, string (same as the type returned by GET) or `null`. The complete syntax is in `CORE.'Low level IN'` and `CORE.'to logging'` nodes; simple cases:
 ````
-Example:
+      {                                 //  msg for a GET
+       "payload": {                    
+           "devId": "60a453fffe******", //cid, only for subdevices of a gateway (string)
+           "operation":"GET",
+           "dps":"103"                  // DP or pseudoDP (string)
+           } }
 
+       {                                //  msg for a SET
+        "payload": {
+           "devId": "60a453fffe*****",  // cid, only for subdevices of a gateway (string)
+           "dps":"103",                 // DP or pseudoDP (string)
+           "set":220                    // null, BOOLEAN, INT/ENUM, STRING
+           } }
+````
+Example using TuyaDAEMON:
+````
 13/2/2021, 12:26:09node: 5a17a058.f17be
 msg : string[72]
 "Timeout waiting for status response from device id: 554301602cf4********"
@@ -255,7 +270,7 @@ msg : string[72]
 
 ### 13. [test SCHEMA/MULTIPLE] good answer:
    - green button (see also at the debug pad). This is for completeness, you don't really need it using **_tuyaDAEMON_**.
-   - take care of MULTIPLE values: they must be coded if required.
+   - take care of SET MULTIPLE values: they must be coded if required.
 
 ### 14. Some devices accept also a **REFRESH** command.
  - Send it and see at the debug pad: the good response is a new data message for every|some `REFRESH`. You can try also (but using ad hoc nodes and 'low_level_IN' input node) the messages: `{operation: REFRESH, dps:20}` or  `{operation: REFRESH, schema: true}`, see [ISSUE#407](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/57#issue-863780858) and [ISSUE#469](https://github.com/codetheweb/tuyapi/issues/469#issue-891834622)
