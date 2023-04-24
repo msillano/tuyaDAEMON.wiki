@@ -68,7 +68,7 @@ PS D:\USER\documenti\_PROGETTI\2022\tuya> tuya-cli wizard
 ### 2.  tuyaDAEMON.CORE flow modifications 
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/add-device.png)
-   - _A new node is added using the **BASIC** wiring. You can fine-tuning the device behavior later with the use of subflows like: `explode`, `RT/AVG filter`, `REFRESH`, and `dynamic retry`_.
+   - _A new node is added using the **BASIC** wiring. You can fine-tune the device behavior later with the use of subflows like: `explode`, `RT/AVG filter`, `REFRESH`, and `dynamic retry`_.
 
  - Add (or copy) a new `tuya-smart-device` node.
     - Set new node _properties_:  
@@ -183,12 +183,12 @@ Example for 'real' device with two data points:
        ["RX: 'power strip'/'Switch1' ", "OFF"]
  ````
 
-### 8. A first data point is found and added!. 
-   - Well: now you must repeat steps 5, 6, 7 for all commands and config options you fund in _smartlife_.
+### 8. A first data point is found and added!
+   - Well: now you must repeat steps 5, 6, and 7 for all commands and config options you fund in _smartlife_.
    - Because the device works, it is not necessary to update any time `alldevices`, you can only write them with the dp_nomes on a piece of paper (see next step 9). 
    - _"There is no way to autodetect dpId's and their functions"_ (says [Tasmota](https://tasmota.github.io/docs/TuyaMCU/#dpid-function-tables) about TuyaMCU).
    - You must keep calm: I found a _TRV_Thermostatic_radiator_valve_ with 28 data points!
-   - You can also keep running **tuyaDAEMON** 24h, then you can explore the DB for all the records with 'undefined' or 'unknown' 'dp': you can find the new push only data points.
+   - You can also keep running **tuyaDAEMON** 24h, then you can explore the DB for all the records with 'undefined' or 'unknown' 'dp': you can find the new push-only data points.
    - The value you get can be more complicated than '7' or 'colour': maybe it is _coded_. Don't care about it for now.
 
 -----------------------------
@@ -231,7 +231,7 @@ from 'temperature day planning', used by 'TRV_Thermostatic_radiator_valve' devic
 
 ### 10. [test GET/SET] Bad response 1: 'data hex' 
   - That minds an internal problem: _tuyapi_ library as failed the data decoding to a JSON standard structure. 
-  - In all cases that have happened to me, the cause was an incorrect key. This happens also when you disconnect and reconnect a [device in SmartLife app](https://github.com/codetheweb/tuyapi#-notes). Redo  "`tuya-cli wizard`" and update the key in `tuya-smart-device` node. Example: see [ISSUE#407](https://github.com/codetheweb/tuyapi/issues/407#issue-787530319).
+  - In all cases that have happened to me, the cause was an incorrect key. This happens also when you disconnect and reconnect a [device in the SmartLife app](https://github.com/codetheweb/tuyapi#-notes). Redo  "`tuya-cli wizard`" and update the key in the `tuya-smart-device` node. Example: see [ISSUE#407](https://github.com/codetheweb/tuyapi/issues/407#issue-787530319).
      
 ```` 
  Example:
@@ -276,16 +276,16 @@ msg : string[72]
  - Send it and see at the debug pad: the good response is a new data message for every|some `REFRESH`. You can try also (but using ad hoc nodes and 'low_level_IN' input node) the messages: `{operation: REFRESH, dps:20}` or  `{operation: REFRESH, schema: true}`, see [ISSUE#407](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/57#issue-863780858) and [ISSUE#469](https://github.com/codetheweb/tuyapi/issues/469#issue-891834622)
 
 ----------------------------------
-note:  Do not use the '"' (double quotation mark) char. In some fields, unallowed chars are replaced automatically.
 
-### 15.  complete other fields for a devices (see [global.alldevices info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)):
+### 15.  complete other fields for a device (see [global.alldevices info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)):
     
   - On a **device** definition, to filter only the allowed requests, is used the _"capabilities"_ value (see [alldevices, note#7](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#devices-definition-json-globalalldevices)):
          - Array [ one or more of `('SET','GET','SCHEMA','MULTIPLE')|'NONE'|'ALL', (REFRESH)`] (default `ALL`)
  - You can classify the _real devices_ using the type of power supply (see [alldevices, note#7](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#devices-definition-json-globalalldevices)):
          - values: `'AC'|'BAT'|'UPS'` (default 'BAT') (see [alldevices, note#11](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#devices-definition-json-globalalldevices)):
          - note: if missed 'power' the device is skipped by '_system' tests.
- - URLs will be encoded: in case of multiple URL use as separator only comma ',' and no spaces.
+ - URLs will be encoded: in case of multiple URLs use as separators only commas ',' and no spaces.
+ - Do not use the '"' (double quotation mark) char in any tuyadaemon-toolkit field. In some fields, unallowed chars are replaced automatically.
 
     
 ### 16. complete other fields for data points (see [global.alldevices info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)):_
@@ -293,14 +293,14 @@ note:  Do not use the '"' (double quotation mark) char. In some fields, unallowe
        - values: `'RO' |'WO' | 'GW' |'RW' |'WW' |'PUSH'|'TRG'|'SKIP'` (default `RW`)
            - note `WW`: the 'GET' is replaced by 'SET:null'. SET allowed (same as 'RW').
            - note `GW`: the 'GET' is replaced by 'SET:null'. Other SET not allowed (same as 'RO').
-           - note `PUSH`: the value is sent autonomously by the device, the user cant do 'GET'/'SET'
-           - note `TRG:` the value is reserved to TRIGGER, user cant do 'GET'/'SET'
+           - note `PUSH`: the value is sent autonomously by the device, the user can't do 'GET'/'SET'
+           - note `TRG:` the value is reserved to TRIGGER, the user can't do 'GET'/'SET'
            - note `SKIP:` do not send to the device.
  ---------------------
 ### 17. You finish when all 'dp' are tested and doing a [auto ALL TESTS] you get all green buttons.
-  - Maybe you like now to set some field to a different 'production' value (e.g. 'WW' in place of 'RW').
+  - Maybe you like now to set some fields to a different 'production' value (e.g. 'WW' in place of 'RW').
      - Create your final 'global.alldevices'  JSON fragment (STEP 3) and copy-paste it to do the final update of **tuyaDAEMON**.
-     - Do 'SAVE' in **tuyaDAEMON** to get a backup copy of your compèlete 'global.alldevices' structure.
+     - Do 'SAVE' in **tuyaDAEMON** to get a backup copy of your complete 'global.alldevices' structure.
 
 ### 18. custom device
  - Do the same for your custom devices (see as an example [_system](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_system/device__system.pdf))
@@ -314,7 +314,7 @@ note:  Do not use the '"' (double quotation mark) char. In some fields, unallowe
    Enjoy your device in **tuyaDAEMON**.
  
 ----------------------   
-### 20. You are lucky, your device is known, all you must do is very simple:
+### 20. You are lucky, your device is known, and all you must do is very simple:
   - Download the &lt;your-device>.zip file
   - Unzip it and use the ready &lt;your-device>.json file to update your 'global.alldevices' in **tuyaDAEMON**.
   - If you like, use the &lt;your-device>.sql file to update the dB and to use [tuyaDAEMON toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) on your new device.
