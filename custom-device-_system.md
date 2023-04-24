@@ -16,16 +16,17 @@ Since ver 2.2.0 'core' and 'trigger' are devices, with few DPs: this increases i
 
 # SW custom device: _system
 
-With **version 2.0** the '_system' device has undergone refactoring and now is a device, in a separate flow. The goal of this _SW-only custom device_ is to group some useful extra functionalities. Here an overview of the `_system` features, for details see the [standard documentation](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_system/device__system.pdf).
+With **version 2.0** the '_system' device has undergone refactoring and is now a device, in a separate flow. The goal of this _SW-only custom device_ is to group some useful extra functionalities. Here is an overview of the `_system` features, for details see the [standard documentation](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_system/device__system.pdf).
 
 ### _laststart
 
-This __system_ property (and the related **start_DEAMON** node) is SET only one time, some seconds after a **node-red** restart.
-Used to do some delayed startup operations on custom devices or to check the devices' status.
+This __system_ property (and the related **start_DEAMON** node) is SET only once, some seconds after a **node-red** restart.
+Used to do some delayed startup operations on custom devices or to check devices' status.
 
 ### _proxy
 
-_This __system_ property implements the [message exchange](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#networking-tuyadaemon) between tuyaDAEMON instances on lan._ It uses the REST interface to connect a remote tuyaDAEMON server. A map of the URLs for the existing tuyaDAMON instances is in CORE, in config 'global' node, named 'remotemap'. **_name** returns the user-friendly name of this tuyaDAEMON instance.
+_This __system_ property implements the [message exchange](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#networking-tuyadaemon) between tuyaDAEMON instances on lan._ It uses the REST interface to connect a remote tuyaDAEMON server. A map of the URLs for the existing tuyaDAEMON instances is in CORE, in the config 'global' node, named 'remotemap'.<br>
+
 
 The user doesn't use directly this property, enough to extend the _tuyaDAEMON standard messages_ so:
 
@@ -39,7 +40,7 @@ The user doesn't use directly this property, enough to extend the _tuyaDAEMON st
 ```` 
 ### tuyastatus
 The `global.tuyastatus` variable is the storage of all last values got from devices, structured in `device.property.value`, plus some pseudoDP (`_t`, `_connected`).
-The `tuyastatus` is automatically updated any `GET` and `SET`. Some `_system` functions allow more control over it.
+The `tuyastatus` is automatically updated with any `GET` and `SET`. Some `_system` functions allow more control over it.
 
 * **_tuyastatus(std_cmd)**
     Alternative and indirect access to the `global.tuyastatus` structure, regardless of dp capabilities. We can get:
@@ -49,7 +50,7 @@ The `tuyastatus` is automatically updated any `GET` and `SET`. Some `_system` fu
     - an unconditioned SET (take care: potentially dangerous) if the `std_cmd` is full. 
 
 * **_doSCHEMA(device)**
-    Does a SCHEMA simulation for any device (real, virtual, fake) sending ALL GETs available (from `alldevices` definitions), and updating tuyastatus.
+    Does a SCHEMA simulation for any device (real, virtual, fake) sending ALL GETs available (from `alldevices` definitions), and update tuyastatus.
     Returns a list of all DPs tested + the output for any GET.
 
 * **_doUPDATE(NULL|real|virtual|fake)**
@@ -67,9 +68,9 @@ Any used DB can be controlled via `_system`, for DB maintenance and DB data acce
 
 ### Timer functions
 
-The timer functions are build around the ['node-red-contrib-jsontimer'](https://flows.nodered.org/node/node-red-contrib-jsontimer). This implementation allows to _define a temporized start for any task_ (local or remote tuyaDAEMON standard command) using a _standard command_ or a _share_. The timer itself is simple: it has only one function, _to send a stored message at a specific time_. The time can be defined in three ways: `timeout` (in ms), `time` (as 22:13:36.010), and `datetime` (unixtimestamp).
+The timer functions are built around the ['node-red-contrib-jsontimer'](https://flows.nodered.org/node/node-red-contrib-jsontimer). This implementation allows to _define a temporized start for any task_ (local or remote tuyaDAEMON standard command) using a _standard command_ or a _share_. The timer itself is simple: it has only one function, _to send a stored message at a specific time_. The time can be defined in three ways: `timeout` (in ms), `time` (as 22:13:36.010), and `datetime` (unixtimestamp).
 
-The timer doesn't offer any kind of repetitions. But it can handle many timers, identified by an 'id'. The running timers are maintained with the 'Deploy' and 'Restart Flows' operations.
+The timer doesn't offer any kind of repetition. But it can handle many timers, identified by an 'id'. The running timers are maintained with the 'Deploy' and 'Restart Flows' operations.
 * **_timerON ((id,) timeout:xx|time:yy|datetime:zz, alarmPayload:{&lt;std_cmd&gt;|&lt;share&gt;})** sets a new timer. 
     - `alarmPayload` can be a _standard command_ (more simple) or a _share_ (more powerful).
     - `id` is mandatory only if you use `_timerOFF` else `id` is auto.
@@ -155,23 +156,23 @@ Some `_system` features are about the UI:
     The `string|obj` is printed on the debug pad by a `node.debug()` call. To share results and info between tuyaDAEMON servers.
 - **_toWarn(string|obj)**
     The `string|obj` is printed on the debug pad by a `node.warn()` call. To signals problems or share alarms between tuyaDAEMON servers.
-- **_play(WAV|string) **
+- **_play(WAV|string)**
     Play a sound (WAV) or does text-to-speech function ([browser  dependent](https://flows.nodered.org/node/node-red-contrib-play-audio): set language on interface)
-- **_beep **  
+- **_beep**  
      Plays the short beep stored in `globals.beep64` as WAV code64.
-- **_beep_loop(count, interval) **
-     Example of **tuyaDAEMON-chain**: repeats 'beep' `count` times, with an `interval` in ms.
+- **_beep_loop(count, interval)**
+     Example of **tuyaDAEMON-chain**: repeats the 'beep' `count` times, with an `interval` in ms.
 
 ### security and recovery
 
 A group of properties is present to help the user to _build robust and fault-tolerant applications_. This is one strong [motivation](https://github.com/msillano/tuyaDAEMON/wiki/why-tuyaDAEMON-%3F#5-integrations-and-customizations) for the tuyaDAEMON project.
 
-Random or malicious events can cause serious problems. Here some accident scenarios:
+Random or malicious events can cause serious problems. Here are some accident scenarios:
 1. **_DBase** and **DB_ALARM** node control the MySQL connections (note: this is placed in the CORE flow).
-2. _loss of remote connection:_ tuya-cloud is out. Also the user control from remote. Only tuyaDAEMON works. **_LANnet** 
+2. _loss of remote connection:_ tuya-cloud is out. Also the user control from the remote. Only tuyaDAEMON works. **_LANnet** 
 (and the related **LAN_ALARM** node) are triggered by this event.
-3. _local WiFi down:_ all devices are offline. Only the cabled LAN and devices (a siren?) can works. **_WiFinet**, **WiFi_ALARM** node and **_WiFiunconnected** (a list of unconnected devices, includes 'disabled' devices) can handle this event.
-4. _AC power off:_ blackout or external action? Only the UPS devices are available. Good to provide for the WiFi router, one tuyaDEAMON server, the siren, also the IP cams... **_ACpower**, **AC_ALARM** node and **_ACunconnected** are triggered by this event. 
+3. _local WiFi down:_ all devices are offline. Only the cabled LAN and devices (a siren?) can work. **_WiFinet**, **WiFi_ALARM** node, and **_WiFiunconnected** (a list of unconnected devices, including 'disabled' devices) can handle this event.
+4. _AC power off:_ blackout or external action? Only UPS devices are available. Good to provide for the WiFi router, one tuyaDEAMON server, the siren, and also the IP cams... **_ACpower**, **AC_ALARM** node and **_ACunconnected** are triggered by this event. 
 
 _It is now common for apartment thieves to interrupt the AC power and to use a jammer to disrupt communications. If you build your own security alarm think carefully to choose a good solution._
 
@@ -193,4 +194,4 @@ These are some low-level properties that offer access to CORE functions via mess
     The `out_msg` (see 'core.logging' node)  is processed like any device event.
 ------------
 
-This _system v 2.0 is now a collection of heterogeneous and basic utilities. It can be extended to meet the user's application needs. Better, it can be split into many SW-only devices, by application fields, to become specialized user's "task libraries".
+This _system v 2.0 is now a collection of heterogeneous and basic utilities. It can be extended to meet the user's application needs. Better, it can be split into many SW-only devices, by application fields, to become specialized user "task libraries".
