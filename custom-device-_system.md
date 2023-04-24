@@ -7,11 +7,11 @@ Since ver 2.2.0 'core' and 'trigger' are devices, with few DPs: this increases i
 * **_name** GET only, returns `global.instance_name`
 * **_DBase**  PUSH and GET, `true` if all DBs connected
 * **_heartbeat** periodical timestamp, decoded as 'HH:MM;SS' (for easy test). PUSH and GET.
-* **_info** SET(any) fills a structure with the enablebed flows and all connected devices. GET returns last value.
+* **_info** SET(any) fills a structure with the enabled flows and all connected devices. GET returns last value.
 
 ## TRIGGER extra [properties](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_trigger/device__trigger.pdf):
 
-* **_tstPing**  Roundtrip tuya-cloud time.  For details [see wiki, trigger info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER-info#tuyadaemon_trgping).
+* **_tstPing**  Roundtrip tuya-cloud time.  For details [see the wiki, trigger info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER-info#tuyadaemon_trgping).
 * **_testPing24H**   For details [see wiki, trigger info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER-info#tuyadaemon_testping24h).
 
 # SW custom device: _system
@@ -57,8 +57,8 @@ The `tuyastatus` is automatically updated with any `GET` and `SET`. Some `_syste
      For all devices connected, does a 'doSCHEMA' command. That can fully update `tuyastatus`, e.g. after a startup. Returns a list of devices.
      `This can be a good check for 'alldevices' definitions: it must run without 'warning messages.`
 
-* **_toGlobal({variable:any, value: NULL|any})**
-     To GET (if value.value === 'NULL') or SET a Global variable, e.g. in remote. Take care: SET is potentially dangerous. Returns {variable, value}.
+* **_toGlobal(variable, value)**
+     To GET (if value === 'NULL')  the `global.variable`, or SET a `global.variable`, e.g. in remote. Take care: SET is potentially dangerous. Returns {variable, value}.
 
 
 ### _exec
