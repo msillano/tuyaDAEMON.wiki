@@ -366,7 +366,7 @@ Since ver. 2.2.0 TuyaDAEMON's main data structure, `alldevices`, and all shared 
 The TuyaDAMON STARTUP is a three-step process, to grant:
    - Execution of all `On-start` functions and all `config` nodes, in any flow.
    - CORE builds all `global singleton` objects/libraries.
-   - The `xxxx flow startup` nodes must do initialization, also using `global singletons`.
+   - Then all `xxxx flow startup` nodes can do their own initialization, also using `global singletons`.
    - Easy user access for updates to: `global xxx config` nodes, `CORE.ENCODE/DECODE user library` node.
 
 More in detail:
