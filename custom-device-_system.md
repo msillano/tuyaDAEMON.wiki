@@ -9,6 +9,29 @@ Since ver 2.2.0 'core' and 'trigger' are devices, with few DPs: this increases i
 * **_heartbeat** periodical timestamp, decoded as 'HH:MM;SS' (for easy test). PUSH and GET.
 * **_info** SET(any) fills a structure with the enabled flows and all connected devices. GET returns last value.
 
+### CORE tips and tricks
+**Simple cron**<br>
+It is possible to use the `core/_heartbeat` as simple _cron_, adding one or more `'share'` in `global.alldevices`. Template:
+````
+             "share": [ {
+                            "test": [                   // every day at 6:00 +1..30 s
+                                "(msg.info.value > '06:00:00' && msg.info.value < '06:00:31')"
+                            ],
+                            "action": [
+                                 {			// here the required task + value
+				 "device": ...,
+				 "property": ...,
+				 "value": ...
+                                 } 
+			    ]  
+                      } ]
+````
+  - Test to limit the days of the week (0=sun):  `" ... && (new Date().getDay() in [0,1,   6])"`,
+  - Test to limit mounth (0=jan):  `" ... && (new Date().getMonth() in [0,1,  11])"`,
+   
+   _I use some like this to start a 'stored procedure' in MySQL server, 'do_purge', that deletes records older than 10 days from the DB 'message table'._
+	
+
 ## TRIGGER extra [properties](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_trigger/device__trigger.pdf):
 
 * **_tstPing**  Roundtrip tuya-cloud time.  For details [see the wiki, trigger info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER-info#tuyadaemon_trgping).
@@ -199,6 +222,11 @@ These are some low-level properties that offer access to CORE functions via mess
     The [`share`](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#share-actions) structure is sent to the 'core.share_IN' node to be processed. 
 6. **_toLogging(out_msg)**
     The `out_msg` (see 'core.logging' node)  is processed like any device event.
-------------
 
+### SYSTEM tips and tricks
+
+## share examples
+Some shares are used to implement SYSTEM capabilities, You can see in `global.alldevices` the implementation of `_beep_loop` and the definitions of `_zeroTask` and `_zeroLog` used by _doBenchmarks (a mix of share and internal tasks: `_benchmark_step` and `_benchmark_end`).
+
+## user libraries
 This _system v 2.0 is now a collection of heterogeneous and basic utilities. It can be extended to meet the user's application needs. Better, it can be split into many SW-only devices, by application fields, to become specialized user "task libraries".
