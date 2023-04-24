@@ -134,12 +134,15 @@ To do a benchmark, choose the task (`device` and `property`), then:
 ````
 3. Use `_doBenchmark` (SET: trigger) to start the benchmark.
 
-_In my old test server (i7-4777, 3.40 GHz, Win 10) and tuyaDAEMON 2.0 I get 15300/20s for `_zeroTask`, 11700/20s for `_zeroLog`, and a good 480/20s for a GET from the tuya_bridge real device._ <br> _Using ver. tuyaDAEMON 2.2.0 (new server i9-11900, 2.50 GHz, win 11) zeroTask more than 2000 run/s and zeroLog more than 1400 run/s._
+  - _In my old test server (i7-4777, 3.40 GHz, Win 10) and tuyaDAEMON 2.0 I get 15300/20s for `_zeroTask`, 11700/20s for `_zeroLog`, and a good 480/20s for a GET from the tuya_bridge real device._ 
+  - _Using ver. tuyaDAEMON 2.2.0 (new server i9-11900, 2.50 GHz, win 11) zeroTask more than 2000 run/s and zeroLog more than 1400 run/s._
+  - _On ANDROID 11 (H96 Max-V11, CPU RK3319 1.5 GHz 4core) I get 448/10s (zeroTask) and 309/10s (zeroLog)._
+
 _Using [MQTTExplorer](https://github.com/msillano/tuyaDAEMON#mqtt-interface), the benchmark results are visible in a chart (In the example zeroTask, min:12148/5s, max:12595/5s):_
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/Immagine%202022-04-01%20205330.png?raw=true)
 
-On ANDROID 11 (H96 Max-V11, CPU RK3319 1.5 GHz 4core) I get 448/10s (zeroTask) and 309/10s (zeroLog).<br>
+
 _Nevertheless, I impose the very conservative limit of 30/10s to MQTT messages for all real devices, to keep low the Tuya-cloud stress._
 
 **note on _zeroLog**
