@@ -101,8 +101,8 @@ Benchmarks can be done by _repeatedly running a task in freerunning and counting
 
 Some `_system` properties simplify the benchmarks:
 - **_zeroTask**: the fastest SW-only task, does nothing, and it is without any logging (no debug pad, no DB).
-- **_zeroLog**: like _zeroTask, but with logging (debug pad and DB).
-- **_benchmark**: to SET/GET the tested task (default _zeroTask) and the benchmark duration (default 10000 ms).
+- **_zeroLog**: like _zeroTask, but with logging (debug pad and DB) and SET returns the coded 'value'.
+- **_benchmark**: to SET/GET the task (default _zeroTask) and the benchmark duration (default 10000 ms).
 - **_doBenchmark**: SET: trigger to execute a benchmark.
 
 To do a benchmark, choose the task (`device` and `property`), then:
@@ -128,13 +128,13 @@ To do a benchmark, choose the task (`device` and `property`), then:
                             "value" {
                                     "device":"_system",              // the chosen task GET _system._zeroTask
                                     "property":"_zeroTask",
-                                    "value": if_required,            // GET/SET
+                                    "value": if_required,            // to do GET/SET test
                                     "timeout": 20000                 // optional, default 10000 ms
                                 }}
 ````
 3. Use `_doBenchmark` (SET: trigger) to start the benchmark.
 
-_In my old test server (i7-4777, 3.40 GHz, Win 10) and tuyaDAEMON 2.0 I get 15300/20s for `_zeroTask`, 11700/20s for `_zeroLog`, and a good 480/20s for a GET from the tuya_bridge real device. <br> Using ver. tuyaDAEMON 2.2.0 (new server i9-11900, 2.50 GHz, win 11) zeroTask more than 2000 run/s and zeroLog more than 1400 run/s._
+_In my old test server (i7-4777, 3.40 GHz, Win 10) and tuyaDAEMON 2.0 I get 15300/20s for `_zeroTask`, 11700/20s for `_zeroLog`, and a good 480/20s for a GET from the tuya_bridge real device._ <br> _Using ver. tuyaDAEMON 2.2.0 (new server i9-11900, 2.50 GHz, win 11) zeroTask more than 2000 run/s and zeroLog more than 1400 run/s._
 _Using [MQTTExplorer](https://github.com/msillano/tuyaDAEMON#mqtt-interface), the benchmark results are visible in a chart (In the example zeroTask, min:12148/5s, max:12595/5s):_
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/Immagine%202022-04-01%20205330.png?raw=true)
