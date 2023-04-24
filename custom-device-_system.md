@@ -96,10 +96,10 @@ Use of **_timerON**: _this command sets a timer to send a TRIGGER5000 to Tuya-cl
 
 ### benchmark
 
-Benchmarks can be done by _repeatedly running a task in free-run and counting the number of runs_ performed by tuyaDAEMON in a given time. 
+Benchmarks can be done by _repeatedly running a task in freerunning and counting the number of runs_ performed by tuyaDAEMON in a given time. 
 
 Some `_system` properties simplify the benchmarks:
-- **_zeroTask**: the fastest SW only task, does nothing, and it is without any logging (no debug pad, no DB).
+- **_zeroTask**: the fastest SW-only task, does nothing, and it is without any logging (no debug pad, no DB).
 - **_zeroLog**: like _zeroTask, but with logging (debug pad and DB).
 - **_benchmark**: to SET/GET the tested task (default _zeroTask) and the benchmark duration (default 10000 ms).
 - **_doBenchmark**: SET: trigger to execute a benchmark.
@@ -133,13 +133,13 @@ To do a benchmark, choose the task (`device` and `property`), then:
 ````
 3. Use `_doBenchmark` (SET: trigger) to start the benchmark.
 
-_In my old test server (i7-4777, 3.40 GHz, Win 10) and tuyaDAEMON 2.0 I get 15300/20s for `_zeroTask`, 11700/20s for `_zeroLog`, and a good 480/20s for a GET from the tuya_bridge real device. Now, using ver. tuyaDAEMON 2.2.0 (i9-11900, 2.50 GHz, win 11) zeroTask more than 2000 run/s and zeroLog more than 1400 run/s._
+_In my old test server (i7-4777, 3.40 GHz, Win 10) and tuyaDAEMON 2.0 I get 15300/20s for `_zeroTask`, 11700/20s for `_zeroLog`, and a good 480/20s for a GET from the tuya_bridge real device. <br> Using ver. tuyaDAEMON 2.2.0 (new server i9-11900, 2.50 GHz, win 11) zeroTask more than 2000 run/s and zeroLog more than 1400 run/s._
 _Using [MQTTExplorer](https://github.com/msillano/tuyaDAEMON#mqtt-interface), the benchmark results are visible in a chart (In the example zeroTask, min:12148/5s, max:12595/5s):_
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/Immagine%202022-04-01%20205330.png?raw=true)
 
-On ANDROID 11 (H96 Max-V11, CPU RK3319 1.5 GHz 4core) I get 448/10s (zeroTask) and 309/10s (zeroLog).
-_Nevertheless, I impose the very conservative limit of 30/10s  MQTT messages for all real devices, to keep low the Tuya-cloud stress._
+On ANDROID 11 (H96 Max-V11, CPU RK3319 1.5 GHz 4core) I get 448/10s (zeroTask) and 309/10s (zeroLog).<br>
+_Nevertheless, I impose the very conservative limit of 30/10s to MQTT messages for all real devices, to keep low the Tuya-cloud stress._
 
 **note on _zeroLog**
 _SET `_zeroLog(value)` returns the user `value` encoded (see [alldevices](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices)note[8]) using the `default` or `_zeroLog.type` or  `_zeroLog.typefield` rules: this allows to do encoding tests changing the `_zeroLog`   definitions in `alldevices`._
@@ -160,7 +160,7 @@ Some `_system` features are about the UI:
 - **_beep **  
      Plays the short beep stored in `globals.beep64` as WAV code64.
 - **_beep_loop(count, interval) **
-     Example of **tuyaDAEMON-chain** : repeats 'beep' `count` times, with an `interval` in ms.
+     Example of **tuyaDAEMON-chain**: repeats 'beep' `count` times, with an `interval` in ms.
 
 ### security and recovery
 
