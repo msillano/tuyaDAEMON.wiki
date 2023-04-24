@@ -383,7 +383,7 @@ _since 2.2.0_
 
 Later I found a different and [simpler way](https://discourse.nodered.org/t/meteo-utils-library-meteoutils-constructor/62977) to build a `singleton object`. Thanks to [knolleary](https://discourse.nodered.org/t/is-it-okay-to-use-global-javascript-functions/1306/2), using this way we get many advantages:
    - `alldevices` JSON tree (_data_) still is in the 'global Config' node for easy user updates.
-   - At [CORE startup](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#the-tuyadaemon-three-step-startup-process), after all 'On Start' global updates, the 'CORE.Global Objects constructor' node constructs a singleton `'context.global.alldevices'`, adding all required functions (_methods_) to data.
+   - At [CORE startup](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#the-tuyadaemon-three-step-startup-process), after all 'On Start' global updates, the 'CORE.Global Objects constructor' node constructs a singleton `'context.global.alldevices'`, adding all required functions (_methods_) to data (for details see [TuyaDAEMON startup](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#the-tuyadaemon-three-step-startup-process)).
    - The function code is in plain JScript inside the 'Global Objects constructor' function node: easy debug.
    - Nothing extra to add to function nodes to use singleton objects, like 'require()' etc... 
    - Standard OO use: `context.global.alldevices.a_method(params)` (memory-only context access style).
