@@ -67,9 +67,9 @@ The `tuyastatus` is automatically updated with any `GET` and `SET`. Some `_syste
 
 * **_tuyastatus(std_cmd)**
     Alternative and indirect access to the `global.tuyastatus` structure, regardless of dp capabilities. We can get:
-    - the device list (if `std_cmd` is empty `{}`)
+    - the list of devices of an instance (if `std_cmd` is empty `{}`)
     - the SCHEMA for a device, if `std_cmd.property` is undefined
-    - to GET the last value of a property if `std_cmd.value` is undefined 
+    - the last value of a property: GET, if `std_cmd.value` is undefined 
     - an unconditioned SET (take care: potentially dangerous) if the `std_cmd` is full. 
 
 * **_doSCHEMA(device)**
