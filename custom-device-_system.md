@@ -116,7 +116,7 @@ To do a benchmark, choose the task (`device` and `property`), then:
                                 }]}]
 ````
 
-  _note: the `_benchmark_step` does is retrigger action only inside a running benchmark, so this `share` can be permanent (see `global.alldevices._system._zeroTask` and `global.alldevices._system._zeroTask`), or you can delete it after the benchmark._
+  _note: the `_benchmark_step` does is retrigger action only inside a running benchmark, so this `share` can be permanent (see `global.alldevices._system._zeroTask` and `global.alldevices._system._zeroLog`), or you can delete it after the benchmark._
 
 2. Use the `_benchmark` property to SET the task: 
 
