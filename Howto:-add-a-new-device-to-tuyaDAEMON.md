@@ -80,7 +80,7 @@ PS D:\USER\documenti\_PROGETTI\2022\tuya> tuya-cli wizard
      - Add a new rule:  `msg.toDev == <device_id>` for the new output.<be>
      -  _note: the `<device_id>|<device_cid>` is used as the **primary key** to access the devices. For this reason, it is used in several nodes, where possible in fields of type 'credentials', unfortunately not in the `'*device selector'` node_
  - Connect the `'*device selector'`, `tuya-smart-device`, and `'static retry'` nodes as shown in the figure (**BASIC** case).
- - Add the new `tuya-smart-device` node from the list in the `'catch device and LAN errors'` node, so all useless and not caught messages from devices  (see [tuyaDAEMON CORE](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#implementation)) will not go to debug pad.
+ - Later, add the new `tuya-smart-device` node from the list in the `'catch device and LAN errors'` node, so all useless and not caught messages from devices  (see [tuyaDAEMON CORE](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#implementation)) will not go to debug pad.
  -  _To tests if your device accepts the 'REFRESH' operation  ([see 14](https://github.com/msillano/tuyaDAEMON/wiki/Howto:-add-a-new-device-to-tuyaDAEMON#14-some-devices-accept-also-a-refresh-command)), you must add a 'REFRESH'  node, see [REFRESH operation](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation)_.
      - Config the `'REFRESH` property: _'deviceID'_ using the new device `'id'`.
   
