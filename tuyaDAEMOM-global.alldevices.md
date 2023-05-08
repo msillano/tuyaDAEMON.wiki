@@ -103,7 +103,7 @@ Rich optional structure (used by CORE, _system):
                      "dp": "6",
                      "name": "led mode",
         (13)         "capability": "WO",
-        (8)          "type":"string",
+        (8)          "type": "string",
         (6)          "comment": "values: 'coulour','colourful1' "
                           }
                       ]
@@ -117,13 +117,14 @@ Rich optional structure (used by CORE, _system):
 2) friendly names, user-defined. Optional but strongly recommended. Any language, utf8. If missed, `id` or `dp` are used instead.<br>
 _note: a device has multiple names, used in different contexts (by default they can also be the same):_
    - The _SmartLife_ name, is used in the APP, and returned by `tuya_cli wizard`. Not used in TuyaDEAMON.
-   - The _node-red node_ name, is used only by node-red to identify the `node-red-contrib-tuya-smart-device` node.
+   - The _node-red node_ name, is used only by node-red to identify the `node-red-contrib-tuya-smart-device` node. Not used in TuyaDEAMON.
    - The _**TuyaDAEMON**_ user-defined name, in `global.alldevices`. Rules:
       - used by CORE in external outputs: global.tuyastatus, debug pad, etc..
       - used by CORE in commands, shares, etc, in place of the `ID` (the "ID" is not portable, the "name" is portable only if predefined).
       - can almost always be changed by the user at any time (any language accepted).
       - if a name cannot be changed (predefined or for whatever reason) that name starts with an underscore (e.g. "_system")
       - for MQTT compatibility, avoid the chars '%', '$', '+', '#' in names.
+      - Max 40 char (DB 'messages' table limit).
 
 3) real `dp`: you can find it in `messages` from the device (e.g. capturing status change after a command by _smartlife_), string, mandatory, used by CORE. 
 4) `cid` index: only for virtual devices, in  `tuya-cli wizard` output and in all `messages` from the device (e.g. capturing status change after a command by _smartlife_), mandatory, used by CORE.
@@ -171,6 +172,9 @@ _note: a device has multiple names, used in different contexts (by default they 
 10) a `fake device` can use any `dp`. Suggestions:
     - `'mirror' devices`: equal to TUYATRG number (1 - 86500, see `core_TRIGGER.triggerMAP` node for details),  used by **tuyaTRIGGER** extension, defined in code so cannot be changed. 
     - `'software' and 'custom' devices`: uses numbers or a string starting with an underscore ("_mode"),  defined in code, the user can't change it.
+    - for MQTT compatibility, avoid the chars '%', '$', '+', '#' in names.
+    - Max 40 char (DB 'messages' table limit).
+     
 11) classifies the `real devices` using the type of power supply, values: `'BAT'` | `'AC'` | `'UPS'`, optional (default 'BAT'), used by SYSTEM.
     - `'BAT'` == Battery powered.
     - `'AC'`  == AC grid powererd.
