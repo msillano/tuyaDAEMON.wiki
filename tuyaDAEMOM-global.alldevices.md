@@ -9,14 +9,14 @@ This data structure must be user-maintained, containing info on all controlled d
  
  - A `virtual device` is a _tuya device accessible_ from a _smart-tuya-device_ node that connects not directly to the device, but _via a gateway_ (e.g.  `Zigbee Gateway`), shared by many _virtual devices_ (or 'sub-devices').
  
- - A `fake device` is a real or artificial device, _not handled by `smart-tuya-device` nodes_, but maintained by some ad hoc **node-red** flow. Also, all fake devices use `global.tuyastatus` and the `dB 'message' table` to share values. 
+ - A `fake device` is a real or artificial device, _not handled by `smart-tuya-device` nodes_, but maintained by some ad hoc **node-red** flow. Also, all fake devices use `global.tuyastatus` and the `dB 'messages' table` to share values. 
     Some _fake devices_:
 
     -  `'mirror' devices`: are tuya devices existing in _smartlife_, but for some reason not found using the `smart-tuya-device node`, e.g. a battery-powered WiFi sensor.  _These devices can send/receive status and events to/from _node-red_ using `TRIGGERS`, via automation in _tuya-cloud_. See [**tuyaTRIGGERS**](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER) flow, e.g. WiFi PIR motion sensor, IR TV remotes, etc. To keep the **tuyaDAEMON** light, we will implement this not in an extended manner, but only on real exigences basis. Example: [Smoke_Detector](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smoke_Detector/device_Smoke_Detector.pdf)_
 
     -  `'custom' devices`, real HW devices not tuya-compatibles, using any protocol of communication, with dedicated node-red flows doing the required transformations. Example the ["PM_detector"](https://github.com/msillano/tuyaDAEMON/blob/main/devices/PM_detector/device_PM_detector.pdf), or [433 MHz gateway](https://github.com/msillano/tuyaDAEMON/wiki/case-study:-433-MHz-weather-station).
     
-    -  `'software' devices`, handled by  **tuyaDEAMON** extensions. Example: [_system](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system), that reports some parameters about the tuyaDAEMON run, or ["watering_sys"](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-'watering_sys':-case-study), a derived device that uses 3 tuya devices.
+    -  `'software' devices`, handled by  **tuyaDEAMON** extensions. Example: [_system](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system), that reports some parameters about the tuyaDAEMON run, or ["watering_sys"](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-'watering_sys':-case-study), a derived device that uses 3 real tuya devices.
     
    
 
@@ -198,7 +198,7 @@ _note: a device has multiple names, used in different contexts (by default they 
     - `'TRG`'  == only internal TRIGGERS, i.e. user SET and GET are not allowed (e.g. _system._proxy, in some `'mirror devices'`). Acess via ´share´ and ´fast_IN´ are allowed.
     - `'SKIP'` ==  commands are not sent to the device, but transformed as an answer and sent directly 'to logging'. Used to process some pseudoDP, not accepted by the tuya device (e.g. '_connected') or to define tuyaDAEMON-chain: only user SET (trigger) is allowed.
 
-14)  since 2.2.0: added "device", the device class name from [here](https://github.com/msillano/tuyaDAEMON/tree/main/devices). Can be a string or a JSON array (case of merge: e.g. tuya_bridge: a HW device + 'fake' DPs).
+14)  since 2.2.0: added "device", the device class name from [here](https://github.com/msillano/tuyaDAEMON/tree/main/devices). Can be a string or a JSON array (case of merge: e.g. tuya_bridge: a HW device + 'fake' DPs). Used by tuyaDAEMON.toolkit and in the [documentation](https://github.com/msillano/tuyaDAEMON/tree/main/devices) of known devices.
 
 
 _This `alldevices` structure is 'expandible additive': if some custom extension requires info on a `device/dp` basis, that information can be added to `alldevices`, provided that the pre-existing definitions are not changed._
