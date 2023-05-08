@@ -401,7 +401,7 @@ note: the same strategy is used in ver. 2.2.0 to build more singleton objects, e
 
 | method | parameters | description|
 | --- | --- | --- |
-| `getODev`  | (id, limit = null) | Find a device object [(ODev)](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#devices-definition-json-globalalldevices) in alldevices. Params: id := usr-dev-name\|cid\|id, limit := real\|virtual\|fake\|null (= all)|
+| `getODev`  | (id, limit = null) | Find a device object [(ODev)](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#devices-definition-json-globalalldevices) in alldevices. Params: id := usr-dev-name &gt; cid &gt; id, limit := `real`\|`virtual`\|`fake`\|null (= all)|
 | `getDevName` | (ODev) | Get the device name, using the priority: usr-dev-name &gt; cid &gt; id |
 | `getConnectName` | (ODev) | Get the the gateway\|device usr-name\|id|
 | `getODps` | (ODev, property) | Get a DP object [(ODps)](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#devices-definition-json-globalalldevices). Params: ODev, property :=  usr-dp-name\|dp |
