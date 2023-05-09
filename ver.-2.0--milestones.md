@@ -341,8 +341,9 @@ But the use of structures is undesirable in some cases:
 1) It is preferable to have atomic values in the DB for subsequent processing.
 2) Maybe you want to use the `'RT/AVG filter'` node, which only processes atomic values.
 
-In these cases, the [explode subflow](https://github.com/msillano/tuyaDAEMON/wiki/case-study:-433-MHz-weather-station#9-notes-about-explode-subflow) can be used to process a device output.
-This subflow is a filter that decodes the data structures of any deep and pushes the atomic data as new `dP`s.<br>
+In these cases, the [explode subflow](https://github.com/msillano/tuyaDAEMON/wiki/case-study:-433-MHz-weather-station#9-notes-about-explode-subflow) can be used to process a `dP` output.
+This subflow is a filter that decodes the data structures of any deep and pushes the atomic data as new `dPs`. <br>
+note: you must add in `global.alldevices` the new `dPs` (see  [BreakerDIN](https://github.com/msillano/tuyaDAEMON/blob/main/devices/BreakerDIN/device_BreakerDIN.pdf), `dP` 6 is a structure, that is exploded in `_6.V`, `_6.A`, `_6.W`, `_6.Leack` new atomic `dPs`).
 
 ## refactoring the SYSTEM device
 
