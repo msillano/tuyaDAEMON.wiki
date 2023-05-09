@@ -334,7 +334,7 @@ The user can never use the `_findTimeout` pseudoDP; it must choose, for any devi
 Tuya devices normally use atomic data points (`dP`), with values of simple types:  `boolean` or `number` or `string` (e.g. '7', 'OFF').
 
 There may be devices that push too much data, causing problems for both TuyaDAEMON and the database.
-In these cases, the [RT/AVG filter](https://github.com/msillano/tuyaDAEMON/wiki/case-study:-433-MHz-weather-station#8-notes-about-rtavg-filter-subflow) can be used, which can be transparent, or which accumulates the data arriving from some dPs and presents them in output only on request, as average, maximum, or minimum (example: weather, sampled every 10 s (for the UI interface) but averaged every 280 s).<br>
+In these cases, the [RT/AVG filter](https://github.com/msillano/tuyaDAEMON/wiki/case-study:-433-MHz-weather-station#8-notes-about-rtavg-filter-subflow) can be used, which can be transparent, or which accumulates the data arriving from some dPs and presents them in output only on request, as average, maximum, or minimum (example: [BreakerDIN](https://github.com/msillano/tuyaDAEMON/blob/main/devices/BreakerDIN/device_BreakerDIN.pdf). dP 6, PUSHed every 1 s (for the UI interface) and averaged every 10 s).<br>
 
 Some dP provide strings that actually represent encoded data structures (usually base64). The `encode()` and `decode()` functions are in the `CORE.'*ENCODE/DECODE user library'` node, and in `global.alldevices` a decoding function can be associated with a `dP`. <br>
 But the use of structures is undesirable in some cases:
