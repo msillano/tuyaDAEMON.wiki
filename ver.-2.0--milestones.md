@@ -376,7 +376,7 @@ More in detail:
 
   **On-start**:
   - All `Global MODULE config` nodes update `global/flow values`
-  - `On Start function` in any flow/node (usually in `modulex flow startup` node): can do init tasks, and set
+  - `On-Start function` in any flow/node (usually in `module_x flow startup` node): can do init tasks, and set
        `global|flow|context values`, but **CAN NOT** use  `global singletons`.
  
  _`node-red` grants that all 'On-start' code is executed before the flow start, but none is defined about the order of execution in different flows_.
@@ -387,8 +387,8 @@ More in detail:
 
   **other MODULES setup (delayed)**
   - _note: after `CORE setup`_
-  - run a `modulex flow setup` function node from any module (can use `global singletons`)
-  - ERROR msg if `CORE setup` not finish (to fine-tune the 'start delay')
+  - run a `module_x flow setup` function node from any module (can use `global singletons`)
+  - ERROR msg if `CORE setup` not finish (to fine-tune the 'startup delay')
   -  _note: the execution order is undefined_
 
 
