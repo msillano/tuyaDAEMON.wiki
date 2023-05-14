@@ -1,6 +1,6 @@
 # case study: **Smoke detector 'mirror' device**
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/Smoke_Detector.jpg)
-_My ['Smoke detector'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smoke_Detector/device_Smoke_Detector.pdf) (WiFi, BATT) is a WiFi device connected only in case of events: so the smoke detector cannot be caught at low level by _tuyAPI_ (see [notes](https://github.com/codetheweb/tuyapi#-notes)).
+_My ['Smoke detector'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smoke_Detector/device_Smoke_Detector.pdf) (WiFi, BATT) is a WiFi device connected only in case of events: so the 'smoke detector' _cannot be caught by tuyAPI_ (see [notes](https://github.com/codetheweb/tuyapi#-notes)).
 
 **tuyaDAEMON** can nevertheless exchange information via TRIGGER, i.e. using a 'mirror' device._
 
