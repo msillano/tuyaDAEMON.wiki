@@ -18,23 +18,22 @@ From the _smartlife_ interface (using menu 'add automation: tape to run: device 
 ### 'mirror' device capabilities
    _To reduce complexity I chose to implement in the 'mirror' device only an optimized subset of 'smoke alarm' capabilities: my interest is only on dynamic options and security issues: alarm ON/OFF,  the battery status._ 
 -  _For the 'battery status' I choose for now the simplest way: the 'LOW' level._
--  In version 2.2 TRIGGERS values are changed (more spaced to allow fallback: see flow trigger 2.2): keep this as an example.
 
 _status update_  device => node_red events:
 ````
-   - alarm:ON                         trigger 1800
-   - alarm:OFF                        trigger 1810
+   - alarm:ON                         trigger 30030 
+   - alarm:OFF                        trigger 30100
             (two triggers are required for a BOOL status)
-   - battery level:LOW                trigger 1820
-   - battery level:OK                 trigger 1830
+   - battery level:LOW                trigger 30170
+   - battery level:OK                 trigger 30240
             (The automation does a battery status polling every 24H, 3 automations)
-   - silence: ON                      trigger 1840
-   - silence: OFF                     trigger 1850
+   - silence: ON                      trigger 30310
+   - silence: OFF                     trigger 30380
   ````     
 _commands node-red => device_ to change status:
  ````
-   - SET silence:ON                   trigger 5800
-   - SET silence:OFF                  trigger 5810
+   - SET silence:ON                   trigger 50050
+   - SET silence:OFF                  trigger 50120
  ````
 
 The total count is 9 automation on  `smartlife`, all called 'smokeXXXXY' for simplicity.
@@ -47,21 +46,21 @@ The total count is 9 automation on  `smartlife`, all called 'smokeXXXXY' for sim
          "power": "BAT",
          "dps": [
             {
-               "dp": 1800,
+               "dp": 30030,
                "name": "alarm",
                "capability": "PUSH",
                "type": "string",
                "comment_01": "Values: 'ON'|'OFF'"
             },
             {
-               "dp": 1820,
+               "dp": 30170,
                "name": "battery",
                "capability": "PUSH",
                "type": "string",
                "comment_01": "Values: 'OK'|'LOW'"
             },
             {
-               "dp": 1840,
+               "dp": 30310,
                "name": "silence",
                "capability": "WO",
                "type": "string",
@@ -73,16 +72,16 @@ The total count is 9 automation on  `smartlife`, all called 'smokeXXXXY' for sim
 ````
 ### automations required in _smartlife_
 
-- smoke1800:   `if "smoke"alarm:on, "tuya_bridge"countdown:1800`
-- smoke1810:   `if "smoke"alarm:off, "tuya_bridge"countdown:1810`
-- smoke1820:   `if "smoke"battery:low + timer: 3:00H every day, "tuya_bridge"countdown:1820` 
-- smoke1830A:  `if "smoke"battery:medium + timer: 3:00H every day, "tuya_bridge"countdown:1830` 
-- smoke1830B:  `if "smoke"battery:good + timer: 3:00H every day, "tuya_bridge"countdown:1830`
-- smoke1840:   `if "smoke"silence:on, "tuya_bridge"countdown:1840`
-- smoke1850:   `if "smoke"silence:off, "tuya_bridge"countdown:1850`	
+- smoke30030:   `if "smoke"alarm:on, "tuya_bridge"countdown:30030`
+- smoke30100:   `if "smoke"alarm:off, "tuya_bridge"countdown:30100`
+- smoke30170:   `if "smoke"battery:low + timer: 3:00H every day, "tuya_bridge"countdown:30170` 
+- smoke30240A:  `if "smoke"battery:medium + timer: 3:00H every day, "tuya_bridge"countdown:30240` 
+- smoke30240B:  `if "smoke"battery:good + timer: 3:00H every day, "tuya_bridge"countdown:30240`
+- smoke30310:   `if "smoke"silence:on, "tuya_bridge"countdown:30310`
+- smoke30380:   `if "smoke"silence:off, "tuya_bridge"countdown:30380`	
 
-- smoke5800:   `if "tuya_bridge"countdown:5800, "tuya_bridge"countdown:0 + 'smoke'silence:on`
-- smoke5810:   `if "tuya_bridge"countdown:5810, "tuya_bridge"countdown:0 + 'smoke'silence:off` 
+- smoke50050:   `if "tuya_bridge"countdown:50050, "tuya_bridge"countdown:0 + 'smoke'silence:on`
+- smoke50120:   `if "tuya_bridge"countdown:50120, "tuya_bridge"countdown:0 + 'smoke'silence:off` 
 
 ### implementation
 This flow in "tuyaDAEMON.mirror.devices" implements the 'mirror' device: 
@@ -91,4 +90,4 @@ This flow in "tuyaDAEMON.mirror.devices" implements the 'mirror' device:
 
 - PUSH: The 'triggers selector' switch node selects the incoming TUYATRG1800..TUATRG1850 TRIGGERs, then each 'mirror message' node converts it into the usual `device/property/value` format for the 'smoke mirror' device. Lastly **_tuyaDAEMON_** processes this message in a standard way (dB and 'global.tuyastatus' update).
 
-- SET/GET/SCHEMA/MULTIPLE: first **_tuyaDAEMON_** updates the dB, then extracts all the messages for the 'fake' devices. The 'pick and execute' function node for the 'smoke mirror' device is just a selector. It must detect only the SET requests for the 'smoke mirror' device (GET/SCHEMA/MULTIPLE are not required). Then the selected 'red trigger' node builds the 'payload' for the corresponding REDTRG5800...REDTRG5810 TRIGGER and sent it directly to the 'Tuya_bridge' device.
+- SET/GET/SCHEMA/MULTIPLE: first **_tuyaDAEMON_** updates the dB, then extracts all the messages for the 'fake' devices. The 'pick and execute' function node for the 'smoke mirror' device is just a selector. It must detect only the SET requests for the 'smoke mirror' device (GET/SCHEMA/MULTIPLE are not required). Then the selected 'red trigger' node builds the 'payload' for the corresponding REDTRG50050...REDTRG50120 TRIGGER and sent it directly to the 'Tuya_bridge' device.
