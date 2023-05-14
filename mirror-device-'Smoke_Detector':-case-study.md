@@ -19,14 +19,14 @@ From the _smartlife_ interface (using menu 'add automation: tape to run: device 
    _To reduce complexity I chose to implement in the 'mirror' device only an optimized subset of 'smoke alarm' capabilities: my interest is only on dynamic options and security issues: alarm ON/OFF,  the battery status._ 
 -  _For the 'battery status' I choose for now the simplest way: the 'LOW' level._
 
-_status update_  device => node_red events:
+_status update  device => node_red_ events (see `triggerMAP` node in `core_TRIGGER` flow):
 ````
    - alarm:ON                         trigger 30030 
    - alarm:OFF                        trigger 30100
             (two triggers are required for a BOOL status)
    - battery level:LOW                trigger 30170
    - battery level:OK                 trigger 30240
-            (The automation does a battery status polling every 24H, 3 automations)
+            (The automation does a battery status polling every 24H, 3 automation)
    - silence: ON                      trigger 30310
    - silence: OFF                     trigger 30380
   ````     
