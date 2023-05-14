@@ -1,8 +1,8 @@
 # case study: **Smoke detector 'mirror' device**
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/Smoke_Detector.jpg)
-_My ['Smoke detector'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smoke_Detector/device_Smoke_Detector.pdf) (WiFi, BATT) is a WiFi device connected only in case of events: so the smoke detector cannot be caught at low level by _tuyapi_ (see [notes](https://github.com/codetheweb/tuyapi#-notes)).
+_My ['Smoke detector'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smoke_Detector/device_Smoke_Detector.pdf) (WiFi, BATT) is a WiFi device connected only in case of events: so the smoke detector cannot be caught at low level by _tuyAPI_ (see [notes](https://github.com/codetheweb/tuyapi#-notes)).
 
-**tuyaDAEMON** can nevertheless exchange information via TRIGGER, i.e using a 'mirror' device._
+**tuyaDAEMON** can nevertheless exchange information via TRIGGER, i.e. using a 'mirror' device._
 
 ### Smoke Alarm capabilities 
 From the _smartlife_ interface (using the menu 'add automation: device changes: smoke alarm') I found the following _state changes_ of the  'smoke alarm' device (unknown data points): 
@@ -70,24 +70,24 @@ The total count is 9 automation on  `smartlife`, all called 'smokeXXXXY' for sim
       },
 
 ````
-### automations required in _smartlife_
+### 9 automation required in _smartlife_:
 
-- smoke30030:   `if "smoke"alarm:on, "tuya_bridge"countdown:30030`
+- smoke30030:   `if "smoke"alarm:on,  "tuya_bridge"countdown:30030`
 - smoke30100:   `if "smoke"alarm:off, "tuya_bridge"countdown:30100`
 - smoke30170:   `if "smoke"battery:low + timer: 3:00H every day, "tuya_bridge"countdown:30170` 
 - smoke30240A:  `if "smoke"battery:medium + timer: 3:00H every day, "tuya_bridge"countdown:30240` 
 - smoke30240B:  `if "smoke"battery:good + timer: 3:00H every day, "tuya_bridge"countdown:30240`
-- smoke30310:   `if "smoke"silence:on, "tuya_bridge"countdown:30310`
+- smoke30310:   `if "smoke"silence:on,  "tuya_bridge"countdown:30310`
 - smoke30380:   `if "smoke"silence:off, "tuya_bridge"countdown:30380`	
 
 - smoke50050:   `if "tuya_bridge"countdown:50050, "tuya_bridge"countdown:0 + 'smoke'silence:on`
 - smoke50120:   `if "tuya_bridge"countdown:50120, "tuya_bridge"countdown:0 + 'smoke'silence:off` 
 
 ### implementation
-This flow in "tuyaDAEMON.mirror.devices" implements the 'mirror' device: 
+This flow in `tuyaDAEMON.mirror_devices` implements the `smoke detector` 'mirror' device  : 
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/tuyadaemon03.jpg)
 
-- PUSH: The 'triggers selector' switch node selects the incoming TUYATRG1800..TUATRG1850 TRIGGERs, then each 'mirror message' node converts it into the usual `device/property/value` format for the 'smoke mirror' device. Lastly **_tuyaDAEMON_** processes this message in a standard way (dB and 'global.tuyastatus' update).
+- PUSH: The 'smoke detector' switch node selects the incoming `TUYATRG30030..TUATRG30310` TRIGGERs, then each 'do logging' subflow converts it into the usual `device/property/value` format for the 'mirror' device. Lastly **_tuyaDAEMON_** processes this message in the standard way (dB and 'global.tuyastatus' update).
 
-- SET/GET/SCHEMA/MULTIPLE: first **_tuyaDAEMON_** updates the dB, then extracts all the messages for the 'fake' devices. The 'pick and execute' function node for the 'smoke mirror' device is just a selector. It must detect only the SET requests for the 'smoke mirror' device (GET/SCHEMA/MULTIPLE are not required). Then the selected 'red trigger' node builds the 'payload' for the corresponding REDTRG50050...REDTRG50120 TRIGGER and sent it directly to the 'Tuya_bridge' device.
+- SET/GET/SCHEMA/MULTIPLE: first **_tuyaDAEMON_** updates the dB, then extracts all the messages for the 'fake' devices. The 'pick and execute' function node for the 'smoke mirror' device is just a selector. It must detect only the SET requests for the 'smoke mirror' device (GET/SCHEMA/MULTIPLE are not required). Then the selected 'REDTRG' subflow builds the 'payload' for the corresponding `REDTRG50050...REDTRG50120` TRIGGER and sent it directly to the 'Tuya_bridge' device.
