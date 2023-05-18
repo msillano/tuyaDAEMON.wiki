@@ -34,12 +34,12 @@ Let's start with some terminology, trying to relate the three contexts: **OO**, 
     - _The 'Smart_Switch01' device has the 'countdown' resource which can still be used, e.g. as '[tuya_bridge](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER#implementation)' by some tuyaDAEMON instance._
      - _The sensor 'temperature' data can be_ used _by many other devices_
 
-      For a device with a `component` role, this leads to an immediate consequence: the device can be `hidden` in tuyaDAEMON, i.e. not reachable via SET, GET, and without any log in DB.
+      For a device with a `component` role, this leads to an immediate consequence: the device can be `hidden` in tuyaDAEMON, i.e. not reachable via SET, GET, and without any log on DB.
   
 
 2. A device can use the node-red dashboard or other user interfaces: they are UI to set a `publicly accessible` (`+`) `attribute` (dp, property, or field), listed in UML at the top of the `class`, or to do actions using a `public method`(`+`) (SET, GET, push, trigger, command, function), presented at the bottom of the `class`.
 
-3. A device can have some `attributes` (values, data points) `accessible` with standard GET() and SET() (`#`dp, `#`property), or `inaccessible` directly (`-`dp, `-`property) but communicated through `#`push() `method` on the initiative of the device (timed or in case of changes).
+3. A device can have some `attributes` (values, data points) `accessible` with standard GET() and SET() (`#`dp, `#`property), or `inaccessible` directly (`-`dp, `-`property) but communicate through `#`push() `method` on the initiative of the device (timed or in case of changes).
 
 So this `class diagram` contains many pieces of information about the new device: 
  - the  'inheritance' defines some attribute specification (i.e. the 'circulate' in 'watering_sys' is the same as in 'smart_breaker').
@@ -49,7 +49,7 @@ So this `class diagram` contains many pieces of information about the new device
 New features are added to tuyaDAEMON since ver. 2.0 to handle the OO paradigm.
 
 1. A _new entry point '**fast_cmds**'_ for fast command processing is defined in _tuyaDAEMON CORE_: it works like the standard '`std_cmd`', but with some differences:
-      - Implements SET, GET, SCHEMA and MULTIPLE
+      - Implements SET, GET, SCHEMA, and MULTIPLE
       - It doesn't check the `device` and `dp` capabilities defined in `alldevices` (exception: "WW", "GW", "SKIP" dp capabilities).
       - The request is 'quiet' processed: no info on the debug pad and doesn't store a log on DBs.
 
@@ -62,7 +62,7 @@ New features are added to tuyaDAEMON since ver. 2.0 to handle the OO paradigm.
  
 2. _**'share'** option in 'global.alldevices'_ JSON structure: it can be added to any `dp`, allowing tuyaDAEMON to send automatically a new command triggered by the answer. The "share" command uses the "fast_IN" entry point. For the syntax details see [alldevices documentation](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices).
 
-3. _**SKIP** new `dp` capability_: _gosth DP, the cammands are NOT sended to device_. Any command produces an immediate response, and the DP can have a 'share'. Added to handle extra `dp` (like "_connected") as a standard property, or to add derivated DPs without code, but implented only via 'share' (e.g. `trigger._testPing24H`).
+3. _**SKIP** new `dp` capability_: _gosth DP, the cammands are NOT sended to device_. Any command produces an immediate response, and the DP can have a 'share'. Added to handle extra `dp` (like "_connected") as standard property, or to add derivated DPs without code, but implemented only via 'share' (e.g. `trigger._testPing24H`).
 
 ## OO patterns implementation
 
@@ -72,8 +72,8 @@ _The_ watering_sys _'uses' the temperature data pushed by a_ sensor _to update t
 
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/share03.jpg)
 
-The device pushes a message (same format as the answer for a GET(103) command) when data change. 
-You must update 'alldevices' adding to "sensor", dp.name = "temperature", the following 'share' object, where '201' is the `dp` reserved to the temperature in the "watering_sys":
+The device pushes a message (same format as the answer for a GET(103) command) when data changes. 
+You must update 'alldevices' adding to "sensor", dp.name = "temperature", the following 'share' object, where '201' is the `dp` reserved for the temperature in the "watering_sys":
 
 ````
            "share": [{
@@ -105,7 +105,7 @@ A command SET(1) to "watering_system" is processed by 'do_pre', in the  in the "
                                  property:"relay", 
                                  value: msg.payload.value}}];    // out[2] is the output for the 'fast IN' node.  
 ````
- This is processed as usual, and the smart_breaker sends the answer. In `alldevices.real.smart_breaker.dps.dp = 1` is defined the 'share':
+ This is processed as usual, and the smart_breaker sends the answer. In `alldevices.real.smart_breaker.dps.dp = 1` is defined also a 'share':
 ````    
           "share": [{ "action":[{
                          "device":"watering_sys",
@@ -198,7 +198,7 @@ The 'remote'  style command can be used in standard tuyaDEAMON inputs ("IN comma
                    "value": "OFF" } }             
 ````        
     
-4. The **answer**, if required, is available in local at `global.tuyastatus._system._proxy` but it will be overwritten by any new remote message:
+4. The **answer**, if required, is available locally at `global.tuyastatus._system._proxy` but it will be overwritten by any new remote message:
 
 - remote SET:  `{"remote": "xxx", "device": "yyy", "property": "zzz",  "value": "vvv"}` The SET is fired on the remote server, and the answer is:
                `{"from": "xxx", "device": "yyy", "property": "zzz",  "status": "sent"}`.
@@ -218,7 +218,7 @@ Any node-red instance as one and only one dashboard. One solution is to run more
 Or you like to test and update a tuyaDEAMON development version while a second stable instance runs your devices.
 
 Once installed node-red, this can be done this way:
-- You  must use different directories (e.g. "D:/node-red/flow-1984", "D:/node-red/node-1985"..) and different ports (e.g. 1984, 1985..)  for each instance. 
+- You must use different directories (e.g. "D:/node-red/flow-1984", "D:/node-red/node-1985"..) and different ports (e.g. 1984, 1985..)  for each instance. 
 - _To do this easily, I use the following 'start_node1984.bat' (Windows) to start the node-red instance at `d:/node-red/flow-1984`, using the port 1984:_
 ````
             REM nodered/flows-1984: tuyaDEAMON project
@@ -241,19 +241,19 @@ On first run <code>node-red</code> will create the required structures in your w
 The default flowFile is:   <code>d:/nodered/flow-1984/flows&lowbar;&lt;hostname&gt;.json</code><br>
 It is easy to update flows between instances: use the standard flow import-export with the clipboard.
 
-In the development phase, all my tuyaDAEMON flows are equals, so it is easy to update the network. 
+In the development phase, all my tuyaDAEMON flows are equal, so it is easy to update the network. 
     
  _**Instance installation checklist**_ (since 2.2.0):
    - in `Global CORE config` node set the `instance_name`
    - in `Global CORE config` node set `alldevice_file_path` to a local value.
    - in `Global TRIGGER config` node set only one `is_master` = true.
    - in all CORE `DB node` verify the correct  associations with the DB configuration nodes
-   - in `core_MQTT` enable/disable the broker, and verify clients associations
+   - in `core_MQTT` enable/disable the broker, and verify client associations
    - in 'core.MQTT', update the `client MQTT in: commands` node setting the topic to:`tuyaDAEMON/<instance_name>/+/command/#`
    - disable some `tuya-device-nodes`, to reduce the 'device duplication' to only really useful cases.
    - disable the `mirror` and `fake` device flows not handled by the instance.
 
- In production, the fine-tuning will produce more differences. 
+ In production, fine-tuning will produce more differences. 
 
 ### device duplication
  The same device can be handled by more than one tuyaDAEMON instance (with the limit of the max number of MQTT connections available per device [see 6](https://github.com/msillano/tuyaDAEMON/blob/main/tuyaDAEMON/README.md#implementation)). This is the case of my 'Zigbee Gateway' device, car I wanna handle the sub-devices (virtual devices) in more than one tuyaDAEMOM instance.
@@ -278,7 +278,7 @@ Some are for internal use only, but some can be used in standard tuyaDAEMON comm
 | --- | :---: | --- | :---: | --- |
 | list| NONE | NONE || internal, only in `msg.infodp`, signals a device LIST operation |
 | schema | NONE | NONE || internal, only in `msg.infodp`, signals a tuya SCHEMA operation |
-| multiple| WO  | `{ dp:value,... }` || in cmd and `msg.infodp`, signals a tuya MULTIPLE operation |
+| multiple| WO  | `{ dp:value,... }` || in cmd and `msg.infodp`, signals a tuya MULTIPLE operations |
 | _connected | PUSH|  `true\|false` || for all devices, also in `tuyastatus` |
 | _t      | PUSH| timestamp [s]|| all devices, time of the last device update, only in `tuyastatus` |
 | _refresh | WO | `any` |yes| trigger, sends a [REFRESH](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation) operation, only for some devices|
@@ -299,8 +299,6 @@ notes:
 
 With [tuyapi ver. 7.1.0](https://github.com/codetheweb/tuyapi) is introduced a new command, `refresh()`.  This command, in some new devices (e.g. 'AC power meters'), forces a data sample, while a GET returns the last PUSHed value. An application can control the sampling rate of a device by repeating the `refresh()` command.
 _So does `smartLife`, using sec 5 rate, only when required (e.g. UI open) to not waste resources._
-
-![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/refreshdevice.jpg)
 
 From ver 2.0, tuyaDAEMON can handle the refresh of such devices by adding the 'REFRESH' subflow.  That adds to the device 2 pseudoDP  "_refresh" (any) and "_refeshCycle" (interval|END).
 - The "_refresh" pseudoDP sends a single REFRESH, that forces an immediate data sampling.
