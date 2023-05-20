@@ -112,9 +112,13 @@ In Android, the [node-serialport](https://www.reddit.com/r/termux/comments/12gq6
 After testing some APP (ServerBridgeX, ArduinoMQTT, etc...) I found a workaround to use the serial devices in Android + Termux:
 The [USB telnet server](https://github.com/ClusterM/usb-serial-telnet-server) from [apkpure](https://apkpure.com/usb-serial-telnet-server/com.clusterrr.usbserialtelnetserver). Download the APK file and install it.
 
-This application acts as a device driver, plus maintains a bridge between the serial USB port and a Telnet port in the background. Node-red just interacts only with Telnet. Actual limit: works with only one serial device.
+This application acts as a device driver, plus maintains a bridge between the serial USB port and a Telnet port in the background. Node-red just interacts only with Telnet. 
 
-_note: since we use "usb telnet server" as a proxy, the corresponding node-red flow can be in any TuyaDEAMON server, not necessarily in the same Android server where the HW is._
+Actual limits (see [ISSUE#6](https://github.com/ClusterM/usb-serial-telnet-server/issues/6)): 
+  - it works with only one USB serial device.
+  - it is required user action on the 'START' button.
+
+_note: since we use "USB telnet server" as a proxy, the corresponding node-red flow can be in any TuyaDEAMON server, not necessarily in the same Android server where the HW is._
 
 This simple test flow works very well:
 
