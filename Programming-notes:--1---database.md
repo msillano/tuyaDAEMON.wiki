@@ -25,7 +25,7 @@ We bear in mind that some devices (e.g. [BreakerDIN](https://github.com/msillano
 The first measure to take therefore, depending on the devices present and the objectives to be achieved, is to control the throughput of the devices, possibly in the device itself. TuyaDAEMON provides several methods.
 
 - Set the _sampling frequency_ directly in the device (see [PM_detector](https://github.com/msillano/tuyaDAEMON/blob/main/devices/PM_detector/device_PM_detector.pdf) dP 1) when possible.
-- Use [`REFRESHCycle`](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation) for devices that accept this command (e.g. [ACmeter](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation))
+- Use [`REFRESH`](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation) for devices that accept this command (e.g. [ACmeter](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#refresh-operation))
 
 If it is not possible to intervene on the device, it is possible to act at the _driver level_:
 
@@ -38,6 +38,8 @@ Otherwise, there are some general, less efficient solutions:
 - Sending repeated GET or SCHEMA requests, otherwise, when a device doesn't PUSH data (see [Smart Socket](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smart_socket/device_Smart_socket.pdf)).
 
 However, you can always overcome the HW limits with a distributed system, using multiple DBs and tuyaDEAMON server.
+
+For the user, the goal is to overcome the limits of the various devices, to obtain a behavior aimed at the needs of the various applications.
 
 > Evaluate whether two regimes should be implemented: one, faster, when displaying data on a user interface (1-5s, smartLife uses 3s), another, slower, when it only affects data storage (20 -120s).
 
