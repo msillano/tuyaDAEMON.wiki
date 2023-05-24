@@ -2,7 +2,7 @@
 <table border=0>
 <tr>
 <td>
-<img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/daemon_0B.png?raw=true' width="650px"   />
+<img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/daemon_0B.png?raw=true' width="850px"   />
 <BR CLEAR=”left” /></td><td>
 When designing applications, the TuyaDEAMON model simplifies as in the figure (in green the data, in black the commands). This doesn't mean that when developing an application one shouldn't sometimes intervene at a low level, to adapt some properties. Still, the application project is logically 'above' this simplified model of TuyaDAEMON.
 
