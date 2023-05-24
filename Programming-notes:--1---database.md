@@ -39,12 +39,12 @@ Otherwise, there are some general, less efficient solutions:
 
 However, you can always overcome the HW limits with a distributed system, using multiple DBs and tuyaDEAMON server.
 
-For the user, the goal is to overcome the limits of the various devices, to obtain a behavior aimed at the needs of the various applications.
+For the user, the goal is to overcome the limits of the various devices, to obtain a behavior aimed at the needs of the applications.
 
 > Evaluate whether two regimes should be implemented: one, faster, when displaying data on a user interface (1-5s, smartLife uses 3s), another, slower, when it only affects data storage (20 -120s).
 
 
-## DB management strategies##
+## DB management strategies ##
 
 
 However the `tuyathome.messages` table tends to grow over time, a strategy is needed to reduce performance degradation and maintain high TuyaDAEMON efficiency:
