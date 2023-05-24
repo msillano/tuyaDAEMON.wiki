@@ -179,17 +179,21 @@ As an alternative this second procedure is more atomic, deleting one record at a
 Note that using a cursor and deleting records one by one can take longer than batch deleting with the "LIMIT" clause. This could affect performance if the table contains a large number of records to be deleted. It is important to carefully evaluate the performance effect and system impact before running the purge operation in a production environment.
 
 -----------------	
-Whichever procedure you choose, one implementation possibility in **tuyaDAEMON** is to use `CORE._heartbeat` as CRON. The advantage is that you only work on `global.alldevices`, using a `share`, without having to write code or add new nodes: you have to modify `core._heartbeat` and add a new property (`_dopurge`) to CORE, as follows:
+Whichever procedure you choose, one implementation possibility in **tuyaDAEMON** is to use `CORE._heartbeat` as [CRON](https://en.wikipedia.org/wiki/Cron). The advantage is that you only work on `global.alldevices`, using a `share`, without having to write code or add new nodes: you have to modify `core._heartbeat` and add a new property (`_dopurge`) to CORE, as follows:
 ````
 		{
 		  "dp": "_heartbeat",
 		  "capability": "RO",
 		  "typefield": "TSTAMP2TIME",
-		  "__comment": "simple cron, +-30s, share implementation",
+
+		  "__comment": "simple cron, +-15s, share implementation",
+                  "__test_a":  "test time everyday:        (msg.info.value >= '17:52:00' && msg.info.value < '17:52:30')",
+                  "__test_b":  "limit day of week [0=sun]: (new Date().getDay() in [0,1,   6])",
+                  "__test_c":  "limit mounth [0=jan]:      (new Date().getMonth() in [0,1,  11])",
 		  "share": [
 		    {
-		      "__comment": "job01: everyday purge the messages table in the DBlocal at 6:23",
-		      "test": [
+		      "__comment": "job_dopurge: everyday purge the messages table in the DBlocal at 6:23:15",
+ 		      "test": [
 		        "(msg.info.value >= '06:23:00' && msg.info.value < '06:23:30')"
 		      ],
 		      "action": [
