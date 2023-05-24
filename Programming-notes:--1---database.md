@@ -53,7 +53,7 @@ However the `tuyathome.messages` table tends to grow over time, a strategy is ne
 - **Data Archiving**: The preservation of historical series of data from some devices is equally important. This operation can be done by creating tables specialized by area of interest.
 As an example, this is the layout of the `meteo data` table, which combines the data of two devices: `weather-station` and `PM_detector`:
 
-          timex|day!temp|hum|rain|wind|gust|wind dir|HI|DP|WC!PMt|PMrh|PM10|PM2.5|PM1|AQI
+          timex|day!temp|hum|rain|wind|gust|wind dir|HI|DP|WC|PMtemp|PMhum|PM10|PM2.5|PM1|AQI
 
     Other solutions like *table partition* or *file storage* don't seem suitable for TuyaDAEMON.
 
@@ -257,8 +257,8 @@ For my needs (climate, photovoltaic...) I have identified 3 levels of data reorg
          MAX(CASE WHEN `tuyathome`.`messages`.`dps` = '_day' THEN `tuyathome`.`messages`.`value` END) AS `day`,
          MAX(CASE WHEN `tuyathome`.`messages`.`dps` = '_temperature' THEN `tuyathome`.`messages`.`value` END) AS `temp`,
     -- The ROUND and AVG functions calculate the rounded average values for certain weather parameters, with control on decimal digits.
-         ROUND(AVG(CASE WHEN `tuyathome`.`messages`.`dps` = '207' THEN `tuyathome`.`messages`.`value` END), 0) AS `PMt`,
-         ROUND(AVG(CASE WHEN `tuyathome`.`messages`.`dps` = '208' THEN `tuyathome`.`messages`.`value` END), 0) AS `PMrh`,
+         ROUND(AVG(CASE WHEN `tuyathome`.`messages`.`dps` = '207' THEN `tuyathome`.`messages`.`value` END), 0) AS `PMtemp`,
+         ROUND(AVG(CASE WHEN `tuyathome`.`messages`.`dps` = '208' THEN `tuyathome`.`messages`.`value` END), 0) AS `PMhum`,
     -- more statements like the previous ones as required...
          FROM
             `tuyathome`.`messages`
@@ -279,3 +279,10 @@ For my needs (climate, photovoltaic...) I have identified 3 levels of data reorg
    - In this case, the selection takes place only on the `dps` because the two devices used '_Auriol_IAN_114435' and '_PM1_USB' have `dps` with all different names. Otherwise, the WHEN condition must check both `device-id` and `dps`.
    - A specific of TuyaDAEMON is that the names can be changed at any time: therefore use only `device-id` and `dps` in the conditions (at the limit you can use `_nomi`, where the underscore reminds that they must not be changed ).
    - The time indicated in each record (`timex`) is the initial one: the data refer to the following 5-minute interval. <br><br>
+
+
+
+
+
+
+to be continued...
