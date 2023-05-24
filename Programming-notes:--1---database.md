@@ -244,7 +244,7 @@ For my needs (climate, photovoltaic...) I have identified 3 levels of data reorg
     - the size of `tuyathome`.`messages` (see `do_purge`)<br><br>
    
 
-2. **`meteo_data_view`:** this view retrieves the weather data of the last 24H, from the "messages" table. The query uses various aggregation functions to calculate the maximum and average values for various meteorological parameters. Obviously it must be adapted to the devices present: use it as a model for custom views.
+2. **`meteo_data_view`:** this view retrieves the weather data of the last 24H, from the "messages" table. The query uses various aggregation functions to calculate the maximum and average values for various meteorological parameters. Obviously, it must be adapted to the devices present: use it as a model for custom views.
 
 ````
     -- Create a view for weather data analysis
@@ -253,7 +253,7 @@ For my needs (climate, photovoltaic...) I have identified 3 levels of data reorg
     -- This statement is used to round the timestamp to the nearest 5 minutes (timex).
          FROM_UNIXTIME((UNIX_TIMESTAMP(`tuyathome`.`messages`.`timestamp`) DIV 300) * 300) AS `timex`,
     -- The CASE WHEN statements are used to filter and extract specific weather parameter values 
-    -- selectionbased on the dps column, plus device-id column if required.
+    -- selection based on the dps column, plus device-id column if required.
          MAX(CASE WHEN `tuyathome`.`messages`.`dps` = '_day' THEN `tuyathome`.`messages`.`value` END) AS `day`,
          MAX(CASE WHEN `tuyathome`.`messages`.`dps` = '_temperature' THEN `tuyathome`.`messages`.`value` END) AS `temp`,
     -- The ROUND and AVG functions calculate the rounded average values for certain weather parameters, with control on decimal digits.
@@ -272,12 +272,12 @@ For my needs (climate, photovoltaic...) I have identified 3 levels of data reorg
             unix_timestamp(`tuyathome`.`messages`.`timestamp`) DIV 300
          ORDER BY
             `tuyathome`.`messages`.`timestamp` DESC
-    -- The LIMIT clause excludes first line (now, incomplete) and to 24h data.
+    -- The LIMIT clause excludes the first line (now, incomplete) and limits to 24h data.
              LIMIT 1,290
 ````
-   - The code has been optimized, with tests on [H96 MAX 3318 top-box](https://github.com/msillano/tuyaDAEMON/wiki/deployment:-android-server): The query took 0.8647 seconds ( not optimized: 2.2125 seconds).
-   - In this case, the selection takes place only on the `dps` because the two devices used '_Auriol_IAN_114435' and '_PM1_USB' have `dps` with all different names. Otherwise, the WHEN condition must check both `device-id` and `dps`.
-   - A specific of TuyaDAEMON is that the names can be changed at any time: therefore use only `device-id` and `dps` in the conditions (at the limit you can use `_nomi`, where the underscore reminds that they must not be changed ).
+   - The code has been optimized, with tests on [H96 MAX 3318 top-box](https://github.com/msillano/tuyaDAEMON/wiki/deployment:-android-server) with 17 columns in view and 28000 records in `messages` table: The query took 0.8647 seconds (not optimized: 2.2125 seconds).
+   - In this case, the selection takes place only on the `dps` because the two devices used '_Auriol_IAN_114435' and '_PM1_USB' have `dps` with all different `IDs`. Otherwise, the WHEN condition must check both `device-id` and `dps`.
+   - A specific of TuyaDAEMON is that the names can be changed at any time: therefore use only `device-id` and `dps` in the conditions (at the limit you can use `_name`, where the underscore reminds you that they must not be changed ).
    - The time indicated in each record (`timex`) is the initial one: the data refer to the following 5-minute interval. <br><br>
 
 
