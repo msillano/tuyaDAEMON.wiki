@@ -208,6 +208,7 @@ Whichever procedure you choose, one implementation possibility in **tuyaDAEMON**
 		{
 		  "dp": "_dopurge",
 		  "capability": "SKIP",
+	          "__comment":"uses the stored procedure `do_purge` to resize local messages table",
 		  "share": [
 		    {
 		      "test": [
@@ -215,7 +216,6 @@ Whichever procedure you choose, one implementation possibility in **tuyaDAEMON**
 		      ],
 		      "action": [
 		        {
-	                  "__comment":"uses the stored procedure `do_purge` to resize messages table",
 	                  "device": "_system",
 		          "property": "_sqlDBlocal",
    		          "value": "CALL `do_purge`()"
@@ -226,16 +226,16 @@ Whichever procedure you choose, one implementation possibility in **tuyaDAEMON**
 		}
 ````
 - The new CORE property, `_dopurge` is autonomous, checks the connection to the DB, and can be invoked by the user at any time.
-- The SKIP capability denies GETs, and accepts SETs but doesn't call the device: only executes the 'share'.
+- The SKIP capability denies GETs, and accepts SETs but doesn't call the device `CORE`: only executes the 'share'.
 - The `share` added to `_heartbeat` acts as a CRON calling `_dopurge` once a day.
 - `_dopurge` uses `_system._sqlDBlocal`, so requires `CORE_SYSTEM` installed.
 - At the end, you can execute the SQL command "OPTIMIZE TABLE `tuyathome`.`messages`" (optional).
-- Make a backup of alldevices (in CORE_devices, 'EXPORT alldevices.json' input node) before any modification.
-- Since one property has been added to CORE, update the documentation (CORE datasheet).
+- Make a backup of `alldevices` (in CORE_devices, 'EXPORT alldevices.json' input node) before any modification.
+- Since one property has been added to `CORE`, update your documentation (custom CORE datasheet).
 
 ## Archiving db `tuyathome.messages` ##
 
-For my needs (climate, photovoltaic...) I have identified 3 levels of data reorganization and archiving.
+For my needs (climate, photovoltaic...) I have identified **3 levels** of data reorganization and archiving.
 
 1. **Views**, groups data from different devices, concerning the same theme, with a record every 5 minutes. <br>
     A view is created from scratch every time, starting from the `tuyathome`.`messages` data, so they are always up to date. It is important that they are calculated quickly (max 2 seconds) and this depends on various factors, on which action can be taken to optimize performance:
@@ -275,12 +275,45 @@ For my needs (climate, photovoltaic...) I have identified 3 levels of data reorg
     -- The LIMIT clause excludes the first line (now, incomplete) and limits to 24h data.
              LIMIT 1,290
 ````
-   - The code has been optimized, with tests on [H96 MAX 3318 top-box](https://github.com/msillano/tuyaDAEMON/wiki/deployment:-android-server) with 17 columns in view and 28000 records in `messages` table: The query took 0.8647 seconds (not optimized: 2.2125 seconds).
+   - The code has been optimized, with tests by MySQL on [H96 MAX 3318 top-box](https://github.com/msillano/tuyaDAEMON/wiki/deployment:-android-server) with 17 columns in view and 28000 records in `messages` table: The query took 0.8647 seconds (not optimized: 2.2125 seconds).
    - In this case, the selection takes place only on the `dps` because the two devices used '_Auriol_IAN_114435' and '_PM1_USB' have `dps` with all different `IDs`. Otherwise, the WHEN condition must check both `device-id` and `dps`.
    - A specific of TuyaDAEMON is that the names can be changed at any time: therefore use only `device-id` and `dps` in the conditions (at the limit you can use `_name`, where the underscore reminds you that they must not be changed ).
    - The time indicated in each record (`timex`) is the initial one: the data refer to the following 5-minute interval. <br><br>
 
+3. **Time series '5min'** I use them above all for daily charts, a good compromise between detail and data size (288 records/day). They are standard tables, which contain the data present in a view, which can be updated at any time with a stored procedure, however at least once every 24 hours to have complete series. 
 
+This is a simple example, that copies any view to a table:
+````
+    -- This stored procedure consolidates data from a view into a table,
+    -- Parameters:
+    --   - viewName: The name of the view containing the data to be consolidated, also with db, e.g. 'tuyathome.meteodata'
+    --   - tableName: The name of the table where the consolidated data will be stored, e.g. 'storical_data.meteo_5min'
+    -- Notes:
+    --   - If tableName does not exist, it will be created.
+
+DELIMITER //
+
+CREATE PROCEDURE ConsolidateData(IN viewName VARCHAR(255), IN tableName VARCHAR(255))
+BEGIN
+  -- Check if the table already exists
+  SET @tableExists = (SELECT COUNT(*) FROM tableName);
+
+  -- If the table doesn't exist, create it and copy data from the view
+  IF @tableExists = 0 THEN
+    CREATE TABLE tableName AS SELECT * FROM viewName; 
+  ELSE
+    -- Find the maximum timex value in the table
+    SELECT MAX(timex) INTO @maxTimex FROM tableName;  
+    
+    -- Insert new records from the view based on 'timex' value
+    INSERT INTO tableName SELECT * FROM viewName WHERE timex > @maxTimex;
+  END IF;
+END //
+
+DELIMITER ;
+````
+
+ 
 
 
 
