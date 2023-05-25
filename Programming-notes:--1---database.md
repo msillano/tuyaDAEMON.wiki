@@ -276,7 +276,7 @@ For my needs (climate, photovoltaic...) I have identified **3 levels** of data r
     -- The LIMIT clause excludes the first line (now, incomplete) and limits to 24h data.
              LIMIT 1,290
 ````
-   - The code has been optimized, with tests by MySQL on [H96 MAX 3318 top-box](https://github.com/msillano/tuyaDAEMON/wiki/deployment:-android-server) with 17 columns in view and 28000 records in `messages` table: The query took 0.8647 seconds (not optimized: 2.2125 seconds).
+   - The code has been optimized, with tests by MariaDB 10.11.2 on [H96 MAX 3318 top-box](https://github.com/msillano/tuyaDAEMON/wiki/deployment:-android-server) with 17 columns in view and 28000 records in `messages` table: The query took 0.8647 seconds (not optimized: 2.2125 seconds).
    - In this case, the selection takes place only on the `dps` because the two devices used '_Auriol_IAN_114435' and '_PM1_USB' have `dps` with all different `IDs`. Otherwise, the WHEN condition must check both `device-id` and `dps`.
    - A specific of TuyaDAEMON is that the names can be changed at any time: therefore use only `device-id` and `dps` in the conditions (at the limit you can use `_name`, where the underscore reminds you that they must not be changed ).
    - The time indicated in each record (`timex`) is the initial one: the data refer to the following 5-minute interval. <br><br>
@@ -349,7 +349,7 @@ Here is an implementation for **tuyaDAEMON**  and `global.alldevices`, using a `
 		        {
 	                  "device": "_system",
 		          "property": "_sqlDBlocal",
-   		          "value": "@'CALL ConsolidateDataFromView(' + msg.info.value.from + ',' + msg.info.value.to +')'"
+   		          "value": "@'CALL ConsolidateDataFromView(\"' + msg.info.value.from + '\",\"' + msg.info.value.to +'\")'"
 		        }
 		      ]
 		    }
@@ -357,6 +357,10 @@ Here is an implementation for **tuyaDAEMON**  and `global.alldevices`, using a `
 		}
 ````
 
+
+With a CRON, this procedure can be invoked every 12 hours, to ensure correct data consolidation. The code is similar to the previous one.
+
+3. **Time series '1h'** Data series in 1-hour intervals allow you to analyze long periods of time. They are obtained from the '5min' series quite simply. Here's an example:
 
 
 
