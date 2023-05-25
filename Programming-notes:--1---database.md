@@ -330,16 +330,16 @@ END //
 DELIMITER ;
 ````
 - This procedure is for general use and very simple, limiting itself to copying the data.
-- Custom versions can rename columns or perform more complex operations on the data if needed. 
+- Custom versions can perform more complex operations on the data if needed. 
 
 -----------------	
-Here is an implementation for **tuyaDAEMON**  and `global.alldevices`, using a `share`, adding a new property `_doConsolidate(from,to)` to CORE, as follows:
+Here is an implementation for **tuyaDAEMON**  and `global.alldevices`, using a `share`, adding a new property (or 'method', if you like the OOP terminology) `_doConsolidate(from, to)` to CORE, as follows:
 
 		{
 		  "dp": "_doConsolidate",
 		  "capability": "SKIP",
-	          "__comment":"uses the stored procedure `ConsolidateDataFromView` to update a table from a view",
-	          "__parameters":"'value':{'from':'dbfrom.view', 'to':'dbto.table'}",
+	          "__comment": "uses the stored procedure `ConsolidateDataFromView` to update a table from a view",
+	          "__parameters": "'value':{'from':'dbfrom.view', 'to':'dbto.table'}",
 		  "share": [
 		    {
 		      "test": [
