@@ -283,7 +283,7 @@ For my needs (climate, photovoltaic...) I have identified **3 levels** of data r
 
 3. **Time series '5min'** I use them above all for daily charts, a good compromise between detail and data size (288 records/day). They are standard tables, which contain the data present in a view, which can be updated at any time with a stored procedure, however at least once every 24 hours to have complete series. 
 
-This is a simple example, that copies any view to a table:
+This is a general-purpose simple example, that saves any view to a table:
 ````
     -- This stored procedure consolidates data from a view into a table,
     -- Parameters:
