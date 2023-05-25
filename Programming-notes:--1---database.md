@@ -37,7 +37,7 @@ Otherwise, there are some general, less efficient solutions:
 - If the message is useful and not purgeable (like `_heartbeat`) you can still decide not to save it to the DB by adding [`hide` = "RT"](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices#output-control) in `global.alldevices`, or by updating the code of DB filter nodes in CORE.
 - Sending repeated GET or SCHEMA requests, otherwise, when a device doesn't PUSH data (see [Smart Socket](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smart_socket/device_Smart_socket.pdf)).
 
-However, you can always overcome the HW limits with a distributed system, using multiple DBs and tuyaDEAMON server.
+However, you can always exceed the HW limits with a distributed system, using multiple DBs and tuyaDEAMON server.
 
 For the user, the goal is to overcome the limits of the various devices, to obtain a behavior aimed at the needs of the applications.
 
