@@ -209,6 +209,7 @@ Whichever procedure you choose, one implementation possibility in **tuyaDAEMON**
 		  "dp": "_dopurge",
 		  "capability": "SKIP",
 	          "__comment":"uses the stored procedure `do_purge` to resize local messages table",
+	          "__parameters":"'value':'any' (trigger)",
 		  "share": [
 		    {
 		      "test": [
@@ -289,31 +290,72 @@ This is a simple example, that copies any view to a table:
     --   - viewName: The name of the view containing the data to be consolidated, also with db, e.g. 'tuyathome.meteodata'
     --   - tableName: The name of the table where the consolidated data will be stored, e.g. 'storical_data.meteo_5min'
     -- Notes:
-    --   - If tableName does not exist, it will be created.
+    --   - If tableName does not exist, it will be created by copying the viewName table.
+    --   - The field 'timex' (timestamp) is required and must be UNIQUE.
 
 DELIMITER //
 
-CREATE PROCEDURE ConsolidateData(IN viewName VARCHAR(255), IN tableName VARCHAR(255))
+CREATE PROCEDURE ConsolidateDataFromView(IN viewName VARCHAR(255), IN tableName VARCHAR(255))
 BEGIN
-  -- Check if the table already exists
-  SET @tableExists = (SELECT COUNT(*) FROM tableName);
-
-  -- If the table doesn't exist, create it and copy data from the view
-  IF @tableExists = 0 THEN
-    CREATE TABLE tableName AS SELECT * FROM viewName; 
-  ELSE
-    -- Find the maximum timex value in the table
-    SELECT MAX(timex) INTO @maxTimex FROM tableName;  
+    -- Check if the table exists in the target database
+    -- COLLATE clause added to catch an error
+    SELECT COUNT(*) INTO @tableExists FROM information_schema.TABLES
+          WHERE CONCAT(TABLE_SCHEMA,'.',TABLE_NAME) = tableName COLLATE utf8_general_ci;
     
-    -- Insert new records from the view based on 'timex' value
-    INSERT INTO tableName SELECT * FROM viewName WHERE timex > @maxTimex;
-  END IF;
+    IF @tableExists = 0 THEN
+        -- The table doesn't exist, create it in the target database
+        -- Using prepared statements to allow parameters as table names
+        SET @createTableSql = CONCAT('CREATE TABLE ', tableName, ' AS SELECT * FROM ', viewName);
+        PREPARE stmt FROM @createTableSql;
+        EXECUTE stmt;
+        SELECT ROW_COUNT() AS "Added rows";
+        DEALLOCATE PREPARE stmt;
+    ELSE
+    
+    -- Get the maximum timex from the table
+    SET @getMaxTimexSql = CONCAT('SELECT MAX(timex) INTO @maxTimex FROM ', tableName);
+    PREPARE stmt FROM @getMaxTimexSql;
+    EXECUTE stmt;
+    DEALLOCATE PREPARE stmt;
+     
+    -- Copy only the records from the view with timex greater than maxTimex
+    SET @selectSql = CONCAT('INSERT INTO ', tableName, ' SELECT * FROM ', viewName, ' WHERE timex > @maxTimex');
+    PREPARE stmt FROM @selectSql;
+    EXECUTE stmt;
+    SELECT ROW_COUNT() AS "Added rows";
+    DEALLOCATE PREPARE stmt;
+    END IF;
 END //
 
 DELIMITER ;
 ````
+- This procedure is for general use and very simple, limiting itself to copying the data.
+- Custom versions can rename columns or perform more complex operations on the data if needed. 
 
- 
+-----------------	
+Here is an implementation for **tuyaDAEMON**  and `global.alldevices`, using a `share`, adding a new property `_doConsolidate(from,to)` to CORE, as follows:
+
+		{
+		  "dp": "_doConsolidate",
+		  "capability": "SKIP",
+	          "__comment":"uses the stored procedure `ConsolidateDataFromView` to update a table from a view",
+	          "__parameters":"'value':{'from':'dbfrom.view', 'to':'dbto.table'}",
+		  "share": [
+		    {
+		      "test": [
+		        "tuyastatus.core._DBase"
+		      ],
+		      "action": [
+		        {
+	                  "device": "_system",
+		          "property": "_sqlDBlocal",
+   		          "value": "@'CALL ConsolidateDataFromView(' + msg.info.value.from + ',' + msg.info.value.to +')'"
+		        }
+		      ]
+		    }
+		  ]
+		}
+````
 
 
 
