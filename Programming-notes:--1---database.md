@@ -93,7 +93,7 @@ Here are two 'stored procedures' for a minimally invasive purge, to be chosen de
           SET endid := (
 	     SELECT MAX(`id`)
 	        FROM `tuyathome`.`messages`
-	        WHERE `timestamp` < DATE_SUB(CURRENT_DATE, INTERVAL days DAY)
+	        WHERE `timestamp` < DATE_SUB(CURRENT_TIMESTAMP, INTERVAL days DAY)
 	        );
 
 	-- Initialize variables		  
