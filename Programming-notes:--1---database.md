@@ -255,6 +255,7 @@ For my needs (climate, photovoltaic...) I have identified **3 levels** of data r
       SELECT
     -- This statement is used to round the timestamp to the nearest 5 minutes (timex).
          FROM_UNIXTIME((UNIX_TIMESTAMP(min(`tuyathome`.`messages`.`timestamp`)) DIV 300) * 300) AS `timex`,
+
     -- The CASE WHEN statements are used to filter and extract specific weather parameter values 
     -- selection based on the dps column, plus device-id column if required.
          MAX(CASE WHEN `tuyathome`.`messages`.`dps` = '_day' THEN `tuyathome`.`messages`.`value` END) AS `day`,
@@ -262,7 +263,9 @@ For my needs (climate, photovoltaic...) I have identified **3 levels** of data r
     -- The ROUND and AVG functions calculate the rounded average values for certain weather parameters, with control on decimal digits.
          ROUND(AVG(CASE WHEN `tuyathome`.`messages`.`dps` = '207' THEN `tuyathome`.`messages`.`value` END), 0) AS `PMtemp`,
          ROUND(AVG(CASE WHEN `tuyathome`.`messages`.`dps` = '208' THEN `tuyathome`.`messages`.`value` END), 0) AS `PMhum`,
+
     -- more statements like the previous ones as required (17 in my case)...
+
          FROM
             `tuyathome`.`messages`
     -- The WHERE clause filters the data based on the specified device IDs, and only last 24H
@@ -276,7 +279,7 @@ For my needs (climate, photovoltaic...) I have identified **3 levels** of data r
          ORDER BY
             `tuyathome`.`messages`.`timestamp` DESC
     -- The LIMIT clause excludes the first line (now, incomplete) and limits to 24h data.
-             LIMIT 1,290
+             LIMIT 1, 290
 ````
    - The code has been optimized, with tests by MariaDB 10.11.2 on [H96 MAX 3318 top-box](https://github.com/msillano/tuyaDAEMON/wiki/deployment:-android-server) with 17 columns in view and 28000 records in `messages` table: The query took 0.8647 seconds (not optimized: 2.2125 seconds).
    - In this case, the selection takes place only on the `dps` because the two devices used '_Auriol_IAN_114435' and '_PM1_USB' have `dps` with all different `IDs`. Otherwise, the WHEN condition must check both `device-id` and `dps`.
@@ -300,7 +303,7 @@ DELIMITER //
 CREATE PROCEDURE ConsolidateDataFromView(IN viewName VARCHAR(255), IN tableName VARCHAR(255))
 BEGIN
     -- Check if the table exists in the target database
-    -- COLLATE clause added to catch an error
+    -- COLLATE clause added to catch an error on my DB.
     SELECT COUNT(*) INTO @tableExists FROM information_schema.TABLES
           WHERE CONCAT(TABLE_SCHEMA,'.',TABLE_NAME) = tableName COLLATE utf8_general_ci;
     
