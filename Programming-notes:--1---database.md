@@ -254,7 +254,7 @@ For my needs (climate, photovoltaic...) I have identified **3 levels** of data r
       CREATE VIEW meteo_data_view AS
       SELECT
     -- This statement is used to round the timestamp to the nearest 5 minutes (timex).
-         FROM_UNIXTIME((UNIX_TIMESTAMP(`tuyathome`.`messages`.`timestamp`) DIV 300) * 300) AS `timex`,
+         FROM_UNIXTIME((UNIX_TIMESTAMP(min(`tuyathome`.`messages`.`timestamp`)) DIV 300) * 300) AS `timex`,
     -- The CASE WHEN statements are used to filter and extract specific weather parameter values 
     -- selection based on the dps column, plus device-id column if required.
          MAX(CASE WHEN `tuyathome`.`messages`.`dps` = '_day' THEN `tuyathome`.`messages`.`value` END) AS `day`,
