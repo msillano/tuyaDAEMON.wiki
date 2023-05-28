@@ -247,7 +247,7 @@ For my needs (climate, photovoltaic...) I have identified **3 levels** of data r
     - by the size of `tuyathome`.`messages` table (see `do_purge`)<br><br>
    
 
-2. **`meteo_data_view`:** this view retrieves the weather data of the last 24H, from the "messages" table. The query uses various aggregation functions to calculate the maximum and average values for various meteorological parameters. Obviously, it must be adapted to the devices present: use it as a model for custom views.
+2. **`meteo_data_view`:** this 5-minute view reorganize the weather data of the last 24H, from the "messages" table. The query uses various aggregation functions to calculate the maximum and average values for meteorological parameters. Obviously, it must be adapted to the devices present: use it as a model for custom views.
 
 ````
     -- Create a view for weather data analysis
