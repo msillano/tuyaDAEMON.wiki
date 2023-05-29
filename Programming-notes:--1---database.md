@@ -181,7 +181,7 @@ As an alternative this second procedure is more atomic, deleting one record at a
 Note that using a cursor and deleting records one by one can take longer than batch deleting with the "LIMIT" clause. This could affect performance if the table contains a large number of records to be deleted. It is important to carefully evaluate the performance effect and system impact before running the purge operation in a production environment.
 
 -----------------	
-Whichever procedure you choose, one implementation possibility in **tuyaDAEMON** is to use `CORE._heartbeat` as [CRON](https://en.wikipedia.org/wiki/Cron). The advantage is that you only work on `global.alldevices`, using a `share`, without having to write code or add new nodes: you have to modify `core._heartbeat` and add a new property (`_dopurge`) to CORE, as follows:
+Whichever procedure you choose, one implementation possibility in **tuyaDAEMON** is to use `CORE._heartbeat` as [CRON](https://en.wikipedia.org/wiki/Cron). The advantage is that you only work on `global.alldevices`, using a `share`, without having to write code or add new nodes: you have to modify `core._heartbeat` as follows:
 ````
 		{
 		  "dp": "_heartbeat",
@@ -200,6 +200,7 @@ Whichever procedure you choose, one implementation possibility in **tuyaDAEMON**
 		      ],
 		      "action": [
 		        {
+                          "device": "_system"
 		          "property": "_dopurge",
 		          "value": "gonow"
 		        }
@@ -207,6 +208,10 @@ Whichever procedure you choose, one implementation possibility in **tuyaDAEMON**
 		    }
 		  ]
 		},
+````
+and add a new property (`_dopurge`) to SYSTEM (uses `_system._sqlDBlocal`, so requires `CORE_SYSTEM` installed):
+
+````
 		{
 		  "dp": "_dopurge",
 		  "capability": "SKIP",
@@ -219,7 +224,6 @@ Whichever procedure you choose, one implementation possibility in **tuyaDAEMON**
 		      ],
 		      "action": [
 		        {
-	                  "device": "_system",
 		          "property": "_sqlDBlocal",
    		          "value": "CALL `do_purge`()"
 		        }
@@ -228,13 +232,12 @@ Whichever procedure you choose, one implementation possibility in **tuyaDAEMON**
 		  ]
 		}
 ````
-- The new CORE `dP` or (`method`), `_dopurge` is autonomous, checks the connection to the DB, and can be invoked by the user at any time.
+- The new SYSTEM `dP` or (`method`), `_dopurge`() is autonomous, it checks the connection to the DB, so it can be invoked by the user at any time.
 - The `SKIP` capability denies GETs, and accepts SETs but doesn't call the device `CORE`: only executes the 'share'.
-- The `share` added to `_heartbeat` acts as a CRON calling `_dopurge` once a day.
-- `_dopurge` uses `_system._sqlDBlocal`, so requires `CORE_SYSTEM` installed.
+- The `share` added to `_heartbeat` acts as a CRON calling `_dopurge`() once a day.
 - At the end, you can also execute the SQL command "OPTIMIZE TABLE `tuyathome`.`messages`" (optional).
 - Make a backup of `alldevices` (in CORE_devices, 'EXPORT alldevices.json' input node) before any modification.
-- Since one `dP` has been added to `CORE`, update your documentation (custom CORE datasheet).
+- Since one `dP` has been added to `SYSTEM`, update your documentation (custom SYSTEM datasheet).
 
 ## Archiving db `tuyathome.messages` ##
 
@@ -310,7 +313,7 @@ BEGIN
     IF @tableExists = 0 THEN
         -- The table doesn't exist, create it in the target database
         -- Using prepared statements to allow parameters as table names
-        SET @createTableSql = CONCAT('CREATE TABLE ', tableName, ' AS SELECT * FROM ', viewName);
+        SET @createTableSql := CONCAT('CREATE TABLE ', tableName, ' AS SELECT * FROM ', viewName);
         PREPARE stmt FROM @createTableSql;
         EXECUTE stmt;
         SELECT ROW_COUNT() AS "Added rows";
@@ -318,13 +321,16 @@ BEGIN
     ELSE
     
     -- Get the maximum timex from the table
-    SET @getMaxTimexSql = CONCAT('SELECT MAX(timex) INTO @maxTimex FROM ', tableName);
+    SET @getMaxTimexSql := CONCAT('SELECT MAX(timex) INTO @maxTimex FROM ', tableName);
     PREPARE stmt FROM @getMaxTimexSql;
     EXECUTE stmt;
     DEALLOCATE PREPARE stmt;
-     
+   
+    -- In case of an empty table:   
+    SET  @maxTimex := IFNULL(@maxTimex, CURRENT_TIMESTAMP - INTERVAL 1 DAY);  
+  
     -- Copy only the records from the view with timex greater than maxTimex
-    SET @selectSql = CONCAT('INSERT INTO ', tableName, ' SELECT * FROM ', viewName, ' WHERE timex > @maxTimex');
+    SET @selectSql := CONCAT('INSERT INTO ', tableName, ' SELECT * FROM ', viewName, ' WHERE timex > @maxTimex');
     PREPARE stmt FROM @selectSql;
     EXECUTE stmt;
     SELECT ROW_COUNT() AS "Added rows";
@@ -338,7 +344,7 @@ DELIMITER ;
 - Custom versions can perform more complex operations on the data if needed. 
 
 -----------------	
-Here is an implementation for **tuyaDAEMON**  and `global.alldevices`, using a `share`, adding a new property (or 'method', if you like the OOP terminology) `_doConsolidate(from, to)` to CORE, as follows:
+Here is an implementation for **tuyaDAEMON**  and `global.alldevices`, using a `share`, adding a new property (or 'method', if you like the OOP terminology) `_doConsolidate(from, to)` to SYSTEM, as follows:
 
 		{
 		  "dp": "_doConsolidate",
