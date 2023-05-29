@@ -244,7 +244,8 @@ and add a new property (`_dopurge`) to SYSTEM (uses `_system._sqlDBlocal`, so re
 For my needs (climate, photovoltaic...) I have identified **3 levels** of data reorganization and archiving.
 
 1. **Views**, groups data from different devices, concerning the same theme, with a record at regular intervals (5-20 minutes). <br>
-    A view is created from scratch every time, starting from the `tuyathome`.`messages` data, so they are always up to date. It is important that they are calculated quickly (max 2 seconds) and this depends on various factors, on which action can be taken to optimize performance:
+    A view is created from scratch every time, starting from the `tuyathome`.`messages` data, so they are always up to date. It is the view's task to transform data from device's DPs into tables of values that are easy to understand and use, discarding some data and processing others.<br>
+ It is important that they are calculated quickly (max 2 seconds) and this depends on various factors, on which action can be taken to optimize performance:
     - by the server hardware
     - by the number of fields in the view
     - by the size of `tuyathome`.`messages` table (see `do_purge`)<br><br>
@@ -289,16 +290,16 @@ For my needs (climate, photovoltaic...) I have identified **3 levels** of data r
    - A specific of TuyaDAEMON is that the names can be changed at any time: therefore use only `device-id` and `dps` in the conditions (at the limit you can use `_name`, where the underscore reminds you that they must not be changed ).
    - The time indicated in each record (`timex`) is the initial one: the data refer to the following 5-minute interval. <br><br>
 
-3. **Time series '5min'** I use them above all for daily charts, a good compromise between detail and data size (288 records/day). They are standard tables, which contain the data present in a view, which can be updated at any time with a stored procedure, however at least once every 24 hours to have complete series. 
+3. **Time series '5min'** I use them above all for daily charts, '5min' is a good compromise between detail and data size (288 records/day). They are standard tables, which contain the data present in a view, which can be updated at any time with a stored procedure, however at least once every 24 hours to have complete series. 
 
-This is a general-purpose simple example, that saves any view: 
+This is a general-purpose simple example, that you can use with any view: 
 ````
     -- This stored procedure consolidates data from a view into a table,
     -- Parameters:
-    --   - viewName: The name of the view containing the data to be consolidated, also with db, e.g. 'tuyathome.meteodata'
-    --   - tableName: The name of the table where the consolidated data will be stored, e.g. 'storical_data.meteo_5min'
+    --   - `viewName`: The name of the view containing the data to be consolidated, also with db, e.g. 'tuyathome.meteodata'
+    --   - `tableName`: The name of the table where the consolidated data will be stored, e.g. 'historical.meteo_5min'
     -- Notes:
-    --   - If tableName does not exist, it will be created by copying the viewName table.
+    --   - If `tableName` does not exist, it will be created by copying the `viewName` table.
     --   - The field 'timex' (timestamp) is required and must be UNIQUE.
 
 DELIMITER //
@@ -312,7 +313,7 @@ BEGIN
     
     IF @tableExists = 0 THEN
         -- The table doesn't exist, create it in the target database
-        -- Using prepared statements to allow parameters as table names
+        -- Using prepared statements to allow parameters as table names in the SQL.
         SET @createTableSql := CONCAT('CREATE TABLE ', tableName, ' AS SELECT * FROM ', viewName);
         PREPARE stmt FROM @createTableSql;
         EXECUTE stmt;
@@ -342,6 +343,8 @@ DELIMITER ;
 ````
 - This procedure is for general use and very simple, limiting itself to copying the data.
 - Custom versions can perform more complex operations on the data if needed. 
+- When we create a `tableName` from a view, it is advisable to edit the structure of the table, to add at least one index, and to redefine some fields, because the 'types' in a view are created automatically so they are not always optimal.
+
 
 -----------------	
 Here is an implementation for **tuyaDAEMON**  and `global.alldevices`, using a `share`, adding a new property (or 'method', if you like the OOP terminology) `_doConsolidate(from, to)` to SYSTEM, as follows:
@@ -373,10 +376,10 @@ With a CRON, this procedure can be invoked every 12 hours, to ensure correct dat
 
 3. **Time series '1h'** Data series in 1-hour intervals allow you to analyze long periods of time. They are obtained from the '5min' series quite simply. Here's an example:
 ````
-     -- Stored Procedures: meteo_5min_to_meteo_1hr
-    -- Description: This stored procedure consolidates a 5-minute data table into a 1-hour table. 
+    -- Stored Procedures: meteo_5min_to_meteo_1hr
+    -- Description: This stored procedure consolidates the wwwenergy.meteo_5min table into the wwwenergy.meteo_1hr table. 
     -- Parameters:
-    --   Since different expressions are needed for the various fields, procedures of this type are not generic and have no parameters but are specialized for a dataset.
+    --   Since different expressions are needed for different fields, this procedure can't be generic, it is specialized for a dataset.
     -- Notes:
 
 
@@ -400,15 +403,15 @@ BEGIN
            --       ...more...
            --     PRIMARY KEY (timex)
            --     );
-
+    END IF 
 
     SET @startts := (SELECT 
-       min( `wwwenergy`.`data1h`.`timex`)
-    FROM `wwwenergy`.`data1h`
-    ORDER BY  `wwwenergy`.`data1h`.`timex` DESC
-    LIMIT 2);
+       max( `wwwenergy`.`data1h`.`timex`)
+       FROM `wwwenergy`.`data1h`);
     
-    
+-- In case of an empty table:   
+    SET  @startts := IFNULL(@startts, CURRENT_TIMESTAMP - INTERVAL 1 DAY);  
+   
     
     INSERT IGNORE INTO  `wwwenergy`.`data1h` SELECT 
     min(`t`.`timex`) AS `timex`,
