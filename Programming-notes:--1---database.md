@@ -309,9 +309,12 @@ SELECT
     -- Find the maximum value of GRID_KWH for 'mainAC' device and '1' dps
     MAX((CASE WHEN ((`msgs`.`device-name` = 'mainAC') AND (`msgs`.`dps` = '1')) THEN `msgs`.`value` END)) AS `GRID_KWH`,
     
-    -- Aggregate and calculate average values for PV_ACW, PV_ACV, and PV_ACI
-    ROUND(AVG((CASE WHEN (`msgs`.`device-name` = 'inverter_p&p') AND (`msgs`.`dps` = '10') THEN `msgs`.`value` END)), 1) AS `PV_ACW`,
-    ROUND(AVG((CASE WHEN (`msgs`.`device-name` = 'inverter_p&p') AND (`msgs`.`dps` = '104') THEN `msgs`.`value` END)), 1) AS `PV_ACV`,
+    -- Aggregate and calculate average values for PV_ACW. 
+    -- The meter does not differentiate between input and output power, as a workaround I subtract 5W (inverter's own consumption).
+    ROUND(AVG((CASE WHEN (`msgs`.`device-name` = 'inverter_p&p') AND (`msgs`.`dps` = '10') THEN `msgs`.`value` END)), 1) - 5.0 AS `PV_ACW`,
+
+   -- Aggregate and calculate average values for PV_ACV and PV_ACI
+     ROUND(AVG((CASE WHEN (`msgs`.`device-name` = 'inverter_p&p') AND (`msgs`.`dps` = '104') THEN `msgs`.`value` END)), 1) AS `PV_ACV`,
     ROUND(AVG((CASE WHEN (`msgs`.`device-name` = 'inverter_p&p') AND (`msgs`.`dps` = '105') THEN `msgs`.`value` END)), 3) AS `PV_ACI`,
     
     -- Find the maximum value of PV_KWH for 'Cumulative_kWh' dp-name
