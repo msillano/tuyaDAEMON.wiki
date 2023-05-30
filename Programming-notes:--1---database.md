@@ -251,7 +251,7 @@ For my needs (climate, photovoltaic...) I have identified **3 levels** of data r
     - by the size of `tuyathome`.`messages` table (see `do_purge`)<br><br>
    
 
-2. **`meteo_data_view`:** this 5-minute view reorganize the weather data of the last 24H, from the "messages" table. The query uses various aggregation functions to calculate the maximum and average values for meteorological parameters. Obviously, it must be adapted to the devices present: use it as a model for custom views.
+2. **`meteo_data_view`:** EXAMPLE: this 5-minute view reorganize the weather data of the last 24H, from the "messages" table. The query uses various aggregation functions to calculate the maximum and average values for meteorological parameters. Obviously, it must be adapted to the devices present: use it as a model for custom views.
 
 ````
     -- Create a view for weather data analysis
@@ -289,6 +289,57 @@ For my needs (climate, photovoltaic...) I have identified **3 levels** of data r
    - In this case, the selection takes place only on the `dps` because the two devices used '_Auriol_IAN_114435' and '_PM1_USB' have `dps` with all different `IDs`. Otherwise, the WHEN condition must check both `device-id` and `dps`.
    - A specific of TuyaDAEMON is that the names can be changed at any time: therefore use only `device-id` and `dps` in the conditions (at the limit you can use `_name`, where the underscore reminds you that they must not be changed ).
    - The time indicated in each record (`timex`) is the initial one: the data refer to the following 5-minute interval. <br><br>
+
+3. **Energy_data_view** EXAMPLE: I use this 5-minute view to reorganize the AC/DC energy data from 2 devices: an AC meter on the home panel (the billed energy) and a smart photovoltaic inverter. The query uses various aggregation functions to calculate tension, cuttent, and power for GRID, PV_out, PV_in, plus cumulate energy (kWh). Obviously, it must be adapted to the devices present: use it as a model for custom views.
+
+````
+-- Create a view to retrieve aggregated energy data from the 'messages' table
+CREATE VIEW `energy_data_view` AS
+
+-- Select the following columns for the view:
+SELECT 
+    -- Convert the minimum timestamp to a rounded value in 5-minute intervals
+    FROM_UNIXTIME(((UNIX_TIMESTAMP(MIN(`msgs`.`timestamp`)) DIV 300) * 300)) AS `timex`,
+    
+    -- Aggregate and calculate average values for GRID_W, GRID_V, and GRID_I (dps created by EXPLODE node)
+    ROUND(AVG((CASE WHEN (`msgs`.`dps` = '_6.W') THEN `msgs`.`value` END)), 1) AS `GRID_W`,
+    ROUND(AVG((CASE WHEN (`msgs`.`dps` = '_6.V') THEN `msgs`.`value` END)), 1) AS `GRID_V`,
+    ROUND(AVG((CASE WHEN (`msgs`.`dps` = '_6.I') THEN `msgs`.`value` END)), 3) AS `GRID_I`,
+    
+    -- Find the maximum value of GRID_KWH for 'mainAC' device and '1' dps
+    MAX((CASE WHEN ((`msgs`.`device-name` = 'mainAC') AND (`msgs`.`dps` = '1')) THEN `msgs`.`value` END)) AS `GRID_KWH`,
+    
+    -- Aggregate and calculate average values for PV_ACW, PV_ACV, and PV_ACI
+    ROUND(AVG((CASE WHEN (`msgs`.`device-name` = 'inverter_p&p') AND (`msgs`.`dps` = '10') THEN `msgs`.`value` END)), 1) AS `PV_ACW`,
+    ROUND(AVG((CASE WHEN (`msgs`.`device-name` = 'inverter_p&p') AND (`msgs`.`dps` = '104') THEN `msgs`.`value` END)), 1) AS `PV_ACV`,
+    ROUND(AVG((CASE WHEN (`msgs`.`device-name` = 'inverter_p&p') AND (`msgs`.`dps` = '105') THEN `msgs`.`value` END)), 3) AS `PV_ACI`,
+    
+    -- Find the maximum value of PV_KWH for 'Cumulative_kWh' dp-name
+    MAX((CASE WHEN (`msgs`.`device-name` = 'inverter_p&p') AND (`msgs`.`dps` = '2') THEN `msgs`.`value` END)) AS `PV_KWH`,
+
+    -- Calculate the product of DC_V and DC_I as PV_DCW
+    ROUND(( AVG((CASE WHEN (`msgs`.`device-name` = 'inverter_p&p') AND (`msgs`.`dps` = '103') THEN `msgs`.`value` END)) * AVG((CASE WHEN (`msgs`.`device-name` = 'inverter_p&p') AND (`msgs`.`dps` = '102') THEN `msgs`.`value` END))), 1) AS `PV_DCW`,
+    
+    -- Aggregate and calculate average values for PV_DCV and PV_DCI
+    ROUND(AVG((CASE WHEN (`msgs`.`device-name` = 'inverter_p&p') AND (`msgs`.`dps` = '103') THEN `msgs`.`value` END)), 1) AS `PV_DCV`,
+    ROUND(AVG((CASE WHEN (`msgs`.`device-name` = 'inverter_p&p') AND (`msgs`.`dps` = '102')) THEN `msgs`.`value` END)), 3) AS `PV_DCI`
+
+FROM `tuyathome`.`messages` `msgs`
+
+-- Filter the messages based on 2 devices AND timestamp
+WHERE (((`msgs`.`device-name` = 'mainAC') OR (`msgs`.`device-name` = 'inverter_p&p')) AND (`msgs`.`timestamp` > (NOW() - INTERVAL 1 DAY)))
+
+-- Group the results by timestamp in 5-minute intervals
+GROUP BY (UNIX_TIMESTAMP(`msgs`.`timestamp`) DIV 300)
+
+-- Order the results by timestamp in descending order
+ORDER BY `timestamp` DESC
+
+-- Limit the number of results: eliminates the first row (incomplete) and cuts to 290 (a day).
+LIMIT 1, 290;
+
+````
+
 
 3. **Time series '5min'** I use them above all for daily charts, '5min' is a good compromise between detail and data size (288 records/day). They are standard tables, which contain the data present in a view, which can be updated at any time with a stored procedure, however at least once every 24 hours to have complete series. 
 
