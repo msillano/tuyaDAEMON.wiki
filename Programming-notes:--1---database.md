@@ -290,10 +290,10 @@ For my needs (climate, photovoltaic...) I have identified **3 levels** of data r
    - A specific of TuyaDAEMON is that the names can be changed at any time: therefore use only `device-id` and `dps` in the conditions (at the limit you can use `_name`, where the underscore reminds you that they must not be changed ).
    - The time indicated in each record (`timex`) is the initial one: the data refer to the following 5-minute interval. <br><br>
 
-3. **Energy_data_view** EXAMPLE: I use this 5-minute view to reorganize the AC/DC energy data from 2 devices: an AC meter on the home panel (the billed energy) and a smart photovoltaic inverter. The query uses various aggregation functions to calculate tension, current, and power for GRID, PV_out, PV_in, plus cumulate energy (kWh). Obviously, it must be adapted to the devices present: use it as a model for custom views.
+3. **Energy_data_view** EXAMPLE: I use this 5-minute view to reorganize the AC/DC energy data from 2 devices: an [AC meter](https://github.com/msillano/tuyaDAEMON/blob/main/devices/BreakerDIN/device_BreakerDIN.pdf) on the home panel (the billed energy) and a [smart photovoltaic inverter](https://github.com/msillano/tuyaDAEMON/blob/main/devices/micro_inverter/device_micro_inverter.pdf). The query uses various aggregation functions to calculate tension, current, and power for GRID, PV_out, PV_in, plus cumulate energy (kWh). Obviously, it must be adapted to the devices present: use it as a model for custom views.
 
 ````
--- Create a view to retrieve aggregated energy data from the 'messages' table
+-- Create a view to retrieve aggregated (5 min) energy data from the 'messages' table
 CREATE VIEW `energy_data_view` AS
 
 -- Select the following columns for the view:
@@ -346,7 +346,7 @@ LIMIT 1, 290;
 
 3. **Time series '5min'** I use them above all for daily charts, '5min' is a good compromise between detail and data size (288 records/day). They are standard tables, which contain the data present in a view, which can be updated at any time with a stored procedure, however at least once every 24 hours to have complete series. 
 
-This is a general-purpose simple example, that you can use with any view, when no data processing is needed: 
+This is a general-purpose simple example, that you can use with any view when no data processing is needed: 
 ````
     -- This stored procedure consolidates data from a view into a table,
     -- Parameters:
@@ -407,7 +407,7 @@ Some cumulative fields can be NULL in the View, and this procedure propagates kn
     -- Parameters:
     --   - This is a specialized procedure, parameters are hard coded.
     -- Notes:
-    --   - If `power5m` table does not exist, it will be created from the `energy` view.
+    --   - If the `power5m` table does not exist, it will be created from the `energy` view.
     --   - The field 'timestamp' is required and must be UNIQUE.
 
 DELIMITER //
