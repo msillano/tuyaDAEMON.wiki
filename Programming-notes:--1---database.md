@@ -209,7 +209,7 @@ Whichever procedure you choose, one implementation possibility in **tuyaDAEMON**
 		  ]
 		},
 ````
-and add a new property (`_dopurge`) to SYSTEM (uses `_system._sqlDBlocal`, so requires `CORE_SYSTEM` installed):
+and add a new property (`_dopurge`) to SYSTEM:
 
 ````
 		{
@@ -232,19 +232,19 @@ and add a new property (`_dopurge`) to SYSTEM (uses `_system._sqlDBlocal`, so re
 		  ]
 		}
 ````
-- The new SYSTEM `dP` or (`method`), `_dopurge`() is autonomous, it checks the connection to the DB, so it can be invoked by the user at any time.
+- The new SYSTEM `dP` (or `method`) `_dopurge`() is autonomous, it checks the connection to the DB, so it can be invoked by the user at any time.
 - The `SKIP` capability denies GETs, and accepts SETs but doesn't call the device `CORE`: only executes the 'share'.
-- The `share` added to `_heartbeat` acts as a CRON calling `_dopurge`() once a day.
+- The `share` added to `core._heartbeat` acts as a CRON calling `_dopurge`() once a day.
 - At the end, you can also execute the SQL command "OPTIMIZE TABLE `tuyathome`.`messages`" (optional).
 - Make a backup of `alldevices` (in CORE_devices, 'EXPORT alldevices.json' input node) before any modification.
-- Since one `dP` has been added to `SYSTEM`, update your documentation (custom SYSTEM datasheet).
+- Since one new `dP` has been added to `SYSTEM`, update your documentation (custom SYSTEM datasheet).
 
 ## Archiving db `tuyathome.messages` ##
 
 For my needs (climate, photovoltaic...) I have identified **3 levels** of data reorganization and archiving.
 
 1. **Views**, groups data from different devices, concerning the same theme, with a record at regular intervals (5-20 minutes). <br>
-    A view is created from scratch every time, starting from the `tuyathome`.`messages` data, so they are always up to date. It is the view's task to transform data from device's DPs into tables of values that are easy to understand and use, discarding some data and processing others.<br>
+    A view is created from scratch every time, starting from the `tuyathome`.`messages` data, so they are always up to date. It is the view's task to transform data from the device's DPs into tables of values that are easy to understand and use, discarding some data and processing others.<br>
  It is important that they are calculated quickly (max 2 seconds) and this depends on various factors, on which action can be taken to optimize performance:
     - by the server hardware
     - by the number of fields in the view
