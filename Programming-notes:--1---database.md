@@ -290,7 +290,7 @@ For my needs (climate, photovoltaic...) I have identified **3 levels** of data r
    - A specific of TuyaDAEMON is that the names can be changed at any time: therefore use only `device-id` and `dps` in the conditions (at the limit you can use `_name`, where the underscore reminds you that they must not be changed ).
    - The time indicated in each record (`timex`) is the initial one: the data refer to the following 5-minute interval. <br><br>
 
-3. **Energy_data_view** EXAMPLE: I use this 5-minute view to reorganize the AC/DC energy data from 2 devices: an AC meter on the home panel (the billed energy) and a smart photovoltaic inverter. The query uses various aggregation functions to calculate tension, cuttent, and power for GRID, PV_out, PV_in, plus cumulate energy (kWh). Obviously, it must be adapted to the devices present: use it as a model for custom views.
+3. **Energy_data_view** EXAMPLE: I use this 5-minute view to reorganize the AC/DC energy data from 2 devices: an AC meter on the home panel (the billed energy) and a smart photovoltaic inverter. The query uses various aggregation functions to calculate tension, current, and power for GRID, PV_out, PV_in, plus cumulate energy (kWh). Obviously, it must be adapted to the devices present: use it as a model for custom views.
 
 ````
 -- Create a view to retrieve aggregated energy data from the 'messages' table
@@ -299,7 +299,7 @@ CREATE VIEW `energy_data_view` AS
 -- Select the following columns for the view:
 SELECT 
     -- Convert the minimum timestamp to a rounded value in 5-minute intervals
-    FROM_UNIXTIME(((UNIX_TIMESTAMP(MIN(`msgs`.`timestamp`)) DIV 300) * 300)) AS `timex`,
+    FROM_UNIXTIME(((UNIX_TIMESTAMP(MIN(`msgs`.`timestamp`)) DIV 300) * 300)) AS `timestamp`,
     
     -- Aggregate and calculate average values for GRID_W, GRID_V, and GRID_I (dps created by EXPLODE node)
     ROUND(AVG((CASE WHEN (`msgs`.`dps` = '_6.W') THEN `msgs`.`value` END)), 1) AS `GRID_W`,
@@ -310,7 +310,7 @@ SELECT
     MAX((CASE WHEN ((`msgs`.`device-name` = 'mainAC') AND (`msgs`.`dps` = '1')) THEN `msgs`.`value` END)) AS `GRID_KWH`,
     
     -- Aggregate and calculate average values for PV_ACW. 
-    -- The meter does not differentiate between input and output power, as a workaround I subtract 5W (inverter's own consumption).
+    -- The wattmeter in the inverter does not differentiate between input and output power, as a workaround I subtract 5W (inverter's own consumption).
     ROUND(AVG((CASE WHEN (`msgs`.`device-name` = 'inverter_p&p') AND (`msgs`.`dps` = '10') THEN `msgs`.`value` END)), 1) - 5.0 AS `PV_ACW`,
 
    -- Aggregate and calculate average values for PV_ACV and PV_ACI
@@ -346,7 +346,7 @@ LIMIT 1, 290;
 
 3. **Time series '5min'** I use them above all for daily charts, '5min' is a good compromise between detail and data size (288 records/day). They are standard tables, which contain the data present in a view, which can be updated at any time with a stored procedure, however at least once every 24 hours to have complete series. 
 
-This is a general-purpose simple example, that you can use with any view: 
+This is a general-purpose simple example, that you can use with any view, when no data processing is needed: 
 ````
     -- This stored procedure consolidates data from a view into a table,
     -- Parameters:
@@ -395,12 +395,83 @@ END //
 
 DELIMITER ;
 ````
+notes:
 - This procedure is for general use and very simple, limiting itself to copying the data.
 - Custom versions can perform more complex operations on the data if needed. 
 - When we create a `tableName` from a view, it is advisable to edit the structure of the table, to add at least one index, and to redefine some fields, because the 'types' in a view are created automatically so they are not always optimal.
 
+A different example of specialized Consolidate that I wrote to process some data while consolidating.
+Some cumulative fields can be NULL in the View, and this procedure propagates known values, replacing NULLs. 
+````
+    -- This stored procedure consolidates data from the 'energy' view into the 'power5m' table
+    -- Parameters:
+    --   - This is a specialized procedure, parameters are hard coded.
+    -- Notes:
+    --   - If `power5m` table does not exist, it will be created from the `energy` view.
+    --   - The field 'timestamp' is required and must be UNIQUE.
 
------------------	
+DELIMITER //
+
+CREATE PROCEDURE energyViewToPowerTable()
+BEGIN
+    -- Check if the table 'storico.power5m' exists 
+    SELECT COUNT(*) INTO @tableExists FROM information_schema.TABLES WHERE TABLE_SCHEMA = "storico" AND TABLE_NAME = "power5m";
+    IF @tableExists = 0 THEN
+        -- The table doesn't exist, create it in the target database
+        CREATE TABLE `storico`.`power5m` AS SELECT * FROM `tuyathome`.`energy` LIMIT 0;
+    END IF;
+    
+    -- Get the maximum timestamp from the table
+    SELECT MAX(`timestamp`) INTO @maxTimex FROM `storico`.`power5m`;
+    -- In case of an empty table...
+    SET @maxTimex := IFNULL(@maxTimex, CURRENT_TIMESTAMP - INTERVAL 1 DAY);
+    
+    -- Define the last value variables for 2 fields
+    SET @lastGK := IFNULL((SELECT MAX(GRID_KWH) FROM `storico`.`power5m`), 0);
+    SET @lastPK := IFNULL((SELECT MAX(PV_KWH) FROM `storico`.`power5m`), 0);
+    
+    -- Copy only the records from the view with a timestamp greater than maxTimex
+    INSERT INTO `storico`.`power5m` (
+        timestamp,
+        GRID_W,
+        GRID_V,
+        GRID_I,
+        GRID_KWH,
+        PV_ACW,
+        PV_ACV,
+        PV_ACI,
+        PV_KWH,
+        PV_DCW,
+        PV_DCV,
+        PV_DCI
+    )
+    SELECT
+        timestamp,
+        GRID_W,
+        GRID_V,
+        GRID_I,
+        (@lastGK := IFNULL(GRID_KWH, @lastGK)),
+        PV_ACW,
+        PV_ACV,
+        PV_ACI,
+        (@lastPK := IFNULL(PV_KWH, @lastPK)),
+        PV_DCW,
+        PV_DCV,
+        PV_DCI
+    FROM
+        `tuyathome`.`energy`
+    WHERE
+        `timestamp` > @maxTimex
+    ORDER BY
+        `timestamp`;
+    
+    -- Return the number of added rows
+    SELECT ROW_COUNT() AS "Added rows";
+  END //
+
+  DELIMITER ;
+````
+----------------	
 Here is an implementation for **tuyaDAEMON**  and `global.alldevices`, using a `share`, adding a new property (or 'method', if you like the OOP terminology) `_doConsolidate(from, to)` to SYSTEM, as follows:
 
 		{
@@ -441,7 +512,7 @@ BEGIN
     -- Check if the table exists in the target database
     SELECT COUNT(*) INTO @tableExists FROM information_schema.TABLES 
            WHERE TABLE_SCHEMA =  'wwwenergy' AND
-                TABLE_NAME   =  'meteo_1h';
+                 TABLE_NAME   =  'meteo_1h';
    
     IF @tableExists = 0 THEN
         -- The table doesn't exist, create it in the target database
