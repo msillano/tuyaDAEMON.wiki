@@ -52,6 +52,7 @@ For the user, the goal is to overcome the limits of the various devices, to obta
 However the `tuyathome.messages` table tends to grow over time, a strategy is needed to reduce performance degradation and maintain high TuyaDAEMON efficiency:
 
 - **Data Purging**: The primary objective of the messages table is the common one of all logs: to have a trace of the operations performed in order to be able to reconstruct the events in case of malfunctions. To maintain an acceptable size, the persistence of data can be limited over time.
+
 - **Data Archiving**: The preservation of historical series of data from some devices is equally important. This operation can be done by creating tables specialized by area of interest.
 As an example, this is the layout of the `meteo data` table, which combines the data of two devices: `weather-station` and `PM_detector`:
 
@@ -249,6 +250,8 @@ For my needs (climate, photovoltaic...) I have identified **3 levels** of data r
     - by the server hardware
     - by the number of fields in the view
     - by the size of `tuyathome`.`messages` table (see `do_purge`)<br><br>
+
+note: The SELECT in a View suffers from some limitations, for example, it is not possible to define user variables (@variable) inside a View, and this limits the data processing.
    
 
 2. **`meteo_data_view`:** EXAMPLE: this 5-minute view reorganize the weather data of the last 24H, from the "messages" table. The query uses various aggregation functions to calculate the maximum and average values for meteorological parameters. Obviously, it must be adapted to the devices present: use it as a model for custom views.
@@ -260,6 +263,7 @@ For my needs (climate, photovoltaic...) I have identified **3 levels** of data r
     -- This statement is used to round the timestamp to the nearest 5 minutes (timex).
          FROM_UNIXTIME((UNIX_TIMESTAMP(min(`tuyathome`.`messages`.`timestamp`)) DIV 300) * 300) AS `timex`,
 
+    -- Maps `device-id.dps` to fields, using  AVG() (or other functions) to process data.
     -- The CASE WHEN statements are used to filter and extract specific weather parameter values 
     -- selection based on the dps column, plus device-id column if required.
          MAX(CASE WHEN `tuyathome`.`messages`.`dps` = '_day' THEN `tuyathome`.`messages`.`value` END) AS `day`,
@@ -310,8 +314,8 @@ SELECT
     MAX((CASE WHEN ((`msgs`.`device-name` = 'mainAC') AND (`msgs`.`dps` = '1')) THEN `msgs`.`value` END)) AS `GRID_KWH`,
     
     -- Aggregate and calculate average values for PV_ACW. 
-    -- The wattmeter in the inverter does not differentiate between input and output power, as a workaround I subtract 5W (inverter's own consumption).
-    ROUND(AVG((CASE WHEN (`msgs`.`device-name` = 'inverter_p&p') AND (`msgs`.`dps` = '10') THEN `msgs`.`value` END)), 1) - 5.0 AS `PV_ACW`,
+    -- The wattmeter in the inverter does not differentiate between input and output power, as a workaround I subtract 3.0W (inverter's own consumption).
+    ROUND(AVG((CASE WHEN (`msgs`.`device-name` = 'inverter_p&p') AND (`msgs`.`dps` = '10') THEN `msgs`.`value` END)), 1) - 3.0 AS `PV_ACW`,
 
    -- Aggregate and calculate average values for PV_ACV and PV_ACI
      ROUND(AVG((CASE WHEN (`msgs`.`device-name` = 'inverter_p&p') AND (`msgs`.`dps` = '104') THEN `msgs`.`value` END)), 1) AS `PV_ACV`,
@@ -348,7 +352,7 @@ LIMIT 1, 290;
 
 This is a general-purpose simple example, that you can use with any view when no data processing is needed: 
 ````
-    -- This stored procedure consolidates data from a view into a table,
+    -- This stored procedure consolidates data from a view into a table.
     -- Parameters:
     --   - `viewName`: The name of the view containing the data to be consolidated, also with db, e.g. 'tuyathome.meteodata'
     --   - `tableName`: The name of the table where the consolidated data will be stored, e.g. 'historical.meteo_5min'
@@ -409,6 +413,7 @@ Some cumulative fields can be NULL in the View, and this procedure propagates kn
     -- Notes:
     --   - If the `power5m` table does not exist, it will be created from the `energy` view.
     --   - The field 'timestamp' is required and must be UNIQUE.
+     
 
 DELIMITER //
 
@@ -424,7 +429,7 @@ BEGIN
     -- Get the maximum timestamp from the table
     SELECT MAX(`timestamp`) INTO @maxTimex FROM `storico`.`power5m`;
     -- In case of an empty table...
-    SET @maxTimex := IFNULL(@maxTimex, CURRENT_TIMESTAMP - INTERVAL 1 DAY);
+    SET @maxTimex := IFNULL(@maxTimex + INTERVAL 5 MINUTE, CURRENT_TIMESTAMP - INTERVAL 1 DAY);
     
     -- Define the last value variables for 2 fields
     SET @lastGK := IFNULL((SELECT MAX(GRID_KWH) FROM `storico`.`power5m`), 0);
@@ -533,8 +538,7 @@ DROP PROCEDURE IF EXISTS consolidate_toHour //
 -- Create the procedure
 CREATE PROCEDURE consolidate_toHour(
     IN useddb VARCHAR(255), 
-    IN topic VARCHAR(255)
-     
+    IN topic VARCHAR(255)     
 )
 BEGIN
  
@@ -557,7 +561,7 @@ BEGIN
     DEALLOCATE PREPARE stmt;
     
     -- In case of an empty table, set @maxTimex to the current timestamp minus 2 day else adjust @maxTimex
-    SET  @maxTimex := IFNULL(@maxTimex + INTERVAL 1 HOUR, CURRENT_TIMESTAMP - INTERVAL 2 DAY);  
+    SET  @maxTimex := IFNULL(@maxTimex + INTERVAL 59 MINUTE, CURRENT_TIMESTAMP - INTERVAL 2 DAY);  
 
     -- Building the dynamic query step by step
     SET @query1 := CONCAT('INSERT INTO `',useddb,'`.`',topic,'1h` SELECT
@@ -579,8 +583,7 @@ BEGIN
     -- SELECT @query2 AS 'step2';
     -- SELECT @query3 AS 'step3';
      
-    SET @selectSql = CONCAT(@query1,@query2,@query3);
-    PREPARE stmt FROM @selectSql;
+    PREPARE stmt FROM CONCAT(@query1,@query2,@query3);
     EXECUTE stmt;
     
     -- Echo the number of added rows back to the caller
@@ -629,7 +632,7 @@ BEGIN
        FROM `wwwenergy`.`data1h`);
     
 -- In case of an empty table:   
-    SET  @startts := IFNULL(@startts, CURRENT_TIMESTAMP - INTERVAL 1 DAY);  
+    SET  @startts := IFNULL(@startts + INTERVAL 1 HOUR, CURRENT_TIMESTAMP - INTERVAL 1 DAY);  
    
     
     INSERT IGNORE INTO  `wwwenergy`.`data1h` SELECT 
