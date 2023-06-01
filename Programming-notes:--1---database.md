@@ -501,6 +501,100 @@ With a CRON, this procedure can be invoked every 12 hours, to ensure correct dat
 
 3. **Time series '1h'** Data series in 1-hour intervals allow you to analyze long periods of time. They are obtained from the '5min' series quite simply. Here's an example:
 ````
+   /*
+    Synopsis:
+    This stored procedure consolidates data from a table with records every 5 minutes
+    into a new or existing table with records every hour.
+    The procedure is parametric, i.e. can be used for any table, with the following limits:
+       - Table names:  <useddb>.<topic>5m   and   <useddb>.<topic>1h 
+       - Must exist a 'timestamp' column in <topic>5m table, better if indexed.  
+       - The consolidation is done by calculating the average of each column for each hour.
+        
+    
+    Parameters:
+    - useddb: The database used
+    - topic: The base-name to define actual table names.
+
+    Notes:
+    - The procedure checks if the target table already exists and creates it if not.
+    - It retrieves the maximum timestamp from the target table and uses it to consolidate
+      only the new records.
+    - The consolidated data is inserted into the target table.
+    - The procedure returns the number of added rows as a result.
+    */
+
+-- Create the stored procedure
+
+DELIMITER //
+
+-- Drop the procedure if it already exists
+DROP PROCEDURE IF EXISTS consolidate_toHour //
+
+-- Create the procedure
+CREATE PROCEDURE consolidate_toHour(
+    IN useddb VARCHAR(255), 
+    IN topic VARCHAR(255)
+     
+)
+BEGIN
+ 
+    -- Check if the table exists in the target database
+    SELECT COUNT(*) INTO @tableExists FROM information_schema.TABLES
+          WHERE CONCAT(TABLE_SCHEMA,'.',TABLE_NAME) = CONCAT(useddb,".",topic,"1h");
+    
+    IF @tableExists = 0 THEN
+        -- The table doesn't exist, create it in the target database
+        SET @createTableSql := CONCAT('CREATE TABLE ', useddb, '.',topic,'1h', ' AS SELECT * FROM ',useddb, '.',topic,'5m LIMIT 0');
+        PREPARE stmt FROM @createTableSql;
+        EXECUTE stmt;
+        DEALLOCATE PREPARE stmt;
+   END IF;
+    
+    -- Get the maximum timestamp (timex) from the table
+    SET @getMaxTimexSql := CONCAT('SELECT MAX(`timestamp`) INTO @maxTimex FROM ', useddb,'.',topic,'1h');
+    PREPARE stmt FROM @getMaxTimexSql;
+    EXECUTE stmt;
+    DEALLOCATE PREPARE stmt;
+    
+    -- In case of an empty table, set @maxTimex to the current timestamp minus 2 day else adjust @maxTimex
+    SET  @maxTimex := IFNULL(@maxTimex + INTERVAL 1 HOUR, CURRENT_TIMESTAMP - INTERVAL 2 DAY);  
+
+    -- Building the dynamic query step by step
+    SET @query1 := CONCAT('INSERT INTO `',useddb,'`.`',topic,'1h` SELECT
+    from_unixtime(((unix_timestamp(min(`',topic,'5m`.`timestamp`)) DIV 3600) * 3600)) AS `timestamp`,');
+ 
+    SET @query2 := (SELECT 
+                     GROUP_CONCAT('avg(`', COLUMN_NAME, '`) AS `', COLUMN_NAME, '`')
+                     FROM INFORMATION_SCHEMA.COLUMNS
+                     WHERE (TABLE_SCHEMA = useddb) AND (TABLE_NAME = CONCAT(topic,'1h')) 
+                     AND (COLUMN_NAME <> 'timestamp') );
+                   
+    SET @query3 := CONCAT(' FROM `',useddb,'`.`',topic,'5m`
+               WHERE `',topic,'5m`.`timestamp` > @maxTimex
+               GROUP BY (unix_timestamp(`',topic,'5m`.`timestamp`) DIV 3600) 
+               ORDER BY `timestamp`');
+
+    -- For debugging purposes, you can uncomment these lines to check the individual steps
+    -- SELECT @query1 AS 'step1';
+    -- SELECT @query2 AS 'step2';
+    -- SELECT @query3 AS 'step3';
+     
+    SET @selectSql = CONCAT(@query1,@query2,@query3);
+    PREPARE stmt FROM @selectSql;
+    EXECUTE stmt;
+    
+    -- Echo the number of added rows back to the caller
+    SELECT ROW_COUNT() AS "Added rows";
+    DEALLOCATE PREPARE stmt;
+  
+END //
+
+DELIMITER ;
+````
+
+
+
+````
     -- Stored Procedures: meteo_5min_to_meteo_1hr
     -- Description: This stored procedure consolidates the wwwenergy.meteo_5min table into the wwwenergy.meteo_1hr table. 
     -- Parameters:
