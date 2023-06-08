@@ -9,32 +9,32 @@ _"TuyaDAEMON's goal is not to control some Tuya devices but to integrate the ent
 _TuyaDAEMON is very experimental, the CORE module MUST be modified for every new device. Any effort is made to make it modular, small, fast, easy to modify, and fully documented._ 
 
 Some **_tuyaDAEMON_** presentation pages: 
-- [Why tuyaDEAMON ?](https://github.com/msillano/tuyaDAEMON/wiki/why-tuyaDAEMON-%3F), introduces to motivations of the tuyaDEAMON project. Anche in italiano: [perché-tuyaDEAMON](https://github.com/msillano/tuyaDAEMON/blob/main/perch%C3%A9-tuyaDEAMON.pdf).
+- [Why tuyaDEAMON ?](https://github.com/msillano/tuyaDAEMON/wiki/10.-why-tuyaDAEMON-%3F), introduces to motivations of the tuyaDEAMON project. Anche in italiano: [perché-tuyaDEAMON](https://github.com/msillano/tuyaDAEMON/blob/main/perch%C3%A9-tuyaDEAMON.pdf).
 - [TuyaDAEMON project](https://github.com/msillano/tuyaDAEMON),  the project overview.
-- [tuyaDAEMON as event processor](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-as-event-processor) some more formal definitions for tuyaDAEMON ver. 2.0
+- [tuyaDAEMON as event processor](https://github.com/msillano/tuyaDAEMON/wiki/30.-tuyaDAEMON-as-event-processor) some more formal definitions for tuyaDAEMON ver. 2.0
 
 In deep the **_tuyaDAEMON CORE_**: 
 - [TuyaDAEMON core](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON) details on the CORE implementation.
-- [tuyaDAEMOM global.alldevices](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMOM-global.alldevices) definitions on the main data structure of tuyaDAEMON
-- [DAEMON-REST](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-REST), details on two REST interfaces
-- [Object Oriented devices and distributed tuyaDAEMON](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones): introduces to ver. 2.0 new capabilities.
+- [tuyaDAEMOM global.alldevices](https://github.com/msillano/tuyaDAEMON/wiki/40.-tuyaDAEMOM-global.alldevices) definitions on the main data structure of tuyaDAEMON
+- [DAEMON-REST](https://github.com/msillano/tuyaDAEMON/wiki/70.-tuyaDAEMON-REST), details on two REST interfaces
+- [Object Oriented devices and distributed tuyaDAEMON](https://github.com/msillano/tuyaDAEMON/wiki/20.-ver.-2.0--milestones): introduces to ver. 2.0 new capabilities.
 
 The **_TRIGGER_** technique:
 - [tuyaTRIGGER](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER) implementation of the TRIGGER technique.
-- [tuyaTRIGGER info](https://github.com/msillano/tuyaDAEMON/wiki/tuyaTRIGGER-info) notes on TRIGGERs performances and limits.
+- [tuyaTRIGGER info](https://github.com/msillano/tuyaDAEMON/wiki/60.-tuyaTRIGGER-info) notes on TRIGGERs performances and limits.
 
 ### new devices
 
 How to **_add a new smart device_** to tuyaDAEMON?
-- Step by step guide [add a new device](https://github.com/msillano/tuyaDAEMON/wiki/Howto:-add-a-new-device-to-tuyaDAEMON)
-- [tuyaDAEMON toolkit](https://github.com/msillano/tuyaDAEMON/wiki/tuyaDAEMON-toolkit) uses a MySQL database to store all information about the devices and creates some useful artifacts.
+- Step by step guide [add a new device](https://github.com/msillano/tuyaDAEMON/wiki/50.-Howto:-add-a-new-device-to-tuyaDAEMON)
+- [tuyaDAEMON toolkit](https://github.com/msillano/tuyaDAEMON/wiki/90.-tuyaDAEMON-toolkit) uses a MySQL database to store all information about the devices and creates some useful artifacts.
 
 How to  **_design a custom device_**? some case study can help you:
 - [SW only device: _system](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system) An example of 'SW only' device. You can think of 'SW only' devices as libraries of features.
 - [case study: smoke alarm](https://github.com/msillano/tuyaDAEMON/wiki/mirror-device-'Smoke_Detector':-case-study) An example of _'mirror' device_. This _case study_ can be used as a model for custom 'mirror' devices.
 - [case study: PM detector](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-'PM-detector':-case-study) An example of _'custom' device_, not Tuya compatible, using **USB-serial**, handled by an ad hoc flow.
 - [case study: MQTT Ozone PDMtimer](https://github.com/msillano/tuyaDAEMON/wiki/custom-device--MQTT-'Ozone_PDMtimer'-case-study) The interface with an **MQTT** DIY _specialized timer_ is simple and implemented as a direct replacement for the `tuya-smart-device` node.
-- [case study: watering system](https://github.com/msillano/tuyaDAEMON/wiki/derived-device-'watering_sys':-case-study) An example of specialized _'derived' device_ with UI, developed using the [**Object-Oriented** perspective](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#oo-devices) from some 'base' Tuya devices.
+- [case study: watering system](https://github.com/msillano/tuyaDAEMON/wiki/derived-device-'watering_sys':-case-study) An example of specialized _'derived' device_ with UI, developed using the [**Object-Oriented** perspective](https://github.com/msillano/tuyaDAEMON/wiki/20.-ver.-2.0--milestones#oo-devices) from some 'base' Tuya devices.
 - [case study: 433 MHz gateway - weather station](https://github.com/msillano/tuyaDAEMON/wiki/case-study:-433-MHz-weather-station) This module is a general purpose **RF gateway** for sensors, which includes (for now) two devices: [Auriol_IAN_114435](https://github.com/msillano/tuyaDAEMON/blob/main/devices/433%20gateway/device_Auriol_IAN_114435.pdf) for the meteo data and [extra_temperature]() for other temperature probes. Easy customizable, can be used to connect any RF sensor.
 
 An open collection of **_known devices info_**: 
@@ -42,7 +42,7 @@ An open collection of **_known devices info_**:
 
 Notes on **tuyaDAEMON installation and use**:
  - [Standard installation](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#installation).
- - [Deployement on an Android server](https://github.com/msillano/tuyaDAEMON/wiki/deployment:-android-server): an economical 24/7 solution.
+ - [Deployement on an Android server](https://github.com/msillano/tuyaDAEMON/wiki/80.-deployment:-android-server): an economical 24/7 solution.
 
 
 _All contributions and criticisms are welcome._ Thanks.
