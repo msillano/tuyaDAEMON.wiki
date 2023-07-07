@@ -40,7 +40,7 @@ How to  **_design a custom device_**? some case studies can help you:
 - [case study: 433 MHz gateway - weather station](https://github.com/msillano/tuyaDAEMON/wiki/case-study:-433-MHz-weather-station) This module is a general-purpose **RF gateway** for sensors, which includes (for now) two devices: [Auriol_IAN_114435](https://github.com/msillano/tuyaDAEMON/blob/main/devices/433%20gateway/device_Auriol_IAN_114435.pdf) for the meteo data and [extra_temperature]() for other temperature probes. Easy customizable, can be used to connect any RF sensor.
 
 An open collection of **_known devices info_**: 
-- [Devices availables](https://github.com/msillano/tuyaDAEMON/tree/main/devices) see also the lateral menu.
+- [Devices availables](https://github.com/msillano/tuyaDAEMON/tree/main/devices) see also the wiki lateral menu.
 
 Notes on **tuyaDAEMON installation and use**:
  - [Standard installation](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#first-time-installation-core).
