@@ -42,6 +42,8 @@ How to  **_design a custom device_**? some case studies can help you:
 An open collection of **_known devices info_**: 
 - [Devices availables](https://github.com/msillano/tuyaDAEMON/tree/main/devices) see also the wiki lateral menu.
 
+### more
+
 Notes on **tuyaDAEMON installation and use**:
  - [Standard installation](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#first-time-installation-core).
  - [Deployement on an Android server](https://github.com/msillano/tuyaDAEMON/wiki/80.-deployment:-android-server): an economical 24/7 solution.
