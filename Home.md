@@ -48,6 +48,6 @@ Notes on **tuyaDAEMON installation and use**:
  - [Standard installation](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDAEMON#first-time-installation-core).
  - [Deployement on an Android server](https://github.com/msillano/tuyaDAEMON/wiki/80.-deployment:-android-server): an economical 24/7 solution.
 
- - **[tuyaDEAMON-applications](https://github.com/msillano/tuyaDEAMON-applications)** presents some applications built with tuyaDEAMON and a collection of  **programmers's notes** about solutions of  common challenges. 
+ - **[tuyaDEAMON-applications](https://github.com/msillano/tuyaDEAMON-applications)** presents some applications built with tuyaDEAMON and a collection of  **programmers's notes** about solutions of  common IOT challenges. 
 
 _All contributions and criticisms are welcome._ Thanks.
