@@ -29,7 +29,7 @@ The **_TRIGGER_** technique:
 How to **_add a new smart device_** to tuyaDAEMON?
 - Step-by-step guide '[add a new device](https://github.com/msillano/tuyaDAEMON/wiki/50.-Howto:-add-a-new-device-to-tuyaDAEMON)'.
 - [tuyaDAEMON toolkit](https://github.com/msillano/tuyaDAEMON/wiki/90.-tuyaDAEMON-toolkit) uses a MySQL database to store all information about the devices and creates some useful artifacts.
-- [tuyaDAEMON things](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDEAMON.things): An application for managing Tuya and custom things to/from `global.alldevices` structures of one or more tuyaDAEMON servers (extends toolkit).
+- [tuyaDAEMON things](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDEAMON.things): An application for managing all things to/from `global.alldevices` structures of one or more tuyaDAEMON servers (extends toolkit).
 
 How to  **_design a custom device_**? some case studies can help you:
 - [SW only device: _system](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system) An example of 'SW only' device. You can think of 'SW only' devices as libraries of features.
