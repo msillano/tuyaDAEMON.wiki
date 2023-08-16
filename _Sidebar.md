@@ -19,7 +19,7 @@
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_micro_inverter.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/micro_inverter/device_micro_inverter.pdf) [micro_inverter](https://github.com/msillano/tuyaDAEMON/blob/main/devices/micro_inverter/device_micro_inverter.pdf) 
 
-- [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/Multifunction_Gateway.png)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Multifunction_Gateway/device_Multifunction_Gateway.pdf) [Multifunction_Gateway](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Multifunction_Gateway/device_Multifunction_Gateway.pdf) 
+- [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Multifunction_Gateway.png)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Multifunction_Gateway/device_Multifunction_Gateway.pdf) [Multifunction_Gateway](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Multifunction_Gateway/device_Multifunction_Gateway.pdf) 
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Ozone_PDMtimer.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Ozone_PDMtimer/device_Ozone_PDMtimer.pdf) [MQTT Ozone_PDMtimer (custom)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Ozone_PDMtimer/device_Ozone_PDMtimer.pdf) 
 
