@@ -6,7 +6,7 @@ _"TuyaDAEMON's goal is not to control some Tuya devices but to integrate the ent
 
 **tuyaDAEMON is a complete framework for advanced IOT projects.**
 
-_TuyaDAEMON is very experimental, the CORE module MUST be modified for every new device. Any effort is made to make it modular, small, fast, easy to modify, and fully documented._ 
+_TuyaDAEMON is very experimental, the CORE_devices flow MUST be modified for every new device. Any effort is made to make it modular, small, fast, easy to modify, and fully documented._ 
 
 Some **_tuyaDAEMON_** presentation pages: 
 - [Why tuyaDEAMON ?](https://github.com/msillano/tuyaDAEMON/wiki/10.-why-tuyaDAEMON-%3F), introduces to motivations of the tuyaDEAMON project. Anche in italiano: [perché-tuyaDEAMON](https://github.com/msillano/tuyaDAEMON/blob/main/perch%C3%A9-tuyaDEAMON.pdf).
