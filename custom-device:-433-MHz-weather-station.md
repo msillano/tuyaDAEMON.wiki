@@ -147,6 +147,11 @@ WHERE `device-id`='_Auriol_IAN_114435'
 GROUP BY `timestamp`
 ORDER BY `timestamp` ASC
 ````
+
+_Update (2023): For an in-depth analysis and alternative options for using the data in the DB, see the **application notes**:_
+- [Purging tuyathome.messages table](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-1:--Purging--tuyathome.messages-table)
+- [Archiving db tuyathome.messages](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-2:-Archiving-db-tuyathome.messages)
+
 ## 8. notes about _RT/AVG filter_ subflow ##
 
 ![use sample](https://github.com/msillano/tuyaDAEMON/blob/main/pics/explode01.jpg?raw=true)
