@@ -47,6 +47,8 @@
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Temperature_Humidity_Sensor.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Temperature_Humidity_Sensor/device_Temperature_Humidity_Sensor.pdf) [Temperature_Humidity_Sensor](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Temperature_Humidity_Sensor/device_Temperature_Humidity_Sensor.pdf) 
 
+- [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Temperature_Humidity_Sensor_2.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Temperature_Humidity_Sensor_2/device_Temperature_Humidity_Sensor_2.pdf) [Temperature_Humidity_Sensor](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Temperature_Humidity_Sensor_2/device_Temperature_Humidity_Sensor_2.pdf) 
+
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_TRV_Thermostatic_Radiator_Valve.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/TRV_Thermostatic_Radiator_Valve/device_TRV_Thermostatic_Radiator_Valve.pdf) [TRV_Thermostatic_Radiator_Valve](https://github.com/msillano/tuyaDAEMON/blob/main/devices/TRV_Thermostatic_Radiator_Valve/device_TRV_Thermostatic_Radiator_Valve.pdf) 
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Water_leak_sensor.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Water_leak_sensor/device_Water_leak_sensor.pdf) [Water_leak_sensor](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Water_leak_sensor/device_Water_leak_sensor.pdf) 
