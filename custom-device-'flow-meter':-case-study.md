@@ -22,6 +22,8 @@ For the electronic, we have many options. This will not be a 'native Tuya device
 
 ### implementation
 
+See as reference this good [article](https://miliohm.com/how-to-use-a-water-flow-meter-sensor-make-water-meter-with-arduino-or-esp8266/)
+
 ** work in progress **
 
 
