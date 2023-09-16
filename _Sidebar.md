@@ -51,7 +51,10 @@
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_TRV_Thermostatic_Radiator_Valve.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/TRV_Thermostatic_Radiator_Valve/device_TRV_Thermostatic_Radiator_Valve.pdf) [TRV_Thermostatic_Radiator_Valve](https://github.com/msillano/tuyaDAEMON/blob/main/devices/TRV_Thermostatic_Radiator_Valve/device_TRV_Thermostatic_Radiator_Valve.pdf) 
 
-- [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Water_leak_sensor.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Water_leak_sensor/device_Water_leak_sensor.pdf) [Water_leak_sensor](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Water_leak_sensor/device_Water_leak_sensor.pdf) 
+- [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_watchdog02.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Watchdog02/device_Watchdog02.pdf) [Watchdog02 (custom)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Watchdog02/device_Watchdog02.pdf) 
+
+
+- [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Watchdog02.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Watchdog03/device_Watchdog03.pdf) [Watchdog03 (custom)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Watchdog03/device_Watchdog03.pdf) 
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_watering_sys.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/watering_sys/device_watering_sys.pdf) [watering_sys (custom)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/watering_sys/device_watering_sys.pdf) 
 
