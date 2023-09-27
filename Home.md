@@ -36,6 +36,9 @@ How to  **_design a custom device_**? some case studies can help you:
 - [case study: smoke alarm](https://github.com/msillano/tuyaDAEMON/wiki/mirror-device-'Smoke_Detector':-case-study) An example of _'mirror' device_. This _case study_ can be used as a model for custom 'mirror' devices.
 - [case study: PM detector](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-'PM-detector':-case-study) An example of _'custom' device_, not Tuya compatible, using **USB-serial**, handled by an ad hoc flow.
 - [case study: MQTT Ozone PDMtimer](https://github.com/msillano/tuyaDAEMON/wiki/custom-device--MQTT-'Ozone_PDMtimer'-case-study) The interface with an **MQTT** DIY _specialized timer_ is simple and implemented as a direct replacement for the `tuya-smart-device` node.
+
+- [Application note 5: Watchdog for IOT](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-5:-Watchdog-for-IOT) This custom device uses an ESP-01 and MQTT or HTTP protocols for data exchange.
+
 - [case study: 433 MHz gateway - weather station](https://github.com/msillano/tuyaDAEMON/wiki/custom-device:-433-MHz-weather-station) This module is a general-purpose **RF gateway** for sensors, which includes (for now) two devices: [Auriol_IAN_114435](https://github.com/msillano/tuyaDAEMON/blob/main/devices/433%20gateway/device_Auriol_IAN_114435.pdf) for the meteo data and [extra_temperature]() for other temperature probes. Easy customizable, can be used to connect any RF sensor.
 - [case study: watering system](https://github.com/msillano/tuyaDAEMON/wiki/derived-device-'watering_sys':-case-study) An example of specialized _'derived' device_ with UI, developed using the [**Object-Oriented** perspective](https://github.com/msillano/tuyaDAEMON/wiki/20.-ver.-2.0--milestones#oo-devices) from some 'base' Tuya devices.
 
