@@ -23,6 +23,8 @@
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Multifunction_Gateway.png)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Multifunction_Gateway/device_Multifunction_Gateway.pdf) [Multifunction_Gateway](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Multifunction_Gateway/device_Multifunction_Gateway.pdf) 
 
+- [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_multi_gateway02.png)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Multifunction_Gateway02/device_multi_gateway02.pdf) [Multifunction_Gateway02](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Multifunction_Gateway02/device_multi_gateway02.pdf) 
+
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Ozone_PDMtimer.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Ozone_PDMtimer/device_Ozone_PDMtimer.pdf) [MQTT Ozone_PDMtimer (custom)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Ozone_PDMtimer/device_Ozone_PDMtimer.pdf) 
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_PIR_MOTION.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/PIR_motion/device_PIR_motion.pdf) [PIR_motion](https://github.com/msillano/tuyaDAEMON/blob/main/devices/PIR_motion/device_PIR_motion.pdf) 
