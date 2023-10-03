@@ -14,7 +14,7 @@ The protocol is USB-serial, 115200:8N1.
 ## Installation notes (Windows)
 
 The basic application is ['PM2.5'](https://myosuploads3.banggood.com/products/20191218/20191218210409MR-pm2.5.rar).
-On Windows is required a [driver for CH340](https://www.driverscape.com/download/usb-serial-ch340). 
+On Windows is required a [driver for CH340](https://www.driverscape.com/download/usb-serial-ch340) or also [here](https://www.wch-ic.com/downloads/CH341SER_ZIP.html). 
 
 1) Download the 'PM2.5' software   
 2) Download the 'driver for CH340'  
@@ -125,3 +125,5 @@ This simple test flow works very well:
  ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/node-test-com.png?raw=true)
 
 I updated the device flow (ver. 2.2.2), so it can work on Windows and Android.
+
+note: [2023] about Android, see also [here](https://www.wch-ic.com/downloads/CH341SER_ANDROID_ZIP.html) - not yet tested.
