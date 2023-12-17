@@ -1,5 +1,8 @@
 # case study: **Smoke detector 'mirror' device**
 ![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/Smoke_Detector.jpg)
+
+> [12/2023] Since v. 2.2.4 the use of [core_OPENAPI](https://github.com/msillano/tuyaDAEMON/tree/main/Tuya_cloud_API) makes  this study obsolete: see an updated version [here](https://github.com/msillano/tuyaDAEMON/wiki/55.-Howto:--add-a-new-device-since-v.-2.2.4))
+
 _My ['Smoke detector'](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Smoke_Detector/device_Smoke_Detector.pdf) (WiFi, BATT) is a WiFi device connected only in case of events: so the 'smoke detector' _cannot be caught by tuyAPI_ (see [notes](https://github.com/codetheweb/tuyapi#-notes)).
 
 **tuyaDAEMON** can nevertheless exchange information via TRIGGER, i.e. using a 'mirror' device._
