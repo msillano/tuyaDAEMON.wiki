@@ -6,6 +6,8 @@
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico__system.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_trigger/device__trigger.pdf) [TRIGGER (SW custom)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_trigger/device__trigger.pdf) 
 
+- [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico__system.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_openapi/device__openapi.pdf) [OPENAPI (SW custom)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/_openapi/device__openapi.pdf) 
+
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_ACmeter.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/ACmeter/device_ACmeter.pdf) [ACmeter](https://github.com/msillano/tuyaDAEMON/blob/main/devices/ACmeter/device_ACmeter.pdf) 
 
