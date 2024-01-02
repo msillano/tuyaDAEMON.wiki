@@ -35,7 +35,7 @@ How to **_add a new smart device_** to tuyaDAEMON?
 
 How to  **_design a custom device_**? some case studies can help you:
 - [SW only device: _system](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-_system) An example of 'SW only' device. You can think of 'SW only' devices as libraries of features.
-- [case study: smoke alarm](https://github.com/msillano/tuyaDAEMON/wiki/mirror-device-'Smoke_Detector':-case-study) An example of _'mirror' device_. This _case study_ can be used as a model for custom 'mirror' devices.
+- [case study: smoke alarm](https://github.com/msillano/tuyaDAEMON/wiki/55.-Howto:--add-a-new-device-since-v.-2.2.4) An example of _'mirror' device_, using `core_OPENAPI` and `core_TRIGGER`. This _case study_ can be used as a model for custom 'mirror' devices.
 - [case study: PM detector](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-'PM-detector':-case-study) An example of _'custom' device_, not Tuya compatible, using **USB-serial**, handled by an ad hoc flow.
 - [case study: MQTT Ozone PDMtimer](https://github.com/msillano/tuyaDAEMON/wiki/custom-device--MQTT-'Ozone_PDMtimer'-case-study) The interface with an **MQTT** DIY _specialized timer_ is simple and implemented as a direct replacement for the `tuya-smart-device` node.
 
