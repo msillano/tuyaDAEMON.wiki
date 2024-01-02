@@ -18,8 +18,8 @@ In deep the **_tuyaDAEMON CORE_**:
 - [tuyaDAEMOM `global.alldevices`](https://github.com/msillano/tuyaDAEMON/wiki/40.-tuyaDAEMOM-global.alldevices) definitions for the main user-maintained tuyaDAEMON data structure.
 - [DAEMON-REST](https://github.com/msillano/tuyaDAEMON/wiki/70.-tuyaDAEMON-REST), details on two REST interfaces.
 - [DAEMON-MQTT](https://github.com/msillano/tuyaDAEMON/blob/1896ec5a969e51af062c8b91253b779dcbecf3c2/README.md#mqtt-interface), details about the MQTT interface. 
+- [DAEMON-OPENAPI](https://github.com/msillano/tuyaDAEMON/tree/main/Tuya_cloud_API) optional full access via REST, implemented in the core_OPENAPI device. 
 - [Object Oriented devices and distributed tuyaDAEMON](https://github.com/msillano/tuyaDAEMON/wiki/20.-ver.-2.0--milestones): introduces to ver. 2.0 new features.
-- [Tuya Cloud API](https://github.com/msillano/tuyaDAEMON/tree/main/Tuya_cloud_API) optional full access via REST, implemented in the core_OPENAPI device. 
 
 The **_TRIGGER_** technique:
 - [tuyaTRIGGER](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER) implementation of the TRIGGER technique.
