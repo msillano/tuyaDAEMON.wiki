@@ -29,7 +29,7 @@ The **_TRIGGER_** technique:
 ### new devices
 
 How to **_add a new smart device_** to tuyaDAEMON?
-- Step-by-step guide '[add a new device](https://github.com/msillano/tuyaDAEMON/wiki/50.-Howto:-add-a-new-device-to-tuyaDAEMON)'.
+- Step-by-step guide '[add a new device](https://github.com/msillano/tuyaDAEMON/wiki/50.-Howto:-add-a-new-device-to-tuyaDAEMON)'. Update using [core_OPENAPI](https://github.com/msillano/tuyaDAEMON/wiki/55.-Howto:--add-a-new-device-since-v.-2.2.4).
 - [tuyaDAEMON toolkit](https://github.com/msillano/tuyaDAEMON/wiki/90.-tuyaDAEMON-toolkit) uses a MySQL database to store all information about the devices and creates some useful artifacts.
 - [tuyaDAEMON things](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDEAMON.things): An application for managing all things to/from `global.alldevices` structures of one or more tuyaDAEMON servers (extends toolkit).
 
