@@ -60,7 +60,9 @@
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_TRV_Thermostatic_Radiator_Valve.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/TRV_Thermostatic_Radiator_Valve/device_TRV_Thermostatic_Radiator_Valve.pdf) [TRV_Thermostatic_Radiator_Valve](https://github.com/msillano/tuyaDAEMON/blob/main/devices/TRV_Thermostatic_Radiator_Valve/device_TRV_Thermostatic_Radiator_Valve.pdf) 
 
-- [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Watchdog02.png)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Watchdog02/device_Watchdog02.pdf) [Watchdog02 (custom)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Watchdog02/device_Watchdog02.pdf) 
+- [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_USB_switch.png)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/USB_switch/device_USB_switch.pdf) [USB_switch](https://github.com/msillano/tuyaDAEMON/blob/main/devices/USB_switch/device_USB_switch.pdf) 
+
+ [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Watchdog02.png)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Watchdog02/device_Watchdog02.pdf) [Watchdog02 (custom)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Watchdog02/device_Watchdog02.pdf) 
 
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Watchdog02.png)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Watchdog03/device_Watchdog03.pdf) [Watchdog03 (custom)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Watchdog03/device_Watchdog03.pdf) 
