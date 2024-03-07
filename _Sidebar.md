@@ -19,6 +19,8 @@
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Door_Sensor.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Door_Sensor/device_Door_Sensor.pdf) [Door_Sensor](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Door_Sensor/device_Door_Sensor.pdf) 
 
+- [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_light-sensor.png)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/LightSensor/device_LightSensor.pdf) [LightSensor](https://github.com/msillano/tuyaDAEMON/blob/main/devices/LightSensor/device_LightSensor.pdf) 
+
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_LED_700ml_Humidifier.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/LED_700ml_Humidifier/device_LED_700ml_Humidifier.pdf) [LED_700ml_Humidifier](https://github.com/msillano/tuyaDAEMON/blob/main/devices/LED_700ml_Humidifier/device_LED_700ml_Humidifier.pdf) 
 
 - [![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_micro_inverter.jpg)](https://github.com/msillano/tuyaDAEMON/blob/main/devices/micro_inverter/device_micro_inverter.pdf) [micro_inverter](https://github.com/msillano/tuyaDAEMON/blob/main/devices/micro_inverter/device_micro_inverter.pdf) 
