@@ -37,4 +37,6 @@ So when to use this module? I think in medium projects, requiring remote control
 
 Using **tuyaDAEMON** a designer is freer: whit the 'IoT interface module' connect directly to tuyaDAEMON, it is possible to utilize 4 string DPs to send any 'standard command' and one DP to get events: so the full _tuyaDAEMON event processor_ will become a real 'tuya device', with remote control not limited only to TRIGGERs. In this case, the protocol is implemented in js, because now **node-red** is the MCU. 
 
+[ADDENDUM] 11-2024 <br>
+Here is a new adapter DIY (arduino) Tuya: see https://www.kincony.com/esp32-tuya-iot-adapter-v2.html
 
